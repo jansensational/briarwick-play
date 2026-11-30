@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.35.1</title>
+<title>Reagents of Briarwick v0.36.0</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.35.1",
+  "version": "0.36.0",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -25039,7 +25039,7 @@ window.GAME_DATA = {
     }
    ],
    "def": 5,
-   "tierScale": 0.85
+   "tierScale": 0.65
   },
   "reef_siren": {
    "name": "Reef Siren",
@@ -25133,7 +25133,7 @@ window.GAME_DATA = {
     }
    ],
    "def": 6,
-   "tierScale": 0.82
+   "tierScale": 0.65
   },
   "orc_raider": {
    "name": "Orc Raider",
@@ -25217,7 +25217,7 @@ window.GAME_DATA = {
     }
    ],
    "def": 7,
-   "tierScale": 0.76
+   "tierScale": 0.65
   },
   "fire_imp": {
    "name": "Fire Imp",
@@ -25311,7 +25311,7 @@ window.GAME_DATA = {
     }
    ],
    "def": 8,
-   "tierScale": 0.95
+   "tierScale": 0.65
   }
  },
  "helpers": {
@@ -29230,7 +29230,7 @@ window.GAME_DATA = {
     {
      "x": 33,
      "y": 11,
-     "to": "verdant_wilds",
+     "to": "verdant_glades",
      "tx": 1,
      "ty": 11
     }
@@ -29372,7 +29372,7 @@ window.GAME_DATA = {
     {
      "x": 0,
      "y": 11,
-     "to": "verdant_town",
+     "to": "verdant_glades",
      "tx": 32,
      "ty": 11
     }
@@ -31250,6 +31250,120 @@ window.GAME_DATA = {
    "forage": [],
    "enemies": [],
    "signs": []
+  },
+  "verdant_glades": {
+   "name": "Oakhollow Glades",
+   "outdoor": true,
+   "ground": "t_grass",
+   "level": 5,
+   "music": "forest",
+   "tiles": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T.....,..........\"......,.......TT",
+    "T..y.......T..........y.........,T",
+    "T.......\"........,.......T.......T",
+    "T..T.......y.........\".......y...T",
+    "T.....,..........T...........,...T",
+    "T..\"......T.......,.....y........T",
+    "T........,....y..........\"...T...T",
+    "T....y...........\".......,.......T",
+    "T.,........T.........y........,..T",
+    "T.....\".........,.........T......T",
+    "==================================",
+    "T..,.......y.........,.......\"...T",
+    "T.......T.......\".........y......T",
+    "T..y.......,..........T.......,..T",
+    "T.......\"........y.......,.......T",
+    "T.,.........T...........\"....y...T",
+    "T....y............,..........T...T",
+    "T.........,...\"........y.........T",
+    "TT...T...........y......,......T.T",
+    "T.......,....T.......\".........TTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+   ],
+   "warps": [
+    {
+     "x": 0,
+     "y": 11,
+     "to": "verdant_town",
+     "tx": 32,
+     "ty": 11
+    },
+    {
+     "x": 33,
+     "y": 11,
+     "to": "verdant_wilds",
+     "tx": 1,
+     "ty": 11
+    }
+   ],
+   "npcs": [],
+   "signs": [],
+   "forage": [
+    {
+     "x": 9,
+     "y": 4,
+     "item": "jadeleaf",
+     "respawn": 3
+    },
+    {
+     "x": 23,
+     "y": 8,
+     "item": "jadeleaf",
+     "respawn": 3
+    },
+    {
+     "x": 14,
+     "y": 16,
+     "item": "jadeleaf",
+     "respawn": 3
+    }
+   ],
+   "enemies": [
+    {
+     "id": "vine_creeper",
+     "x": 8,
+     "y": 7
+    },
+    {
+     "id": "vine_creeper",
+     "x": 19,
+     "y": 3
+    },
+    {
+     "id": "vine_creeper",
+     "x": 12,
+     "y": 18
+    },
+    {
+     "id": "jungle_cat",
+     "x": 27,
+     "y": 6
+    },
+    {
+     "id": "jungle_cat",
+     "x": 22,
+     "y": 15
+    },
+    {
+     "id": "jungle_cat",
+     "x": 27,
+     "y": 17
+    }
+   ],
+   "combat": {
+    "ground": ".",
+    "terrain": {
+     "T": 0.08,
+     "\"": 0.12
+    },
+    "music": "battle"
+   },
+   "region": "verdant",
+   "tier": {
+    "level": 11,
+    "mult": 1.8
+   }
   }
  },
  "quests": [
@@ -38387,6 +38501,10 @@ window.GAME_DATA = {
    "quarry": [
     50,
     20
+   ],
+   "verdant_glades": [
+    68,
+    13
    ]
   },
   "caves": {
@@ -38438,6 +38556,7 @@ window.GAME_DATA = {
     "name": "Verdant Isles",
     "nodes": [
      "verdant_town",
+     "verdant_glades",
      "verdant_wilds"
     ]
    },
@@ -38852,6 +38971,7 @@ window.GAME_DATA = {
    "hermit": "hermit_verdant",
    "zones": [
     "verdant_town",
+    "verdant_glades",
     "verdant_wilds"
    ],
    "boss": "thorn_treant",
