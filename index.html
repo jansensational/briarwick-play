@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.37.0</title>
+<title>Reagents of Briarwick v0.37.1</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.37.0",
+  "version": "0.37.1",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -21006,7 +21006,7 @@ window.GAME_DATA = {
    "interact": "ore"
   },
   "Z": {
-   "name": "Storehouse chest",
+   "name": "Chest",
    "sprite": "t_chest",
    "solid": true,
    "interact": "storehouse"
@@ -21020,6 +21020,12 @@ window.GAME_DATA = {
    "sprite": "t_lotpost",
    "solid": true,
    "interact": "lot"
+  },
+  "d": {
+   "name": "Storehouse",
+   "sprite": "t_chest",
+   "solid": true,
+   "interact": "yard"
   }
  },
  "items": {
@@ -21501,10 +21507,10 @@ window.GAME_DATA = {
    "sell": 26,
    "stats": {},
    "reagentSave": 0.08,
-   "desc": "Keeps reagents fresh: 8% chance each reagent is not used up. Holds 6 kinds of reagent, 20 of each. Spells use only what is in your pouch.",
+   "desc": "Keeps reagents fresh: 8% chance each reagent is not used up. Holds 9 kinds of reagent, 50 of each. Spells use only what is in your pouch.",
    "pouch": {
-    "slots": 6,
-    "per": 20
+    "slots": 9,
+    "per": 50
    }
   },
   "fine_pouch": {
@@ -21516,10 +21522,10 @@ window.GAME_DATA = {
    "sell": 167,
    "stats": {},
    "reagentSave": 0.18,
-   "desc": "Finely stitched and lined: 18% chance each reagent is not used up. Holds 8 kinds of reagent, 30 of each. Spells use only what is in your pouch.",
+   "desc": "Finely stitched and lined: 18% chance each reagent is not used up. Holds 13 kinds of reagent, 99 of each. Spells use only what is in your pouch.",
    "pouch": {
-    "slots": 8,
-    "per": 30
+    "slots": 13,
+    "per": 99
    }
   },
   "helper_bed": {
@@ -22502,10 +22508,10 @@ window.GAME_DATA = {
    "sell": 5,
    "stats": {},
    "reagentSave": 0,
-   "desc": "Your grandmother's old reagent pouch. Holds 4 kinds of reagent, 15 of each. Spells use only what is in your pouch.",
+   "desc": "Your grandmother's old reagent pouch. Holds 6 kinds of reagent, 25 of each. Spells use only what is in your pouch.",
    "pouch": {
-    "slots": 4,
-    "per": 15
+    "slots": 6,
+    "per": 25
    }
   },
   "seed_satchel": {
@@ -23117,7 +23123,7 @@ window.GAME_DATA = {
    "sprite": "i_gran_pouch",
    "price": 40,
    "sell": 13,
-   "desc": "A plain drawstring sack. 8 slots, up to 20 of one thing in each. A character carries up to three bags."
+   "desc": "A plain drawstring sack. 8 slots, up to 20 of one thing in each. A character carries up to two bags."
   },
   "leather_satchel": {
    "name": "Leather Satchel",
@@ -23129,31 +23135,31 @@ window.GAME_DATA = {
    "sprite": "i_herb_pouch",
    "price": 150,
    "sell": 50,
-   "desc": "A sturdy satchel with a good strap. 12 slots, up to 20 of one thing in each. A character carries up to three bags."
+   "desc": "A sturdy satchel with a good strap. 12 slots, up to 20 of one thing in each. A character carries up to two bags."
   },
   "rucksack": {
    "name": "Rucksack",
    "type": "bag",
    "bag": {
-    "slots": 18,
+    "slots": 14,
     "per": 30
    },
    "sprite": "i_seed_satchel",
    "price": 600,
    "sell": 200,
-   "desc": "A framed pack for long roads. 18 slots, up to 30 of one thing in each. A character carries up to three bags."
+   "desc": "A framed pack for long roads. 14 slots, up to 30 of one thing in each. A character carries up to two bags."
   },
   "explorers_pack": {
    "name": "Explorer's Pack",
    "type": "bag",
    "bag": {
-    "slots": 24,
+    "slots": 16,
     "per": 40
    },
    "sprite": "i_fine_pouch",
    "price": 1800,
    "sell": 600,
-   "desc": "Waxed canvas, brass buckles and a pocket for everything. 24 slots, up to 40 of one thing in each. A character carries up to three bags."
+   "desc": "Waxed canvas, brass buckles and a pocket for everything. 16 slots, up to 40 of one thing in each. A character carries up to two bags."
   },
   "storage_chest": {
    "name": "Storage Chest",
@@ -23162,16 +23168,16 @@ window.GAME_DATA = {
    "sprite": "t_chest",
    "price": 250,
    "sell": 80,
-   "desc": "An oak chest for your cottage: 16 more storehouse slots, up to 40 of one thing in each. You can own several."
+   "desc": "An oak chest for your cottage: 16 more chest slots, up to 40 of one thing in each. The Cottage has room for 2, the House 4, the Manor 8."
   },
   "jar_rack": {
    "name": "Jar Rack",
    "type": "furniture",
    "furn": "jars",
    "sprite": "t_chest",
-   "price": 320,
-   "sell": 100,
-   "desc": "A wall of glass jars for your cottage: 12 storehouse slots for reagents only, up to 60 in each."
+   "price": 120,
+   "sell": 40,
+   "desc": "A wall of glass jars for your cottage: 12 chest slots for reagents only, up to 60 in each."
   }
  },
  "spells": {
@@ -26332,8 +26338,8 @@ window.GAME_DATA = {
    "sprite": "c_gideon",
    "role": "warehouse",
    "dialog": [
-    "Uncle Gideon sells the chests. I mind the big stuff.",
-    "Anything you store here goes in the same ledger as your cottage chests, so take it out wherever's handier."
+    "Uncle Gideon sells the chests. I mind the big stuff: timber, stone, cloth, and whatever your ships bring home.",
+    "Everything here is your storehouse, the same as the yard on the quay. Building work takes what it needs from here."
    ]
   },
   "hesk": {
@@ -26844,7 +26850,7 @@ window.GAME_DATA = {
     "T.qqqqqqqqq.z....T...........T...z......z...,,..z..........,......,,zzzzzzz.....T",
     "T.qqqqqqqqq.z.........T.....TT...z......z....,..z..................,,...........T",
     "T...........z.,............TTT...zzzzzzzzzzzzzzzzzzzzzzzz..........,,...........T",
-    "T...........z.............T..T....qqqqOqqqqqqqqqqqqqqqqqz.....,.............,,..T",
+    "T...........z.............T..T....qqqqOqqqqqqqqqqqqqqqqqz.dS..,.............,,..T",
     "T.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzqqqqqqqqqqqqqqqqqqqqqqz............,..........T",
     "T.................................qqqqqqqqqqqqqqqqqqqqqqz............,..........T",
     "TKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBBBKKKKKKKKKKKKKKKKKKKKKT",
@@ -27040,6 +27046,12 @@ window.GAME_DATA = {
      "y": 10,
      "post": true,
      "text": "West district. | North-west: the training hall. | North: the warehouse. | South-west: the market square, for merchants from every land you have been to."
+    },
+    {
+     "x": 59,
+     "y": 22,
+     "small": true,
+     "text": "Quay yard: timber, stone, cloth and cargo. | Ships unloading here leave what fits; the rest waits in the hold. | The warehouse in the west district holds far more."
     }
    ],
    "forage": [
@@ -31382,9 +31394,9 @@ window.GAME_DATA = {
    "music": "village",
    "tiles": [
     "wwwwwwwwwwww",
-    "wZZZZffZZZZw",
+    "wddddffddddw",
     "wffffffffffw",
-    "wZfZfffZfZfw",
+    "wdfdfffdfdfw",
     "wffffffffffw",
     "wffffffffffw",
     "wffffffffffw",
@@ -39579,24 +39591,21 @@ window.GAME_DATA = {
      "mats": {
       "timber": 20
      },
-     "slots": 32,
-     "per": 60
+     "cap": 100
     },
     {
      "cost": 2500,
      "mats": {
       "cut_stone": 10
      },
-     "slots": 32,
-     "per": 60
+     "cap": 200
     },
     {
      "cost": 5000,
      "mats": {
       "cut_stone": 20
      },
-     "slots": 48,
-     "per": 99
+     "cap": 400
     }
    ]
   },
@@ -39608,6 +39617,10 @@ window.GAME_DATA = {
    },
    "feePerLevel": 4,
    "share": 0.5
+  },
+  "yard": {
+   "name": "Quay yard",
+   "cap": 40
   }
  },
  "market": {
@@ -53391,7 +53404,7 @@ window.GAME_DATA = {
    "slots": 6,
    "per": 10
   },
-  "bagSlots": 3,
+  "bagSlots": 2,
   "heroStart": [],
   "helperStart": [],
   "nostack": [
@@ -53727,7 +53740,8 @@ window.GAME_DATA = {
     ],
     "x1": 35,
     "y0": 5,
-    "desc": "Gran's cottage: one room, two companion beds."
+    "desc": "Gran's cottage: one room, two companion beds, room for 2 Storage Chests.",
+    "maxChests": 2
    },
    {
     "name": "House",
@@ -53835,7 +53849,8 @@ window.GAME_DATA = {
       ]
      ]
     },
-    "desc": "A wing built on to the east: a bedroom through its own door, with room for four companion beds."
+    "desc": "A wing built on to the east: a bedroom through its own door, with room for four companion beds. Room for 4 Storage Chests.",
+    "maxChests": 4
    },
    {
     "name": "Manor",
@@ -53962,7 +53977,8 @@ window.GAME_DATA = {
       ]
      ]
     },
-    "desc": "Two storeys under a broad roof: a hall in the middle, a storeroom on one side and a bedroom wing for eight companion beds on the other, each behind a door."
+    "desc": "Two storeys under a broad roof: a hall in the middle, a storeroom on one side and a bedroom wing for eight companion beds on the other, each behind a door. Room for 8 Storage Chests.",
+    "maxChests": 8
    }
   ],
   "restyle": 300,
@@ -55043,15 +55059,20 @@ function roomFor(who, id, n = 1) {      // how many of n more this character cou
 }
 function slotsUsed(who) { const P = pack(who); return [P.cons.reduce((a, c) => a + c.cells.filter(Boolean).length, 0) + P.over.length, P.cons.reduce((a, c) => a + c.slots, 0)]; }
 // ---- home storage: the storehouse has a size (a small chest to start; Storage Chests and a Jar Rack are bought). Build materials are exempt
+function yardCap() { const W = LOTS().warehouse || {}, st = (W.stages || [])[(G.whStage || 0) - 1]; return st ? st.cap : ((LOTS().yard || {}).cap || 40); }      // the storehouse: how many of each kind
+function yardGoods(id) { const t = item(id).type; return t === 'build' || isTradeGood(id); }      // what the storehouse takes
+function yardRoom(id, n = 1) { return Math.max(0, Math.min(n, yardCap() - ((G.yard || {})[id] || 0))); }
+function toYard(id, n, force) { G.yard = G.yard || {}; const k = force ? n : yardRoom(id, n); if (k > 0) G.yard[id] = (G.yard[id] || 0) + k; return k; }
+function yardTake(id, n) { G.yard = G.yard || {}; const k = Math.min(n, G.yard[id] || 0); if (k > 0) { G.yard[id] -= k; if (!G.yard[id]) delete G.yard[id]; } return k; }
 function storeExempt(id) { const t = item(id).type; return t === 'build' || t === 'bag' || t === 'furniture' || t === 'upgrade'; }
 function storeCons() { const H = (BG() || {}).home, f = home().furn, out = []; if (!H) return out; if (f.jars) out.push(H.jars); out.push(H.chest); for (let i = 0; i < (f.chest || 0); i++) out.push(H.perChest);
-  for (const st of ((LOTS().warehouse || {}).stages || []).slice(0, G.whStage || 0)) out.push({ slots: st.slots, per: st.per }); return out; }
+ return out; }
 function storeLay(inv) { const cons = storeCons(), used = cons.map(() => 0); let over = 0; for (const k of Object.keys(inv).filter(k => inv[k] > 0 && !storeExempt(k)).sort()) { let m = inv[k]; for (let ci = 0; ci < cons.length && m > 0; ci++) { const c = cons[ci]; if (c.only && c.only !== item(k).type) continue; while (m > 0 && used[ci] < c.slots) { m -= Math.min(m, c.per); used[ci]++; } } over += m; } return { used: used.reduce((a, b) => a + b, 0), total: cons.reduce((a, c) => a + c.slots, 0), over }; }
 function storeRoom(id, n = 1) {      // how many of n more the storehouse could take
   if (!BG() || !BG().home || storeExempt(id) || n <= 0) return Math.max(0, n); const S0 = G.store || {}, base = storeLay(S0).over, fits = k => { const t = Object.assign({}, S0); t[id] = (t[id] || 0) + k; return storeLay(t).over <= base; };
   if (fits(n)) return n; let lo = 0, hi = n - 1; while (lo < hi) { const m = Math.ceil((lo + hi) / 2); if (fits(m)) lo = m; else hi = m - 1; } return lo;
 }
-function storeLine() { if (!BG() || !BG().home) return ''; const s = storeLay(G.store || {}); return `Storehouse: ${s.used} of ${s.total} slots` + (s.over ? `  (${s.over} over)` : ''); }
+function storeLine() { if (!BG() || !BG().home) return ''; const s = storeLay(G.store || {}); return `Your chests: ${s.used} of ${s.total} slots` + (s.over ? `  (${s.over} over)` : ''); }
 function homeRoom(id, n) { const a = roomAll(id, n); return a >= n ? n : a + storeRoom(id, n - a); }      // what the party and the storehouse together could take
 function pouchSpec() { const p = eqOf('player').pouch; return !p ? null : item(p).pouch || { slots: 99, per: 999 }; }
 function pouchRoom(id) { const sp = pouchSpec(); if (!sp) return 0; const P = G.pouch || {}; return P[id] ? Math.max(0, sp.per - P[id]) : Object.keys(P).filter(k => P[k] > 0).length < sp.slots ? sp.per : 0; }
@@ -55073,12 +55094,12 @@ function noRoom(id, n) { return `No room for ${n} ${item(id).name}. Make space, 
 function installBag(id) {      // a new bag goes on the hero, else on a companion travelling with you, else home
   const cap = BG().bagSlots || 3, w = ['player'].concat(partyIds()).find(x => bagsOf(x).length < cap);
   if (w) { bagsOf(w).push(id); toast(w === 'player' ? `${item(id).name}: now on your back.` : `${item(id).name}: ${D.helpers[w].name} carries it (your bag slots are full).`, UI.green); return; }
-  G.store = G.store || {}; G.store[id] = (G.store[id] || 0) + 1; toast(`Every bag slot is full: the ${item(id).name} waits in your storehouse.`, UI.blue);
+  G.store = G.store || {}; G.store[id] = (G.store[id] || 0) + 1; toast(`Every bag slot is full: the ${item(id).name} waits in your chests at home.`, UI.blue);
 }
 function toStore(id, n) {      // -> how many went in. What does not fit is refused, with a message
   if (n <= 0) return 0; G.store = G.store || {}; const q = BG() ? storeRoom(id, n) : n; if (q > 0) G.store[id] = (G.store[id] || 0) + q;
-  if (q > 0 && (!R.storeToast || R.t - R.storeToast > 2)) { R.storeToast = R.t; setTimeout(() => toast(BG() ? `${q} ${item(id).name} put in your storehouse.` : `Pockets full: ${q} ${item(id).name} sent to your storehouse.`, UI.blue), 0); }
-  if (q < n) setTimeout(() => toast(`No room in your storehouse for ${n - q} ${item(id).name}. Gideon's Home Center sells chests.`, UI.red), 0);
+  if (q > 0 && (!R.storeToast || R.t - R.storeToast > 2)) { R.storeToast = R.t; setTimeout(() => toast(BG() ? `${q} ${item(id).name} put in your chests at home.` : `Pockets full: ${q} ${item(id).name} sent to your chests at home.`, UI.blue), 0); }
+  if (q < n) setTimeout(() => toast(`No room in your chests for ${n - q} ${item(id).name}. Gideon's Home Center sells chests.`, UI.red), 0);
   return q;
 }
 function pouchOn() { return !!(G && eqOf('player').pouch); }
@@ -55087,7 +55108,7 @@ function pocketLine() { if (BG()) { const [u, t] = slotsUsed('player'); return `
 const HOME = { spill: 'store' };      // for add(): what is grown or brought home goes to the storehouse when it cannot be carried
 function add(id, n = 1, quietDiscover, o = {}) {
   if (G) { G.seen = G.seen || {}; G.seen[id] = true; }
-  if (item(id).type === 'build') { G.store = G.store || {}; G.store[id] = (G.store[id] || 0) + n; if (id === 'cut_stone') G.flags.stoneImported = true; return n; }
+  if (item(id).type === 'build') { toYard(id, n, true); if (id === 'cut_stone') G.flags.stoneImported = true; return n; }
   if (BG()) { const it = item(id), want = n; let left = n;
     if (it.type === 'bag') { for (let i = 0; i < n; i++) installBag(id); return n; }
     if (it.holds || !carried(id)) { const q = it.type === 'scroll' ? Math.max(0, Math.min(left, pocketCap('scroll') - pocketUsed('scroll'))) : left; if (q > 0) G.inv[id] = count(id) + q; left -= q; }
@@ -55189,7 +55210,7 @@ function newGame() {
   SEA = null; G.house = { stage: 1, roof: 'R', wall: 'H' }; applyHouse();
   G.hp = maxHp();
   loadMap(s.map, s.x, s.y); R.scene = 'world';
-  G.sv2 = true; G.hxp = 0; G.tree = {}; G.pts = {}; G.pouch = {}; G.store = {}; if (s.beds) G.home.furn.bed = s.beds; if (D.items.gran_pouch && !eqOf('player').pouch) eqOf('player').pouch = 'gran_pouch';
+  G.sv2 = true; G.hxp = 0; G.tree = {}; G.pts = {}; G.pouch = {}; G.store = {}; G.yard = {}; if (s.beds) G.home.furn.bed = s.beds; if (D.items.gran_pouch && !eqOf('player').pouch) eqOf('player').pouch = 'gran_pouch';
   script(async () => { G.name = await askName(); await chooseLook(); await chooseCalling(); await say('', s.intro); });
 }
 function canSave() { return !!R.mapId && (R.mapId === 'house' || R.mapId === 'tavern' || /_inn$/.test(R.mapId)); }      // you save at your own cottage or in a tavern
@@ -55211,9 +55232,9 @@ function loadGame() {
     autoCompanionPoints();
     if (G && !G.pkV) { G.pkV = 1; G.pouch = G.pouch || {}; G.store = G.store || {}; if (D.items.gran_pouch && !eqOf('player').pouch) eqOf('player').pouch = 'gran_pouch'; let moved = 0;
       for (const t of Object.keys(PK().caps || {})) { let over = pocketUsed(t) - pocketCap(t); for (const id of Object.keys(G.inv).filter(id => item(id).type === t).sort((a, b) => count(b) - count(a))) { if (over <= 0) break; const k = Math.min(over, count(id)); G.inv[id] -= k; if (!G.inv[id]) delete G.inv[id]; G.store[id] = (G.store[id] || 0) + k; over -= k; moved += k; } }
-      if (moved) toast(`Pocket limits: ${moved} items moved to your storehouse at the cottage.`, UI.blue); }
+      if (moved) toast(`Pocket limits: ${moved} items moved to your chests at the cottage.`, UI.blue); }
     checkSpellLearn(true); for (const [sk, pm] of Object.entries(G.perks || {})) { const ms = ((D.perks || {})[sk] || {}).milestones || []; for (const lv of Object.keys(pm)) { const m = ms.find(x => String(x.level) === lv); if (!m || !m.options.some(o => o.id === pm[lv])) delete pm[lv]; } }
-    for (const sv of (D.survivors || {}).list || []) if ((G.survDone || []).includes(sv.id) && !G.flags['home_' + sv.id] && (G.helpers[sv.helper] || D.quests.some(q => q.unlockFlag === 'home_' + sv.id && G.quests[q.id]))) G.flags['home_' + sv.id] = true; }, 0); G.garden = G.garden || { plan: 'same' }; G.stall = G.stall || { items: {}, restock: 0 }; G.stall.items = G.stall.items || {}; G.reports = G.reports || []; G.equip = G.equip || { player: {} }; G.perks = G.perks || {}; G.home = G.home || { furn: { bed: Object.keys(G.helpers || {}).length }, up: {} }; G.kills = G.kills || {}; G.research = G.research || {}; G.wards = G.wards || {}; G.ports = G.ports || {}; G.flags = G.flags || {}; G.dread = G.dread || 0; G.morph = G.morph || {}; G.visions = G.visions || []; SEA = null; invalidateComp(); if (!mapDef(G.map)) G.map = D.start.map; G.seen = G.seen || Object.fromEntries(Object.keys(G.inv).map(k => [k, true])); G.shopUnlocks = G.shopUnlocks || {}; G.charts = G.charts || {}; { const bw = D.maps.briarwick.tiles[0].length; if (G.map === 'briarwick' && (G.bwW || 57) < bw) G.x += bw - (G.bwW || 57); G.bwW = bw; applyHouse(); }      // v0.37: Briarwick grew west
+    for (const sv of (D.survivors || {}).list || []) if ((G.survDone || []).includes(sv.id) && !G.flags['home_' + sv.id] && (G.helpers[sv.helper] || D.quests.some(q => q.unlockFlag === 'home_' + sv.id && G.quests[q.id]))) G.flags['home_' + sv.id] = true; }, 0); G.garden = G.garden || { plan: 'same' }; G.stall = G.stall || { items: {}, restock: 0 }; G.stall.items = G.stall.items || {}; G.reports = G.reports || []; G.equip = G.equip || { player: {} }; G.perks = G.perks || {}; G.home = G.home || { furn: { bed: Object.keys(G.helpers || {}).length }, up: {} }; G.kills = G.kills || {}; G.research = G.research || {}; G.wards = G.wards || {}; G.ports = G.ports || {}; G.flags = G.flags || {}; G.dread = G.dread || 0; G.morph = G.morph || {}; G.visions = G.visions || []; SEA = null; invalidateComp(); if (!mapDef(G.map)) G.map = D.start.map; G.seen = G.seen || Object.fromEntries(Object.keys(G.inv).map(k => [k, true])); G.shopUnlocks = G.shopUnlocks || {}; G.charts = G.charts || {}; { const bw = D.maps.briarwick.tiles[0].length; if (G.map === 'briarwick' && (G.bwW || 57) < bw) G.x += bw - (G.bwW || 57); G.bwW = bw; applyHouse(); G.yard = G.yard || {}; for (const id of Object.keys(G.store || {})) if (D.items[id] && item(id).type === 'build') { G.yard[id] = (G.yard[id] || 0) + G.store[id]; delete G.store[id]; } }      // v0.37: Briarwick grew west; v0.37.1: construction goods live in the storehouse
   loadMap(G.map, G.x, G.y); R.scene = 'world'; toast('Welcome back!'); return true; }
   catch (e) { toast('Save could not be loaded: ' + e.message, UI.red); return false; }
 }
@@ -55246,7 +55267,7 @@ function applyRegionWard() {
 function questWants(id, proofOnly) { if (!id || !G) return false; const def = D.enemies[id] || {}, base = def.champion ? def.baseOf : id, loot = (def.loot || []).map(l => l.item);
   return D.quests.some(q => G.quests[q.id] === 'active' && (!proofOnly || q.wardProof) && q.objectives.some((o, i) => objProgress(q, i) < objGoal(o, q) && ((o.type === 'defeat' && (o.enemy === id || o.enemy === base)) || (o.type === 'collect' && loot.includes(o.item))))); }
 // v0.28.3: a part that a quest in hand asks for drops at its full rate, however far you have outgrown the monster
-function questNeedsItem(id) { return D.quests.some(q => G.quests[q.id] === 'active' && q.objectives.some(o => o.type === 'collect' && o.item === id && count(id) + ((G.store || {})[id] || 0) < o.qty)); }
+function questNeedsItem(id) { return D.quests.some(q => G.quests[q.id] === 'active' && q.objectives.some(o => o.type === 'collect' && o.item === id && count(id) + ((G.store || {})[id] || 0) + ((G.yard || {})[id] || 0) < o.qty)); }
 function applyChampion() {
   if (!R.map || R.map.town || R.map.cave || !champZones().includes(R.mapId) || (G.champDead || {})[R.mapId] === G.day) return;
   const c = R.enemies.find(e => e.idx < 1000 && e.def && !isRegionBoss(e.id) && !e.def.champion && e.def.music !== 'boss'); if (!c) return;
@@ -55414,6 +55435,7 @@ function interact() {
   if (td.interact === 'bed') return script(useBed);
   if (td.interact === 'ledger') return script(useLedger);
   if (td.interact === 'storehouse') return script(storehouseMenu);
+  if (td.interact === 'yard') return script(yardMenu);
   if (td.interact === 'lot') return script(() => lotMenu(tx, ty));
   if (td.interact === 'sign') { const s = (R.map.signs || []).find(s => s.x === tx && s.y === ty); return script(() => say(s && s.post ? 'Signpost' : 'Sign', (s ? s.text : '(The sign is blank.)').split('|').map(x => x.trim()))); }
 }
@@ -55444,8 +55466,8 @@ async function talk(npc) {
 }
 function objProgress(q, i) {
   const o = q.objectives[i];
-  if (o.type === 'collect') return Math.min(o.qty, count(o.item) + (BG() ? pouchCount(o.item) + partyHas(o.item) : 0) + ((G.store || {})[o.item] || 0));      // v0.28.3: goods in your storehouse count
-  if (o.type === 'store') return Math.min(o.qty, (G.store || {})[o.item] || 0);
+  if (o.type === 'collect') return Math.min(o.qty, count(o.item) + (BG() ? pouchCount(o.item) + partyHas(o.item) : 0) + ((G.store || {})[o.item] || 0) + ((G.yard || {})[o.item] || 0));      // v0.28.3: goods at home count (chests and storehouse)
+  if (o.type === 'store') return Math.min(o.qty, ((G.store || {})[o.item] || 0) + ((G.yard || {})[o.item] || 0));
   if (o.type === 'defeat') return isRegionBoss(o.enemy) && (G.bossDown || {})[o.enemy] != null ? o.qty : Math.min(o.qty, ((G.qprog[q.id] || {})[i] || 0));      // v0.28.3: a region boss never returns, so one already beaten counts
   if (o.type === 'visit') return G.visited[o.map] ? 1 : 0;
   if (o.type === 'escort') return G.quests[q.id] === 'done' ? 1 : 0;
@@ -55495,7 +55517,7 @@ function grantReward(r) {
 // ================= WHAT A GREAT WARD COSTS (v0.28.3) =================
 // A great ward empties its region for good. Before it is raised the hermit names the quests that would become impossible;
 // afterwards the journal marks them, and they are no longer offered. Goods already in pockets or the storehouse still count.
-function takeAnywhere(id, n) { const a = Math.min(n, count(id)); if (a) take(id, a); n -= a; if (BG()) { for (const h of partyIds()) { const iv = invOf(h), b = Math.min(n, iv[id] || 0); if (b) { iv[id] -= b; if (!iv[id]) delete iv[id]; n -= b; } } const p = Math.min(n, pouchCount(id)); if (p) { G.pouch[id] -= p; if (!G.pouch[id]) delete G.pouch[id]; n -= p; } } if (n > 0 && G.store && G.store[id]) { const b = Math.min(n, G.store[id]); G.store[id] -= b; if (!G.store[id]) delete G.store[id]; } }
+function takeAnywhere(id, n) { const a = Math.min(n, count(id)); if (a) take(id, a); n -= a; if (BG()) { for (const h of partyIds()) { const iv = invOf(h), b = Math.min(n, iv[id] || 0); if (b) { iv[id] -= b; if (!iv[id]) delete iv[id]; n -= b; } } const p = Math.min(n, pouchCount(id)); if (p) { G.pouch[id] -= p; if (!G.pouch[id]) delete G.pouch[id]; n -= p; } } if (n > 0 && G.store && G.store[id]) { const b = Math.min(n, G.store[id]); G.store[id] -= b; if (!G.store[id]) delete G.store[id]; n -= b; } if (n > 0) yardTake(id, n); }
 let HOMES = null, GOODS = null;
 function enemyHomes(id) {
   if (!HOMES) { HOMES = {}; const add = (e, m) => { (HOMES[e] = HOMES[e] || new Set()).add(m); };
@@ -55539,7 +55561,7 @@ async function giverQuests(npc, opts = {}) {
   for (const q of actives) if (questDone(q)) {
     { const short = BG() ? Object.entries((q.reward || {}).items || {}).filter(([id, n]) => { const o = q.objectives.find(x => x.type === 'collect' && x.item === id); return roomAll(id, n) < n && !o; }) : []; if (short.length) { await say(nm, [`You have done it. But you have no room for ${short.map(([id, n]) => `${n} ${item(id).name}`).join(' and ')}. Make space and come back for your reward.`], sp); any = true; continue; } }
     if ((q.reward || {}).regionWard && !(await wardWarning(npc, q.reward.regionWard, q))) continue;
-    q.objectives.forEach(o => { if (o.type === 'collect') takeAnywhere(o.item, o.qty); if (o.type === 'store') { G.store[o.item] -= o.qty; if (!G.store[o.item]) delete G.store[o.item]; } });
+    q.objectives.forEach(o => { if (o.type === 'collect') takeAnywhere(o.item, o.qty); if (o.type === 'store') takeAnywhere(o.item, o.qty); });
     G.quests[q.id] = 'done'; await say(nm, q.done, sp); grantReward(q.reward); any = true; noteKingdoms();
     if (q.survivor) await survivorStepDone(q);
   }
@@ -55600,8 +55622,8 @@ function sellPrice(id, sid) { const v = mkV(sid), f = v && (v.buys || {})[id];
 function haggleTipper() { const R0 = MR(); let best = null; for (const [id, st] of Object.entries(G.helpers || {})) { if (st.role !== 'party' || !D.helpers[id]) continue; const b = (D.helpers[id].skills || {}).bartering || 0; if (b >= (R0.tipBartering || 3) && (!best || b > best.b)) best = { id, b }; } return best && D.helpers[best.id]; }
 function haggleLimit(sid, kind) { let h = 0; for (const c of `${sid}:${G.day}:${kind}`) h = (h * 31 + c.charCodeAt(0)) >>> 0; const [a, b] = MR().haggleJitter || [0.6, 1.2]; return haggleRoom(kind) * (a + (h % 1000) / 1000 * (b - a)); }
 function atHome() { return !!R.mapId && outdoorOf(R.mapId) === 'briarwick'; }
-function tradeRoomFor(id) { if (atHome()) return BG() ? pocketRoom(id) + storeRoom(id, 9999) : Infinity; const fs = flagship(), here = R.mapId && outdoorOf(R.mapId); return pocketRoom(id) + (fs && G.shipAt === here ? holdRoom(fs, holdKind(id)) : 0); }
-function stowBought(id, n) { const pr = Math.min(n, pocketRoom(id)); if (pr > 0) add(id, pr, true); const rest = n - pr; if (rest > 0 && atHome()) { toStore(id, rest); return; } if (rest > 0) { const fs = flagship(); fs.hold[id] = (fs.hold[id] || 0) + rest; toast(`${rest} ${item(id).name} stowed in ${fs.name}'s hold.`); } }
+function tradeRoomFor(id) { if (atHome()) return BG() ? pocketRoom(id) + (yardGoods(id) ? yardRoom(id, 9999) : storeRoom(id, 9999)) : Infinity; const fs = flagship(), here = R.mapId && outdoorOf(R.mapId); return pocketRoom(id) + (fs && G.shipAt === here ? holdRoom(fs, holdKind(id)) : 0); }
+function stowBought(id, n) { const pr = Math.min(n, pocketRoom(id)); if (pr > 0) add(id, pr, true); const rest = n - pr; if (rest > 0 && atHome()) { if (yardGoods(id)) toYard(id, rest, true); else toStore(id, rest); return; } if (rest > 0) { const fs = flagship(); fs.hold[id] = (fs.hold[id] || 0) + rest; toast(`${rest} ${item(id).name} stowed in ${fs.name}'s hold.`); } }
 let SHOPN = 0, SHOPOUT = false;      // how many the item menu asked for; true once a shopkeeper has been insulted
 function haggleBuyIds(shop, sid) { if (shop.stall) return []; const gd = guildFor(sid); return [...new Set((shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[sid] || []).concat(prosperIds(sid)))].filter(id => D.items[id] && !gd[id] && !['furniture', 'upgrade', 'build'].includes(item(id).type) && stockLeft(sid, id) > 0); }
 function haggleNote(mode) { return `Name your own price for a batch.  Negotiating ${talkLvl()}: up to about ${Math.round(haggleRoom(mode) * 100)}% ${mode === 'buy' ? 'off' : 'more'}. Push too far and the shopkeeper will not deal with you again today.`; }
@@ -55826,19 +55848,19 @@ async function shipyardMenu(npc) {
   for (;;) {
     const rows = [];
     for (const sh of f) if (sh.hull < shipMax(sh) && !sh.away) { const cost = (shipMax(sh) - sh.hull) * ((D.sea || {}).hullRepairCost || 2); rows.push({ label: `Repair ${sh.name} (${sh.hull}/${shipMax(sh)})`, right: cost + 'g', disabled: G.gold < cost, value: { k: 'repair', sh, cost } }); }
-    for (const [tid, t] of Object.entries(T)) { if (t.yard && !yard) continue; const st = (G.store || {}).timber || 0; const ok = f.length < fleetLimit() && G.gold >= t.price && (!t.timber || st >= t.timber);
+    for (const [tid, t] of Object.entries(T)) { if (t.yard && !yard) continue; const st = (G.yard || {}).timber || 0; const ok = f.length < fleetLimit() && G.gold >= t.price && (!t.timber || st >= t.timber);
       rows.push({ label: `${t.yard ? 'Build' : 'Buy'} ${/^[AEIOU]/.test(t.name) ? 'an' : 'a'} ${t.name}`, right: `${t.price}g${t.timber ? ` + ${t.timber} timber` : ''}`, disabled: !ok, value: { k: 'buy', tid, t },
         desc: `${t.desc}  Hull ${t.hull}, speed x${t.speed}, holds: bulk ${t.bulk}, dry ${t.dry}.${f.length >= fleetLimit() ? `  Your fleet is full (${f.length}/${fleetLimit()}): each kingdom you fully unlock opens a trade route and room for one more ship.` : ''}${t.timber ? `  Timber in storehouse: ${st}.` : ''}` }); }
-    if (yard) for (const sh of f) for (const [uid, u] of Object.entries(U)) { if ((sh.upg || {})[uid] || sh.away) continue; const have = (G.store || {})[u.mat] || 0;
+    if (yard) for (const sh of f) for (const [uid, u] of Object.entries(U)) { if ((sh.upg || {})[uid] || sh.away) continue; const have = (G.yard || {})[u.mat] || 0;
       rows.push({ label: `${u.name} for ${sh.name}`, right: `${u.gold}g + ${u.qty} ${item(u.mat).name}`, disabled: G.gold < u.gold || have < u.qty, value: { k: 'upg', sh, uid, u }, desc: `${u.desc}  In your storehouse: ${have}.` }); }
     if (!yard) rows.push({ label: 'Ask about building ships', value: { k: 'yard' }, desc: 'Orrin used to build real ships.' });
     rows.push({ label: 'Leave', value: { k: 'x' } });
     const c = await choose(yard ? 'Briarwick shipyard' : `${npc.def.name}: used boats`, rows, { width: 640, footer: `Gold ${G.gold}    Fleet ${f.length}/${fleetLimit()}` });
     if (!c || c.k === 'x') return;
     if (c.k === 'repair') { G.gold -= c.cost; c.sh.hull = shipMax(c.sh); toast(`${c.sh.name} repaired.`, UI.green); }
-    if (c.k === 'buy') { G.gold -= c.t.price; if (c.t.timber) { G.store.timber -= c.t.timber; if (!G.store.timber) delete G.store.timber; } const uid = Math.max(0, ...f.map(x => x.uid)) + 1;
+    if (c.k === 'buy') { G.gold -= c.t.price; if (c.t.timber) { G.yard.timber -= c.t.timber; if (!G.yard.timber) delete G.yard.timber; } const uid = Math.max(0, ...f.map(x => x.uid)) + 1;
       f.push({ uid, type: c.tid, name: `${c.t.name} #${uid}`, hull: c.t.hull, upg: {}, hold: {} }); G.boat = true; if (!G.flagship) G.flagship = uid; AU.sfx('discover'); toast(`New ship: ${c.t.name}! Manage your fleet in the Fleet tab (${K('fleet')}).`, UI.green); }
-    if (c.k === 'upg') { G.gold -= c.u.gold; G.store[c.u.mat] -= c.u.qty; if (!G.store[c.u.mat]) delete G.store[c.u.mat]; c.sh.upg[c.uid] = true; c.sh.max = shipMax(c.sh); if (c.uid === 'plate') c.sh.hull += 50; AU.sfx('discover'); toast(`${c.u.name} fitted to ${c.sh.name}.`, UI.green); }
+    if (c.k === 'upg') { G.gold -= c.u.gold; G.yard[c.u.mat] -= c.u.qty; if (!G.yard[c.u.mat]) delete G.yard[c.u.mat]; c.sh.upg[c.uid] = true; c.sh.max = shipMax(c.sh); if (c.uid === 'plate') c.sh.hull += 50; AU.sfx('discover'); toast(`${c.u.name} fitted to ${c.sh.name}.`, UI.green); }
     if (c.k === 'yard') { await giverQuests(npc, { progress: true }) || await say(npc.def.name, ['Timber. Verdant timber, and plenty of it. Open trade with the Verdant Isles and we\'ll talk.'], npc.def.sprite); }
   }
 }
@@ -55882,8 +55904,8 @@ async function shipActions(sh) {
     if (sh.route && !sh.captain) toast('Give her a captain, or she will stay in harbour.', UI.red); else if (sh.route) toast(`${sh.name} will sail for ${portName(sh.route)} at dawn.`, UI.green); }
   if (c === 'orders') await ordersMenu(sh);
   if (c === 'load') await openMenu({ title: () => `Load ${sh.name}  -  ${holdLine(sh)}`, width: 600, minRows: 8, footer: 'Enter: load as many as fit',
-      items: () => Object.keys(G.store || {}).filter(id => G.store[id] > 0 && holdKind(id) === 'dry').map(id => ({ label: item(id).name, icon: item(id).sprite, right: `${G.store[id]} stored`, value: id })),
-      onSelect: it => { const n = Math.min(G.store[it.value], holdRoom(sh, 'dry')); if (!n) { toast('The dry hold is full.', UI.red); return false; } G.store[it.value] -= n; if (!G.store[it.value]) delete G.store[it.value]; sh.hold[it.value] = (sh.hold[it.value] || 0) + n; AU.sfx('menu'); return false; } });
+      items: () => Object.keys(G.yard || {}).filter(id => G.yard[id] > 0 && holdKind(id) === 'dry').map(id => ({ label: item(id).name, icon: item(id).sprite, right: `${G.yard[id]} stored`, value: id })),
+      onSelect: it => { const n = Math.min(G.yard[it.value], holdRoom(sh, 'dry')); if (!n) { toast('The dry hold is full.', UI.red); return false; } G.yard[it.value] -= n; if (!G.yard[it.value]) delete G.yard[it.value]; sh.hold[it.value] = (sh.hold[it.value] || 0) + n; AU.sfx('menu'); return false; } });
   if (c === 'unload') { const n = unloadHold(sh); toast(`Unloaded ${n} goods to the storehouse.`, UI.green); }
 }
 async function ordersMenu(sh) {
@@ -55894,7 +55916,7 @@ async function ordersMenu(sh) {
   const next = (arr, v) => arr[(arr.indexOf(v) + 1) % arr.length];
   const step = (tgt, id, cap) => { const cur = tgt[id] || 0, room = cap - (used(tgt, holdKind(id)) - cur); let nv = QS.find(q => q > cur) || 0; if (nv > room) nv = cur < room ? room : 0; tgt[id] = nv; if (!tgt[id]) delete tgt[id]; };
   const est = () => { const lvl = shipBarter(sh); let sales = 0, cost = 0, purse = O.purse || 0;
-    for (const [id, n] of Object.entries(O.sell)) sales += routeSellQuote(port, id, Math.min(n, (G.store || {})[id] || 0), lvl, false).gold;
+    for (const [id, n] of Object.entries(O.sell)) sales += routeSellQuote(port, id, Math.min(n, (G.yard || {})[id] || 0), lvl, false).gold;
     let pool = purse + sales; for (const [id, n] of Object.entries(O.buy)) { const pr = routeBuyPrice(port, id, lvl); if (pr == null) continue; const k = Math.min(n, Math.floor(pool / pr)); pool -= k * pr; cost += k * pr; } return { sales, cost }; };
   const crewRow = (key, label, what) => { const id = sh[key]; return { label, icon: id && D.helpers[id] ? D.helpers[id].sprite : null, right: id && G.helpers[id] ? `${D.helpers[id].name}  (${what === 'b' ? 'Negotiating ' + crewBarter(id) : 'Sailing ' + (((D.helpers[id] || {}).skills || {}).sailing || 0)})` : 'none', value: 'crew:' + key,
     desc: { captain: 'Required. Sails the ship; their Sailing keeps her safe.', navigator: 'Optional. Cuts sailing time by 10%.', quartermaster: 'Optional. Sells and buys with their Negotiating and haggles for you (fully from Negotiating 5). Without one, the captain trades at half their skill.' }[key] }; };
@@ -55904,10 +55926,10 @@ async function ordersMenu(sh) {
       const rows = [crewRow('captain', 'Captain'), crewRow('navigator', 'Navigator'), crewRow('quartermaster', 'Quartermaster', 'b'),
         { label: 'Voyage', right: `${routeDays(sh, port)} days round trip, ${succ}% safe`, disabled: true, desc: `Hull ${sh.hull}/${shipMax(sh)} (a damaged hull is less safe; she repairs in harbour and won't sail below half). Holds: dry ${T.dry || 0}, bulk ${T.bulk || 0}.` },
         { label: 'Gold to take each trip', right: `${O.purse || 0}g`, value: 'purse', desc: 'Pays for the goods you order below, together with whatever the trip earns. Leftover gold comes home.' }];
-      const sellIds = [...new Set(Object.keys(G.store || {}).filter(id => G.store[id] > 0 && holdKind(id) === 'dry' && isTradeGood(id)).concat(Object.keys(O.sell)))];
+      const sellIds = [...new Set(Object.keys(G.yard || {}).filter(id => G.yard[id] > 0 && holdKind(id) === 'dry' && isTradeGood(id)).concat(Object.keys(O.sell)))];
       for (const id of sellIds) { const bs = portBuyers(port, id), q = bs.length ? routeSellQuote(port, id, 1, lvl, false) : null;
         rows.push({ label: `Sell ${item(id).name}`, icon: item(id).sprite, right: bs.length ? `${O.sell[id] || '-'}   ${q.unit}g` : 'not wanted here', disabled: !bs.length && !O.sell[id], value: 's:' + id,
-          desc: bs.length ? `In storehouse: ${(G.store || {})[id] || 0}. Best buyer: ${D.shops[q.best].name} at about ${q.unit}g each; they take about ${demandCap(q.best, id)} a day before the price drops.` : 'No market in this port buys it.' }); }
+          desc: bs.length ? `In storehouse: ${(G.yard || {})[id] || 0}. Best buyer: ${D.shops[q.best].name} at about ${q.unit}g each; they take about ${demandCap(q.best, id)} a day before the price drops.` : 'No market in this port buys it.' }); }
       for (const id of market) { const pr = routeBuyPrice(port, id, lvl), sd = portSellers(port, id)[0], st = stockCap(sd, id);
         rows.push({ label: `Buy ${item(id).name}`, icon: item(id).sprite, right: `${O.buy[id] || '-'}   ${pr}g`, value: 'b:' + id, desc: `${D.shops[sd].name} sells it for about ${pr}g each. ${st === Infinity ? 'Plenty in stock.' : `They keep ${st} a day.`} ${holdKind(id) === 'bulk' ? 'Bulk hold.' : 'Dry hold.'}` }); }
       return rows; },
@@ -55920,13 +55942,13 @@ async function ordersMenu(sh) {
 // route ships sail on their own: leave at dawn, trade, come home, repeat
 function fleetTick(out) {
   for (const sh of fleet()) {
-    if (sh.away && G.day >= sh.away.returnDay) { const ex = sh.away; sh.away = null; sh.rest = { until: G.day + restDays() }; const rp = resolveRoute(sh, ex); rp.title = `${sh.name}: ${rp.title}`; rp.captain = ex.captain; if (!(rp.members || []).length) rp.members = (ex.members || []).filter(id => G.helpers[id]); { const pm = (((D.sea || {}).ports || []).find(p => p.id === ex.port) || {}).map, gh = pm && pghOf(pm); if (gh && gh.stock) { G.store = G.store || {}; G.store[gh.reagent] = (G.store[gh.reagent] || 0) + gh.stock; rp.summary = `${rp.summary || ''} Picked up ${gh.stock} ${item(gh.reagent).name} from your greenhouse.`; gh.stock = 0; } } G.expLog = [rp].concat(G.expLog || []).slice(0, 14); out.push(rp);
+    if (sh.away && G.day >= sh.away.returnDay) { const ex = sh.away; sh.away = null; sh.rest = { until: G.day + restDays() }; const rp = resolveRoute(sh, ex); rp.title = `${sh.name}: ${rp.title}`; rp.captain = ex.captain; if (!(rp.members || []).length) rp.members = (ex.members || []).filter(id => G.helpers[id]); { const pm = (((D.sea || {}).ports || []).find(p => p.id === ex.port) || {}).map, gh = pm && pghOf(pm); if (gh && gh.stock) { G.yard = G.yard || {}; G.yard[gh.reagent] = (G.yard[gh.reagent] || 0) + gh.stock; rp.summary = `${rp.summary || ''} Picked up ${gh.stock} ${item(gh.reagent).name} from your greenhouse.`; gh.stock = 0; } } G.expLog = [rp].concat(G.expLog || []).slice(0, 14); out.push(rp);
       for (const id of shipCrew(sh)) if (sh.route) G.helpers[id].role = 'fleet'; }
     if (!sh.away && sh.uid !== (flagship() || {}).uid && sh.hull < shipMax(sh)) sh.hull = Math.min(shipMax(sh), sh.hull + Math.round(shipMax(sh) * ((D.sea || {}).hullRepairPerNight || 0.25)));
     if (!sh.away && sh.route && sh.captain && G.helpers[sh.captain] && sh.uid !== (flagship() || {}).uid && !(sh.rest && G.day < sh.rest.until)) {
       const port = ((D.sea || {}).ports || []).find(p => p.id === sh.route); if (!port) continue; const O = sh.orders || { sell: {}, buy: {}, purse: 0 };
       if (sh.hull < shipMax(sh) * 0.5) { out.push({ kind: 'note', title: `${sh.name} stays in harbour`, summary: `Repairing her hull (${sh.hull}/${shipMax(sh)}). She sails again once it's at half or better.`, ok: true, members: [], sold: {}, bought: {}, loot: {}, gold: 0 }); continue; }
-      const cargo = {}; let room = shipType(sh).dry || 0; for (const [id, n] of Object.entries(O.sell || {})) { if (!portBuyers(port, id).length) continue; const k = Math.min(n, (G.store || {})[id] || 0, room); if (k > 0) { cargo[id] = k; G.store[id] -= k; if (!G.store[id]) delete G.store[id]; room -= k; } }
+      const cargo = {}; let room = shipType(sh).dry || 0; for (const [id, n] of Object.entries(O.sell || {})) { if (!portBuyers(port, id).length) continue; const k = Math.min(n, (G.yard || {})[id] || 0, room); if (k > 0) { cargo[id] = k; G.yard[id] -= k; if (!G.yard[id]) delete G.yard[id]; room -= k; } }
       const purse = Math.min(O.purse || 0, G.gold); G.gold -= purse; const crew = shipCrew(sh), days = routeDays(sh, port), success = routeSuccess(sh, port);
       sh.away = { kind: 'trade', port: port.id, members: crew, captain: sh.captain, nav: sh.navigator, qm: sh.quartermaster, barter: shipBarter(sh), cargo, orders: Object.assign({}, O.buy || {}), purse, days, success, death: (1 - success) * 0.25, returnDay: G.day + days + restDays(), out: Math.ceil(days / 2), start: G.day };
     }
@@ -55957,14 +55979,14 @@ function resolveRoute(sh, ex) {
   const rp = { kind: 'trade', title: `Trade run to ${port.name}`, day: G.day, ok, sold: {}, bought: {}, earned: 0, spent: 0, lost: {}, gold: 0, members: [], loot: {}, returned: {} };
   let purse = ex.purse; const keep = ok ? 1 : 0.3 + Math.random() * 0.4;
   if (!ok) { sh.hull = Math.max(1, Math.round(sh.hull * 0.6)); purse = Math.round(purse * keep); }
-  G.store = G.store || {};
+  G.yard = G.yard || {};
   for (const [id, n] of Object.entries(ex.cargo)) { const k = Math.round(n * keep); if (n - k) rp.lost[id] = n - k; if (!k) continue;
-    const q = routeSellQuote(port, id, k, lvl, true); if (!q.sold) { G.store[id] = (G.store[id] || 0) + k; rp.returned[id] = k; continue; } rp.sold[id] = q.sold; rp.earned += q.gold; }
+    const q = routeSellQuote(port, id, k, lvl, true); if (!q.sold) { G.yard[id] = (G.yard[id] || 0) + k; rp.returned[id] = k; continue; } rp.sold[id] = q.sold; rp.earned += q.gold; }
   purse += rp.earned;
   const room = { bulk: shipType(sh).bulk || 0, dry: shipType(sh).dry || 0 };
   for (const [id, want] of Object.entries(ex.orders)) { const pr = routeBuyPrice(port, id, lvl); if (pr == null) continue; const sd = portSellers(port, id)[0], kind = holdKind(id);
     const got = Math.max(0, Math.min(want, room[kind], Math.floor(purse / pr), stockLeft(sd, id)));
-    if (!got) continue; purse -= got * pr; room[kind] -= got; useStock(sd, id, got); addProsper(sd, got * pr); rp.bought[id] = got; rp.spent += got * pr; G.store[id] = (G.store[id] || 0) + got; }
+    if (!got) continue; purse -= got * pr; room[kind] -= got; useStock(sd, id, got); addProsper(sd, got * pr); rp.bought[id] = got; rp.spent += got * pr; G.yard[id] = (G.yard[id] || 0) + got; }
   G.gold += purse; rp.gold = purse; rp.purseOut = ex.purse;
   for (const id of ex.members) { if (!G.helpers[id]) continue; const st = G.helpers[id], before = hLvl(id), gain = 10 * (ex.days || 2) + (id === ex.captain ? 15 : id === ex.qm ? 12 : id === ex.nav ? 10 : 0); st.xp = (st.xp || 0) + gain; rp.members.push({ id, xp: gain, from: before, to: hLvl(id) }); }
   deathRoll(ex, ok ? 0 : ex.death * 2, rp);
@@ -56104,7 +56126,7 @@ async function usePlanter(x, y) {
     R.planters.forEach(q0 => { const i = q0.key;
       const q = G.planters[i]; if (!q || q.growth < q.days) return;
       const rid = item(q.seed).grows; const n = harvestYield(q.seed, herb) + gearVal('player', 'yield') + (Math.random() < ptVal('herbalism', 'yield') ? 1 : 0);
-      if (BG() && homeRoom(rid, n) < n) { if (!R.fullTold || R.t - R.fullTold > 2) { R.fullTold = R.t; toast(`No room in your bags or your storehouse for ${item(rid).name}. The crop will wait.`, UI.red); } return; }
+      if (BG() && homeRoom(rid, n) < n) { if (!R.fullTold || R.t - R.fullTold > 2) { R.fullTold = R.t; toast(`No room in your bags or your chests for ${item(rid).name}. The crop will wait.`, UI.red); } return; }
       total[rid] = (total[rid] || 0) + n; add(rid, n, true, HOME);
       if (Math.random() < D.greenhouse.seedReturnBase + D.greenhouse.seedReturnPerLevel * herb + perk('seedReturn')) { add(q.seed, 1, false, HOME); seeds++; }
       G.planters[i] = null; addSkillXp('herbalism', 1);
@@ -56177,7 +56199,7 @@ async function newDay(reason, atSea) {
     let herb = 1; const got = {}, prev = {};
     if (gardeners.length) { // 1) harvest everything ripe
       herb = Math.max(...gardeners.map(w => (w.h.skills || {}).herbalism || 1)) + perk('helperHerb');
-      for (const k of plots) { const p = G.planters[k]; if (!p || p.growth < p.days) continue; const rid = item(p.seed).grows; const n = harvestYield(p.seed, herb); if (BG() && homeRoom(rid, n) < n) { if (!report.some(l => /storehouse is full/.test(l))) report.push(`${gardeners[0].h.name} (garden): the storehouse is full, so ripe beds were left unpicked. Buy a chest at the Home Center.`); continue; } got[rid] = (got[rid] || 0) + n; add(rid, n, true, HOME); prev[k] = p.seed; G.planters[k] = null; }
+      for (const k of plots) { const p = G.planters[k]; if (!p || p.growth < p.days) continue; const rid = item(p.seed).grows; const n = harvestYield(p.seed, herb); if (BG() && homeRoom(rid, n) < n) { if (!report.some(l => /chests are full/.test(l))) report.push(`${gardeners[0].h.name} (garden): your chests are full, so ripe beds were left unpicked. Buy a chest at the Home Center.`); continue; } got[rid] = (got[rid] || 0) + n; add(rid, n, true, HOME); prev[k] = p.seed; G.planters[k] = null; }
     }
     // 2) the shopkeeper sells by your rules and restocks seeds
     let restocked = false;
@@ -56227,9 +56249,9 @@ const INV_TABS = [['All', () => true], ['Gear', i => i.type === 'gear'], ['Potio
 function LOTS() { return D.lots || { market: { cost: 800 }, greenhouse: { cost: 500, perDay: 2, cap: 30 }, apprentices: {} }; }
 function pghOf(m) { G.pgh = G.pgh || {}; return G.pgh[m]; }
 function matsLine(m) { return Object.entries(m || {}).map(([i, n]) => `${n} ${item(i).name}`).join(', '); }
-function hasMats(m) { return Object.entries(m || {}).every(([i, n]) => ((G.store || {})[i] || 0) >= n); }
-function payMats(m) { for (const [i, n] of Object.entries(m || {})) { G.store[i] -= n; if (!G.store[i]) delete G.store[i]; } }
-function matsHave(m) { return Object.entries(m || {}).map(([i, n]) => `${item(i).name} ${((G.store || {})[i] || 0)}/${n}`).join(', '); }
+function hasMats(m) { return Object.entries(m || {}).every(([i, n]) => ((G.yard || {})[i] || 0) >= n); }
+function payMats(m) { for (const [i, n] of Object.entries(m || {})) yardTake(i, n); }
+function matsHave(m) { return Object.entries(m || {}).map(([i, n]) => `${item(i).name} ${((G.yard || {})[i] || 0)}/${n}`).join(', '); }
 async function lotMenu(tx, ty) {
   const lot = (R.map.lots || []).find(l => l.x === tx && l.y === ty); if (!lot) return; const L = LOTS();
   if (lot.kind === 'market') {
@@ -56251,15 +56273,15 @@ async function lotMenu(tx, ty) {
   }
 }
 async function buyBuilding(kind) { const L = LOTS(), B = L[kind] || {}, st = kind === 'warehouse' ? (B.stages || [])[0] || {} : B, c = st.cost || 0, mm = st.mats;
-  const what = kind === 'warehouse' ? `Room for ${st.slots} more stacks of up to ${st.per}, added to your storehouse; reach it from here or from the cottage. Bigger stages can be bought inside.` : `Leave companions at home to train each day for a fee, so the ones you don't take along keep up with you.`;
+  const what = kind === 'warehouse' ? `Your storehouse for timber, stone, cloth and cargo moves here from the quay yard: up to ${st.cap} of each kind instead of ${(LOTS().yard || {}).cap || 40}. Bigger stages can be bought inside.` : `Leave companions at home to train each day for a fee, so the ones you don't take along keep up with you.`;
   await say(B.name || 'For sale', [kind === 'warehouse' ? 'The doors are chained. A notice reads: "FOR SALE. Sound timber, dry floor, room for a whole harvest."' : 'The doors are barred. A notice reads: "FOR SALE. A drill hall, with yard. Instructor available."']);
   const r = await choose(`Buy ${B.name || 'the building'}?`, [{ label: 'Buy it', right: c + 'g' + (mm ? ' + ' + matsLine(mm) : ''), value: 'y', disabled: G.gold < c || !hasMats(mm), desc: what + (mm ? `  Building materials come from your storehouse (you have ${matsHave(mm)}).` : '') }, { label: 'Not now', value: 'n' }], { width: 560 });
   if (r !== 'y') return; G.gold -= c; payMats(mm); G.flags[kind] = true; if (kind === 'warehouse') G.whStage = 1; AU.sfx('discover'); toast(`${B.name} is yours. The door is open.`, UI.green); }
 async function warehouseTalk(npc) { await say(npc.def.name, npc.def.dialog, npc.def.sprite); const S = (LOTS().warehouse || {}).stages || [];
-  for (;;) { const n = G.whStage || 0, nx = S[n], opts = [{ label: 'Open the storehouse', value: 's', right: storeLine().replace('Storehouse: ', '') }];
-    if (nx) opts.push({ label: `Build stage ${n + 1} of ${S.length}`, right: nx.cost + 'g' + (nx.mats ? ' + ' + matsLine(nx.mats) : ''), value: 'b', disabled: G.gold < nx.cost || !hasMats(nx.mats), desc: `${nx.slots} more stacks of up to ${nx.per}.${nx.mats ? `  You have ${matsHave(nx.mats)}.` : ''}` });
+  for (;;) { const n = G.whStage || 0, nx = S[n], opts = [{ label: 'Open the storehouse', value: 's', right: `up to ${yardCap()} of each` }];
+    if (nx) opts.push({ label: `Build stage ${n + 1} of ${S.length}`, right: nx.cost + 'g' + (nx.mats ? ' + ' + matsLine(nx.mats) : ''), value: 'b', disabled: G.gold < nx.cost || !hasMats(nx.mats), desc: `Up to ${nx.cap} of each kind of construction good and cargo.${nx.mats ? `  You have ${matsHave(nx.mats)}.` : ''}` });
     opts.push({ label: 'Leave', value: 'x' }); const c = await choose(`Warehouse (stage ${n} of ${S.length})`, opts, { width: 520 });
-    if (c === 's') await storehouseMenu(); else if (c === 'b') { G.gold -= nx.cost; payMats(nx.mats); G.whStage = n + 1; AU.sfx('discover'); toast(`Warehouse stage ${n + 1} built: ${nx.slots} more stacks.`, UI.green); } else return; } }
+    if (c === 's') await yardMenu(); else if (c === 'b') { G.gold -= nx.cost; payMats(nx.mats); G.whStage = n + 1; AU.sfx('discover'); toast(`Warehouse stage ${n + 1} built: up to ${nx.cap} of each kind.`, UI.green); } else return; } }
 function hXpFor(l) { let need = 0; for (let i = 1; i < l; i++) need += heroStep(i); return need; }      // a companion's own XP for level l
 function trainFee(id) { return ((LOTS().training || {}).feePerLevel || 4) * hLvl(id); }
 function trainable(id) { const st = G.helpers[id]; return !!st && st.role === 'idle' && !!D.helpers[id]; }
@@ -56274,7 +56296,7 @@ function trainTick(report) { if (!G.flags.training) return; const T = LOTS().tra
     if (G.gold < fee) { if (report) report.push(`${D.helpers[id].name} could not train: the hall wants ${fee}g.`); continue; }
     G.gold -= fee; st.xp = Math.max(st.xp || 0, hXpFor(Math.max(1, hl - cu))); st.xp = Math.min(hXpFor(hl), st.xp + Math.round((T.share || 0.5) * heroStep(lv)));
     const nl = hLvl(id); if (report) report.push(`${D.helpers[id].name} trained at the hall (${fee}g)${nl > lv ? `: now level ${nl}` : ''}.`); } }
-function lotTick(report) { if ((G.store || {}).cut_stone > 0) G.flags.stoneImported = true; const G0 = LOTS().greenhouse; for (const [m, st] of Object.entries(G.pgh || {})) st.stock = Math.min(G0.cap || 30, (st.stock || 0) + (G0.perDay || 2)); stallTick(report); trainTick(report); }
+function lotTick(report) { if ((G.yard || {}).cut_stone > 0) G.flags.stoneImported = true; const G0 = LOTS().greenhouse; for (const [m, st] of Object.entries(G.pgh || {})) st.stock = Math.min(G0.cap || 30, (st.stock || 0) + (G0.perDay || 2)); stallTick(report); trainTick(report); }
 function stallTick(report) { if (!G.flags.market) return;
   for (const [a, town] of Object.entries((LOTS().stalls || {}).towns || {})) { if (G.flags[a] || !(G.visited || {})[town]) continue;
     G.flags[a] = true; const msg = `${D.npcs[a] ? D.npcs[a].name : 'A merchant'} has opened a stall in the Briarwick market.`; if (report) report.push(msg); toast(msg, UI.green); } }
@@ -56282,16 +56304,23 @@ function apprenticeTick(report) { if (!G.flags.market) return; const L = LOTS();
   for (const [a, def] of Object.entries(L.apprentices || {})) { if (G.flags[a]) continue; if (!(def.shops || []).some(s => prosperLvl(s) >= (L.apprenticeLevel || 4))) continue;
     G.flags[a] = true; const msg = `An apprentice from ${def.town} has opened a stall in the Briarwick market.`; if (report) report.push(msg); toast(msg, UI.green); } }
 function apprenticeIds(shop) { const out = []; if (!LOTS().apprentices) return out; for (const s of shop.apprenticeOf || []) if (D.shops[s] && prosperLvl(s) >= (LOTS().apprenticeLevel || 4)) for (const id of D.shops[s].sells || []) if (D.items[id] && !item(id).unique && !out.includes(id)) out.push(id); return out; }
+async function yardMenu() { G.yard = G.yard || {}; const Y = G.yard;
+  for (;;) { const c = await choose('Storehouse', [{ label: 'Take out', value: 'out', right: `${Object.values(Y).reduce((a, b) => a + b, 0)} goods stored` }, { label: 'Put away', value: 'in', desc: 'Construction materials and trade cargo from your pockets.' }, { label: 'Leave', value: 'x' }], { width: 420, footer: `Holds up to ${yardCap()} of each kind` + (G.whStage ? ' (warehouse)' : ' (quay yard; the warehouse holds more)') });
+    if (c === 'out') await openMenu({ title: 'Storehouse: take out', width: 600, minRows: 8, footer: () => pocketLine() + '      Enter: take as many as fit', items: () => Object.keys(Y).filter(id => Y[id] > 0 && item(id).type !== 'build').sort().map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${Y[id]}`, desc: itemDesc(id), value: id })),
+      onSelect: it => { const n = Math.min(Y[it.value], pocketRoom(it.value)); if (n <= 0) { toast('No room in your pockets for that.', UI.red); return false; } yardTake(it.value, n); add(it.value, n, true); AU.sfx('pickup'); toast(`Took ${n} ${item(it.value).name}.`); return false; } });
+    else if (c === 'in') await openMenu({ title: 'Storehouse: put away', width: 600, minRows: 8, footer: () => `Up to ${yardCap()} of each kind`, items: () => Object.keys(G.inv).filter(id => count(id) > 0 && yardGoods(id)).sort().map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${count(id)}`, desc: `${itemDesc(id)}  (${yardRoom(id, 9999)} more fit)`, value: id })),
+      onSelect: it => { const n = Math.min(count(it.value), yardRoom(it.value, 9999)); if (n <= 0) { toast('The storehouse is full for that.', UI.red); return false; } take(it.value, n); toYard(it.value, n); AU.sfx('menu'); toast(`Stored ${n} ${item(it.value).name}.`); return false; } });
+    else return; } }
 async function storehouseMenu() {
   G.store = G.store || {};
   for (;;) {
-    const c = await choose('Storehouse', [{ label: 'Take out', value: 'out', right: `${Object.values(G.store).reduce((a, b) => a + b, 0)} items stored` }, { label: 'Put away', value: 'in', desc: 'Move things from your pockets into the storehouse.' }, { label: 'Leave', value: 'x' }], { width: 420, footer: storeLine() || pocketLine() });
+    const c = await choose('Your chests', [{ label: 'Take out', value: 'out', right: `${Object.values(G.store).reduce((a, b) => a + b, 0)} items stored` }, { label: 'Put away', value: 'in', desc: 'Move small things from your pockets into your chests. Timber, stone and cargo go to the storehouse on the quay.' }, { label: 'Leave', value: 'x' }], { width: 420, footer: storeLine() || pocketLine() });
     if (c === 'out') await openMenu({ title: 'Storehouse: take out', width: 600, minRows: 8, footer: () => pocketLine() + '      Enter: take as many as fit',
       items: () => Object.keys(G.store).filter(id => G.store[id] > 0).sort().map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${G.store[id]}`, desc: `${itemDesc(id)}  (${pocketRoom(id) === Infinity ? 'no pocket limit' : pocketRoom(id) + ' more fit in your pockets'})`, value: id })),
       onSelect: it => { const n = Math.min(G.store[it.value], pocketRoom(it.value)); if (n <= 0) { toast('No room in your pockets for that.', UI.red); return false; } G.store[it.value] -= n; if (!G.store[it.value]) delete G.store[it.value]; add(it.value, n, true); AU.sfx('pickup'); toast(`Took ${n} ${item(it.value).name}.`); return false; } });
     else if (c === 'in') await openMenu({ title: 'Storehouse: put away', width: 600, minRows: 8, footer: () => (storeLine() || pocketLine()) + '      Enter: put away as much as fits',
       items: () => Object.keys(G.inv).filter(id => !['gear', 'upgrade', 'furniture'].includes(item(id).type) && !item(id).pocketBonus).sort().map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${count(id)}`, desc: itemDesc(id), value: id })),
-      onSelect: it => { const n = Math.min(count(it.value), BG() ? storeRoom(it.value, count(it.value)) : count(it.value)); if (n <= 0) { toast(`No room in your storehouse for ${item(it.value).name}. Gideon's Home Center sells chests.`, UI.red); AU.sfx('menu'); return false; } take(it.value, n); G.store[it.value] = (G.store[it.value] || 0) + n; AU.sfx('menu'); toast(`Stored ${n} ${item(it.value).name}.` + (n < count(it.value) + n && count(it.value) ? ` ${count(it.value)} would not fit.` : '')); return false; } });
+      onSelect: it => { const n = Math.min(count(it.value), BG() ? storeRoom(it.value, count(it.value)) : count(it.value)); if (n <= 0) { toast(`No room in your chests for ${item(it.value).name}. Gideon's Home Center sells chests.`, UI.red); AU.sfx('menu'); return false; } take(it.value, n); G.store[it.value] = (G.store[it.value] || 0) + n; AU.sfx('menu'); toast(`Stored ${n} ${item(it.value).name}.` + (n < count(it.value) + n && count(it.value) ? ` ${count(it.value)} would not fit.` : '')); return false; } });
     else return;
   }
 }
@@ -56348,7 +56377,7 @@ function bagPut(shift) {      // Enter or a click: pick up, put down, merge or s
 function bagBagMenu(i) {      // a whole bag: hand it, with what is in it, to someone else, or leave it at home
   const who = BAG.who, mine = bagsOf(who), b = mine[i], cap = BG().bagSlots || 3; if (!b) return bagSay('An empty bag slot. Bags are sold at the Home Center.', 1);
   const opts = bagWho().filter(w => w !== who).map(w => ({ label: `Hand the ${item(b).name} to ${w === 'player' ? 'yourself' : bagName(w)}`, right: bagsOf(w).length >= cap ? 'no free bag slot' : 'with what is in it', disabled: bagsOf(w).length >= cap, value: w }));
-  if (atHome()) opts.push({ label: 'Leave it at home (storehouse)', value: '__store', desc: 'Only an empty bag can be left behind.' }); opts.push({ label: 'Never mind', value: null });
+  if (atHome()) opts.push({ label: 'Leave it at home (your chests)', value: '__store', desc: 'Only an empty bag can be left behind.' }); opts.push({ label: 'Never mind', value: null });
   choose(item(b).name, opts, { width: 500 }).then(w => { if (!w) return; pack(who); const L = layOf(who), cells = (L['bag' + i] || []).filter(Boolean);
     if (w === '__store' && cells.length) return bagSay('Empty the bag first.', 1);
     mine.splice(i, 1); for (let j = i; j <= mine.length; j++) { if (L['bag' + (j + 1)]) L['bag' + j] = L['bag' + (j + 1)]; else delete L['bag' + j]; } BAG.hold = null;
@@ -56448,7 +56477,7 @@ function renderBag() {
     sps.slice(0, 10).forEach((s, i) => { const n = castsLeft(s), cx = 310 + (i % 2) * 146, cy = y + Math.floor(i / 2) * 17; text(s.name.length > 13 ? s.name.slice(0, 12) + '.' : s.name, cx, cy, { size: 12 }); text('x' + n, cx + 128, cy, { size: 12, bold: true, align: 'right', color: n >= 3 ? UI.green : UI.red }); if (!n && !lack) lack = s; });
     y += Math.ceil(Math.min(10, sps.length) / 2) * 17 + 4; if (lack) { const miss = Object.entries(lack.reagents).find(([id, n]) => pouchCount(id) < n)[0]; text(`${lack.name}: no ${item(miss).name} in the pouch`, 310, Math.min(y, 298), { size: 12, color: UI.red }); }
   } else { let y = 100; for (const l of wrap(`${bagName(who)} casts without reagents. What ${bagName(who)} carries counts for quests, and anything you cannot hold goes into these bags.`, 276, 13)) { text(l, 310, y, { size: 13 }); y += 18; } }
-  box(298, 326, 300, 250, 'Bag slots'); { let y = 352; const mine = bagsOf(who); BAG._bags = []; for (let i = 0; i < (BG().bagSlots || 3); i++) { const b = mine[i]; BAG._bags.push({ x: 304, y: y - 2, w: 288, h: 19, i }); text(String(i + 1), 310, y, { size: 13, color: UI.dim }); text(b ? item(b).name : 'empty: buy a bag at the Home Center', 330, y, { size: 13, color: b ? UI.text : UI.dim }); if (b) text(`${item(b).bag.slots} slots`, 586, y, { size: 12, align: 'right', color: UI.dim }); y += 20; }
+  box(298, 326, 300, 250, 'Bag slots'); { let y = 352; const mine = bagsOf(who); BAG._bags = []; for (let i = 0; i < Math.max(BG().bagSlots || 3, mine.length); i++) { const b = mine[i]; BAG._bags.push({ x: 304, y: y - 2, w: 288, h: 19, i }); text(String(i + 1), 310, y, { size: 13, color: UI.dim }); text(b ? item(b).name : 'empty: buy a bag at the Home Center', 330, y, { size: 13, color: b ? UI.text : UI.dim }); if (b) text(`${item(b).bag.slots} slots`, 586, y, { size: 12, align: 'right', color: UI.dim }); y += 20; }
     y += 6; const z = Z[BAG.z], c = z && z.cells[BAG.i]; if (c) { text(`${item(c.id).name} x${z.k === 'pouch' ? c.n : invOf(who)[c.id] || c.n}`, 310, y, { bold: true, size: 14 }); y += 20; for (const l of wrap(itemDesc(c.id), 276, 12).slice(0, 4)) { text(l, 310, y, { size: 12, color: UI.dim }); y += 15; } } else { text('Empty slot', 310, y, { size: 13, color: UI.dim }); y += 20; }
     if (BAG.msg) { const ls = wrap(BAG.msg, 262, 13).slice(0, 3), h = ls.length * 17 + 12, by = Math.min(Math.max(y + 6, 480), 566 - h); const bad = /No room|cannot|does not|Only |full|first|Nothing|Nobody|taken|stayed|would not|Empty the/i.test(BAG.msg); ctx.fillStyle = UI.white; ctx.fillRect(310, by, 276, h); ctx.lineWidth = 2; ctx.strokeStyle = bad ? UI.red : UI.border; ctx.strokeRect(310, by, 276, h); ls.forEach((l, i) => text(l, 318, by + 6 + i * 17, { size: 13, color: i || !bad ? UI.text : UI.red, bold: !i && bad })); }
     else for (const [i, l] of wrap('Click a bag above (or B) to hand it to someone. Build materials (timber, stone, sailcloth) stay in ship holds and the storehouse.', 276, 11).entries()) text(l, 310, 532 + i * 13, { size: 11, color: UI.dim }); }
@@ -58801,6 +58830,7 @@ function maxParty() { const t = G ? crewSkill('tactics') : 0; return 2 + (t > 0 
 function home() { G.home = G.home || {}; G.home.furn = G.home.furn || {}; G.home.up = G.home.up || {}; return G.home; }
 function furnSpots(k) { return (((D.maps.house || {}).furnSpots || {})[k]) || []; }
 function bedCap() { if (D.homeUp) return houseStage().beds; return home().up.bunkhouse ? 8 : home().up.extension ? 4 : 2; }
+function chestCap() { return (D.homeUp && houseStage().maxChests) || ((BG() || {}).home || {}).maxChests || 8; }
 function HU() { return D.homeUp || { stages: [] }; }
 function houseState() { if (!G.house) { const up = home().up; G.house = { stage: up.bunkhouse ? 3 : up.extension ? 2 : 1, roof: 'R', wall: 'H' }; } return G.house; }
 function houseStage() { return HU().stages[houseState().stage - 1] || HU().stages[0]; }
@@ -58845,7 +58875,7 @@ function buyFurniture(id) {
     h.up[it.up] = true; toast(`${it.name} built!`, UI.green); return true;
   }
   const cap = it.furn === 'bed' ? bedCap() : (furnSpots(it.furn).length || 1);
-  if ((h.furn[it.furn] || 0) >= (it.furn === 'chest' ? ((BG() || {}).home || {}).maxChests || 8 : cap)) { toast(it.furn === 'bed' ? ((D.homeUp ? !HU().stages[houseState().stage] : h.up.extension) ? 'Your house is full of beds!' : 'No room for another bed. Gideon at the Home Center can build on to your house.') : 'You already have one.', UI.red); return false; }
+  if ((h.furn[it.furn] || 0) >= (it.furn === 'chest' ? chestCap() : cap)) { toast(it.furn === 'chest' && D.homeUp && HU().stages[houseState().stage] ? `Your ${houseStage().name.toLowerCase()} has room for ${chestCap()} Storage Chests. Gideon can build on to it.` : it.furn === 'bed' ? ((D.homeUp ? !HU().stages[houseState().stage] : h.up.extension) ? 'Your house is full of beds!' : 'No room for another bed. Gideon at the Home Center can build on to your house.') : 'You already have one.', UI.red); return false; }
   h.furn[it.furn] = (h.furn[it.furn] || 0) + 1; toast(`${it.name} delivered to your cottage!`, UI.green); return true;
 }
 function ownedLabel(id) { const it = item(id); if (it.type === 'upgrade') return home().up[it.up] ? ' (owned)' : ''; if (it.type === 'furniture') return ` (have ${home().furn[it.furn] || 0}${it.furn === 'bed' ? '/' + bedCap() : ''})`; return ''; }
@@ -59325,7 +59355,7 @@ function holdLine(sh) { const t = shipType(sh); return `bulk ${holdUsed(sh, 'bul
 function routes() { const out = []; for (const sv of (SV().list || [])) if ((G.kingdomDay || {})[sv.id] != null) { const p = ((D.sea || {}).ports || []).find(p => p.id === sv.land); if (p) out.push(p); } return out; }
 function fleetLimit() { return routes().length + 1; }
 function shipAtHome(sh) { return !sh.away && !(R.scene === 'sea' && sh === flagship()); }
-function unloadHold(sh) { let n = 0; G.store = G.store || {}; for (const [id, k] of Object.entries(sh.hold || {})) { if (k > 0) { G.store[id] = (G.store[id] || 0) + k; n += k; } } sh.hold = {}; return n; }
+function unloadHold(sh) { let n = 0; for (const [id, k] of Object.entries(sh.hold || {})) { if (k > 0) { const t = toYard(id, k); n += t; sh.hold[id] -= t; if (!sh.hold[id]) delete sh.hold[id]; } } const left = Object.values(sh.hold || {}).reduce((a, b) => a + b, 0); if (left) setTimeout(() => toast(`The storehouse is full for some goods: ${left} wait in ${sh.name}'s hold.`, UI.red), 400); return n; }
 function adjacentDeck(e) { return hexNb(e.x, e.y).some(([nx, ny]) => { const c = (C.grid[ny] || [])[nx]; return c === 'B' || c === 'A' || c === 'P'; }); }
 function ramHull(e) {
   const dmg = Math.max(1, Math.round(e.atk * 0.6) - ptVal('sailing', 'man')); const s = ship(); s.hull = Math.max(0, s.hull - dmg);
@@ -59659,7 +59689,7 @@ function resolveTrade(ex) {
   const roomLeft = ex.shipRef ? { bulk: shipType(ex.shipRef).bulk || 0, dry: shipType(ex.shipRef).dry || 0 } : null;
   for (const [id, n] of Object.entries(ex.cargo)) { const k = Math.round(n * keepFrac); if (n - k) rp.lost[id] = n - k; if (!k) continue; const pr = tradeSellPrice(id, port, bart); rp.sold[id] = k; rp.earned += pr * k; }
   purse += rp.earned;
-  for (const [id, want] of Object.entries(ex.orders)) { const pr = tradeBuyPrice(id, bart, port); if (pr == null) continue; let got = 0; while (got < want && purse >= pr && (!roomLeft || roomLeft[holdKind(id)] > 0)) { purse -= pr; got++; if (roomLeft) roomLeft[holdKind(id)]--; } if (got) { rp.bought[id] = got; rp.spent += got * pr; if (ex.toStore) { G.store = G.store || {}; G.store[id] = (G.store[id] || 0) + got; } else add(id, got, true, HOME); } }
+  for (const [id, want] of Object.entries(ex.orders)) { const pr = tradeBuyPrice(id, bart, port); if (pr == null) continue; let got = 0; while (got < want && purse >= pr && (!roomLeft || roomLeft[holdKind(id)] > 0)) { purse -= pr; got++; if (roomLeft) roomLeft[holdKind(id)]--; } if (got) { rp.bought[id] = got; rp.spent += got * pr; if (ex.toStore) { if (yardGoods(id)) toYard(id, got, true); else { G.store = G.store || {}; G.store[id] = (G.store[id] || 0) + got; } } else add(id, got, true, HOME); } }
   G.gold += purse; rp.gold = purse; rp.purseOut = ex.purse;
   for (const id of ex.members) { if (!G.helpers[id]) continue; const st = G.helpers[id], before = hLvl(id), gain = 10 * (ex.days || 2) + (id === ex.members[0] ? 15 : id === ex.members[1] ? 10 : 0); st.xp = (st.xp || 0) + gain; rp.members.push({ id, xp: gain, from: before, to: hLvl(id) }); }
   addSkillXp('commerce', Math.round(rp.earned / 40)); addSkillXp('bartering', Math.round(rp.earned / 60));
@@ -59955,7 +59985,7 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 // debug/test hook (harmless in production)
-window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyHouse, houseState, houseMenu, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
+window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
 })();
 
 </script>
