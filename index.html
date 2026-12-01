@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.36.0</title>
+<title>Reagents of Briarwick v0.37.0</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -21565,7 +21565,8 @@ window.GAME_DATA = {
    "sprite": "i_extension",
    "price": 600,
    "sell": 0,
-   "desc": "A sleeping loft for your cottage. Room for 4 companion beds instead of 2."
+   "desc": "A sleeping loft for your cottage. Room for 4 companion beds instead of 2.",
+   "retired": true
   },
   "market_stall": {
    "name": "Market Stall",
@@ -22165,7 +22166,8 @@ window.GAME_DATA = {
    "price": 1500,
    "sell": 0,
    "requires": "extension",
-   "desc": "A bunkhouse behind the cottage. Room for 8 companion beds."
+   "desc": "A bunkhouse behind the cottage. Room for 8 companion beds.",
+   "retired": true
   },
   "jadeleaf": {
    "name": "Jadeleaf",
@@ -26246,83 +26248,101 @@ window.GAME_DATA = {
    ]
   },
   "appr_highmoor": {
-   "name": "Tam, apprentice from Highmoor",
+   "name": "Tam, a merchant from Highmoor",
    "sprite": "c_villager",
    "role": "shop",
    "shop": "appr_highmoor",
    "dialog": [
-    "Business in Highmoor is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Highmoor, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_gannet": {
-   "name": "Nell, apprentice from Gannet Cove",
+   "name": "Nell, a merchant from Gannet Cove",
    "sprite": "c_harbor",
    "role": "shop",
    "shop": "appr_gannet",
    "dialog": [
-    "Business in Gannet Cove is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Gannet Cove, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_southwatch": {
-   "name": "Corwin, apprentice from Southwatch",
+   "name": "Corwin, a merchant from Southwatch",
    "sprite": "c_townsfolk2",
    "role": "shop",
    "shop": "appr_southwatch",
    "dialog": [
-    "Business in Southwatch is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Southwatch, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_saltmere": {
-   "name": "Pell, apprentice from Saltmere",
+   "name": "Pell, a merchant from Saltmere",
    "sprite": "c_ferryman",
    "role": "shop",
    "shop": "appr_saltmere",
    "dialog": [
-    "Business in Saltmere is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Saltmere, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_verdant": {
-   "name": "Fern, apprentice from the Verdant Isles",
+   "name": "Fern, a merchant from Verdant Isles",
    "sprite": "c_verdant_innkeeper",
    "role": "shop",
    "shop": "appr_verdant",
    "dialog": [
-    "Business in the Verdant Isles is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Verdant Isles, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_azure": {
-   "name": "Coral, apprentice from Azure Atoll",
+   "name": "Coral, a merchant from Azure Atoll",
    "sprite": "c_azure_innkeeper",
    "role": "shop",
    "shop": "appr_azure",
    "dialog": [
-    "Business in Azure Atoll is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Azure Atoll, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_thornhaven": {
-   "name": "Brannoc, apprentice from Thornhaven",
+   "name": "Brannoc, a merchant from Thornhaven",
    "sprite": "c_thornhaven_innkeeper",
    "role": "shop",
    "shop": "appr_thornhaven",
    "dialog": [
-    "Business in Thornhaven is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Thornhaven, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
   "appr_ember": {
-   "name": "Ashlin, apprentice from the Ember Isles",
+   "name": "Ashlin, a merchant from Ember Isles",
    "sprite": "c_ember_innkeeper",
    "role": "shop",
    "shop": "appr_ember",
    "dialog": [
-    "Business in the Ember Isles is booming, so my master sent me to open a stall here.",
-    "Same goods as back home, no sea voyage needed."
+    "All the way from Ember Isles, and every crate carried by hand.",
+    "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
+   ]
+  },
+  "tobias": {
+   "name": "Tobias",
+   "sprite": "c_gideon",
+   "role": "warehouse",
+   "dialog": [
+    "Uncle Gideon sells the chests. I mind the big stuff.",
+    "Anything you store here goes in the same ledger as your cottage chests, so take it out wherever's handier."
+   ]
+  },
+  "hesk": {
+   "name": "Drillmaster Hesk",
+   "sprite": "c_smith",
+   "role": "trainer",
+   "dialog": [
+    "Friends of yours sitting at home going soft? Send them here.",
+    "I drill them every day you're away. You pay for the hall and my time; they do the sweating."
    ]
   }
  },
@@ -26450,7 +26470,6 @@ window.GAME_DATA = {
     "helper_bed",
     "reading_desk",
     "hearth",
-    "cottage_extension",
     "market_stall",
     "display_cases",
     "home_alembic",
@@ -26725,119 +26744,75 @@ window.GAME_DATA = {
    ]
   },
   "appr_highmoor": {
-   "name": "Tam's stall (Highmoor goods)",
-   "sells": [],
-   "buysTypes": [
-    "consumable",
-    "gear",
-    "gem",
-    "metal"
+   "name": "Tam's stall (Highmoor)",
+   "sells": [
+    "scroll_of_return",
+    "moonpetal",
+    "frostmint"
    ],
-   "apprenticeOf": [
-    "highmoor_smith",
-    "arcanum"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_gannet": {
-   "name": "Nell's stall (Gannet Cove goods)",
-   "sells": [],
-   "buysTypes": [
-    "consumable",
-    "material",
-    "reagent"
+   "name": "Nell's stall (Gannet Cove)",
+   "sells": [
+    "rum",
+    "brinekelp",
+    "ironbark",
+    "shadebloom"
    ],
-   "apprenticeOf": [
-    "gannet_goods",
-    "fen"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_southwatch": {
-   "name": "Corwin's stall (Southwatch goods)",
-   "sells": [],
-   "buysTypes": [
-    "gear",
-    "metal"
+   "name": "Corwin's stall (Southwatch)",
+   "sells": [
+    "ironskin"
    ],
-   "apprenticeOf": [
-    "southwatch_arms"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_saltmere": {
-   "name": "Pell's stall (Saltmere goods)",
-   "sells": [],
-   "buysTypes": [
-    "gear",
-    "gem",
-    "metal",
-    "reagent"
+   "name": "Pell's stall (Saltmere)",
+   "sells": [
+    "seapearl",
+    "frostmint"
    ],
-   "apprenticeOf": [
-    "trader"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_verdant": {
-   "name": "Fern's stall (the Verdant Isles goods)",
-   "sells": [],
-   "buysTypes": [
-    "build",
-    "gear",
-    "gem",
-    "material",
-    "metal",
-    "reagent"
+   "name": "Fern's stall (Verdant Isles)",
+   "sells": [
+    "jadeleaf"
    ],
-   "apprenticeOf": [
-    "verdant_trader",
-    "verdant_crafter"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_azure": {
-   "name": "Coral's stall (Azure Atoll goods)",
-   "sells": [],
-   "buysTypes": [
-    "build",
-    "gear",
-    "gem",
-    "material",
-    "metal",
-    "reagent"
+   "name": "Coral's stall (Azure Atoll)",
+   "sells": [
+    "tidecoral",
+    "swift_elixir"
    ],
-   "apprenticeOf": [
-    "azure_trader",
-    "azure_crafter"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_thornhaven": {
-   "name": "Brannoc's stall (Thornhaven goods)",
-   "sells": [],
-   "buysTypes": [
-    "build",
-    "gear",
-    "gem",
-    "material",
-    "metal",
-    "reagent"
+   "name": "Brannoc's stall (Thornhaven)",
+   "sells": [
+    "bloodmoss"
    ],
-   "apprenticeOf": [
-    "thornhaven_trader",
-    "thornhaven_crafter"
-   ]
+   "buysTypes": [],
+   "stall": true
   },
   "appr_ember": {
-   "name": "Ashlin's stall (the Ember Isles goods)",
-   "sells": [],
-   "buysTypes": [
-    "build",
-    "gear",
-    "gem",
-    "material",
-    "metal",
-    "reagent"
+   "name": "Ashlin's stall (Ember Isles)",
+   "sells": [
+    "cinderlotus"
    ],
-   "apprenticeOf": [
-    "ember_trader",
-    "ember_crafter"
-   ]
+   "buysTypes": [],
+   "stall": true
   }
  },
  "maps": {
@@ -26847,207 +26822,229 @@ window.GAME_DATA = {
    "outdoor": true,
    "ground": "t_grass",
    "tiles": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "T...........,......................................,..,TT",
-    "T...........,.T.............T...............T......,..,TT",
-    "T........................,..,.....rrrrrrr...........,,..T",
-    "T..............,................,.rrrCrrr...............T",
-    "T.....RRRRRR...,..GGGGGG........,....z..........iiiiii..T",
-    "T.....RRRRRR......GGGGGG.............z.nnnnnn...iiiiii..T",
-    "T.....HHHDHH......GGGDGG.,...........z.nnnnnn...HHDHHH..T",
-    "T.Y..Spppz...........z...,...........z.HHHDHH.....z.....T",
-    "T......,,z.......,,..z.......,..,,,..z...Sz.......z,....z",
-    "T.......,z........,..z.......,,.,,,..z....z,......z,,...z",
-    "T.Y...zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
-    "T...............z..,..,,...............,,...z...........z",
-    "T...............z.....,,...........,........z......,....T",
-    "T.T.............z.....,,...........,........z......,....T",
-    "T...............z......,,..........qqqqqqq..z...........T",
-    "T.....gggggg....z...RRRRRRRR....T..qqqqqqq..z..nnnnnnn..T",
-    "T.....gggggg....z...RRRRRRRR.......qqqqqqq..z..nnnnnnn..T",
-    "T.....HHHDHH....z...HHHHDHHH.......qqqqqqq..z..HHHDHHH..T",
-    "T....T...z......z...,,..z..........,......,,zzzzzzz.....T",
-    "T...TT...z......z....,..z..................,,...........T",
-    "T..TTT...zzzzzzzzzzzzzzzzzzzzzzzz..........,,...........T",
-    "T.T..T....qqqqOqqqqqqqqqqqqqqqqqz.....,.............,,..T",
-    "T.........qqqqqqqqqqqqqqqqqqqqqqz............,..........T",
-    "T.........qqqqqqqqqqqqqqqqqqqqqqz............,..........T",
-    "TKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBBBKKKKKKKKKKKKKKKKKKKKKT",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
-    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T...................................,......................................,..,TT",
+    "T........T..........................,.T.............T...............T......,..,TT",
+    "T.T..........,......T............................,..,.....rrrrrrr...........,,..T",
+    "T....,.................................,................,.rrrCrrr...............T",
+    "T.............................RRRRRR...,..GGGGGG........,....z..........iiiiii..T",
+    "T..nnnnnnnn....RRRRRRRR.......RRRRRR......GGGGGG.............z.nnnnnn...iiiiii..T",
+    "T..nnnnnnnn....RRRRRRRR.......HHHDHH......GGGDGG.,...........z.nnnnnn...HHDHHH..T",
+    "T..HHHDHHHH....lllDllll...Y..Spppz...........z...,...........z.HHHDHH.....z.....T",
+    "T.....z...........z............,,z.......,,..z.......,..,,,..z...Sz.......z,....z",
+    "T.....z......S....z.............,z........,..z.......,,.,,,..z....z,......z,,...z",
+    "T.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+    "T...........z...........................z..,..,,...............,,...z...........z",
+    "T...........z...........................z.....,,...........,........z......,....T",
+    "T.qqqqqqqqqUz...T.........T.............z.....,,...........,........z......,....T",
+    "T.qqqqqqqqq.z...........................z......,,..........qqqqqqq..z...........T",
+    "T.qqqqqqqqq.z..,.....T........gggggg....z...RRRRRRRR....T..qqqqqqq..z..nnnnnnn..T",
+    "T.qqqqqqqqq.z.................gggggg....z...RRRRRRRR.......qqqqqqq..z..nnnnnnn..T",
+    "T.qqqqqqqqq.z......,..........HHHDHH....z...HHHHDHHH.......qqqqqqq..z..HHHDHHH..T",
+    "T.qqqqqqqqq.z....T...........T...z......z...,,..z..........,......,,zzzzzzz.....T",
+    "T.qqqqqqqqq.z.........T.....TT...z......z....,..z..................,,...........T",
+    "T...........z.,............TTT...zzzzzzzzzzzzzzzzzzzzzzzz..........,,...........T",
+    "T...........z.............T..T....qqqqOqqqqqqqqqqqqqqqqqz.....,.............,,..T",
+    "T.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzqqqqqqqqqqqqqqqqqqqqqqz............,..........T",
+    "T.................................qqqqqqqqqqqqqqqqqqqqqqz............,..........T",
+    "TKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBBBKKKKKKKKKKKKKKKKKKKKKT",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BBB~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
    ],
    "warps": [
     {
-     "x": 9,
+     "x": 33,
      "y": 7,
      "to": "house",
      "tx": 4,
      "ty": 6
     },
     {
-     "x": 21,
+     "x": 45,
      "y": 7,
      "to": "greenhouse",
      "tx": 6,
      "ty": 7
     },
     {
-     "x": 37,
+     "x": 61,
      "y": 4,
      "to": "cave",
      "tx": 7,
      "ty": 8
     },
     {
-     "x": 9,
+     "x": 33,
      "y": 18,
      "to": "apothecary",
      "tx": 5,
      "ty": 6
     },
     {
-     "x": 24,
+     "x": 48,
      "y": 18,
      "to": "tavern",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 50,
+     "x": 74,
      "y": 7,
      "to": "alchemist",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 50,
+     "x": 74,
      "y": 18,
      "to": "homecenter",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 56,
+     "x": 80,
      "y": 9,
      "to": "whisperwood",
      "tx": 2,
      "ty": 13
     },
     {
-     "x": 56,
+     "x": 80,
      "y": 10,
      "to": "whisperwood",
      "tx": 2,
      "ty": 14
     },
     {
-     "x": 56,
+     "x": 80,
      "y": 11,
      "to": "whisperwood",
      "tx": 2,
      "ty": 14
     },
     {
-     "x": 56,
+     "x": 80,
      "y": 12,
      "to": "whisperwood",
      "tx": 2,
      "ty": 15
     },
     {
-     "x": 42,
+     "x": 66,
      "y": 8,
      "to": "smithy",
      "tx": 6,
      "ty": 6
+    },
+    {
+     "x": 6,
+     "y": 8,
+     "to": "training_hall",
+     "tx": 6,
+     "ty": 6,
+     "lock": "training"
+    },
+    {
+     "x": 18,
+     "y": 8,
+     "to": "warehouse",
+     "tx": 6,
+     "ty": 6,
+     "lock": "warehouse"
     }
    ],
    "npcs": [
     {
      "id": "hal",
-     "x": 31,
+     "x": 55,
      "y": 23
     },
     {
      "id": "wren",
-     "x": 15,
+     "x": 39,
      "y": 12
     },
     {
      "id": "orrin_yard",
-     "x": 31,
+     "x": 55,
      "y": 22,
      "flag": "shipyard"
     },
     {
      "id": "appr_highmoor",
-     "x": 35,
-     "y": 22,
+     "x": 3,
+     "y": 16,
      "flag": "appr_highmoor"
     },
     {
      "id": "appr_gannet",
-     "x": 38,
-     "y": 22,
+     "x": 5,
+     "y": 16,
      "flag": "appr_gannet"
     },
     {
      "id": "appr_southwatch",
-     "x": 41,
-     "y": 22,
+     "x": 7,
+     "y": 16,
      "flag": "appr_southwatch"
     },
     {
      "id": "appr_saltmere",
-     "x": 44,
-     "y": 22,
+     "x": 9,
+     "y": 16,
      "flag": "appr_saltmere"
     },
     {
      "id": "appr_verdant",
-     "x": 47,
-     "y": 22,
+     "x": 3,
+     "y": 19,
      "flag": "appr_verdant"
     },
     {
      "id": "appr_azure",
-     "x": 50,
-     "y": 21,
+     "x": 5,
+     "y": 19,
      "flag": "appr_azure"
     },
     {
      "id": "appr_thornhaven",
-     "x": 53,
-     "y": 22,
+     "x": 7,
+     "y": 19,
      "flag": "appr_thornhaven"
     },
     {
      "id": "appr_ember",
-     "x": 55,
-     "y": 22,
+     "x": 9,
+     "y": 19,
      "flag": "appr_ember"
     }
    ],
    "signs": [
     {
-     "x": 41,
+     "x": 65,
      "y": 9,
      "text": "East: Whisperwood. Beware wolves after dark. | North: the old hermit's cave. | Follow this road east for Mirelle's Alchemy (north side) and Gideon's Home Center (south side). | Bram's Outfitters: the smithy just north of this post.",
      "post": true
     },
     {
-     "x": 5,
+     "x": 29,
      "y": 8,
      "text": "Gran's garden beds. | Plant seeds here (E). Her greenhouse up the lane is in ruins - Gideon's Home Center can restore it.",
      "small": true
+    },
+    {
+     "x": 13,
+     "y": 10,
+     "post": true,
+     "text": "West district. | North-west: the training hall. | North: the warehouse. | South-west: the market square, for merchants from every land you have been to."
     }
    ],
    "forage": [
     {
-     "x": 29,
+     "x": 53,
      "y": 6,
      "item": "glowcap",
      "respawn": 3
@@ -27055,11 +27052,11 @@ window.GAME_DATA = {
    ],
    "enemies": [],
    "dock": {
-    "x": 32,
+    "x": 56,
     "y": 23
    },
    "portal": {
-    "x": 24,
+    "x": 48,
     "y": 22
    },
    "combat": {
@@ -27074,110 +27071,123 @@ window.GAME_DATA = {
    "music": "village",
    "decor": [
     {
-     "x": 10,
+     "x": 34,
      "y": 7,
      "sprite": "b_home"
     },
     {
-     "x": 22,
+     "x": 46,
      "y": 7,
      "sprite": "b_greenhouse"
     },
     {
-     "x": 10,
+     "x": 34,
      "y": 18,
      "sprite": "b_apothecary"
     },
     {
-     "x": 25,
+     "x": 49,
      "y": 18,
      "sprite": "b_tavern"
     },
     {
-     "x": 51,
+     "x": 75,
      "y": 7,
      "sprite": "b_alchemist"
     },
     {
-     "x": 51,
+     "x": 75,
      "y": 18,
      "sprite": "b_homecenter"
     },
     {
-     "x": 43,
+     "x": 67,
      "y": 8,
      "sprite": "b_outfitter"
     },
     {
-     "x": 35,
+     "x": 59,
      "y": 16,
      "sprite": "i_stall",
      "solid": true
     },
     {
-     "x": 38,
+     "x": 62,
      "y": 16,
      "sprite": "i_stall",
      "solid": true
     },
     {
-     "x": 41,
+     "x": 65,
      "y": 16,
      "sprite": "i_stall",
      "solid": true
     },
     {
-     "x": 38,
-     "y": 21,
+     "x": 3,
+     "y": 15,
+     "sprite": "i_stall",
+     "solid": true,
+     "flag": "appr_highmoor"
+    },
+    {
+     "x": 5,
+     "y": 15,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_gannet"
     },
     {
-     "x": 41,
-     "y": 21,
+     "x": 7,
+     "y": 15,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_southwatch"
     },
     {
-     "x": 44,
-     "y": 21,
+     "x": 9,
+     "y": 15,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_saltmere"
     },
     {
-     "x": 47,
-     "y": 21,
+     "x": 3,
+     "y": 18,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_verdant"
     },
     {
-     "x": 50,
-     "y": 20,
+     "x": 5,
+     "y": 18,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_azure"
     },
     {
-     "x": 53,
-     "y": 21,
+     "x": 7,
+     "y": 18,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_thornhaven"
     },
     {
-     "x": 55,
-     "y": 21,
+     "x": 9,
+     "y": 18,
      "sprite": "i_stall",
      "solid": true,
      "flag": "appr_ember"
     }
    ],
    "gardenName": "Cottage garden",
-   "lots": []
+   "lots": [
+    {
+     "x": 11,
+     "y": 14,
+     "kind": "market"
+    }
+   ]
   },
   "house": {
    "name": "Gran's Cottage",
@@ -27198,7 +27208,7 @@ window.GAME_DATA = {
      "x": 4,
      "y": 7,
      "to": "briarwick",
-     "tx": 9,
+     "tx": 33,
      "ty": 8
     }
    ],
@@ -27311,7 +27321,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 8,
      "to": "briarwick",
-     "tx": 21,
+     "tx": 45,
      "ty": 8
     }
    ],
@@ -27340,7 +27350,7 @@ window.GAME_DATA = {
      "x": 5,
      "y": 7,
      "to": "briarwick",
-     "tx": 9,
+     "tx": 33,
      "ty": 19
     },
     {
@@ -27382,7 +27392,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "briarwick",
-     "tx": 24,
+     "tx": 48,
      "ty": 19
     }
    ],
@@ -27459,7 +27469,7 @@ window.GAME_DATA = {
      "x": 7,
      "y": 9,
      "to": "briarwick",
-     "tx": 37,
+     "tx": 61,
      "ty": 5
     }
    ],
@@ -27536,28 +27546,28 @@ window.GAME_DATA = {
      "x": 0,
      "y": 13,
      "to": "briarwick",
-     "tx": 55,
+     "tx": 79,
      "ty": 9
     },
     {
      "x": 0,
      "y": 14,
      "to": "briarwick",
-     "tx": 55,
+     "tx": 79,
      "ty": 10
     },
     {
      "x": 0,
      "y": 15,
      "to": "briarwick",
-     "tx": 55,
+     "tx": 79,
      "ty": 10
     },
     {
      "x": 0,
      "y": 16,
      "to": "briarwick",
-     "tx": 55,
+     "tx": 79,
      "ty": 11
     },
     {
@@ -27908,7 +27918,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "briarwick",
-     "tx": 50,
+     "tx": 74,
      "ty": 19
     }
    ],
@@ -27943,7 +27953,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "briarwick",
-     "tx": 50,
+     "tx": 74,
      "ty": 8
     }
    ],
@@ -31236,7 +31246,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "briarwick",
-     "tx": 42,
+     "tx": 66,
      "ty": 9
     }
    ],
@@ -31364,6 +31374,76 @@ window.GAME_DATA = {
     "level": 11,
     "mult": 1.8
    }
+  },
+  "warehouse": {
+   "name": "Briarwick Warehouse",
+   "outdoor": false,
+   "ground": "t_floor",
+   "music": "village",
+   "tiles": [
+    "wwwwwwwwwwww",
+    "wZZZZffZZZZw",
+    "wffffffffffw",
+    "wZfZfffZfZfw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wwwwwwDwwwww"
+   ],
+   "warps": [
+    {
+     "x": 6,
+     "y": 7,
+     "to": "briarwick",
+     "tx": 18,
+     "ty": 9
+    }
+   ],
+   "npcs": [
+    {
+     "id": "tobias",
+     "x": 6,
+     "y": 2
+    }
+   ],
+   "forage": [],
+   "enemies": [],
+   "signs": []
+  },
+  "training_hall": {
+   "name": "Briarwick Training Hall",
+   "outdoor": false,
+   "ground": "t_floor",
+   "music": "village",
+   "tiles": [
+    "wwwwwwwwwwww",
+    "wkkkkkkkkkkw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wwwwwwDwwwww"
+   ],
+   "warps": [
+    {
+     "x": 6,
+     "y": 7,
+     "to": "briarwick",
+     "tx": 6,
+     "ty": 9
+    }
+   ],
+   "npcs": [
+    {
+     "id": "hesk",
+     "x": 6,
+     "y": 2
+    }
+   ],
+   "forage": [],
+   "enemies": [],
+   "signs": []
   }
  },
  "quests": [
@@ -39477,62 +39557,57 @@ window.GAME_DATA = {
     "sailcloth": 10
    }
   },
-  "apprenticeLevel": 4,
-  "apprentices": {
-   "appr_highmoor": {
-    "town": "Highmoor",
-    "shops": [
-     "highmoor_smith",
-     "arcanum"
-    ]
-   },
-   "appr_gannet": {
-    "town": "Gannet Cove",
-    "shops": [
-     "gannet_goods",
-     "fen"
-    ]
-   },
-   "appr_southwatch": {
-    "town": "Southwatch",
-    "shops": [
-     "southwatch_arms"
-    ]
-   },
-   "appr_saltmere": {
-    "town": "Saltmere",
-    "shops": [
-     "trader"
-    ]
-   },
-   "appr_verdant": {
-    "town": "the Verdant Isles",
-    "shops": [
-     "verdant_trader",
-     "verdant_crafter"
-    ]
-   },
-   "appr_azure": {
-    "town": "Azure Atoll",
-    "shops": [
-     "azure_trader",
-     "azure_crafter"
-    ]
-   },
-   "appr_thornhaven": {
-    "town": "Thornhaven",
-    "shops": [
-     "thornhaven_trader",
-     "thornhaven_crafter"
-    ]
-   },
-   "appr_ember": {
-    "town": "the Ember Isles",
-    "shops": [
-     "ember_trader",
-     "ember_crafter"
-    ]
+  "stalls": {
+   "markup": 1.6,
+   "overResale": 1.05,
+   "towns": {
+    "appr_highmoor": "highmoor",
+    "appr_gannet": "gannet",
+    "appr_southwatch": "southwatch",
+    "appr_saltmere": "saltmere",
+    "appr_verdant": "verdant_town",
+    "appr_azure": "azure_town",
+    "appr_thornhaven": "thornhaven_town",
+    "appr_ember": "ember_town"
    }
+  },
+  "warehouse": {
+   "name": "Briarwick Warehouse",
+   "stages": [
+    {
+     "cost": 1200,
+     "mats": {
+      "timber": 20
+     },
+     "slots": 32,
+     "per": 60
+    },
+    {
+     "cost": 2500,
+     "mats": {
+      "cut_stone": 10
+     },
+     "slots": 32,
+     "per": 60
+    },
+    {
+     "cost": 5000,
+     "mats": {
+      "cut_stone": 20
+     },
+     "slots": 48,
+     "per": 99
+    }
+   ]
+  },
+  "training": {
+   "name": "Briarwick Training Hall",
+   "cost": 1500,
+   "mats": {
+    "timber": 20
+   },
+   "feePerLevel": 4,
+   "share": 0.5
   }
  },
  "market": {
@@ -53548,6 +53623,360 @@ window.GAME_DATA = {
    ]
   },
   "skipped": "Tutorial skipped. Esc > Settings > Tutorials shows them again."
+ },
+ "homeUp": {
+  "stages": [
+   {
+    "name": "Cottage",
+    "beds": 2,
+    "tiles": [
+     "wwwwwwwwww",
+     "wwwwwwwwww",
+     "wbfftffZkw",
+     "wffuuuuffw",
+     "wffuuuuffw",
+     "wffuuuuffw",
+     "wffffffffw",
+     "wwwwDwwwww"
+    ],
+    "furnSpots": {
+     "bed": [
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       8,
+       4
+      ],
+      [
+       8,
+       6
+      ]
+     ],
+     "desk": [
+      [
+       2,
+       2
+      ]
+     ],
+     "hearth": [
+      [
+       6,
+       2
+      ]
+     ],
+     "alembic": [
+      [
+       7,
+       2
+      ]
+     ],
+     "jars": [
+      [
+       5,
+       2
+      ]
+     ],
+     "chest": [
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       6
+      ],
+      [
+       7,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       8,
+       5
+      ]
+     ]
+    },
+    "home": {
+     "x": 2,
+     "y": 3
+    },
+    "door": [
+     4,
+     7
+    ],
+    "x1": 35,
+    "y0": 5,
+    "desc": "Gran's cottage: one room, two companion beds."
+   },
+   {
+    "name": "House",
+    "beds": 4,
+    "cost": 1500,
+    "mats": {
+     "timber": 20
+    },
+    "door": [
+     5,
+     8
+    ],
+    "x1": 38,
+    "y0": 4,
+    "tiles": [
+     "wwwwwwwwwwwwwwww",
+     "wwwwwwwwwwwwwwww",
+     "wbfftffZkwfffffw",
+     "wffuuuuffwfffffw",
+     "wffuuuuffwfffffw",
+     "wffuuuuffDfffffw",
+     "wffffffffwfffffw",
+     "wffffffffwfffffw",
+     "wwwwwDwwwwwwwwww"
+    ],
+    "home": {
+     "x": 2,
+     "y": 3
+    },
+    "furnSpots": {
+     "bed": [
+      [
+       10,
+       2
+      ],
+      [
+       12,
+       2
+      ],
+      [
+       14,
+       2
+      ],
+      [
+       14,
+       4
+      ]
+     ],
+     "desk": [
+      [
+       2,
+       2
+      ]
+     ],
+     "hearth": [
+      [
+       6,
+       2
+      ]
+     ],
+     "alembic": [
+      [
+       8,
+       3
+      ]
+     ],
+     "jars": [
+      [
+       5,
+       2
+      ]
+     ],
+     "chest": [
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       11,
+       7
+      ],
+      [
+       12,
+       7
+      ],
+      [
+       13,
+       7
+      ],
+      [
+       14,
+       7
+      ]
+     ]
+    },
+    "desc": "A wing built on to the east: a bedroom through its own door, with room for four companion beds."
+   },
+   {
+    "name": "Manor",
+    "beds": 8,
+    "cost": 5000,
+    "mats": {
+     "cut_stone": 20,
+     "timber": 10
+    },
+    "door": [
+     11,
+     10
+    ],
+    "x1": 40,
+    "y0": 3,
+    "tiles": [
+     "wwwwwwwwwwwwwwwwwwwwww",
+     "wwwwwwwwwwwwwwwwwwwwww",
+     "wfffffwbfftffZkwfffffw",
+     "wfffffwffuuuuffwfffffw",
+     "wfffffwffuuuuffwfffffw",
+     "wfffffwffuuuuffwfffffw",
+     "wfffffDffffffffDfffffw",
+     "wfffffwffffffffwfffffw",
+     "wfffffwffffffffwfffffw",
+     "wfffffwffffffffwfffffw",
+     "wwwwwwwwwwwDwwwwwwwwww"
+    ],
+    "home": {
+     "x": 8,
+     "y": 4
+    },
+    "furnSpots": {
+     "bed": [
+      [
+       16,
+       2
+      ],
+      [
+       18,
+       2
+      ],
+      [
+       20,
+       2
+      ],
+      [
+       20,
+       4
+      ],
+      [
+       20,
+       7
+      ],
+      [
+       16,
+       9
+      ],
+      [
+       18,
+       9
+      ],
+      [
+       20,
+       9
+      ]
+     ],
+     "desk": [
+      [
+       8,
+       2
+      ]
+     ],
+     "alembic": [
+      [
+       9,
+       2
+      ]
+     ],
+     "hearth": [
+      [
+       12,
+       2
+      ]
+     ],
+     "jars": [
+      [
+       1,
+       2
+      ]
+     ],
+     "chest": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       4,
+       2
+      ],
+      [
+       5,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       8
+      ],
+      [
+       2,
+       9
+      ]
+     ]
+    },
+    "desc": "Two storeys under a broad roof: a hall in the middle, a storeroom on one side and a bedroom wing for eight companion beds on the other, each behind a door."
+   }
+  ],
+  "restyle": 300,
+  "roofs": {
+   "R": "Red tile",
+   "n": "Slate",
+   "g": "Copper",
+   "i": "Violet"
+  },
+  "walls": {
+   "H": "Plaster",
+   "l": "Timber logs",
+   "m": "Marble"
+  }
  }
 };
 
@@ -54615,7 +55044,8 @@ function roomFor(who, id, n = 1) {      // how many of n more this character cou
 function slotsUsed(who) { const P = pack(who); return [P.cons.reduce((a, c) => a + c.cells.filter(Boolean).length, 0) + P.over.length, P.cons.reduce((a, c) => a + c.slots, 0)]; }
 // ---- home storage: the storehouse has a size (a small chest to start; Storage Chests and a Jar Rack are bought). Build materials are exempt
 function storeExempt(id) { const t = item(id).type; return t === 'build' || t === 'bag' || t === 'furniture' || t === 'upgrade'; }
-function storeCons() { const H = (BG() || {}).home, f = home().furn, out = []; if (!H) return out; if (f.jars) out.push(H.jars); out.push(H.chest); for (let i = 0; i < (f.chest || 0); i++) out.push(H.perChest); return out; }
+function storeCons() { const H = (BG() || {}).home, f = home().furn, out = []; if (!H) return out; if (f.jars) out.push(H.jars); out.push(H.chest); for (let i = 0; i < (f.chest || 0); i++) out.push(H.perChest);
+  for (const st of ((LOTS().warehouse || {}).stages || []).slice(0, G.whStage || 0)) out.push({ slots: st.slots, per: st.per }); return out; }
 function storeLay(inv) { const cons = storeCons(), used = cons.map(() => 0); let over = 0; for (const k of Object.keys(inv).filter(k => inv[k] > 0 && !storeExempt(k)).sort()) { let m = inv[k]; for (let ci = 0; ci < cons.length && m > 0; ci++) { const c = cons[ci]; if (c.only && c.only !== item(k).type) continue; while (m > 0 && used[ci] < c.slots) { m -= Math.min(m, c.per); used[ci]++; } } over += m; } return { used: used.reduce((a, b) => a + b, 0), total: cons.reduce((a, c) => a + c.slots, 0), over }; }
 function storeRoom(id, n = 1) {      // how many of n more the storehouse could take
   if (!BG() || !BG().home || storeExempt(id) || n <= 0) return Math.max(0, n); const S0 = G.store || {}, base = storeLay(S0).over, fits = k => { const t = Object.assign({}, S0); t[id] = (t[id] || 0) + k; return storeLay(t).over <= base; };
@@ -54756,7 +55186,7 @@ function newGame() {
   const s = D.start;
   G = { v: 1, map: s.map, x: s.x, y: s.y, day: 1, time: D.meta.dayStart * 60, gold: s.gold, inv: Object.assign({}, s.items), discovered: {}, spells: [], skills: {}, xp: 0, hp: 1,
         quests: {}, qprog: {}, helpers: {}, curveV: D.meta.curveVersion || 1, enchanted: {}, planters: {}, gh: D.greenhouse.startLevel == null ? 0 : D.greenhouse.startLevel, garden: { plan: 'same' }, stall: { items: {}, restock: 0 }, reports: [], forage: {}, defeated: {}, visited: {}, boat: false, flags: {}, equip: { player: Object.assign({}, s.equip || {}) }, perks: {}, home: { furn: {}, up: {} }, kills: {}, research: {}, wards: {}, ports: {}, dread: 0, morph: {}, visions: [], seen: {}, shopUnlocks: {}, charts: {}, caves: {} };
-  SEA = null;
+  SEA = null; G.house = { stage: 1, roof: 'R', wall: 'H' }; applyHouse();
   G.hp = maxHp();
   loadMap(s.map, s.x, s.y); R.scene = 'world';
   G.sv2 = true; G.hxp = 0; G.tree = {}; G.pts = {}; G.pouch = {}; G.store = {}; if (s.beds) G.home.furn.bed = s.beds; if (D.items.gran_pouch && !eqOf('player').pouch) eqOf('player').pouch = 'gran_pouch';
@@ -54764,7 +55194,7 @@ function newGame() {
 }
 function canSave() { return !!R.mapId && (R.mapId === 'house' || R.mapId === 'tavern' || /_inn$/.test(R.mapId)); }      // you save at your own cottage or in a tavern
 function lastSaveStr() { const a = G && G.savedAt; if (!a) return 'the start of your game'; const h = Math.floor(a.time / 60) % 24, m = Math.floor(a.time % 60); return `day ${a.day}, ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
-function saveGame(quiet) { try { G.savedAt = { day: G.day, time: G.time }; localStorage.setItem(SAVE_KEY, JSON.stringify(G)); if (!quiet) toast('Game saved.'); } catch (e) { toast('Could not save: ' + e.message, UI.red); } }
+function saveGame(quiet) { try { G.savedAt = { day: G.day, time: G.time }; G.bwW = D.maps.briarwick.tiles[0].length; localStorage.setItem(SAVE_KEY, JSON.stringify(G)); if (!quiet) toast('Game saved.'); } catch (e) { toast('Could not save: ' + e.message, UI.red); } }
 function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch (e) { return false; } }
 function loadGame() {
   try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!s) return false; G = s; migrateHero();
@@ -54783,7 +55213,8 @@ function loadGame() {
       for (const t of Object.keys(PK().caps || {})) { let over = pocketUsed(t) - pocketCap(t); for (const id of Object.keys(G.inv).filter(id => item(id).type === t).sort((a, b) => count(b) - count(a))) { if (over <= 0) break; const k = Math.min(over, count(id)); G.inv[id] -= k; if (!G.inv[id]) delete G.inv[id]; G.store[id] = (G.store[id] || 0) + k; over -= k; moved += k; } }
       if (moved) toast(`Pocket limits: ${moved} items moved to your storehouse at the cottage.`, UI.blue); }
     checkSpellLearn(true); for (const [sk, pm] of Object.entries(G.perks || {})) { const ms = ((D.perks || {})[sk] || {}).milestones || []; for (const lv of Object.keys(pm)) { const m = ms.find(x => String(x.level) === lv); if (!m || !m.options.some(o => o.id === pm[lv])) delete pm[lv]; } }
-    for (const sv of (D.survivors || {}).list || []) if ((G.survDone || []).includes(sv.id) && !G.flags['home_' + sv.id] && (G.helpers[sv.helper] || D.quests.some(q => q.unlockFlag === 'home_' + sv.id && G.quests[q.id]))) G.flags['home_' + sv.id] = true; }, 0); G.garden = G.garden || { plan: 'same' }; G.stall = G.stall || { items: {}, restock: 0 }; G.stall.items = G.stall.items || {}; G.reports = G.reports || []; G.equip = G.equip || { player: {} }; G.perks = G.perks || {}; G.home = G.home || { furn: { bed: Object.keys(G.helpers || {}).length }, up: {} }; G.kills = G.kills || {}; G.research = G.research || {}; G.wards = G.wards || {}; G.ports = G.ports || {}; G.flags = G.flags || {}; G.dread = G.dread || 0; G.morph = G.morph || {}; G.visions = G.visions || []; SEA = null; invalidateComp(); if (!mapDef(G.map)) G.map = D.start.map; G.seen = G.seen || Object.fromEntries(Object.keys(G.inv).map(k => [k, true])); G.shopUnlocks = G.shopUnlocks || {}; G.charts = G.charts || {}; loadMap(G.map, G.x, G.y); R.scene = 'world'; toast('Welcome back!'); return true; }
+    for (const sv of (D.survivors || {}).list || []) if ((G.survDone || []).includes(sv.id) && !G.flags['home_' + sv.id] && (G.helpers[sv.helper] || D.quests.some(q => q.unlockFlag === 'home_' + sv.id && G.quests[q.id]))) G.flags['home_' + sv.id] = true; }, 0); G.garden = G.garden || { plan: 'same' }; G.stall = G.stall || { items: {}, restock: 0 }; G.stall.items = G.stall.items || {}; G.reports = G.reports || []; G.equip = G.equip || { player: {} }; G.perks = G.perks || {}; G.home = G.home || { furn: { bed: Object.keys(G.helpers || {}).length }, up: {} }; G.kills = G.kills || {}; G.research = G.research || {}; G.wards = G.wards || {}; G.ports = G.ports || {}; G.flags = G.flags || {}; G.dread = G.dread || 0; G.morph = G.morph || {}; G.visions = G.visions || []; SEA = null; invalidateComp(); if (!mapDef(G.map)) G.map = D.start.map; G.seen = G.seen || Object.fromEntries(Object.keys(G.inv).map(k => [k, true])); G.shopUnlocks = G.shopUnlocks || {}; G.charts = G.charts || {}; { const bw = D.maps.briarwick.tiles[0].length; if (G.map === 'briarwick' && (G.bwW || 57) < bw) G.x += bw - (G.bwW || 57); G.bwW = bw; applyHouse(); }      // v0.37: Briarwick grew west
+  loadMap(G.map, G.x, G.y); R.scene = 'world'; toast('Welcome back!'); return true; }
   catch (e) { toast('Save could not be loaded: ' + e.message, UI.red); return false; }
 }
 
@@ -54915,6 +55346,7 @@ function updateWorld(dt) {
 function onArrive() {
   const w = (R.map.warps || []).find(w => w.x === G.x && w.y === G.y);
   if (w && w.to === 'greenhouse' && G.gh < 0) { const [dx, dy] = DIRS[R.dir]; G.x -= dx; G.y -= dy; R.dir = FACE[R.dir]; script(() => say('Greenhouse', D.greenhouse.ruinText || ['The greenhouse is in ruins.'])); return; }
+  if (w && w.lock && !G.flags[w.lock]) { const [dx, dy] = DIRS[R.dir]; G.x -= dx; G.y -= dy; R.dir = FACE[R.dir]; script(() => buyBuilding(w.lock)); return; }
   if (w) { AU.sfx('door'); script(() => fadeTo(() => loadMap(w.to, w.tx, w.ty))); return; }
 }
 function forageNear() {      // the ready reagent you are standing on, facing, or beside (in that order); -1 if none
@@ -54998,7 +55430,9 @@ async function talk(npc) {
     case 'leader': { const sv = G.escort && survDef(G.escort.id); if (sv && sv.ruler === npc.id && G.helpers[sv.helper]) await finishEscort(sv, npc); if (await lessonOffer(npc)) return; return wizardQuests(npc); }
     case 'enchanter': return enchantTalk(npc);
     case 'care': return careTalk(npc);
-    case 'shop': return shopTalk(npc);
+    case 'shop': return npc.def.shop === 'homecenter' && D.homeUp ? homeCenterTalk(npc) : shopTalk(npc);
+    case 'warehouse': return warehouseTalk(npc);
+    case 'trainer': return trainerTalk(npc);
     case 'inn': return innTalk(npc);
     case 'ferry': return ferryTalk(npc);
     case 'helper': return helperTalk(npc);
@@ -55151,8 +55585,14 @@ function localGlut(sid, id) { const k = MR().localSell; if (k == null) return 1;
 function demandCap(sid, id) { const R0 = MR(); return Math.max(5, Math.round((R0.demandScale || 200) / Math.sqrt(Math.max(1, item(id).price)) * (1 + (R0.demandTownMult == null ? 0.25 : R0.demandTownMult) * townLvl(townOfShop(sid))))); }
 function demandLeft(sid, id) { return Math.max(0, demandCap(sid, id) - soldToday(sid, id)); }
 function satMult(sid, id, extra = 0) { const R0 = MR(), N = demandCap(sid, id), sold = soldToday(sid, id) + extra; return sold < N ? 1 : Math.max(R0.satFloor || 0.6, 1 - (R0.satDrop || 0.01) * (sold - N + 1)); }
-function buyPrice(id, sid) { const it = item(id), sh = sid && D.shops[sid]; let p = it.price * (1 - (MR().vendorDiscount == null ? 0.02 : MR().vendorDiscount) * (sid ? prosperLvl(sid) : 0)) * Math.max(0.3, 1 - barterStanding('buy') - (it.type === 'seed' ? perk('seedDiscount') : 0));
+function buyPrice(id, sid) { const it = item(id), sh = sid && D.shops[sid]; if (sh && sh.stall) return stallPrice(id); let p = it.price * (1 - (MR().vendorDiscount == null ? 0.02 : MR().vendorDiscount) * (sid ? prosperLvl(sid) : 0)) * Math.max(0.3, 1 - barterStanding('buy') - (it.type === 'seed' ? perk('seedDiscount') : 0));
   if (sh && sh.apprenticeOf && isTradeGood(id)) p *= MR().apprenticeMarkup || 1.5; if (sid && isTradeGood(id) && mkV(sid)) p *= mkWave(sid, id); return Math.max(1, Math.round(p)); }
+function maxResale(id) {      // the most any shop could ever pay for one: best buyer, top town level, top swing, full Negotiating and haggling, the reagent premium
+  const it = item(id), R0 = MR(), top = Math.max(0, (PR().thresholds || [0]).length - 1), bart = 1 + (R0.barterSellCap == null ? 0.25 : R0.barterSellCap);
+  let best = (it.sell || 0) * (bart + (it.type === 'reagent' ? 0.25 + 0.03 * 10 + 0.3 : 0));
+  for (const v of Object.values(MK().vendors || {})) { const f = (v.buys || {})[id]; if (f != null) best = Math.max(best, it.price * f * (1 + (R0.wave || 0)) * (1 + (R0.townBonus == null ? 0.03 : R0.townBonus) * top) * bart); }
+  return best; }
+function stallPrice(id) { const S = LOTS().stalls || {}; return Math.max(1, Math.round(item(id).price * (S.markup || 1.6)), Math.ceil(maxResale(id) * (S.overResale || 1.05))); }
 function vendorBuys(sid, id) { const v = mkV(sid); if (v) { if ((v.buys || {})[id] != null) return true; if (isTradeGood(id)) return false; } else if (isTradeGood(id)) return false; const sh = D.shops[sid] || {}; return (sh.buysTypes || []).includes(item(id).type) && !(sh.sells || []).includes(id); }
 function sellPrice(id, sid) { const v = mkV(sid), f = v && (v.buys || {})[id];
   if (f != null) return Math.max(1, Math.round(item(id).price * f * localGlut(sid, id) * mkWave(sid, id) * (1 + (MR().townBonus == null ? 0.03 : MR().townBonus) * townLvl(v.town)) * (1 + barterStanding('sell')) * satMult(sid, id)));
@@ -55163,7 +55603,7 @@ function atHome() { return !!R.mapId && outdoorOf(R.mapId) === 'briarwick'; }
 function tradeRoomFor(id) { if (atHome()) return BG() ? pocketRoom(id) + storeRoom(id, 9999) : Infinity; const fs = flagship(), here = R.mapId && outdoorOf(R.mapId); return pocketRoom(id) + (fs && G.shipAt === here ? holdRoom(fs, holdKind(id)) : 0); }
 function stowBought(id, n) { const pr = Math.min(n, pocketRoom(id)); if (pr > 0) add(id, pr, true); const rest = n - pr; if (rest > 0 && atHome()) { toStore(id, rest); return; } if (rest > 0) { const fs = flagship(); fs.hold[id] = (fs.hold[id] || 0) + rest; toast(`${rest} ${item(id).name} stowed in ${fs.name}'s hold.`); } }
 let SHOPN = 0, SHOPOUT = false;      // how many the item menu asked for; true once a shopkeeper has been insulted
-function haggleBuyIds(shop, sid) { const gd = guildFor(sid); return [...new Set((shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[sid] || []).concat(prosperIds(sid)))].filter(id => D.items[id] && !gd[id] && !['furniture', 'upgrade', 'build'].includes(item(id).type) && stockLeft(sid, id) > 0); }
+function haggleBuyIds(shop, sid) { if (shop.stall) return []; const gd = guildFor(sid); return [...new Set((shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[sid] || []).concat(prosperIds(sid)))].filter(id => D.items[id] && !gd[id] && !['furniture', 'upgrade', 'build'].includes(item(id).type) && stockLeft(sid, id) > 0); }
 function haggleNote(mode) { return `Name your own price for a batch.  Negotiating ${talkLvl()}: up to about ${Math.round(haggleRoom(mode) * 100)}% ${mode === 'buy' ? 'off' : 'more'}. Push too far and the shopkeeper will not deal with you again today.`; }
 async function haggleMenu(npc, shop, sid, mode0, id0) {
   await tutCard('trade', 'haggle');
@@ -55295,7 +55735,7 @@ async function shopTalk(npc, skipIntro) {
   const sid = D.shops[npc.def.shop] ? npc.def.shop : null;
   if (!skipIntro) await say(npc.def.name, npc.def.dialog, npc.def.sprite);
   if (sid) await tutCard('trade', 'shop');
-  TALKER = 'player'; if (partyIds().length && !window.__noLootPrompt) { if (sid) await tutCard('trade', 'talk'); const t = await choose("Who's going to do the talking?", [{ label: 'You', right: `Negotiating ${skillLvl('bartering')}`, value: 'player' }].concat(partyIds().map(id => ({ label: D.helpers[id].name, right: `Negotiating ${crewBarter(id)}`, value: id }))), { width: 440, footer: 'The speaker\'s Negotiating sets the prices for this visit.' }); if (t) TALKER = t; }
+  TALKER = 'player'; if (partyIds().length && !window.__noLootPrompt && !shop.stall) { if (sid) await tutCard('trade', 'talk'); const t = await choose("Who's going to do the talking?", [{ label: 'You', right: `Negotiating ${skillLvl('bartering')}`, value: 'player' }].concat(partyIds().map(id => ({ label: D.helpers[id].name, right: `Negotiating ${crewBarter(id)}`, value: id }))), { width: 440, footer: 'The speaker\'s Negotiating sets the prices for this visit.' }); if (t) TALKER = t; }
   if (sid && (G.insulted || {})[sid] === G.day) { await say(npc.def.name, ['You again? I\'ve nothing to say to you today.'], npc.def.sprite); return; }
   if (sid) await smithVisit(npc);
   if (sid) await shopRequests(npc, sid);
@@ -55794,12 +56234,12 @@ async function lotMenu(tx, ty) {
   const lot = (R.map.lots || []).find(l => l.x === tx && l.y === ty); if (!lot) return; const L = LOTS();
   if (lot.kind === 'market') {
     if (!G.flags.market) { const c = L.market.cost;
-      await say('Empty lot', ['A cleared plot by the harbour, marked out with stakes. "FOR SALE: ideal for a market. Enquire at the town hall."']);
-      const mm = L.market.mats; const r = await choose(`Build ${L.market.name || 'a market'}?`, [{ label: 'Build the market', right: c + 'g' + (mm ? ' + ' + matsLine(mm) : ''), value: 'y', disabled: G.gold < c || !hasMats(mm), desc: `Stalls for traders. When a shop elsewhere grows to Thriving, it sends an apprentice to sell its goods here.${mm ? `  Building materials come from your storehouse (you have ${matsHave(mm)}).` : ''}` }, { label: 'Not now', value: 'n' }], { width: 560 });
-      if (r === 'y') { G.gold -= c; payMats(mm); G.flags.market = true; AU.sfx('discover'); toast(`${L.market.name || 'The market'} is open! Grow shops elsewhere to Thriving and their apprentices will come.`, UI.green); apprenticeTick([]); }
+      await say('Empty lot', ['A paved square in the west district, marked out with stakes. "FOR SALE: ideal for a market. Enquire at the town hall."']);
+      const mm = L.market.mats; const r = await choose(`Build ${L.market.name || 'a market'}?`, [{ label: 'Build the market', right: c + 'g' + (mm ? ' + ' + matsLine(mm) : ''), value: 'y', disabled: G.gold < c || !hasMats(mm), desc: `Stalls for merchants from outside Briarwick. Once you have been to a land, a merchant from there sets up here and sells its reagents and supplies, at a traveller's price.${mm ? `  Building materials come from your storehouse (you have ${matsHave(mm)}).` : ''}` }, { label: 'Not now', value: 'n' }], { width: 560 });
+      if (r === 'y') { G.gold -= c; payMats(mm); G.flags.market = true; AU.sfx('discover'); toast(`${L.market.name || 'The market'} is open! Merchants come from every land you have been to.`, UI.green); stallTick([]); }
       return; }
-    const A = L.apprentices || {}, here = Object.keys(A).filter(a => G.flags[a]), lvN = (PR().names || [])[L.apprenticeLevel || 4] || 'Thriving';
-    return say(L.market.name || 'Market', [here.length ? `Stalls: ${here.map(a => D.npcs[a] ? D.npcs[a].name : a).join('; ')}.` : 'The stalls are empty for now.', `Still to come: ${Object.keys(A).filter(a => !G.flags[a]).map(a => A[a].town).join(', ') || 'nobody - every stall is taken!'}.`, `A town sends an apprentice once one of its shops is ${lvN}.`]);
+    const A = (L.stalls || {}).towns || {}, here = Object.keys(A).filter(a => G.flags[a]), name = t => (D.maps[t] || {}).name || t;
+    return say(L.market.name || 'Market', [here.length ? `Stalls: ${here.map(a => D.npcs[a] ? D.npcs[a].name : a).join('; ')}.` : 'The stalls are empty for now.', `Still to come: ${Object.keys(A).filter(a => !G.flags[a]).map(a => name(A[a])).join(', ') || 'nobody - every stall is taken!'}.`, 'A merchant comes once you have been to their land.']);
   }
   if (lot.kind === 'greenhouse') { const rg = item(lot.reagent), st = pghOf(R.mapId), G0 = L.greenhouse;
     if (!st) { await say('Empty lot', [`A sunny plot, staked out for sale. ${rg.name} grows wild here; under glass it would grow all year.`]);
@@ -55810,11 +56250,38 @@ async function lotMenu(tx, ty) {
     const n = Math.min(st.stock, roomAll(st.reagent, st.stock)); if (n <= 0) return say(`${rg.name} greenhouse`, [noRoom(st.reagent, st.stock), 'The crop will keep until you come back.']); st.stock -= n; add(st.reagent, n, true); AU.sfx('coin'); return say(`${rg.name} greenhouse`, [`You collect ${n} ${rg.name}.` + (st.stock ? ` ${st.stock} more are waiting; you had no room for them.` : '')]);
   }
 }
-function lotTick(report) { if ((G.store || {}).cut_stone > 0) G.flags.stoneImported = true; const G0 = LOTS().greenhouse; for (const [m, st] of Object.entries(G.pgh || {})) st.stock = Math.min(G0.cap || 30, (st.stock || 0) + (G0.perDay || 2)); apprenticeTick(report); }
+async function buyBuilding(kind) { const L = LOTS(), B = L[kind] || {}, st = kind === 'warehouse' ? (B.stages || [])[0] || {} : B, c = st.cost || 0, mm = st.mats;
+  const what = kind === 'warehouse' ? `Room for ${st.slots} more stacks of up to ${st.per}, added to your storehouse; reach it from here or from the cottage. Bigger stages can be bought inside.` : `Leave companions at home to train each day for a fee, so the ones you don't take along keep up with you.`;
+  await say(B.name || 'For sale', [kind === 'warehouse' ? 'The doors are chained. A notice reads: "FOR SALE. Sound timber, dry floor, room for a whole harvest."' : 'The doors are barred. A notice reads: "FOR SALE. A drill hall, with yard. Instructor available."']);
+  const r = await choose(`Buy ${B.name || 'the building'}?`, [{ label: 'Buy it', right: c + 'g' + (mm ? ' + ' + matsLine(mm) : ''), value: 'y', disabled: G.gold < c || !hasMats(mm), desc: what + (mm ? `  Building materials come from your storehouse (you have ${matsHave(mm)}).` : '') }, { label: 'Not now', value: 'n' }], { width: 560 });
+  if (r !== 'y') return; G.gold -= c; payMats(mm); G.flags[kind] = true; if (kind === 'warehouse') G.whStage = 1; AU.sfx('discover'); toast(`${B.name} is yours. The door is open.`, UI.green); }
+async function warehouseTalk(npc) { await say(npc.def.name, npc.def.dialog, npc.def.sprite); const S = (LOTS().warehouse || {}).stages || [];
+  for (;;) { const n = G.whStage || 0, nx = S[n], opts = [{ label: 'Open the storehouse', value: 's', right: storeLine().replace('Storehouse: ', '') }];
+    if (nx) opts.push({ label: `Build stage ${n + 1} of ${S.length}`, right: nx.cost + 'g' + (nx.mats ? ' + ' + matsLine(nx.mats) : ''), value: 'b', disabled: G.gold < nx.cost || !hasMats(nx.mats), desc: `${nx.slots} more stacks of up to ${nx.per}.${nx.mats ? `  You have ${matsHave(nx.mats)}.` : ''}` });
+    opts.push({ label: 'Leave', value: 'x' }); const c = await choose(`Warehouse (stage ${n} of ${S.length})`, opts, { width: 520 });
+    if (c === 's') await storehouseMenu(); else if (c === 'b') { G.gold -= nx.cost; payMats(nx.mats); G.whStage = n + 1; AU.sfx('discover'); toast(`Warehouse stage ${n + 1} built: ${nx.slots} more stacks.`, UI.green); } else return; } }
+function hXpFor(l) { let need = 0; for (let i = 1; i < l; i++) need += heroStep(i); return need; }      // a companion's own XP for level l
+function trainFee(id) { return ((LOTS().training || {}).feePerLevel || 4) * hLvl(id); }
+function trainable(id) { const st = G.helpers[id]; return !!st && st.role === 'idle' && !!D.helpers[id]; }
+async function trainerTalk(npc) { await say(npc.def.name, npc.def.dialog, npc.def.sprite);
+  await openMenu({ title: 'Training hall', width: 600, minRows: 6, footer: () => `Companions at home and not working can train. Each night: a fee, then about half a level of XP, never past your level ${heroLvl()}.`,
+    items: () => Object.keys(G.helpers).filter(id => D.helpers[id]).map(id => { const st = G.helpers[id], ok = trainable(id), top = hLvl(id) >= heroLvl();
+      return { label: D.helpers[id].name + ` (level ${hLvl(id)})`, right: !ok ? (st.role === 'party' ? 'in your party' : 'working') : top ? 'level with you' : st.train ? `training, ${trainFee(id)}g a night` : `${trainFee(id)}g a night`, disabled: !ok, value: id,
+        desc: ok ? (st.train ? 'Enter: stop training.' : 'Enter: enrol for nightly training.') : 'Only companions at home and not working can train.' }; }),
+    onSelect: it => { const st = G.helpers[it.value]; st.train = !st.train; AU.sfx('menu'); toast(st.train ? `${D.helpers[it.value].name} will train each night.` : `${D.helpers[it.value].name} stops training.`); return false; } }); }
+function trainTick(report) { if (!G.flags.training) return; const T = LOTS().training || {}, hl = heroLvl(), cu = CMP().catchUp == null ? 2 : CMP().catchUp;
+  for (const [id, st] of Object.entries(G.helpers || {})) { if (!st.train || !trainable(id)) continue; const lv = hLvl(id); if (lv >= hl) continue; const fee = trainFee(id);
+    if (G.gold < fee) { if (report) report.push(`${D.helpers[id].name} could not train: the hall wants ${fee}g.`); continue; }
+    G.gold -= fee; st.xp = Math.max(st.xp || 0, hXpFor(Math.max(1, hl - cu))); st.xp = Math.min(hXpFor(hl), st.xp + Math.round((T.share || 0.5) * heroStep(lv)));
+    const nl = hLvl(id); if (report) report.push(`${D.helpers[id].name} trained at the hall (${fee}g)${nl > lv ? `: now level ${nl}` : ''}.`); } }
+function lotTick(report) { if ((G.store || {}).cut_stone > 0) G.flags.stoneImported = true; const G0 = LOTS().greenhouse; for (const [m, st] of Object.entries(G.pgh || {})) st.stock = Math.min(G0.cap || 30, (st.stock || 0) + (G0.perDay || 2)); stallTick(report); trainTick(report); }
+function stallTick(report) { if (!G.flags.market) return;
+  for (const [a, town] of Object.entries((LOTS().stalls || {}).towns || {})) { if (G.flags[a] || !(G.visited || {})[town]) continue;
+    G.flags[a] = true; const msg = `${D.npcs[a] ? D.npcs[a].name : 'A merchant'} has opened a stall in the Briarwick market.`; if (report) report.push(msg); toast(msg, UI.green); } }
 function apprenticeTick(report) { if (!G.flags.market) return; const L = LOTS();
   for (const [a, def] of Object.entries(L.apprentices || {})) { if (G.flags[a]) continue; if (!(def.shops || []).some(s => prosperLvl(s) >= (L.apprenticeLevel || 4))) continue;
     G.flags[a] = true; const msg = `An apprentice from ${def.town} has opened a stall in the Briarwick market.`; if (report) report.push(msg); toast(msg, UI.green); } }
-function apprenticeIds(shop) { const out = []; for (const s of shop.apprenticeOf || []) if (D.shops[s] && prosperLvl(s) >= (LOTS().apprenticeLevel || 4)) for (const id of D.shops[s].sells || []) if (D.items[id] && !item(id).unique && !out.includes(id)) out.push(id); return out; }
+function apprenticeIds(shop) { const out = []; if (!LOTS().apprentices) return out; for (const s of shop.apprenticeOf || []) if (D.shops[s] && prosperLvl(s) >= (LOTS().apprenticeLevel || 4)) for (const id of D.shops[s].sells || []) if (D.items[id] && !item(id).unique && !out.includes(id)) out.push(id); return out; }
 async function storehouseMenu() {
   G.store = G.store || {};
   for (;;) {
@@ -58333,7 +58800,32 @@ function maxParty() { const t = G ? crewSkill('tactics') : 0; return 2 + (t > 0 
 // ================= HOME & FURNITURE =================
 function home() { G.home = G.home || {}; G.home.furn = G.home.furn || {}; G.home.up = G.home.up || {}; return G.home; }
 function furnSpots(k) { return (((D.maps.house || {}).furnSpots || {})[k]) || []; }
-function bedCap() { return home().up.bunkhouse ? 8 : home().up.extension ? 4 : 2; }
+function bedCap() { if (D.homeUp) return houseStage().beds; return home().up.bunkhouse ? 8 : home().up.extension ? 4 : 2; }
+function HU() { return D.homeUp || { stages: [] }; }
+function houseState() { if (!G.house) { const up = home().up; G.house = { stage: up.bunkhouse ? 3 : up.extension ? 2 : 1, roof: 'R', wall: 'H' }; } return G.house; }
+function houseStage() { return HU().stages[houseState().stage - 1] || HU().stages[0]; }
+function applyHouse() { if (!D.homeUp || !G) return; const hs = houseState(), st = houseStage(), H = D.maps.house, B = D.maps.briarwick;
+  H.tiles = st.tiles; H.furnSpots = st.furnSpots; H.home = st.home; H.warps = [{ x: st.door[0], y: st.door[1], to: 'briarwick', tx: 33, ty: 8 }];
+  B._t0 = B._t0 || B.tiles.slice(); const rows = B._t0.map(r => r.split(''));
+  for (let y = st.y0; y <= 7; y++) for (let x = 30; x <= st.x1; x++) rows[y][x] = y < 7 ? hs.roof : x === 33 ? 'D' : hs.wall;
+  B.tiles = rows.map(r => r.join('')); for (const w of B.warps) if (w.to === 'house') { w.tx = st.door[0]; w.ty = st.door[1] - 1; }
+  for (const m of [H, B]) for (const k of Object.keys(m)) if (k.startsWith('_wd')) delete m[k]; }      // drawn buildings and ground are cached per map
+async function pickHouseStyle(fee) { const hs = houseState(), U = HU();
+  const roof = await choose('Roof', Object.entries(U.roofs).map(([k, n]) => ({ label: n, value: k, right: k === hs.roof ? 'now' : '' })).concat([{ label: 'Back', value: null }]), { width: 380 }); if (!roof) return false;
+  const wall = await choose('Walls', Object.entries(U.walls).map(([k, n]) => ({ label: n, value: k, right: k === hs.wall ? 'now' : '' })).concat([{ label: 'Back', value: null }]), { width: 380 }); if (!wall) return false;
+  if (roof === hs.roof && wall === hs.wall) { toast('That is how it looks already.'); return false; }
+  if (fee) { if (G.gold < fee) { toast(`Restyling costs ${fee}g.`, UI.red); return false; } const ok = await choose(`${U.roofs[roof]} roof, ${U.walls[wall]} walls?`, [{ label: 'Do it', right: fee + 'g', value: 'y' }, { label: 'No', value: 'n' }], { width: 420 }); if (ok !== 'y') return false; G.gold -= fee; }
+  hs.roof = roof; hs.wall = wall; applyHouse(); AU.sfx('discover'); toast(`Your house will have a ${U.roofs[roof].toLowerCase()} roof and ${U.walls[wall].toLowerCase()} walls.`, UI.green); return true; }
+async function houseMenu() { const U = HU();
+  for (;;) { const hs = houseState(), cur = houseStage(), nx = U.stages[hs.stage], opts = [];
+    if (nx) opts.push({ label: `Build the ${nx.name}`, right: nx.cost + 'g' + (nx.mats ? ' + ' + matsLine(nx.mats) : ''), value: 'b', disabled: G.gold < nx.cost || !hasMats(nx.mats), desc: nx.desc + (nx.mats ? `  Building materials come from your storehouse (you have ${matsHave(nx.mats)}).` : '') });
+    opts.push({ label: 'Restyle the outside', right: U.restyle + 'g', value: 'r', desc: `Now: ${U.roofs[hs.roof]} roof, ${U.walls[hs.wall]} walls. Pick a new roof and new walls.` }, { label: 'Back', value: 'x' });
+    const c = await choose(`Your house: the ${cur.name} (${cur.beds} companion beds)`, opts, { width: 600 });
+    if (c === 'b') { G.gold -= nx.cost; payMats(nx.mats); hs.stage++; applyHouse(); AU.sfx('discover'); await say('Gideon', [`Done! Your ${nx.name.toLowerCase()} is built. Go and have a look.`, 'Now, how should the outside look? Choosing is free while the scaffolding is up.']); await pickHouseStyle(0); }
+    else if (c === 'r') await pickHouseStyle(U.restyle); else return; } }
+async function homeCenterTalk(npc) { await say(npc.def.name, npc.def.dialog, npc.def.sprite);
+  for (;;) { const c = await choose("Gideon's Home Center", [{ label: 'Furniture and fittings', value: 's' }, { label: 'Building work on your house', value: 'h', right: houseStage().name }, { label: 'Leave', value: 'x' }], { width: 460 });
+    if (c === 's') await shopTalk(npc, true); else if (c === 'h') await houseMenu(); else return; } }
 function helperBeds() { return home().furn.bed || 0; }
 function furnSprite(k) { const it = Object.values(D.items).find(i => i.furn === k); return it ? it.sprite : 't_chest'; }
 function placedFurniture() {
@@ -58353,7 +58845,7 @@ function buyFurniture(id) {
     h.up[it.up] = true; toast(`${it.name} built!`, UI.green); return true;
   }
   const cap = it.furn === 'bed' ? bedCap() : (furnSpots(it.furn).length || 1);
-  if ((h.furn[it.furn] || 0) >= (it.furn === 'chest' ? ((BG() || {}).home || {}).maxChests || 8 : cap)) { toast(it.furn === 'bed' ? (h.up.extension ? 'Your cottage is full of beds!' : 'No room for another bed. Build the Cottage Loft first.') : 'You already have one.', UI.red); return false; }
+  if ((h.furn[it.furn] || 0) >= (it.furn === 'chest' ? ((BG() || {}).home || {}).maxChests || 8 : cap)) { toast(it.furn === 'bed' ? ((D.homeUp ? !HU().stages[houseState().stage] : h.up.extension) ? 'Your house is full of beds!' : 'No room for another bed. Gideon at the Home Center can build on to your house.') : 'You already have one.', UI.red); return false; }
   h.furn[it.furn] = (h.furn[it.furn] || 0) + 1; toast(`${it.name} delivered to your cottage!`, UI.green); return true;
 }
 function ownedLabel(id) { const it = item(id); if (it.type === 'upgrade') return home().up[it.up] ? ' (owned)' : ''; if (it.type === 'furniture') return ` (have ${home().furn[it.furn] || 0}${it.furn === 'bed' ? '/' + bedCap() : ''})`; return ''; }
@@ -59463,7 +59955,7 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 // debug/test hook (harmless in production)
-window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
+window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyHouse, houseState, houseMenu, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
 })();
 
 </script>
