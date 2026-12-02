@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.37.1</title>
+<title>Reagents of Briarwick v0.37.2</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.37.1",
+  "version": "0.37.2",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -66,7 +66,16 @@ window.GAME_DATA = {
    "gannet",
    "southwatch",
    "mistfen",
-   "quarry"
+   "quarry",
+   "verdant_town",
+   "azure_town",
+   "thornhaven_town",
+   "ember_town",
+   "verdant_glades",
+   "verdant_wilds",
+   "azure_wilds",
+   "thornhaven_wilds",
+   "ember_wilds"
   ]
  },
  "start": {
@@ -29070,8 +29079,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 10,
-     "ty": 9
+     "tx": 15,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -29105,8 +29114,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 9,
-     "ty": 16
+     "tx": 13,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -29140,8 +29149,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 17,
-     "ty": 9
+     "tx": 22,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -29175,8 +29184,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 17,
-     "ty": 16
+     "tx": 25,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -29197,71 +29206,80 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "forest",
    "tiles": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "~~~K........................\"....T",
-    "~~~K............................TT",
-    "~~~K.............,...............T",
-    "~~~K.............................T",
-    "~~~K.\"..............\".........\"..T",
-    "~~~K..hhhhhhhhhhhhhh...........\".T",
-    "~~~K..hhhhhhhhhhhhhh,............T",
-    "~~~K..llllDllllllDll.............T",
-    "~~~K......=....\".=...............T",
-    "~~~K......=...aaa=aa.............T",
-    "BBBB==========aaaaaa==============",
-    "~~~K.=.......=aaaaaa.............T",
-    "~~~K.=hhhhhh.=hhhhhh.............T",
-    "~~~K.=hhhhhh.=hhhhhh,.......,.\"..T",
-    "~~~K.=lllDll.=lllDll\"....VVV..T..T",
-    "~~~K.=====...=====.......VVV.....T",
-    "~~~K....................UVVV.....T",
-    "~~~K.y...,.......................T",
-    "~~~K........................,T...T",
-    "~~~K.....\"...........T.\".........T",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "~~~~KK..................................\"\".....T",
+    "~~~~KK..................................\"\".....T",
+    "~~~~KK........................................TT",
+    "~~~~KK..................,,.....................T",
+    "~~~~KK..................,,.....................T",
+    "~~~~KK.........................................T",
+    "~~~~KK.\"\"....................\".............\"\"..T",
+    "~~~~KK.\"\"....................\".............\"\"..T",
+    "~~~~KK.......................................\".T",
+    "~~~~KK.......................,.................T",
+    "~~~~KK.....hhhhhhhhhhhhhh....,.................T",
+    "~~~~KK.....hhhhhhhhhhhhhh......................T",
+    "~~~~KK.....llllDllllllDll......................T",
+    "~~~~KK.........=......\"..=.....................T",
+    "~~~~KK.........=....aaaaa=aaa..................T",
+    "BBBBBB==============aaaaaaaaa===================",
+    "~~~~KK..=..........=aaaaaaaaa..................T",
+    "~~~~KK..=..........=aaaaaaaaa..................T",
+    "~~~~KK..=..........=aaaaaaaaa..................T",
+    "~~~~KK..=..........=aaaaaaa..,..........,,.\"\"..T",
+    "~~~~KK..=.hhhhhh...=aahhhhhh.,..........,,.\"\"..T",
+    "~~~~KK..=.hhhhhh...=aahhhhhh.\"..............T..T",
+    "~~~~KK..=.lllDll...=.alllDll.........VVV.......T",
+    "~~~~KK..======.....=======...........VVV.......T",
+    "~~~~KK.............................U.VVV.......T",
+    "~~~~KK.......,.................................T",
+    "~~~~KK..y....,.................................T",
+    "~~~~KK..................................,,T....T",
+    "~~~~KK.......\".................T.\"\"............T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
-     "x": 10,
-     "y": 8,
+     "x": 15,
+     "y": 13,
      "to": "verdant_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 9,
-     "y": 15,
+     "x": 13,
+     "y": 23,
      "to": "verdant_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 8,
+     "x": 22,
+     "y": 13,
      "to": "verdant_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 15,
+     "x": 25,
+     "y": 23,
      "to": "verdant_inn",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 33,
-     "y": 11,
+     "x": 47,
+     "y": 16,
      "to": "verdant_glades",
-     "tx": 1,
-     "ty": 11
+     "tx": 2,
+     "ty": 16
     }
    ],
    "npcs": [
     {
      "id": "hermit_verdant",
-     "x": 16,
-     "y": 10
+     "x": 21,
+     "y": 15
     }
    ],
    "signs": [],
@@ -29269,63 +29287,63 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 11,
-     "y": 8,
+     "x": 16,
+     "y": 13,
      "sprite": "b_wizard"
     },
     {
-     "x": 10,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "sprite": "b_apothecary"
     },
     {
-     "x": 18,
-     "y": 8,
+     "x": 23,
+     "y": 13,
      "sprite": "b_outfitter"
     },
     {
-     "x": 18,
-     "y": 15,
+     "x": 26,
+     "y": 23,
      "sprite": "b_tavern"
     },
     {
-     "x": 25,
-     "y": 15,
+     "x": 37,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 26,
-     "y": 15,
+     "x": 38,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 27,
-     "y": 15,
+     "x": 39,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 25,
-     "y": 16,
+     "x": 37,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 26,
-     "y": 16,
+     "x": 38,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 27,
-     "y": 16,
+     "x": 39,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
@@ -29339,18 +29357,18 @@ window.GAME_DATA = {
     }
    },
    "dock": {
-    "x": 4,
-    "y": 11
+    "x": 6,
+    "y": 16
    },
    "portal": {
-    "x": 17,
-    "y": 11
+    "x": 22,
+    "y": 16
    },
    "region": "verdant",
    "lots": [
     {
-     "x": 24,
-     "y": 17,
+     "x": 35,
+     "y": 25,
      "kind": "greenhouse",
      "reagent": "jadeleaf"
     }
@@ -29367,62 +29385,71 @@ window.GAME_DATA = {
    "level": 6,
    "music": "forest",
    "tiles": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "T........,.......................T",
-    "T......,T......T.................T",
-    "T.....T..T...T..yyy,.......T.y...T",
-    "T.........,..T......T......T..T..T",
-    "T\"......y......T.....,...........T",
-    "T...T...,.....\",.......T.........T",
-    "T..........y....\"...,.........\"..T",
-    "T...\"......y......,....T....y..TTT",
-    "T.,...y...............T.....\",...T",
-    "T========T..............T........T",
-    "===...=.=======TT.y...====.=======",
-    "=..y......y=..========\".=.=..y=y.=",
-    "T......T\"........=.=.............T",
-    "T.....T......y.......\".......T...T",
-    "T.T..y\".\"..y...........y..T......T",
-    "TT......T...\"..................y.T",
-    "T......yyy.............y......T..T",
-    "T....y....T.,...yy,,..,,.T..y....T",
-    "TT.....\".........y.T..T.....y..y.T",
-    "T.......T..,...,.,.......\"...TT..T",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T............,.................................T",
+    "T............,.................................T",
+    "T.........,,T.........T........................T",
+    "T.......................yy.,,..................T",
+    "T........T...T.....T...yyyy,,..........T..y....T",
+    "T.............,,...T.........T.........T....T..T",
+    "T\"\"...........................,,...............T",
+    "T\"\".........y.........T.......,,...............T",
+    "T.....T.....,.......\"\",...........T............T",
+    "T......................\".....,.............\"\"..T",
+    "T...............y......\".....,.............\"\"..T",
+    "T.....\".........y.........,.......T......y...TTT",
+    "T..,....................................\"\",....T",
+    "T..,.....y......................T.......\"\",....T",
+    "T.===========T.....................T...........T",
+    "====.....=..==========TT..y.....=====..=========",
+    "=...............=....=..........\"..=........=..=",
+    "=....y.........y=....===========\"..=..=...y.=y.=",
+    "T..........T\"............=..=..................T",
+    "T.............................\"\"...............T",
+    "T........T.........y..........\"\"..........T....T",
+    "T..T....y\"..\"...y.................y...T........T",
+    "T................\"\"............................T",
+    "T.T.........T....\"\"..........................y.T",
+    "T..........yyy....................y.........T..T",
+    "T................,,.....yy,,,...,,,............T",
+    "T.......y......T.,,....yyy,,,...,,,.T....y.....T",
+    "T.T.......\"\".............y..T...T........y...y.T",
+    "T...........T...,.....,.,,..........\".....TTT..T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
      "x": 0,
-     "y": 11,
+     "y": 16,
      "to": "verdant_glades",
-     "tx": 32,
-     "ty": 11
+     "tx": 46,
+     "ty": 16
     }
    ],
    "npcs": [],
    "signs": [],
    "forage": [
     {
-     "x": 21,
-     "y": 11,
-     "item": "jadeleaf",
-     "respawn": 3
-    },
-    {
-     "x": 6,
+     "x": 31,
      "y": 16,
      "item": "jadeleaf",
      "respawn": 3
     },
     {
-     "x": 6,
-     "y": 7,
+     "x": 9,
+     "y": 24,
      "item": "jadeleaf",
      "respawn": 3
     },
     {
-     "x": 20,
-     "y": 12,
+     "x": 10,
+     "y": 10,
+     "item": "jadeleaf",
+     "respawn": 3
+    },
+    {
+     "x": 30,
+     "y": 17,
      "item": "jadeleaf",
      "respawn": 3
     }
@@ -29430,43 +29457,43 @@ window.GAME_DATA = {
    "enemies": [
     {
      "id": "vine_creeper",
-     "x": 17,
-     "y": 7
+     "x": 25,
+     "y": 11
+    },
+    {
+     "id": "vine_creeper",
+     "x": 16,
+     "y": 3
+    },
+    {
+     "id": "vine_creeper",
+     "x": 15,
+     "y": 6
     },
     {
      "id": "vine_creeper",
      "x": 11,
-     "y": 2
-    },
-    {
-     "id": "vine_creeper",
-     "x": 10,
-     "y": 4
-    },
-    {
-     "id": "vine_creeper",
-     "x": 7,
-     "y": 6
+     "y": 9
     },
     {
      "id": "jungle_cat",
-     "x": 28,
-     "y": 11
+     "x": 41,
+     "y": 16
     },
     {
      "id": "jungle_cat",
-     "x": 19,
-     "y": 12
+     "x": 29,
+     "y": 17
     },
     {
      "id": "jungle_cat",
-     "x": 14,
-     "y": 5
+     "x": 21,
+     "y": 8
     },
     {
      "id": "thorn_treant",
-     "x": 29,
-     "y": 4
+     "x": 42,
+     "y": 6
     }
    ],
    "combat": {
@@ -29503,8 +29530,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 10,
-     "ty": 9
+     "tx": 15,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -29538,8 +29565,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 9,
-     "ty": 16
+     "tx": 13,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -29573,8 +29600,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 17,
-     "ty": 9
+     "tx": 22,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -29608,8 +29635,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 17,
-     "ty": 16
+     "tx": 25,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -29630,71 +29657,80 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "island",
    "tiles": [
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-    "~~~Kaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~Kaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~Kaaaaaaaaaaaaaaaa,aaaaaaaaraaay",
-    "~~~Kaaaaaraaaaaaaaaaaayaaaaaaaaaay",
-    "~~~Kaaayaaaayaaaaaaaaaaayaaraaaaay",
-    "~~~Kaannnnnnnnnnnnnnaaayaaaaaaaaay",
-    "~~~Kaannnnnnnnnnnnnna,aaaaaaaaaaay",
-    "~~~KaammmmDmmmmmmDmmayaaaaaaa,raay",
-    "~~~Kaaaaayzaaaaaazaaaaaaaaaaaayaay",
-    "~~~Kaaaaaazaaaqqqzqqaaaaaaaaaaaaay",
-    "BBBBzzzzzzzzzzqqqqqqzzzzzzzzzzzzzz",
-    "~~~KazaaaaaaazqqqOqqaaaaaaaaaaaaay",
-    "~~~Kaznnnnnnaznnnnnna,aa,aaaaaaaay",
-    "~~~Kaznnnnnnaznnnnnnaaaa,VVVaaaaay",
-    "~~~KazmmmDmmazmmmDmmaaaaaVVV,aaaay",
-    "~~~KazzzzzaaazzzzzaaaaaaUVVVa,aayy",
-    "~~~Kaaaraaaaaaaaa,aaaaaaaar,aaraay",
-    "~~~Kaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~Kaaaaaaaaaaaaaaaaaaaaaaaaaaaayy",
-    "~~~Kaaaaaaaaaaaaaaaaaaaaaaaayaaaay",
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaa,aaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaa,aaaaaaaaaaaaraaaay",
+    "~~~~KKaaaaaaaraaaaaaaaaaaaaaaaaayaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaayaaaaaayaaaaaaaaaaaaaaaayaaaraaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaayaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaa,,aaaaaaaaaaaaaaay",
+    "~~~~KKaaaaannnnnnnnnnnnnnaaaaa,,aaaaaaaaaaaaaaay",
+    "~~~~KKaaaaannnnnnnnnnnnnnaaaaaayaaaaaaaaaa,araay",
+    "~~~~KKaaaaammmmDmmmmmmDmmaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaayazaaaaaaaaazaaaaaaaaaaaaaaaaaayaay",
+    "~~~~KKaaaaaaaaazaaaaqqqqqzqqqaaaaaaaaaaaaaaaaaay",
+    "BBBBBBzzzzzzzzzzzzzzqqqqqqqqqzzzzzzzzzzzzzzzzzzz",
+    "~~~~KKaazaaaaaaaaaazqqqqqqqqqaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaazaaaaaaaaaazqqqqqOqqqaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaazaaaaaaaaaazqqqqqqqaaa,,aaa,aaaaaaaaaaay",
+    "~~~~KKaazaaaaaaaaaazqqqqqqqaaaaaaaa,aaaaaaaaaaay",
+    "~~~~KKaazannnnnnaaazqqnnnnnnaaaaaaa,aaaaaaaaaaay",
+    "~~~~KKaazannnnnnaaazqqnnnnnnaaaaaaaa,VVV,,aaaaay",
+    "~~~~KKaazammmDmmaaazaqmmmDmmaaaaaaaaaVVVaa,aaaay",
+    "~~~~KKaazzzzzzaaaaazzzzzzzaaaaaaaaaUaVVVaa,aaayy",
+    "~~~~KKaaaaaraaaaaaaaaaaa,,aaaaaaaaaaaar,aaaaraay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaayy",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaayaaaaay",
+    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
    ],
    "warps": [
     {
-     "x": 10,
-     "y": 8,
+     "x": 15,
+     "y": 13,
      "to": "azure_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 9,
-     "y": 15,
+     "x": 13,
+     "y": 23,
      "to": "azure_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 8,
+     "x": 22,
+     "y": 13,
      "to": "azure_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 15,
+     "x": 25,
+     "y": 23,
      "to": "azure_inn",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 33,
-     "y": 11,
+     "x": 47,
+     "y": 16,
      "to": "azure_wilds",
-     "tx": 1,
-     "ty": 11
+     "tx": 2,
+     "ty": 16
     }
    ],
    "npcs": [
     {
      "id": "hermit_azure",
-     "x": 16,
-     "y": 10
+     "x": 21,
+     "y": 15
     }
    ],
    "signs": [],
@@ -29702,63 +29738,63 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 11,
-     "y": 8,
+     "x": 16,
+     "y": 13,
      "sprite": "b_wizard"
     },
     {
-     "x": 10,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "sprite": "b_apothecary"
     },
     {
-     "x": 18,
-     "y": 8,
+     "x": 23,
+     "y": 13,
      "sprite": "b_outfitter"
     },
     {
-     "x": 18,
-     "y": 15,
+     "x": 26,
+     "y": 23,
      "sprite": "b_tavern"
     },
     {
-     "x": 25,
-     "y": 14,
+     "x": 37,
+     "y": 22,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
     },
     {
-     "x": 26,
-     "y": 14,
+     "x": 38,
+     "y": 22,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
     },
     {
-     "x": 27,
-     "y": 14,
+     "x": 39,
+     "y": 22,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
     },
     {
-     "x": 25,
-     "y": 15,
+     "x": 37,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
     },
     {
-     "x": 26,
-     "y": 15,
+     "x": 38,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
     },
     {
-     "x": 27,
-     "y": 15,
+     "x": 39,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_azure_town"
@@ -29772,18 +29808,18 @@ window.GAME_DATA = {
     }
    },
    "dock": {
-    "x": 4,
-    "y": 11
+    "x": 6,
+    "y": 16
    },
    "portal": {
-    "x": 17,
-    "y": 11
+    "x": 22,
+    "y": 16
    },
    "region": "azure",
    "lots": [
     {
-     "x": 24,
-     "y": 16,
+     "x": 35,
+     "y": 24,
      "kind": "greenhouse",
      "reagent": "tidecoral"
     }
@@ -29800,62 +29836,71 @@ window.GAME_DATA = {
    "level": 9,
    "music": "island",
    "tiles": [
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-    "yaa,,aaaarraraaaaararaaaaaaaaa,aay",
-    "yaaaayaarraaaaaaaaaaaaaaayaaaayaay",
-    "yyaaaaa,aaaaaaaaaaaaaaaaaaraaaaaay",
-    "yaa,aaaaayaaaaaaaaaaay,aaaaaaaaaay",
-    "yaaaaaaaaaaaaaaaraa,ayaaaaaaaayaay",
-    "yaa,aaaaayaaaaaaaaaaayaaaaaaayaaay",
-    "yaayaayaaaaaaaaaaaaaaaaaaayaaa,aay",
-    "yaaaraaaaaaay,ar,aaa,aaaaaaayaaaay",
-    "yaaaaaaraaaaaa,ayaaayaraaaaaaaraay",
-    "yaaazzzzzzzzraaaaaaraaaaaaaaaaayay",
-    "zzzzya,azyaazyaaaaaazzzzzzzzzzzzzz",
-    "zazzaaa,aa,,azzzzzzzzaazaaraaazzzy",
-    "yayaaaaaaa,aayaaz,zzaaaaaaaaaraaay",
-    "yaaayaaaaaaaaaaayaayyaaaaaaaaaaaay",
-    "yaaaaaaaa,aaa,aaaaaaaayaaaaaaaaa,y",
-    "yaa,araayaa,aaaaaaraaaaaaaaaaaa,ay",
-    "yaaaaaaaaa,aa,aaary,aaaaaaa,aaaaay",
-    "yaaaayaaayaa,aaaarayaaaaaaraaaaaay",
-    "ya,aaaaaya,aaaraaaaaaaaaaa,aaaaaay",
-    "yr,aaaaaraaaaayaaaaraaaaraaaaaaaay",
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "yaaa,,,aaaaaaraaaaaaaaaaaaaaaaaaaaaaaaaaaaa,,aay",
+    "yaaa,,,aaaaaararaaraaaaaaaraaraaaaaaaaaaaaa,,aay",
+    "yaaaaaaayaaarraaaaaaaaaaaaaaaaaaaaaayaaaaaaayaay",
+    "yaaaaaaaaa,,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "yayaaaaaaa,,aaaaaaaaaaaaaaaaaaaaaaaaaaraaaaaaaay",
+    "yaaa,,aaaaaaayaaaaaaaaaaaaaaaaay,aaaaaaaaaaaaaay",
+    "yaaaaaaaaaaaaaaaaaaaaaaaaaa,,ayyaaaaaaaaaaaaaaay",
+    "yaaaaaaaaaaaaaaaaaaaaaaraaa,,ayyaaaaaaaaaaaayaay",
+    "yaaa,,aaaaaaayaaaaaaaaaaaaaaaaayaaaaaaaaaayaaaay",
+    "yaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,,aay",
+    "yaaaayaaayaaaaaaaaaaaaaaaaaaaaaaaaaaaayaaaa,,aay",
+    "yaaaaaraaaaaaaaaaay,aar,aaaaa,aaaaaaaaaaayaaaaay",
+    "yaaaaaaaaaaaaaaaaaaa,,aaaaaaaaaaaaaaaaaaaaaaaaay",
+    "yaaaaaaaaaaraaaaaaaa,,ayaaaaayaaraaaaaaaaaaaraay",
+    "yaaaaazzzzzzzzzzzaraaaaaaaaaraaaaaaaaaaaaaaaayay",
+    "zzzzzzyaa,aazyaaaazyaaaaaaaaazzzzzzzzzzzzzzzzzzz",
+    "zaazzzaaaa,,aa,,,aaaaaaaaaaaazaaaazaaaaaaaaazzzy",
+    "zaazzzaaaa,,aa,,,aazzzzzzzzzzzaaaazaaaraaaaazzzy",
+    "yaayaaaaaaaaaa,,aaayaaaz,,zzzaaaaaaaaaaaaaraaaay",
+    "yaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "yaaaaayaaaaaaaaaaaaaaaayaaaayyaaaaaaaaaaaaaaaaay",
+    "yaaaaaaaaaaaa,aaaaa,aaaaaaaaaaaayaaaaaaaaaaaaa,y",
+    "yaaa,,aaaaaaaaaa,aaaaaaaaaaaaaaaaaaaaaaaaaaaa,ay",
+    "yaaa,,aaraaayaaa,aaaaaaaaaraaaaaaaaaaaaaaaaaa,ay",
+    "yaaaaaaaaaaaaa,,aaa,aaaaary,,aaaaaaaaaa,aaaaaaay",
+    "yaaaaaaaaaaaaaaaa,,aaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "yaaaaaaayaaaayaaa,,aaaaaaraayaaaaaaaaaraaaaaaaay",
+    "yaa,aaaaaaaaya,,aaaaaraaaaaaaaaaaaaaa,,aaaaaaaay",
+    "y,r,aaaaaaaaraaaaaaaayaaaaaaraaaaaaraaaaaaaaaaay",
+    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
    ],
    "warps": [
     {
      "x": 0,
-     "y": 11,
+     "y": 16,
      "to": "azure_town",
-     "tx": 32,
-     "ty": 11
+     "tx": 46,
+     "ty": 16
     }
    ],
    "npcs": [],
    "signs": [],
    "forage": [
     {
-     "x": 22,
+     "x": 32,
+     "y": 9,
+     "item": "tidecoral",
+     "respawn": 3
+    },
+    {
+     "x": 34,
      "y": 6,
      "item": "tidecoral",
      "respawn": 3
     },
     {
      "x": 23,
-     "y": 4,
+     "y": 11,
      "item": "tidecoral",
      "respawn": 3
     },
     {
-     "x": 16,
-     "y": 7,
-     "item": "tidecoral",
-     "respawn": 3
-    },
-    {
-     "x": 22,
-     "y": 18,
+     "x": 32,
+     "y": 27,
      "item": "tidecoral",
      "respawn": 3
     }
@@ -29863,43 +29908,43 @@ window.GAME_DATA = {
    "enemies": [
     {
      "id": "reef_siren",
-     "x": 20,
-     "y": 5
-    },
-    {
-     "id": "reef_siren",
-     "x": 27,
-     "y": 18
-    },
-    {
-     "id": "reef_siren",
-     "x": 27,
-     "y": 14
-    },
-    {
-     "id": "reef_siren",
-     "x": 15,
-     "y": 12
-    },
-    {
-     "id": "coral_golem",
-     "x": 7,
-     "y": 5
-    },
-    {
-     "id": "coral_golem",
      "x": 29,
+     "y": 8
+    },
+    {
+     "id": "reef_siren",
+     "x": 39,
+     "y": 27
+    },
+    {
+     "id": "reef_siren",
+     "x": 39,
+     "y": 21
+    },
+    {
+     "id": "reef_siren",
+     "x": 22,
      "y": 18
     },
     {
      "id": "coral_golem",
      "x": 11,
-     "y": 12
+     "y": 8
+    },
+    {
+     "id": "coral_golem",
+     "x": 42,
+     "y": 27
+    },
+    {
+     "id": "coral_golem",
+     "x": 16,
+     "y": 18
     },
     {
      "id": "tide_warden",
-     "x": 29,
-     "y": 4
+     "x": 42,
+     "y": 6
     }
    ],
    "combat": {
@@ -29936,8 +29981,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 10,
-     "ty": 9
+     "tx": 15,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -29971,8 +30016,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 9,
-     "ty": 16
+     "tx": 13,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -30006,8 +30051,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 17,
-     "ty": 9
+     "tx": 22,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -30041,8 +30086,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 17,
-     "ty": 16
+     "tx": 25,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -30063,71 +30108,80 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "village",
    "tiles": [
-    "##################################",
-    "~~~K...............r.............#",
-    "~~~K.......................T.....#",
-    "~~~K..r..r.r.............r.......#",
-    "~~~K..........T.T................#",
-    "~~~K.T........T..TT.......r......#",
-    "~~~K..nnnnnnnnnnnnnn.............#",
-    "~~~K..nnnnnnnnnnnnnn.......r.r...#",
-    "~~~K..####D######D##.T...........#",
-    "~~~K......z......z.............rr#",
-    "~~~K......z...qqqzqq.............#",
-    "BBBBzzzzzzzzzzqqqqqqzzzzzzzzzzzzzz",
-    "~~~K.z.......zqqqOqq.............#",
-    "~~~K.znnnnnn.znnnnnn.............#",
-    "~~~K.znnnnnn.znnnnnn..r..........#",
-    "~~~K.z###D##.z###D##.r...VVV.....#",
-    "~~~K.zzzzz...zzzzz.......VVV.....#",
-    "~~~K....................UVVV.....#",
-    "~~~K..........................T..#",
-    "~~~K...r......T.....r............#",
-    "~~~K................r............#",
-    "##################################"
+    "################################################",
+    "~~~~KK.........................................#",
+    "~~~~KK......................r..................#",
+    "~~~~KK.................................T.......#",
+    "~~~~KK.........................................#",
+    "~~~~KK...r...r..r...................r..........#",
+    "~~~~KK...............T.T.......................#",
+    "~~~~KK.........................................#",
+    "~~~~KK..T............T...TT...........r........#",
+    "~~~~KK.........................................#",
+    "~~~~KK.........................................#",
+    "~~~~KK.....nnnnnnnnnnnnnn..............r..r....#",
+    "~~~~KK...##nnnnnnnnnnnnnn.###..T...............#",
+    "~~~~KK.........D......D........................#",
+    "~~~~KK.........z.........z...................rr#",
+    "~~~~KK.........z....qqqqqzqqq..................#",
+    "BBBBBBzzzzzzzzzzzzzzqqqqqqqqqzzzzzzzzzzzzzzzzzzz",
+    "~~~~KK..z..........zqqqqqqqqq..................#",
+    "~~~~KK..z..........zqqqqqOqqq..................#",
+    "~~~~KK..z..........zqqqqqqq....................#",
+    "~~~~KK..z..........zqqqqqqq....................#",
+    "~~~~KK..z.nnnnnn...zqqnnnnnn....r..............#",
+    "~~~~KK..z#nnnnnn#..z##nnnnnn#..r...............#",
+    "~~~~KK..z....D.....z.....D...........VVV.......#",
+    "~~~~KK..zzzzzz.....zzzzzzz...........VVV.......#",
+    "~~~~KK.............................U.VVV.......#",
+    "~~~~KK.........................................#",
+    "~~~~KK......................................T..#",
+    "~~~~KK.....r.........T.......r.................#",
+    "~~~~KK.......................r.................#",
+    "################################################"
    ],
    "warps": [
     {
-     "x": 10,
-     "y": 8,
+     "x": 15,
+     "y": 13,
      "to": "thornhaven_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 9,
-     "y": 15,
+     "x": 13,
+     "y": 23,
      "to": "thornhaven_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 8,
+     "x": 22,
+     "y": 13,
      "to": "thornhaven_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 15,
+     "x": 25,
+     "y": 23,
      "to": "thornhaven_inn",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 33,
-     "y": 11,
+     "x": 47,
+     "y": 16,
      "to": "thornhaven_wilds",
-     "tx": 1,
-     "ty": 11
+     "tx": 2,
+     "ty": 16
     }
    ],
    "npcs": [
     {
      "id": "hermit_thornhaven",
-     "x": 16,
-     "y": 10
+     "x": 21,
+     "y": 15
     }
    ],
    "signs": [],
@@ -30135,63 +30189,63 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 11,
-     "y": 8,
+     "x": 16,
+     "y": 13,
      "sprite": "b_wizard"
     },
     {
-     "x": 10,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "sprite": "b_apothecary"
     },
     {
-     "x": 18,
-     "y": 8,
+     "x": 23,
+     "y": 13,
      "sprite": "b_outfitter"
     },
     {
-     "x": 18,
-     "y": 15,
+     "x": 26,
+     "y": 23,
      "sprite": "b_tavern"
     },
     {
-     "x": 25,
-     "y": 15,
+     "x": 37,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
     },
     {
-     "x": 26,
-     "y": 15,
+     "x": 38,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
     },
     {
-     "x": 27,
-     "y": 15,
+     "x": 39,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
     },
     {
-     "x": 25,
-     "y": 16,
+     "x": 37,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
     },
     {
-     "x": 26,
-     "y": 16,
+     "x": 38,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
     },
     {
-     "x": 27,
-     "y": 16,
+     "x": 39,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_thornhaven_town"
@@ -30205,18 +30259,18 @@ window.GAME_DATA = {
     }
    },
    "dock": {
-    "x": 4,
-    "y": 11
+    "x": 6,
+    "y": 16
    },
    "portal": {
-    "x": 17,
-    "y": 11
+    "x": 22,
+    "y": 16
    },
    "region": "thornhaven",
    "lots": [
     {
-     "x": 24,
-     "y": 17,
+     "x": 35,
+     "y": 25,
      "kind": "greenhouse",
      "reagent": "bloodmoss"
     }
@@ -30233,62 +30287,71 @@ window.GAME_DATA = {
    "level": 12,
    "music": "village",
    "tiles": [
-    "##################################",
-    "#.....T..r...T...rr..............#",
-    "#r....r.T.r......T........T.r....#",
-    "#..........r........T......T.....#",
-    "#T.......r.................r.....#",
-    "#r..............r...r.T....rT....#",
-    "#.........T.....r...T..........r.#",
-    "#T.....T..rr..T..........r.......#",
-    "#..TT..T.....r.Tr........T.......#",
-    "#.T..T............r........T.....#",
-    "#...r........T..zzzzz............#",
-    "zzzzzzzzzzzzzzzz.z...zzzzzzzzzzzzz",
-    "#T...TzTTz...T.z.......z...z.T..z#",
-    "#.Tr..T.....rr..T.T...Tr.T..TT...#",
-    "#..T............T......rT...T....#",
-    "#..r.........T..........TT.....r.#",
-    "#.r.....r...r.r.....r....rr....r.#",
-    "#....T.r..r........T...rT........#",
-    "#.....TT.........T.............T.#",
-    "#.......r...r.r.T....T....r......#",
-    "#..r........T.......T.r..........#",
-    "##################################"
+    "################################################",
+    "#..............................................#",
+    "#........T...r.....T.....rr....................#",
+    "#.r......r..T..r.........T............T..r.....#",
+    "#..............................................#",
+    "#...............r............T.........T.......#",
+    "#.T..........r.........................r.......#",
+    "#..............................................#",
+    "#.r....................r.....r..T......r.T.....#",
+    "#..............T.......r.....T...............r.#",
+    "#..............................................#",
+    "#.T........T...rr....T..............r..........#",
+    "#....TT....T.......r..Tr............T..........#",
+    "#..............................................#",
+    "#..T....T.................r............T.......#",
+    "#.....r............T...zzzzzzz.................#",
+    "zzzzzzzzzzzzzzzzzzzzzzz..z.....zzzzzzzzzzzzzzzzz",
+    "#........z...z........z...........z....z......z#",
+    "#.T.....Tz.TTz.....T..z...........z....z..T...z#",
+    "#..T.r...T........rr...T..T.....T.r.T...TTT....#",
+    "#..............................................#",
+    "#....T.................T..........rT.....T.....#",
+    "#....r.............T...............TT........r.#",
+    "#..............................................#",
+    "#..r........r.....r..r.......r......r.r......r.#",
+    "#.......T..r...r............T.....rT...........#",
+    "#..............................................#",
+    "#........T.T.............T...................T.#",
+    "#...........r.....r..r.T.......T......r........#",
+    "#....r............T..........T..r..............#",
+    "################################################"
    ],
    "warps": [
     {
      "x": 0,
-     "y": 11,
+     "y": 16,
      "to": "thornhaven_town",
-     "tx": 32,
-     "ty": 11
+     "tx": 46,
+     "ty": 16
     }
    ],
    "npcs": [],
    "signs": [],
    "forage": [
     {
-     "x": 10,
-     "y": 18,
-     "item": "bloodmoss",
-     "respawn": 3
-    },
-    {
      "x": 15,
-     "y": 10,
+     "y": 27,
      "item": "bloodmoss",
      "respawn": 3
     },
     {
-     "x": 11,
-     "y": 18,
+     "x": 22,
+     "y": 15,
      "item": "bloodmoss",
      "respawn": 3
     },
     {
-     "x": 13,
-     "y": 18,
+     "x": 16,
+     "y": 27,
+     "item": "bloodmoss",
+     "respawn": 3
+    },
+    {
+     "x": 19,
+     "y": 27,
      "item": "bloodmoss",
      "respawn": 3
     }
@@ -30296,43 +30359,43 @@ window.GAME_DATA = {
    "enemies": [
     {
      "id": "orc_raider",
-     "x": 15,
-     "y": 16
+     "x": 22,
+     "y": 24
     },
     {
      "id": "orc_raider",
-     "x": 23,
-     "y": 15
+     "x": 34,
+     "y": 22
     },
     {
      "id": "orc_raider",
-     "x": 12,
-     "y": 12
+     "x": 18,
+     "y": 18
     },
     {
      "id": "orc_raider",
-     "x": 19,
-     "y": 6
-    },
-    {
-     "id": "war_hound",
-     "x": 8,
+     "x": 28,
      "y": 9
     },
     {
      "id": "war_hound",
-     "x": 13,
-     "y": 6
+     "x": 12,
+     "y": 14
     },
     {
      "id": "war_hound",
-     "x": 6,
-     "y": 12
+     "x": 19,
+     "y": 9
+    },
+    {
+     "id": "war_hound",
+     "x": 9,
+     "y": 18
     },
     {
      "id": "iron_warlord",
-     "x": 29,
-     "y": 4
+     "x": 42,
+     "y": 6
     }
    ],
    "combat": {
@@ -30369,8 +30432,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 10,
-     "ty": 9
+     "tx": 15,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -30404,8 +30467,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 9,
-     "ty": 16
+     "tx": 13,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -30439,8 +30502,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 17,
-     "ty": 9
+     "tx": 22,
+     "ty": 14
     }
    ],
    "npcs": [
@@ -30479,8 +30542,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 17,
-     "ty": 16
+     "tx": 25,
+     "ty": 24
     }
    ],
    "npcs": [
@@ -30501,71 +30564,80 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "cave",
    "tiles": [
-    "**********************************",
-    "~~~Kx*xxxxxxxxxxrxxxxxxxxrxxxxxxx*",
-    "~~~Kxxxxxxxxxxxxxxx*xxxxxxxxxxxxx*",
-    "~~~Kx*xxxxxxxxxxxxxxxxxxxxxxxxxxx*",
-    "~~~Kxxxxxrx*xxxxxxr*xxxxxxxxxxxxx*",
-    "~~~Kxxxxxxxxxxxxxxxxxxrxxxxxxxxxx*",
-    "~~~Kxxiiiiiiiiiiiiiixxxxxxxxxxxxx*",
-    "~~~Kxxiiiiiiiiiiiiiixxxxxxxxxxxxx*",
-    "~~~KxxmmmmDmmmmmmDmmxxxxxxxxxxxxx*",
-    "~~~Kxxxxxxqxxxxxxqxxxrxxxxxxxxxxx*",
-    "~~~Kxxxxxxqxxxqqqqqqxxxxxxxxxxxxx*",
-    "BBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-    "~~~Kxqxxxxxxxqqqqqqqxxxxxxxxxxxxx*",
-    "~~~Kxqiiiiiixqiiiiiixxxxxxxxxxxxx*",
-    "~~~Kxqiiiiiixqiiiiiixxxxxxxxxxxxx*",
-    "~~~KxqmmmDmmxqmmmDmmxxxxxVVVxxxxx*",
-    "~~~KxqqqqqxxxqqqqqxxxxxxxVVVxx*xx*",
-    "~~~KxxxxxxxxxxxxxxxxxxxxUVVVxxxxx*",
-    "~~~Kxxxxxxxxxxxxxxxxxxxxxxxrxxxxx*",
-    "~~~Kxxxxxxxxxxxxxr*xxxxxxxxxxxxxx*",
-    "~~~Kxxxxxxxrxrxxxxxrxrxxxxrxxxxxx*",
-    "**********************************"
+    "*K**K**x**x***x**x**x***x**x**x**x***x**x**x****",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxx*xxxxxxxxxxxxxxrxxxxxxxxxxxxrxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxx*xxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxx*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxrxx*xxxxxxxxxrx*xxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxrxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxxxxxiiiiiiiiiiiiiixxxxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxiiiiiiiiiiiiiixxxxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxmmmmDmmmmmmDmmqxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxxxxxxxxqqxxxxxxxxqqxxxxxrxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxqqxxxxqqqqqqqqqxxxxxxxxxxxxxxxxxx*",
+    "BBBBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "~~~~KKxqqxxxxxxxxxxqqqqqqqqqqxxxxxxxxxxxxxxxxxxq",
+    "~~~~KKxqqxxxxxxxxxxqqqqqqqqqqxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxqqqxxxxxxxxxqqqqqqqqxxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxqqqqqxxxxxxxqqqqqqqqxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxqqqiiiiiixxxqqqiiiiiixxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxqqqiiiiiixxxqqqiiiiiixxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxqqqmmmDmmxxxqqqmmmDmmxxxxxxxxxVVVxxxxxxxx",
+    "~~~~KKxqqqqqqqxxxxxqqqqqqqxxxxxxxxxxxVVVxxxx*xx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxUxVVVxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxrxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxr*xxxxxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxrxxrxxxxxxxxrxxrxxxxxxrxxxxxxxx*",
+    "*K**K**x**x***x**x**x***x**x**x**x***x**x**x****"
    ],
    "warps": [
     {
-     "x": 10,
-     "y": 8,
+     "x": 15,
+     "y": 13,
      "to": "ember_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 9,
-     "y": 15,
+     "x": 13,
+     "y": 23,
      "to": "ember_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 8,
+     "x": 22,
+     "y": 13,
      "to": "ember_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 17,
-     "y": 15,
+     "x": 25,
+     "y": 23,
      "to": "ember_inn",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 33,
-     "y": 11,
+     "x": 47,
+     "y": 16,
      "to": "ember_wilds",
-     "tx": 1,
-     "ty": 11
+     "tx": 2,
+     "ty": 16
     }
    ],
    "npcs": [
     {
      "id": "hermit_ember",
-     "x": 16,
-     "y": 10
+     "x": 21,
+     "y": 15
     }
    ],
    "signs": [],
@@ -30573,63 +30645,63 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 11,
-     "y": 8,
+     "x": 16,
+     "y": 13,
      "sprite": "b_wizard"
     },
     {
-     "x": 10,
-     "y": 15,
+     "x": 14,
+     "y": 23,
      "sprite": "b_apothecary"
     },
     {
-     "x": 18,
-     "y": 8,
+     "x": 23,
+     "y": 13,
      "sprite": "b_outfitter"
     },
     {
-     "x": 18,
-     "y": 15,
+     "x": 26,
+     "y": 23,
      "sprite": "b_tavern"
     },
     {
-     "x": 25,
-     "y": 15,
+     "x": 37,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
     },
     {
-     "x": 26,
-     "y": 15,
+     "x": 38,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
     },
     {
-     "x": 27,
-     "y": 15,
+     "x": 39,
+     "y": 23,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
     },
     {
-     "x": 25,
-     "y": 16,
+     "x": 37,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
     },
     {
-     "x": 26,
-     "y": 16,
+     "x": 38,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
     },
     {
-     "x": 27,
-     "y": 16,
+     "x": 39,
+     "y": 24,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_ember_town"
@@ -30643,18 +30715,18 @@ window.GAME_DATA = {
     }
    },
    "dock": {
-    "x": 4,
-    "y": 11
+    "x": 6,
+    "y": 16
    },
    "portal": {
-    "x": 17,
-    "y": 11
+    "x": 22,
+    "y": 16
    },
    "region": "ember",
    "lots": [
     {
-     "x": 24,
-     "y": 17,
+     "x": 35,
+     "y": 25,
      "kind": "greenhouse",
      "reagent": "cinderlotus"
     }
@@ -30671,62 +30743,71 @@ window.GAME_DATA = {
    "level": 15,
    "music": "cave",
    "tiles": [
-    "**********************************",
-    "*xr*xxxxxxxxx*xxxxxxxr*xxxr*xxxxx*",
-    "*xxxxxxxrxxxxxxx*xxxxrxxxxxx*xxxx*",
-    "*xx*xxrxxxxxxxrx*xxxxxrxx*xxxxxxx*",
-    "*xxxxxrxxxxx*xxxxxxrrxxxxxxxxxxxx*",
-    "*xxxxrxxxx*r*xxxxxxx*xxrxxxxxxxxx*",
-    "*x**xxxx*xxxxrxxxxxxxxxxxxxxxxxxx*",
-    "*xxxxx*xx*x*xxxxrx*xxxxxxxxxxx**x*",
-    "*xxxxxxxxxxxxxxxxxxxx****xxxxxrxx*",
-    "*xxx*rxxxxxxxxxxxxxxxxxxxxx*xrxrx*",
-    "*qqqrxxxxxxxxrxxxxxxxxxxxxxxxrxxx*",
-    "qqxqqx*xx*rxxxxxxx*xxx*qqxxrxxxx**",
-    "*xrxqqqqqxxxxxxxxxxxxqqqqqqqqx*qqq",
-    "*xx*xrxxqqqqxxxxx*xrq*xxxxxxqqqqqq",
-    "**xxrxxxxxxqqxxqqqqqxxrxx*xx*xqxx*",
-    "*xxxxrxxx*xxxqqxqxqxx*xxxxxxxxxxx*",
-    "**x*xx*xx*xxxqxxx*xxxxxxxxxx*xx*x*",
-    "*xxxrrxxxxxxxxx*xx*xx*xxxxxxxx*x**",
-    "*rxxx*x*x*xxxxxrxxxxxxrxxxxx*xxxx*",
-    "*xxxrxxxxxxxxxxxxx**xxxxxxxxxxxxx*",
-    "**xxxxrxxxxxxxx*xxxxxxxxxxxxxxxxx*",
-    "**********************************"
+    "*x**x**x**x***x**x**x***x**x**r**x***r**x**x****",
+    "xxxrrrxxxxxxxxxxxxxxxxxxxxxxxxrrrxxxxrrrxxxxxxxx",
+    "*xxrr*xxxxxxxxxxxxx*xxxxxxxxxxrr*xxxxrr*xxxxxxx*",
+    "*xxxxxxxxxxxrxxxxxxxxxx*xxxxxxxrxxxxxxxxx*xxxxx*",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "*xxxx*xxxrxxxxxxxxxxxrx*xxxxxxxxrxxx*xxxxxxxxxx*",
+    "*xxxxxxxxrxxxxxxxx*xxxxxxxxxrrxxxxxxxxxxxxxxxxx*",
+    "xxxxxxxxxxxxxxrrrrrxxxxxxxxxxrxxxxxxxxxxxxxxxxxx",
+    "*xxxxxxxrxxxxxr*rr*xxxxxxxxxx*xxxxrxxxxxxxxxxxx*",
+    "*xx*x*xxxxxx*xxxxxxrxxxxxxxxxxxxxxxxxxxxxxxxxxx*",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "*xxxxxxxx*xxx*xx*xxxxxxrxx*xxxxxxxxxxxxxxxxx**x*",
+    "*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**x**xxxxxxxxrxx*",
+    "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "*xxxxx*xrxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*xxrxxrx*",
+    "*qqqqqrxxxxxxxxxxxxrxxxxxxxxxxxxxxxxxxxxxxrxxxx*",
+    "qqqxqqqxx*xxx*xrxxxxxxxxxx*xxxxx*qqqxxxrxxxxxx**",
+    "qxxxxxqqqqqqqxxxxxxxxxxxxxxxxxqqqqqqqqqqqqxxxqqq",
+    "*xxrxxqqqqqqqxxxxxxxxxxxxxxxxxqqqqqqqqqqqqxx*qqq",
+    "*xxxx*xxrxxxqqqqqxxxxxxxx*xxrqx*xxxxxxxxqqqqqqqq",
+    "xxxxxxxxxxxxxxxxqqqxxxqqqqqqqxxxxxxxxxxxxxxqqxxq",
+    "*x*xxxrxxxxxxxxxqqqxxxqqqqqqqxxxrxxx*xxxx*xqqxx*",
+    "*xxxxxxxrxxxx*xxxxxqqqxqxxqxxxx*xxxxxxxxxxxxxxx*",
+    "xxxxxxxxxxxxxxxxxxxqxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "*x*xx*xxx*xxx*xxxxxqxxxxx*xxxxxxxxxxxxxxx*xxx*x*",
+    "*xxxxxrrrxxxxxxxxxxxxx*xxx*xxxx*xxxxxxxxxxxx*x**",
+    "xxxxxxxrrxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "*xrxxxxr*xx*x*xxxxxxxxrxxxxxxxxxrxxxxxxxx*xxxxx*",
+    "*xxxxxrxxxxxxxxxxxxxxxxxxx*x*xxxxxxxxxxxxxxxxxx*",
+    "*x*xxxxxxrxxxxxxxxxxxx*xxxxxxxxxxxxxxxxxxxxxxxx*",
+    "*x**x**x**x***x**x**x***x**x**x**x***x**x**x****"
    ],
    "warps": [
     {
      "x": 0,
-     "y": 11,
+     "y": 16,
      "to": "ember_town",
-     "tx": 32,
-     "ty": 11
+     "tx": 46,
+     "ty": 16
     }
    ],
    "npcs": [],
    "signs": [],
    "forage": [
     {
-     "x": 25,
-     "y": 2,
+     "x": 36,
+     "y": 3,
+     "item": "cinderlotus",
+     "respawn": 3
+    },
+    {
+     "x": 41,
+     "y": 19,
      "item": "cinderlotus",
      "respawn": 3
     },
     {
      "x": 28,
-     "y": 13,
+     "y": 3,
      "item": "cinderlotus",
      "respawn": 3
     },
     {
-     "x": 19,
-     "y": 2,
-     "item": "cinderlotus",
-     "respawn": 3
-    },
-    {
-     "x": 23,
-     "y": 11,
+     "x": 34,
+     "y": 16,
      "item": "cinderlotus",
      "respawn": 3
     }
@@ -30734,43 +30815,43 @@ window.GAME_DATA = {
    "enemies": [
     {
      "id": "fire_imp",
-     "x": 25,
+     "x": 36,
+     "y": 28
+    },
+    {
+     "id": "fire_imp",
+     "x": 21,
+     "y": 22
+    },
+    {
+     "id": "fire_imp",
+     "x": 34,
      "y": 19
     },
     {
      "id": "fire_imp",
-     "x": 14,
-     "y": 15
-    },
-    {
-     "id": "fire_imp",
-     "x": 23,
-     "y": 13
-    },
-    {
-     "id": "fire_imp",
-     "x": 17,
-     "y": 6
+     "x": 25,
+     "y": 9
     },
     {
      "id": "magma_slime",
-     "x": 19,
-     "y": 3
+     "x": 28,
+     "y": 4
+    },
+    {
+     "id": "magma_slime",
+     "x": 36,
+     "y": 16
     },
     {
      "id": "magma_slime",
      "x": 25,
-     "y": 11
-    },
-    {
-     "id": "magma_slime",
-     "x": 17,
-     "y": 12
+     "y": 18
     },
     {
      "id": "ember_drake",
-     "x": 29,
-     "y": 4
+     "x": 42,
+     "y": 6
     }
    ],
    "combat": {
@@ -31280,63 +31361,72 @@ window.GAME_DATA = {
    "level": 5,
    "music": "forest",
    "tiles": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "T.....,..........\"......,.......TT",
-    "T..y.......T..........y.........,T",
-    "T.......\"........,.......T.......T",
-    "T..T.......y.........\".......y...T",
-    "T.....,..........T...........,...T",
-    "T..\"......T.......,.....y........T",
-    "T........,....y..........\"...T...T",
-    "T....y...........\".......,.......T",
-    "T.,........T.........y........,..T",
-    "T.....\".........,.........T......T",
-    "==================================",
-    "T..,.......y.........,.......\"...T",
-    "T.......T.......\".........y......T",
-    "T..y.......,..........T.......,..T",
-    "T.......\"........y.......,.......T",
-    "T.,.........T...........\"....y...T",
-    "T....y............,..........T...T",
-    "T.........,...\"........y.........T",
-    "TT...T...........y......,......T.T",
-    "T.......,....T.......\".........TTT",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T........,..............\"\".........,..........TT",
+    "T........,..............\"\".........,..........TT",
+    "T....y..........T...............y.............,T",
+    "T...........\"...........,,.....................T",
+    "T...........\"...........,,..........T..........T",
+    "T....T..........y.............\"\"..........y....T",
+    "T........,................................,....T",
+    "T........,...............T................,....T",
+    "T...\"\".........T..........,........y...........T",
+    "T............,......................\"..........T",
+    "T............,.......y..............\".....T....T",
+    "T.......y...............\"\"..........,..........T",
+    "T..,.......................................,,..T",
+    "T..,............T..............y...........,,..T",
+    "T........\".............,..............T........T",
+    "================================================",
+    "T...,,........................,,..........\"....T",
+    "T...,,..........y.............,,..........\"....T",
+    "T...........T..........\"..............y........T",
+    "T...............,..........................,,..T",
+    "T....y..........,...............T..........,,..T",
+    "T...........\"............y..........,..........T",
+    "T..,...............................\"...........T",
+    "T..,..............T................\"......y....T",
+    "T.......y.................,...............T....T",
+    "T.............,,....\"\".........................T",
+    "T.............,,....\"\"............y............T",
+    "T.T.....T................y.........,.........T.T",
+    "T...........,......T..........\"\".............TTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
      "x": 0,
-     "y": 11,
+     "y": 16,
      "to": "verdant_town",
-     "tx": 32,
-     "ty": 11
+     "tx": 46,
+     "ty": 16
     },
     {
-     "x": 33,
-     "y": 11,
+     "x": 47,
+     "y": 16,
      "to": "verdant_wilds",
-     "tx": 1,
-     "ty": 11
+     "tx": 2,
+     "ty": 16
     }
    ],
    "npcs": [],
    "signs": [],
    "forage": [
     {
-     "x": 9,
-     "y": 4,
+     "x": 13,
+     "y": 6,
      "item": "jadeleaf",
      "respawn": 3
     },
     {
-     "x": 23,
-     "y": 8,
+     "x": 34,
+     "y": 12,
      "item": "jadeleaf",
      "respawn": 3
     },
     {
-     "x": 14,
-     "y": 16,
+     "x": 21,
+     "y": 24,
      "item": "jadeleaf",
      "respawn": 3
     }
@@ -31344,33 +31434,33 @@ window.GAME_DATA = {
    "enemies": [
     {
      "id": "vine_creeper",
-     "x": 8,
-     "y": 7
-    },
-    {
-     "id": "vine_creeper",
-     "x": 19,
-     "y": 3
-    },
-    {
-     "id": "vine_creeper",
      "x": 12,
-     "y": 18
+     "y": 11
+    },
+    {
+     "id": "vine_creeper",
+     "x": 28,
+     "y": 5
+    },
+    {
+     "id": "vine_creeper",
+     "x": 18,
+     "y": 27
     },
     {
      "id": "jungle_cat",
-     "x": 27,
-     "y": 6
+     "x": 39,
+     "y": 9
     },
     {
      "id": "jungle_cat",
-     "x": 22,
-     "y": 15
+     "x": 32,
+     "y": 22
     },
     {
      "id": "jungle_cat",
-     "x": 27,
-     "y": 17
+     "x": 39,
+     "y": 25
     }
    ],
    "combat": {
