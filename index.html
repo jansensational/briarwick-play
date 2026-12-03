@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.3</title>
+<title>Reagents of Briarwick v0.39.4</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.3",
+  "version": "0.39.4",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -88,7 +88,7 @@ window.GAME_DATA = {
   },
   "hp": 34,
   "intro": [
-   "Gran left you, {hero}, her cottage in Briarwick, a little garden out front, and a greenhouse gone to ruin.",
+   "Your great-aunt Nell left you, {hero}, her cottage in Briarwick, a little garden out front, and a greenhouse gone to ruin.",
    "Her note says: 'Dear {hero}, find Old Aldwin in the cave north of town. He'll know what to do with you.'",
    "Controls: WASD/Arrows move | E or Space interact | Menu button (top right) or I, P, M, K, H, J for your screens | N map | Esc game menu"
   ],
@@ -21442,7 +21442,7 @@ window.GAME_DATA = {
    "sell": 11,
    "stats": {},
    "yield": 1,
-   "desc": "Gran's favourite pair. +1 reagent when you harvest a planter."
+   "desc": "Nell's favourite pair. +1 reagent when you harvest a planter."
   },
   "leather_gloves": {
    "name": "Leather Gloves",
@@ -21493,7 +21493,7 @@ window.GAME_DATA = {
     "atk": 2
    },
    "overlay": "o_sword_rusty",
-   "desc": "Gran's old sword. Better than nothing.",
+   "desc": "Nell's old sword. Better than nothing.",
    "wtype": "sword"
   },
   "iron_sword": {
@@ -22459,7 +22459,7 @@ window.GAME_DATA = {
    "sprite": "t_glass",
    "price": 300,
    "sell": 0,
-   "desc": "Gideon's crew clears the brambles and reglazes Gran's greenhouse. Opens it with 4 working planters."
+   "desc": "Gideon's crew clears the brambles and reglazes Nell's greenhouse. Opens it with 4 working planters."
   },
   "gh_row": {
    "name": "Greenhouse: Repaired Row",
@@ -22486,7 +22486,7 @@ window.GAME_DATA = {
    "sprite": "t_glass",
    "price": 1600,
    "sell": 0,
-   "desc": "Every bed back in use, just as Gran kept it. 24 planters in total."
+   "desc": "Every bed back in use, just as Nell kept it. 24 planters in total."
   },
   "hand_axe": {
    "name": "Hand Axe",
@@ -22627,7 +22627,7 @@ window.GAME_DATA = {
    "sell": 5,
    "stats": {},
    "reagentSave": 0,
-   "desc": "Your grandmother's old reagent pouch. Holds 6 kinds of reagent, 25 of each. Spells use only what is in your pouch.",
+   "desc": "Nell's old reagent pouch. Holds 6 kinds of reagent, 25 of each. Spells use only what is in your pouch.",
    "pouch": {
     "slots": 6,
     "per": 25
@@ -26067,7 +26067,7 @@ window.GAME_DATA = {
    "sprite": "c_villager",
    "role": "talk",
    "dialog": [
-    "Your gran's greenhouse has been empty for years. Gideon could fix it up, for a price.",
+    "Old Nell's greenhouse has been empty for years. Gideon could fix it up, for a price.",
     "They say the hermit in the north cave knows real magic."
    ]
   },
@@ -27334,7 +27334,7 @@ window.GAME_DATA = {
     {
      "x": 29,
      "y": 8,
-     "text": "Gran's garden beds. | Plant seeds here (E). Her greenhouse up the lane is in ruins - Gideon's Home Center can restore it.",
+     "text": "Nell's garden beds. | Plant seeds here (E). Her greenhouse up the lane is in ruins - Gideon's Home Center can restore it.",
      "small": true
     },
     {
@@ -27498,7 +27498,7 @@ window.GAME_DATA = {
    ]
   },
   "house": {
-   "name": "Gran's Cottage",
+   "name": "Nell's Cottage",
    "outdoor": false,
    "ground": "t_floor",
    "tiles": [
@@ -31978,8 +31978,8 @@ window.GAME_DATA = {
    "giver": "aldwin",
    "requires": null,
    "intro": [
-    "{happy}So. Gran's grandchild at last, {hero}. Sit, if you can find a rock you like. She talked about you every time she brought my order up the hill.",
-    "Your gran grew reagents for me for forty years. Roots, caps, petals. When she died her beds went to seed, and for the first time since I was a boy this valley has no one growing magic.",
+    "{happy}So. Nell's own blood at last, {hero}. Sit, if you can find a rock you like. She talked about you every time she brought my order up the hill.",
+    "Your great-aunt grew reagents for me for forty years. Roots, caps, petals. When she died her beds went to seed, and for the first time since I was a boy this valley has no one growing magic.",
     "{stern}Understand this before anything else. Magic here is not wished into being. It is GROWN. Every spell is paid for in reagents, and a mage with an empty pouch is a villager with a stick.",
     "So we start where she started. The Whisperwood lies east of town. Emberroot smoulders at the foot of old stumps; Glowcap shines under the ferns. Bring me 3 Emberroot and 2 Glowcap.",
     "Do that and I will teach you your first spell. Go on. The wolves mostly keep to the deep wood before dark."
@@ -31997,10 +31997,10 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "{surprised}Good, good. Hold them up. Smell that? Fire in the root, binding in the cap. Your gran used to say Emberroot smells like a kitchen about to go wrong.",
-    "{happy}Then here is SINGE. One Emberroot and one Glowcap, burned in the hand, and something in front of you has a very bad moment. It will grow stronger as your Magery does.",
-    "Now the real lesson. Anything you have found in the wild, you can grow. Marta at the Apothecary sells the seeds, and Gran's garden beds are waiting outside your door.",
-    "Keep them full, {hero}. A spell you cannot pay for is only a word."
+    "{surprised}Good, good. Hold them up. Smell that? Fire in the root, binding in the cap. Nell used to say Emberroot smells like a kitchen about to go wrong.",
+    "{happy}Then here is SINGE. One Emberroot and one Glowcap, burned in the hand, and something in front of you has a very bad experience. It will grow stronger as your Magery does.",
+    "Now the real lesson. Anything you have found in the wild, you can grow. Marta at the Apothecary sells the seeds, and Nell's garden beds are waiting outside your door.",
+    "Keep them full, {hero}. A spell you cannot pay for is only words."
    ],
    "reward": {
     "gold": 80,
@@ -32057,9 +32057,9 @@ window.GAME_DATA = {
    "giver": "aldwin",
    "requires": "q2",
    "intro": [
-    "A true reagent-mage grows what the work needs and never begs a shop for it. Your gran could coax Moonpetal out of an old boot. Let us see what you can do.",
+    "A true reagent-mage grows what the work needs and never begs a shop for it. Nell could coax Moonpetal out of an old boot. Let us see what you can do.",
     "Bring me 6 Moonpetal and 2 Ironbark. Moonpetal you know. Ironbark comes off the oldest trees in the Whisperwood, the ones too stubborn to fall.",
-    "Plant in Gran's garden beds; picking the wood bare is the slow way. And when you have the coin, see Gideon at the Home Center. Her greenhouse is in ruins, but he can restore it, and it holds many more planters."
+    "Plant in Nell's garden beds; picking the wood bare is the slow way. And when you have the coin, see Gideon at the Home Center. Her greenhouse is in ruins, but he can restore it, and it holds many more planters."
    ],
    "objectives": [
     {
@@ -32074,9 +32074,9 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "{happy}Fine, healthy petals. Your gran would be proud, and she was not a woman who was proud easily.",
-    "You have earned more than praise. Every level you gain is a talent point (press K, then Talent trees). Each school of magic opens with a spell: Enhancement begins with Stoneskin, which turns a friend's skin hard as old oak.",
-    "You have fire and mending, and the start of a craft of your own. That is everything this valley can teach. The next lesson is across the water."
+    "{happy}Fine, healthy petals. Nell would be proud, and she was not a woman who was proud easily.",
+    "You have earned more than praise. As you grow stronger you become more talented (press K, then Talent trees). Each school of magic opens with a spell: Enhancement begins with Stoneskin, which turns a friend's skin hard as old oak.",
+    "You have fire and mending, and the start of a craft of your own. That is everything this valley can teach. To learn more you'll have to cross the water."
    ],
    "reward": {
     "gold": 240,
@@ -32640,9 +32640,9 @@ window.GAME_DATA = {
    "unlockDread": 1.0,
    "intro": [
     "You beat him in your own hall, and he fled to the place he still rules: the Hollow Spire, risen out of the Deep far to the south-east, where no chart shows land.",
-    "Malgrath was sealed once before, with reagent-magic: grown, gathered and spent by people like your gran. That is why he hunted the gardeners first, and why he fears what you grow.",
+    "Malgrath was sealed once before, with reagent-magic: grown, gathered and spent by people like Nell. That is why he hunted the gardeners first, and why he fears what you grow.",
     "Six lands stand warded behind you. He cannot reach them now, so he will wait for you in the one place he still rules.",
-    "{stern}Sail there. You will need Navigation to brave the Deep. Fill every pouch. Bring potions. Bring every friend you have made. End this, {hero}."
+    "{stern}Sail there. You will need Navigation to brave the Deep. Fill every pouch. Bring potions. Bring every friend you can. End this, {hero}."
    ],
    "objectives": [
     {
@@ -32654,7 +32654,7 @@ window.GAME_DATA = {
    "done": [
     "{happy}You did it. The Hollow King is broken, and his shadow is scattered on the wind.",
     "The monsters will lose their edge now, though some shadows linger. They always do. That is what wards and gardeners are for.",
-    "Your gran kept this valley alive with a trowel and a stubborn heart. You have done the same for six kingdoms. She would be so proud, {hero}. So am I."
+    "Eleanora Valewarden kept this valley alive with a trowel and a stubborn heart. You have done the same for six kingdoms. She would be so proud, {hero}. So am I."
    ],
    "reward": {
     "gold": 2000,
@@ -34571,7 +34571,7 @@ window.GAME_DATA = {
    "survivor": "thorne",
    "step": 2,
    "intro": [
-    "He has been doing sword drills with my fire-iron when he thinks I am asleep. I have decided not to notice.",
+    "He has been doing sword drills with my fire-iron when he thinks I am asleep. I have pretended not to notice.",
     "Time to finish it. 3 Silver Ore to break the shard, and 2 Greater Healing Draughts for what the breaking will cost him."
    ],
    "objectives": [
@@ -34833,7 +34833,7 @@ window.GAME_DATA = {
    "giver": "hermit_saltmere",
    "side": true,
    "intro": [
-    "Every night the Reef Crabs come up the beach and into the lanes. They cut nets, they pinch ankles, and last week one got into Isla's stockroom.",
+    "Every night the Reef Crabs come up the beach and into the lanes. They cut nets, they crush legs, and last week one got into Isla's stockroom.",
     "A ward stone can bind a creature out, but it must be taught what to refuse. Bring me 6 Crab Shells so the stone knows them, and defeat 6 so the rest think twice."
    ],
    "objectives": [
@@ -35140,7 +35140,7 @@ window.GAME_DATA = {
    "requires": "rward_verdant_1",
    "intro": [
     "Bring me the offering and I'll raise the ward over the whole region.",
-    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's boss, may still wander in."
+    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's champion, may still wander in."
    ],
    "objectives": [
     {
@@ -35196,7 +35196,7 @@ window.GAME_DATA = {
    "requires": "rward_azure_1",
    "intro": [
     "Bring me the offering and I'll raise the ward over the whole region.",
-    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's boss, may still wander in."
+    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's champion, may still wander in."
    ],
    "objectives": [
     {
@@ -35252,7 +35252,7 @@ window.GAME_DATA = {
    "requires": "rward_thornhaven_1",
    "intro": [
     "Bring me the offering and I'll raise the ward over the whole region.",
-    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's boss, may still wander in."
+    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's champion, may still wander in."
    ],
    "objectives": [
     {
@@ -35308,7 +35308,7 @@ window.GAME_DATA = {
    "requires": "rward_ember_1",
    "intro": [
     "Bring me the offering and I'll raise the ward over the whole region.",
-    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's boss, may still wander in."
+    "Every monster native to these lands will be bound out for good. Once a week a single stranger, as strong as the region's champion, may still wander in."
    ],
    "objectives": [
     {
@@ -36544,7 +36544,7 @@ window.GAME_DATA = {
    "unlockFlag": "stoneImported",
    "intro": [
     "Thornhaven stone. Dressed, squared, and sitting in your storehouse. I have not seen the like on this coast in a hundred years.",
-    "There is a ruin north of the Kingsroad built of the same stone. Nobody goes there, and nobody remembers why it fell. I have wondered about it since before your gran was born.",
+    "There is a ruin north of the Kingsroad built of the same stone. Nobody goes there, and almost nobody remembers why it fell. I have thought about it often since before Nell was born.",
     "Go and stand in it, {hero}. If anything stands there with you, deal with it: 3 Hollow Knights, if my guess is right. Then tell me what you find."
    ],
    "objectives": [
@@ -36595,7 +36595,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "There. Twenty-two paces a side and not a gap a cat could get through.",
-    "Mind, a wall says 'something here is worth keeping'. He'll have heard it."
+    "Mind, a wall says 'something here is worth keeping'. And a wall like that is hard to hide. He'll have seen it."
    ],
    "reward": {
     "gold": 0,
@@ -36775,7 +36775,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Three. The raft held. I never doubted it. I doubted it a little."
+    "Three. The raft held. I never doubted it... Well. I doubted it a little."
    ],
    "reward": {
     "gold": 0,
@@ -36820,7 +36820,7 @@ window.GAME_DATA = {
    "requires": "castle_raid4",
    "group": "main",
    "intro": [
-    "Last tower, south-east. I want glyphstone in the parapet: ten of it, with the thirty stone. If he's going to keep sending things, they can bounce."
+    "Last tower, south-east. I want glyphstone in the parapet: ten of it, with the thirty stone. If he's going to keep sending things, we will repel them."
    ],
    "objectives": [
     {
@@ -36881,7 +36881,7 @@ window.GAME_DATA = {
    "group": "main",
    "intro": [
     "The palace. Not a big one; a hall, a throne room, a roof that doesn't leak. Forty stone, twenty timber, twenty sailcloth for the hangings and ten glyphstone for the throne room's floor.",
-    "It's the last piece. Once it stands, this is a seat of power again, and he will know it."
+    "It's the last piece. Once it stands, this is a seat of power again, and all will know it."
    ],
    "objectives": [
     {
@@ -36907,7 +36907,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "There. A hall, a roof, a throne. My crew have gone down to the Kingsroad to get drunk, and they've earned it.",
-    "...Do you feel that? The air's gone cold in the courtyard. Something's in the palace. Something sat down."
+    "...Do you feel that? The air's gone cold in the courtyard. Something's in the palace. Something, or someone, sat down."
    ],
    "reward": {
     "flag": "palaceBuilt",
@@ -36991,8 +36991,8 @@ window.GAME_DATA = {
    "group": "main",
    "intro": [
     "Sit down, {hero}. I have kept something from you since the day you walked into my cave, and the castle has made a liar of me.",
-    "That ruin was the seat of the old wardens, the ones who sealed Malgrath the first time. When it fell, one child got out, and grew up, and grew herbs, and taught her children to grow them.",
-    "{stern}Your gran was the last of that line. So are you. He did not hunt the gardeners because they were gardeners. He hunted them because one of them was you."
+    "That ruin was the seat of the old wardens, the ones who sealed Malgrath the first time. When it fell, one child got out, and grew up, and grew herbs, and taught her children to grow them. Their name was Valewarden. The neighbours called your great-aunt Nell Brambly. She was born Eleanora Valewarden.",
+    "{stern}I thought Eleanora was the last of that line, but here you are! He did not hunt the gardeners because they were gardeners. He hunted them because one of them was you."
    ],
    "objectives": [
     {
@@ -37001,8 +37001,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "You stood in the throne room. Your family's throne. I am sorry I did not tell you sooner; your gran made me promise, and she was very frightening about promises.",
-    "A throne is not a crown, though. The people decide the rest. Let us ask them."
+    "You stood in the throne room. Your family's throne. I am sorry I did not tell you sooner; Nell made me promise, and she was very frightening about promises.",
+    "A throne is not a crown, though. No monarch rules for long without the consent of those they rule. I must put this before them."
    ],
    "reward": {
     "gold": 0,
@@ -37030,19 +37030,66 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The courtyard was full. One by one, the speakers stood up.",
-    "Marta, for the herb-growers: \"Every bed in the valley grows because you kept it safe. We'll follow you.\"",
-    "Mirelle, for the alchemists: \"My stills are full and my shelves are stocked. That's your doing. You have my word.\"",
-    "Bram the Smith, for the forges: \"I've made blades for you since you couldn't lift one. Make good use of the last one.\"",
-    "Isla, for the traders: \"Trade flows when the roads are safe. You made them safe. That's a deal I'll keep.\"",
-    "Gideon, for the builders: \"I built your house and Edda built your castle. We'll build whatever comes next, too.\"",
-    "Ferryman Hal, for the sailors: \"Every ship that came home did so because the sea's calmer for you. Aye, from all of us.\"",
-    "Fleet Admiral Coralie, for the navigators: \"The fleet has sworn its oath to your ward. It will carry you to the Spire if you ask.\"",
-    "Brother Wick, for the wardens: \"Six great wards, raised by one pair of hands. The wardens stand with you.\"",
-    "King Aldric, for the soldiers: \"I have knelt to no one in years. I would kneel to you. We do not kneel here, so take my hand instead.\"",
-    "Archmage Ysolde, for the mages: \"I have run the calculation, and every result says yes. Also, I simply want to.\"",
-    "Brenna, for the scribes: \"I'll write it down, so nobody can say later they didn't agree. They all did.\"",
-    "Nobody voted against. Oakhollow, out of habit, asked for a recount, and still nobody voted against."
+    "The courtyard was full. One by one, they stood and spoke up.",
+    {
+     "by": "marta",
+     "as": "Marta, for the herb-growers",
+     "text": "Every bed in the valley grows because you kept it safe. We'll follow you."
+    },
+    {
+     "by": "mirelle",
+     "as": "Mirelle, for the alchemists",
+     "text": "My stills are full and my shelves are stocked. That's your doing. You have my word."
+    },
+    {
+     "by": "bram",
+     "as": "Bram the Smith, for the forges",
+     "text": "I've made blades for you since you couldn't lift one. Make good use of the last one."
+    },
+    {
+     "by": "isla",
+     "as": "Isla, for the traders",
+     "text": "Trade flows when the roads are safe. You made them safe. That's a deal I'll keep."
+    },
+    {
+     "by": "gideon",
+     "as": "Gideon, for the builders",
+     "text": "I built your house and Edda built your castle. We'll build whatever comes next, too."
+    },
+    {
+     "by": "hal",
+     "as": "Ferryman Hal, for the sailors",
+     "text": "Every ship that came home did so because the sea's calmer for you. Aye, from all of us."
+    },
+    {
+     "by": "admiral_coralie",
+     "as": "Fleet Admiral Coralie, for the navigators",
+     "text": "The fleet has sworn its oath to your ward. It will carry you to the Spire if you ask."
+    },
+    {
+     "by": "hermit_saltmere",
+     "as": "Brother Wick, for the wardens",
+     "text": "Six great wards, raised by one pair of hands. The wardens stand with you."
+    },
+    {
+     "by": "king_aldric",
+     "as": "King Aldric, for the soldiers",
+     "text": "I have knelt to no one in years. I would kneel to you. We do not kneel here, so take my hand instead."
+    },
+    {
+     "by": "archmage_ysolde",
+     "as": "Archmage Ysolde, for the mages",
+     "text": "I have run the calculation, and every result says yes. Also, I simply want to."
+    },
+    {
+     "by": "brenna",
+     "as": "Brenna, for the scribes",
+     "text": "I'll write it down, so nobody can say later they didn't agree. They all did."
+    },
+    {
+     "by": "aldwin",
+     "text": "My, my. Not a soul raised a hand in opposition. Oakhollow, out of habit, asked for a recount, and still nobody voted against."
+    }
    ],
    "reward": {
     "flag": "castleConsent"
@@ -37058,8 +37105,8 @@ window.GAME_DATA = {
    "requires": "castle_consent",
    "group": "main",
    "intro": [
-    "Tomorrow you sail for the Spire. Tonight, walk your castle. Alone. Kings and queens before you did the same, the night before the hard thing.",
-    "Come and see me when you are ready to go."
+    "Tomorrow you sail for the Spire. Tonight you walk your castle, alone.",
+    "Kings and queens before you did the same. Ruling well is not an easy thing. You know many depend on you. You must make ready to go."
    ],
    "objectives": [
     {
@@ -37069,7 +37116,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "You walk the curtain wall in the dark. The stones Edda set are still warm from the day.",
-    "From the north-west tower you can see the lights of Briarwick, and the cottage where your gran grew things in the dark years.",
+    "From the north-west tower you can see the lights of Briarwick, and the cottage where Nell grew things in the dark years.",
     "In the throne room the chair is empty and very large. You do not sit in it. Not yet.",
     "On the way out you pass the garden plot Edda's crew left by the gate, already turned over, waiting for seeds.",
     "In the morning you go down to the ship."
@@ -37077,7 +37124,8 @@ window.GAME_DATA = {
    "reward": {
     "flag": "castleWalked"
    },
-   "narrate": true
+   "narrate": true,
+   "narrateIntro": true
   },
   {
    "id": "castle_crown",
@@ -37258,7 +37306,7 @@ window.GAME_DATA = {
    "requires": "trade_1",
    "choice": true,
    "intro": [
-    "So you are the one who has been selling me Mainland fangs and petals. I wondered who had finally worked out which way the ferry goes.",
+    "{happy}Mainland fangs and petals again. Marta has been sending you over, has she not? Good. Somebody has finally worked out which way the ferry goes.",
     "Now watch your own feet. You sail here with a full bag, sell it, and go home with a bag full of air. Air sells badly. I have tried.",
     "Crab shell, wisp essence, sea pearls: we sweep them off the step here, and over there they put them under glass. Sell ten Saltmere things in a Mainland shop.",
     "Never sail empty. My mother said it over every cradle in this house, and she died owning three boats."
@@ -37389,7 +37437,7 @@ window.GAME_DATA = {
    "choice": true,
    "intro": [
     "One ship, one captain, one trip at a time: that is a living. A fleet on standing routes is a fortune.",
-    "Once a far kingdom welcomes you, give a second ship a route there. She sails without you and comes home loaded."
+    "Once a far kingdom welcomes you, give a second ship a route there. They can sail without you and come home loaded."
    ],
    "objectives": [
     {
@@ -37400,7 +37448,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "She will come and go on her own now. Buy what a route brings cheap, sell it where it is rare, and build another ship."
+    "They will come and go on their own now. Buy what a route brings cheap, sell it where it is rare, and build another ship."
    ],
    "reward": {
     "gold": 400,
@@ -37574,7 +37622,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "You did it. Four fewer of them sitting on good earth.",
-    "Give me the gel. Look: rinse it, fold it in, and the soil stays dark all day. Your gran's beds have been thirsty for years. I can hear them from here.",
+    "Give me the gel. Look: rinse it, fold it in, and the soil stays dark all day. Nell's beds have been thirsty for years. I can hear them from here.",
     "I have told Tobin I am done with plates. If you have a bed for me, I will bring my trowel.",
     "I will need 4 gold a day, if that is all right. Tobin paid three and my dinner, and I would like to send a little home."
    ],
@@ -37691,7 +37739,7 @@ window.GAME_DATA = {
   "seedReturnPerLevel": 0.04,
   "startLevel": -1,
   "ruinText": [
-   "Gran's greenhouse. Half the panes are smashed and brambles have taken the beds.",
+   "Nell's greenhouse. Half the panes are smashed and brambles have taken the beds.",
    "Gideon's Home Center could restore it for you."
   ],
   "yieldMult": 1.5,
@@ -39356,7 +39404,7 @@ window.GAME_DATA = {
    }
   ],
   "aldwin": [
-   "The old stories speak of Malgrath, the Hollow King, sealed beneath the Deep by reagent-mages like your gran.",
+   "The old stories speak of Malgrath, the Hollow King, sealed beneath the Deep by reagent-mages like your family.",
    "Every spell you grow, every monster you fell... he notices. The stronger you get, the harder he pushes back.",
    "Wards keep his creatures out - but he adapts. Expect armoured breeds a month after you ward a town."
   ],
@@ -39365,7 +39413,7 @@ window.GAME_DATA = {
   "revealScene": [
    "Old Aldwin hurries up the path, leaning hard on his staff.",
    "There you are! I felt it from my cave - the ground itself shivered when you cast.",
-   "Listen well. Long ago your gran and the other reagent-mages sealed Malgrath, the Hollow King, beneath the Deep.",
+   "Listen well. Long ago your family and the other reagent-mages sealed Malgrath, the Hollow King, beneath the Deep.",
    "Magic wakes him. Every spell you cast, every monster you fell, every new shore you find... he notices.",
    "The stronger you grow, the harder he will push back. His creatures will toughen, and they will learn.",
    "I've given you a way to watch him. Keep one eye on it, always."
@@ -40531,9 +40579,9 @@ window.GAME_DATA = {
     }
    },
    "magery": {
-    "tag": "Gran's spellbook",
+    "tag": "Nell's spellbook",
     "icon": "i_potion",
-    "desc": "Gran taught you a little magic. Start with the Singe spell and a few reagents.",
+    "desc": "Nell taught you a little magic. Start with the Singe spell and a few reagents.",
     "spells": [
      "spark"
     ],
@@ -40545,7 +40593,7 @@ window.GAME_DATA = {
    "herbalism": {
     "tag": "Green thumb",
     "icon": "i_seed_emberroot",
-    "desc": "You grew up in Gran's garden. Start with Herbalism 1 and a bag of seeds.",
+    "desc": "You grew up in Nell's garden. Start with Herbalism 1 and a bag of seeds.",
     "items": {
      "seed_emberroot": 4,
      "seed_glowcap": 4
@@ -55349,7 +55397,7 @@ window.GAME_DATA = {
     ],
     "x1": 35,
     "y0": 5,
-    "desc": "Gran's cottage: one room, two companion beds, room for 2 Storage Chests.",
+    "desc": "Nell's cottage: one room, two companion beds, room for 2 Storage Chests.",
     "maxChests": 2
    },
    {
@@ -58139,7 +58187,7 @@ function askName(current) {
 #nm-ov .t{font-weight:bold;font-size:20px;color:#6b4423;margin-bottom:4px}#nm-ov .s{font-size:14px;margin-bottom:12px}
 #nm-ov input{width:100%;box-sizing:border-box;font:bold 20px "Trebuchet MS",sans-serif;padding:8px 10px;border:3px solid #6b4423;border-radius:6px;background:#fffaf0;color:#3a2618}
 #nm-ov button{margin-top:12px;width:100%;font:bold 17px "Trebuchet MS",sans-serif;padding:9px;border:3px solid #6b4423;border-radius:6px;background:#f2c862;color:#3a2618;cursor:pointer}</style>
-<div class="b"><div class="t">What is your name?</div><div class="s">Gran's note is addressed to you. (You can't change it later.)</div><input id="nm-in" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name"><button id="nm-ok" type="button">Begin</button></div>`;
+<div class="b"><div class="t">What is your name?</div><div class="s">Nell's note is addressed to you. (You can't change it later.)</div><input id="nm-in" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your name"><button id="nm-ok" type="button">Begin</button></div>`;
     document.body.appendChild(ov);
     const inp = document.getElementById('nm-in'); if (current) inp.value = current;
     setTimeout(() => inp.focus(), 50);
@@ -58551,6 +58599,14 @@ async function wardWarning(npc, rid, wq) {
   return c === 'y';
 }
 async function wizardTalk(npc) { await wizardQuests(npc); await respecOffer(npc); }
+async function sayQuest(q, lines, nm, sp) {      // v0.39.4: lines may be {by, as, text}: that NPC speaks, with their portrait
+  let run = [], who = null; const flush = async () => { if (!run.length) return; const n = who && D.npcs[who];
+    if (who) await say(run.as || (n ? n.name : nm), run, n ? n.sprite : sp); else await say(q.narrate ? '' : nm, run, q.narrate ? undefined : sp); run = []; };
+  for (const l of lines || []) { const by = typeof l === 'string' ? null : l.by || null, as = typeof l === 'string' ? undefined : l.as;
+    if (by !== who || (by && as !== run.as)) { await flush(); who = by; run.as = as; }
+    run.push(typeof l === 'string' ? l : l.text); }
+  await flush();
+}
 function questDoneLines(q) { for (const e of q.doneIf || []) if (e.helper ? !!(G.helpers || {})[e.helper] : (!e.flag || G.flags[e.flag])) return e.lines; return q.done; }      // v0.38: endings that depend on the story so far
 async function questChoice(q, nm, sp) { const C0 = q.choiceOnDone, opts = (C0.options || []).filter(o => !o.helper || (G.helpers || {})[o.helper]); let pick = await choose(C0.prompt || 'What do you say?', opts.map((o, i) => ({ label: o.label, value: i })), { width: 460 }); if (pick == null || !opts[pick]) pick = 0;
   const o = opts[pick]; if (o.flag) G.flags[o.flag] = true; if (o.lines) await say(q.narrate ? '' : nm, o.lines, q.narrate ? undefined : sp); }
@@ -58562,14 +58618,14 @@ async function giverQuests(npc, opts = {}) {
     { const short = BG() ? Object.entries((q.reward || {}).items || {}).filter(([id, n]) => { const o = q.objectives.find(x => x.type === 'collect' && x.item === id); return roomAll(id, n) < n && !o; }) : []; if (short.length) { await say(nm, [`You have done it. But you have no room for ${short.map(([id, n]) => `${n} ${item(id).name}`).join(' and ')}. Make space and come back for your reward.`], sp); any = true; continue; } }
     if ((q.reward || {}).regionWard && !(await wardWarning(npc, q.reward.regionWard, q))) continue;
     q.objectives.forEach(o => { if (o.type === 'collect') takeAnywhere(o.item, o.qty); if (o.type === 'store') takeAnywhere(o.item, o.qty); });
-    G.quests[q.id] = 'done'; await say(q.narrate ? '' : nm, questDoneLines(q), q.narrate ? undefined : sp); grantReward(q.reward); if (q.choiceOnDone) await questChoice(q, nm, sp); any = true; noteKingdoms();
+    G.quests[q.id] = 'done'; await sayQuest(q, questDoneLines(q), nm, sp); grantReward(q.reward); if (q.choiceOnDone) await questChoice(q, nm, sp); any = true; noteKingdoms();
     if (q.survivor) await survivorStepDone(q);
   }
   let mainActive = D.quests.some(q => G.quests[q.id] === 'active' && !q.side);
   const offered = [];
   for (const q of D.quests) {
     if (!questAvailable(q, giver) || (!q.side && mainActive)) continue;
-    await say(nm, q.intro, sp); any = true;
+    await say(q.narrateIntro ? '' : nm, q.intro, q.narrateIntro ? undefined : sp); any = true;
     if (q.choice || (q.objectives || []).some(o => !['collect', 'defeat'].includes(o.type))) { const c = await choose(`Take on "${q.name}"?`, [{ label: 'Accept', value: 'y', desc: questLines(q).join('  ') }, { label: 'Not now', value: 'n', desc: 'You can ask again later.' }], { width: 460 }); if (c !== 'y') continue; }
     G.quests[q.id] = 'active'; G.qprog[q.id] = {}; toast(`New quest: ${q.name}  (J to view)`, UI.blue); offered.push(q);
     if (!q.side) mainActive = true;
@@ -59141,7 +59197,7 @@ async function usePlanter(x, y) {
 }
 async function useLedger() {
   const lv = D.greenhouse.levels; const next = lv[G.gh + 1], BL = (D.greenhouse.brine || {}).levels || [], bn = BL[G.brine || 0];
-  await say('Greenhouse ledger', [`Greenhouse: ${G.gh < 0 ? 'in ruins' : lv[G.gh].name} (${ghPlanters()} planters).`, next ? `Next: ${next.name} (${next.planters} planters, ${next.price}g). Ask at Gideon's Home Center.` : 'The greenhouse is fully restored. Gran would be proud.', G.gh >= 0 ? `Brine troughs: ${ghTroughs() || 'none yet'}${bn ? `. Next: ${bn.name} (${bn.price}g) at Gideon's Home Center` : ''}. Sea plants grow only in brine.` : null].filter(Boolean));
+  await say('Greenhouse ledger', [`Greenhouse: ${G.gh < 0 ? 'in ruins' : lv[G.gh].name} (${ghPlanters()} planters).`, next ? `Next: ${next.name} (${next.planters} planters, ${next.price}g). Ask at Gideon's Home Center.` : 'The greenhouse is fully restored. Nell would be proud.', G.gh >= 0 ? `Brine troughs: ${ghTroughs() || 'none yet'}${bn ? `. Next: ${bn.name} (${bn.price}g) at Gideon's Home Center` : ''}. Sea plants grow only in brine.` : null].filter(Boolean));
 }
 async function useBed() {
   const c = await choose('Sleep until morning?', [{ label: 'Sleep', value: 'y', desc: 'Restores HP and saves your game.' }, { label: 'Not yet', value: 'n' }], { width: 340 });
@@ -61890,7 +61946,7 @@ function decorAt(x, y) { return (R.map.decor || []).find(d => d.x === x && d.y =
 function buyFurniture(id) {
   const it = item(id), h = home();
   if (it.brine != null) { if (G.gh < 0) { toast('Restore the greenhouse first.', UI.red); return false; } if ((G.brine || 0) !== it.brine - 1) { toast('Not available yet.'); return false; } G.brine = it.brine; toast(`Brine troughs filled: ${ghTroughs()} in the greenhouse.`, UI.green); return true; }
-  if (it.gh != null) { if (G.gh !== it.gh - 1) { toast('Not available yet.'); return false; } G.gh = it.gh; toast(it.gh === 0 ? "Gran's greenhouse is restored!" : `Greenhouse expanded: ${ghPlanters()} planters!`, UI.green); return true; }
+  if (it.gh != null) { if (G.gh !== it.gh - 1) { toast('Not available yet.'); return false; } G.gh = it.gh; toast(it.gh === 0 ? "Nell's greenhouse is restored!" : `Greenhouse expanded: ${ghPlanters()} planters!`, UI.green); return true; }
   if (it.type === 'upgrade') {
     if (h.up[it.up]) { toast('You already own that.'); return false; }
     if (it.requires && !h.up[it.requires]) { const need = Object.values(D.items).find(i => i.up === it.requires); toast(`Needs the ${need ? need.name : it.requires} first.`, UI.red); return false; }
