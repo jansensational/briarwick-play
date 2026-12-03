@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.2</title>
+<title>Reagents of Briarwick v0.39.3</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.2",
+  "version": "0.39.3",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -20817,6 +20817,26 @@ window.GAME_DATA = {
     ".......ror......",
     "........r......."
    ]
+  },
+  "t_trough": {
+   "pixels": [
+    "ffffffffffffffff",
+    "ffffffffffffffff",
+    "fSSSSSSSSSSSSSSf",
+    "fSzzzzzzzzzzzzSf",
+    "fSzBBBBBBBBBBzSf",
+    "fSzBbbbcbbbbBzSf",
+    "fSzBbbbbbbcbBzSf",
+    "fSzBbcbbbbbbBzSf",
+    "fSzBbbbbqbbbBzSf",
+    "fSzBbbbbbbbcBzSf",
+    "fSzBbbcbbbbbBzSf",
+    "fSzBBBBBBBBBBzSf",
+    "fSzzzzzzzzzzzzSf",
+    "fSSSSSSSSSSSSSSf",
+    "fFFFFFFFFFFFFFFf",
+    "ffffffffffffffff"
+   ]
   }
  },
  "tiles": {
@@ -21115,6 +21135,13 @@ window.GAME_DATA = {
    "sprite": "t_chest",
    "solid": true,
    "interact": "yard"
+  },
+  "J": {
+   "name": "Brine trough",
+   "sprite": "t_trough",
+   "solid": true,
+   "interact": "planter",
+   "brine": true
   }
  },
  "items": {
@@ -21251,7 +21278,7 @@ window.GAME_DATA = {
    "sprite": "i_seapearl",
    "price": 70,
    "sell": 35,
-   "desc": "Grown in brine-filled planters once you know the trick. Water and travel magic.",
+   "desc": "Grown in brine troughs once you know the trick. Water and travel magic.",
    "foundIn": "Saltmere beaches",
    "seed": "seed_seapearl",
    "wild": "lying"
@@ -21262,10 +21289,11 @@ window.GAME_DATA = {
    "sprite": "i_seed_seapearl",
    "price": 50,
    "sell": 16,
-   "desc": "Plant in a greenhouse planter. Grows Sea Pearl.",
+   "desc": "Plant in a brine trough in the greenhouse (Gideon's Home Center fits them). Grows Sea Pearl.",
    "grows": "seapearl",
    "days": 6,
-   "yield": 1
+   "yield": 1,
+   "sea": true
   },
   "potion": {
    "name": "Healing Draught",
@@ -21872,7 +21900,8 @@ window.GAME_DATA = {
    "grows": "brinekelp",
    "days": 5,
    "yield": 1,
-   "desc": "Grows Brinekelp in a brine-wet planter."
+   "desc": "Plant in a brine trough in the greenhouse (Gideon's Home Center fits them). Grows Brinekelp.",
+   "sea": true
   },
   "hollow_shard": {
    "name": "Hollow Shard",
@@ -22320,8 +22349,9 @@ window.GAME_DATA = {
    "sell": 13,
    "grows": "tidecoral",
    "days": 5,
-   "desc": "Grows Tidecoral.",
-   "yield": 1
+   "desc": "Plant in a brine trough in the greenhouse (Gideon's Home Center fits them). Grows Tidecoral.",
+   "yield": 1,
+   "sea": true
   },
   "admirals_coat": {
    "name": "Admiral's Coat",
@@ -23267,6 +23297,33 @@ window.GAME_DATA = {
    "price": 120,
    "sell": 40,
    "desc": "A wall of glass jars for your cottage: 12 chest slots for reagents only, up to 60 in each."
+  },
+  "brine_trough": {
+   "name": "Brine Troughs",
+   "type": "upgrade",
+   "brine": 1,
+   "sprite": "t_trough",
+   "price": 450,
+   "sell": 0,
+   "desc": "Gideon seals two troughs along the greenhouse wall and fills them with sea water. Sea Pearl, Brinekelp and Tidecoral grow only in brine."
+  },
+  "brine_trough2": {
+   "name": "Brine Troughs: Second Pair",
+   "type": "upgrade",
+   "brine": 2,
+   "sprite": "t_trough",
+   "price": 700,
+   "sell": 0,
+   "desc": "Two more brine troughs. 4 in total."
+  },
+  "brine_trough3": {
+   "name": "Brine Troughs: Full Row",
+   "type": "upgrade",
+   "brine": 3,
+   "sprite": "t_trough",
+   "price": 1000,
+   "sell": 0,
+   "desc": "The whole row sealed and filled. 6 brine troughs in total."
   }
  },
  "spells": {
@@ -26718,6 +26775,9 @@ window.GAME_DATA = {
     "gh_row",
     "gh_row2",
     "gh_full",
+    "brine_trough",
+    "brine_trough2",
+    "brine_trough3",
     "leather_satchel",
     "rucksack",
     "explorers_pack",
@@ -27109,7 +27169,7 @@ window.GAME_DATA = {
      "y": 7,
      "to": "greenhouse",
      "tx": 6,
-     "ty": 7
+     "ty": 9
     },
     {
      "x": 61,
@@ -27561,13 +27621,15 @@ window.GAME_DATA = {
     "GffffffffffG",
     "GfppppppppfG",
     "GffffffffffG",
+    "GfJJJffJJJfG",
+    "GffffffffffG",
     "GGGGGGDGGGGG"
    ],
    "greenhouse": true,
    "warps": [
     {
      "x": 6,
-     "y": 8,
+     "y": 10,
      "to": "briarwick",
      "tx": 45,
      "ty": 8
@@ -32048,7 +32110,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "{happy}The sea's own tears. Now you can grow them too. In brine, mind; plant one in plain water and you will get a very sad pebble.",
+    "{happy}The sea's own tears. Now you can grow them too. In brine, mind: ask Gideon to fit you brine troughs in the greenhouse. Plant one in plain soil and you will get a very sad pebble.",
     "Frostmint and Sea Pearl feed the ice spells of the Destruction school. Frost Lance bites and slows whatever it strikes. Slow a thing, and your friends reach it before it reaches you.",
     "{stern}Now I can tell you what is pushing the wolves out of the wood. Men. A camp of them, in the deep north-east. Come back when you are ready to hear it."
    ],
@@ -37633,7 +37695,26 @@ window.GAME_DATA = {
    "Gideon's Home Center could restore it for you."
   ],
   "yieldMult": 1.5,
-  "forageMult": 1
+  "forageMult": 1,
+  "brine": {
+   "levels": [
+    {
+     "troughs": 2,
+     "price": 450,
+     "name": "Two brine troughs"
+    },
+    {
+     "troughs": 4,
+     "price": 700,
+     "name": "Four brine troughs"
+    },
+    {
+     "troughs": 6,
+     "price": 1000,
+     "name": "Six brine troughs"
+    }
+   ]
+  }
  },
  "travel": {
   "ferries": [
@@ -58195,10 +58276,13 @@ function gatherTag(x, y, id, verb) { const s = `${SET.mobile ? 'A' : K('interact
 function forageKey(mapId, i) { return mapId + ':' + i; }
 function forageReady(mapId, i) { const f = D.maps[mapId].forage[i]; const p = G.forage[forageKey(mapId, i)]; return p === undefined || G.day - p >= Math.max(1, (f.respawn || 2) - perk('forageRespawn')); }
 function ghPlanters() { return G.gh < 0 ? 0 : (D.greenhouse.levels[G.gh] || D.greenhouse.levels[0]).planters; }
+function ghTroughs() { const B = D.greenhouse.brine; return G.gh < 0 || !B || !G.brine ? 0 : (B.levels[G.brine - 1] || B.levels[B.levels.length - 1]).troughs; }
+function isTrough(k) { return String(k).startsWith('brine:'); }
+function bedFits(k, seed) { return isTrough(k) === !!item(seed).sea; }      // sea seeds want brine, everything else wants soil
 // planter slots: garden beds on outdoor maps are keyed "<map>:<n>", greenhouse beds by number (old saves)
 function gardenKeys() { if (!gardenKeys.c) { gardenKeys.c = []; for (const [id, m] of Object.entries(D.maps)) { if (m.greenhouse || m.cave || !m.tiles) continue; let i = 0; m.tiles.forEach(r => { for (const ch of r) if (tileDef(ch).interact === 'planter') gardenKeys.c.push(id + ':' + i++); }); } } return gardenKeys.c; }
-function plotKeys() { const k = gardenKeys().slice(); for (let i = 0; i < ghPlanters(); i++) k.push(i); return k; }
-function plotName(k) { if (typeof k === 'number' || /^\d+$/.test(k)) return `Greenhouse bed ${+k + 1}`; const [m, i] = String(k).split(':'); return `${(D.maps[m] || {}).gardenName || 'Garden'} bed ${+i + 1}`; }
+function plotKeys() { const k = gardenKeys().slice(); for (let i = 0; i < ghPlanters(); i++) k.push(i); for (let i = 0; i < ghTroughs(); i++) k.push('brine:' + i); return k; }
+function plotName(k) { if (isTrough(k)) return `Brine trough ${+String(k).slice(6) + 1}`; if (typeof k === 'number' || /^\d+$/.test(k)) return `Greenhouse bed ${+k + 1}`; const [m, i] = String(k).split(':'); return `${(D.maps[m] || {}).gardenName || 'Garden'} bed ${+i + 1}`; }
 
 function applyCastle() { const CS = D.castle, m = D.maps.castle_ruins; if (!CS || !m || !G) return; m._t0 = m._t0 || m.tiles.slice(); m._w0 = m._w0 || m.warps.slice();
   const rows = m._t0.map(r => r.split('')); m._solid = new Set(); for (const st of CS.stages || []) if (G.flags[st.flag]) { for (const [x, y, ch] of st.paint) rows[y][x] = ch; for (const [x, y] of st.solid || []) m._solid.add(x + ',' + y); }
@@ -58220,8 +58304,8 @@ function loadMap(id, x, y) { TALKER = 'player'; if (id === 'castle_ruins') apply
   const dead = G.defeated[id] || [];
   R.enemies = (mp.enemies || []).map((e, i) => { const mid = morphId(e.id); return Object.assign({}, e, { id: mid, idx: i, def: D.enemies[mid], hx: e.x, hy: e.y, cd: 1 + Math.random() * 1.5, anim: 1, dx: 0, dy: 0, stun: 0 }); }).filter(e => e.def && !dead.includes(e.idx) && !(isRegionBoss(e.id) && (G.bossDown || {})[e.id] != null) && (!e.flag || G.flags[e.flag]) && (!e.notFlag || !G.flags[e.notFlag]));
   if (applyRegionWard()) {} else applyChampion();
-  R.planters = []; let pIdx = 0;
-  if (!mp.cave) (mp.greenhouse ? mp.tiles.map((r, yy) => [r, yy]).reverse() : mp.tiles.map((r, yy) => [r, yy])).forEach(([row, yy]) => { for (let xx = 0; xx < row.length; xx++) if (tileDef(row[xx]).interact === 'planter') { R.planters.push({ x: xx, y: yy, i: pIdx, gh: !!mp.greenhouse, key: mp.greenhouse ? pIdx : id + ':' + pIdx }); pIdx++; } });
+  R.planters = []; let pIdx = 0, bIdx = 0;
+  if (!mp.cave) (mp.greenhouse ? mp.tiles.map((r, yy) => [r, yy]).reverse() : mp.tiles.map((r, yy) => [r, yy])).forEach(([row, yy]) => { for (let xx = 0; xx < row.length; xx++) if (tileDef(row[xx]).interact === 'planter') { if (tileDef(row[xx]).brine) { R.planters.push({ x: xx, y: yy, i: bIdx, brine: true, key: 'brine:' + bIdx }); bIdx++; continue; } R.planters.push({ x: xx, y: yy, i: pIdx, gh: !!mp.greenhouse, key: mp.greenhouse ? pIdx : id + ':' + pIdx }); pIdx++; } });
   spawnReleases();
   if (!mp.cave && !G.visited[id]) { G.visited[id] = true; if (mp.town || mp.outdoor) toast(`Discovered: ${mp.name}`); }
 }
@@ -58687,7 +58771,7 @@ async function shopTalk(npc, skipIntro) {
     if (c === 'buy') await openMenu({ title: 'Buy', width: 560, footer: () => `Gold: ${G.gold}    ${sid ? 'Enter: buy or haggle' : 'Enter: buy 1'}    Shift+Enter: buy 5${flagship() && G.shipAt === outdoorOf(R.mapId) ? '    Hold: ' + holdLine(flagship()) : ''}`,
       items: () => {
         let ids = shop.sellsDiscoveredSeeds ? Object.keys(G.discovered).map(r => item(r).seed).filter(s => s && D.items[s]) : [];
-        ids = ids.concat(shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[npc.def.shop] || []).concat(sid ? prosperIds(sid) : []).concat(Object.entries(shop.researchSells || {}).filter(([, r]) => (G.research || {})[r]).map(([i]) => i)).filter(id => D.items[id] && !(item(id).type === 'upgrade' && item(id).up && home().up[item(id).up]) && !(item(id).gh != null && G.gh !== item(id).gh - 1));
+        ids = ids.concat(shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[npc.def.shop] || []).concat(sid ? prosperIds(sid) : []).concat(Object.entries(shop.researchSells || {}).filter(([, r]) => (G.research || {})[r]).map(([i]) => i)).filter(id => D.items[id] && !(item(id).type === 'upgrade' && item(id).up && home().up[item(id).up]) && !(item(id).gh != null && G.gh !== item(id).gh - 1) && !(item(id).brine != null && (G.gh < 0 || (G.brine || 0) !== item(id).brine - 1)));
         const gd = guildFor(npc.def.shop); for (const g of Object.keys(gd)) if (!ids.includes(g)) ids.push(g);
         for (const [bid, kg] of Object.entries(shop.kingdomSells || {})) if ((G.kingdomDay || {})[kg] != null && !ids.includes(bid)) ids.push(bid);
         ids = [...new Set(ids)].filter(id => !(D.items[id] || {}).retired); const fromS = id => (shop.sells || []).includes(id) || apprenticeIds(shop).includes(id) || ((G.shopUnlocks || {})[npc.def.shop] || []).includes(id) || (sid && prosperIds(sid).includes(id));
@@ -58990,9 +59074,10 @@ function navigatorId() { return Object.keys(G.helpers).find(id => G.helpers[id].
 function stallKeep(id) { const r = ((G.stall || {}).items || {})[id]; if (r !== undefined) return r; return item(id).type === 'reagent' ? 5 : -1; }
 function keepLabel(k) { return k < 0 ? 'Never sell' : k === 0 ? 'Sell all' : `Keep ${k}`; }
 function listCounts(o) { return Object.entries(o).map(([id, n]) => `${n} ${item(id).name}`).join(', '); }
-function planSeed(prev) {
-  const plan = (G.garden || {}).plan || 'same'; const have = Object.keys(G.inv).filter(id => item(id).type === 'seed' && count(id) > 0);
-  if (plan !== 'same' && plan !== 'lowest') return count(plan) > 0 ? plan : null;
+function planSeed(prev, k) {
+  const fit = id => k == null || bedFits(k, id), plan = (G.garden || {}).plan || 'same'; const have = Object.keys(G.inv).filter(id => item(id).type === 'seed' && count(id) > 0 && fit(id));
+  if (plan !== 'same' && plan !== 'lowest' && fit(plan)) return count(plan) > 0 ? plan : null;
+  if (prev && !fit(prev)) prev = null;
   if (plan === 'same' && prev && count(prev) > 0) return prev;
   if (!have.length) return null;
   return have.sort((a, b) => count(item(a).grows) - count(item(b).grows))[0];
@@ -59016,13 +59101,15 @@ async function assignRole(id) {
 // ================= GREENHOUSE / DAY CYCLE =================
 function harvestYield(seedId, herb) { return Math.max(1, Math.round(((item(seedId).yield || 1) + Math.floor(herb / 3) + perk('yield')) * (D.greenhouse.yieldMult || 1))); }
 async function usePlanter(x, y) {
-  const pl = R.planters.find(p => p.x === x && p.y === y); if (!pl) return; const locked = q => q.gh && q.i >= ghPlanters();
+  const pl = R.planters.find(p => p.x === x && p.y === y); if (!pl) return; const locked = q => q.brine ? q.i >= ghTroughs() : q.gh && q.i >= ghPlanters();
+  if (pl.brine && locked(pl)) return say('Brine trough', ['An empty stone trough, dry and cracked.', G.gh < 0 ? 'The greenhouse has to be restored first.' : "Gideon's Home Center can seal it and fill it with sea water."]);
   if (locked(pl)) return say('Greenhouse', ['This planter is cracked and full of weeds.', "Gideon's Home Center can repair more of the greenhouse."]);
   const p = G.planters[pl.key];
   if (!p) {
-    const seeds = Object.keys(G.inv).filter(id => item(id).type === 'seed');
-    if (!seeds.length) return say('Planter', ['You have no seeds.', 'Find reagents in the wild to discover them, then buy seeds at the Apothecary.']);
-    const empties = R.planters.filter(q => !locked(q) && !G.planters[q.key]).map(q => q.key);
+    const all = Object.keys(G.inv).filter(id => item(id).type === 'seed'), seeds = all.filter(id => bedFits(pl.key, id));
+    if (!all.length) return say('Planter', ['You have no seeds.', 'Find reagents in the wild to discover them, then buy seeds at the Apothecary.']);
+    if (!seeds.length) return say(pl.brine ? 'Brine trough' : 'Planter', pl.brine ? ['Only sea plants grow in brine: Sea Pearl, Brinekelp and Tidecoral. You have none of their seeds.'] : ['Your seeds are all sea plants. They want brine, not soil.', "Plant them in a brine trough. Gideon's Home Center fits them in the greenhouse."]);
+    const empties = R.planters.filter(q => !locked(q) && !G.planters[q.key] && !!q.brine === !!pl.brine).map(q => q.key);
     const opts = [];
     for (const s of seeds) {
       opts.push({ label: `${item(s).name} x${count(s)}`, icon: item(s).sprite, right: `${item(s).days}d`, value: { s, all: false }, desc: item(s).desc });
@@ -59053,8 +59140,8 @@ async function usePlanter(x, y) {
   return say('Greenhouse', [`${crop.name}: ready in ${p.days - p.growth} day(s).`]);
 }
 async function useLedger() {
-  const lv = D.greenhouse.levels; const next = lv[G.gh + 1];
-  await say('Greenhouse ledger', [`Greenhouse: ${G.gh < 0 ? 'in ruins' : lv[G.gh].name} (${ghPlanters()} planters).`, next ? `Next: ${next.name} (${next.planters} planters, ${next.price}g). Ask at Gideon's Home Center.` : 'The greenhouse is fully restored. Gran would be proud.']);
+  const lv = D.greenhouse.levels; const next = lv[G.gh + 1], BL = (D.greenhouse.brine || {}).levels || [], bn = BL[G.brine || 0];
+  await say('Greenhouse ledger', [`Greenhouse: ${G.gh < 0 ? 'in ruins' : lv[G.gh].name} (${ghPlanters()} planters).`, next ? `Next: ${next.name} (${next.planters} planters, ${next.price}g). Ask at Gideon's Home Center.` : 'The greenhouse is fully restored. Gran would be proud.', G.gh >= 0 ? `Brine troughs: ${ghTroughs() || 'none yet'}${bn ? `. Next: ${bn.name} (${bn.price}g) at Gideon's Home Center` : ''}. Sea plants grow only in brine.` : null].filter(Boolean));
 }
 async function useBed() {
   const c = await choose('Sleep until morning?', [{ label: 'Sleep', value: 'y', desc: 'Restores HP and saves your game.' }, { label: 'Not yet', value: 'n' }], { width: 340 });
@@ -59133,8 +59220,8 @@ async function newDay(reason, atSea) {
     }
     if (gardeners.length) { // 3) plant every empty bed by the garden plan
       const planted = {}; let empty = 0;
-      for (const k of plots) { if (G.planters[k]) continue; let sd = planSeed(prev[k]);
-        if (!sd && prev[k] && Math.random() < 0.08 * herb) { sd = prev[k]; add(sd, 1, false, HOME); } // a lucky saved seed
+      for (const k of plots) { if (G.planters[k]) continue; let sd = planSeed(prev[k], k);
+        if (!sd && prev[k] && bedFits(k, prev[k]) && Math.random() < 0.08 * herb) { sd = prev[k]; add(sd, 1, false, HOME); } // a lucky saved seed
         if (!sd || !take(sd, 1)) { empty++; continue; }
         G.planters[k] = { seed: sd, growth: 0, days: item(sd).days || 2 }; const gr = item(sd).grows || sd; planted[gr] = (planted[gr] || 0) + 1; }
       const names = gardeners.map(w => w.h.name).join(' & ');
@@ -60259,7 +60346,7 @@ function renderWorld() {
   // planters
   R.planters.forEach(p => { const i = p.i;
     const sx = p.x * TILE - cx, sy = p.y * TILE - cy;
-    if (p.gh && i >= ghPlanters()) { ctx.fillStyle = 'rgba(40,30,30,.45)'; ctx.fillRect(sx, sy, TILE, TILE); drawSpr('ui_lock', sx + TILE / 4, sy + TILE / 4, TILE / 2); return; }
+    if (p.brine ? i >= ghTroughs() : p.gh && i >= ghPlanters()) { ctx.fillStyle = 'rgba(40,30,30,.45)'; ctx.fillRect(sx, sy, TILE, TILE); drawSpr('ui_lock', sx + TILE / 4, sy + TILE / 4, TILE / 2); return; }
     const q = G.planters[p.key]; if (!q) return;
     if (q.growth >= q.days) { drawSpr(item(item(q.seed).grows).sprite, sx + 4, sy + Math.sin(R.t * 3 + i) * 2, TILE - 8); }
     else drawSpr(q.growth / q.days < 0.5 ? 'crop_sprout' : 'crop_young', sx, sy);
@@ -60302,7 +60389,7 @@ const WDIO = {   // board window: W squares across; far row FY .. near row NY on
   top: { W: 15, R: 9.75, FY: 0, NY: 624, FW: 960, NW: 960, back: 5.2, FIG: 1.5, ortho: true, k: 2 },
   wide: { W: 20, R: 13, FY: 0, NY: 624, FW: 960, NW: 960, back: 6.9, FIG: 1.5, ortho: true, k: 1.5 },      // the same view from further off: more of the map, smaller figures
   far: { W: 30, R: 19.5, FY: 0, NY: 624, FW: 960, NW: 960, back: 10.2, FIG: 1.5, ortho: true, k: 1 } };   // straight top-down: every art pixel is exactly 2x2 on screen     // interiors and caves: a steep, nearly top-down view
-const WD_ROOF = new Set('RngihG'.split('')), WD_HOUSE = new Set('RngihHlmDG'.split('')), WD_WALL = new Set('wX#lm'.split('')), WD_FLAT = new Set('pVUuD'.split(''));
+const WD_ROOF = new Set('RngihG'.split('')), WD_HOUSE = new Set('RngihHlmDG'.split('')), WD_WALL = new Set('wX#lm'.split('')), WD_FLAT = new Set('pVUuDJ'.split(''));
 const WD_HEAD = 0.5;              // squares of head that must stay visible behind anything
 const WD_HOUSE_H = { wall: 1.3, ridge: 2.25, kitWall: 1.5, kitRidge: 2.35 }, WD_BLOCK = { out: 0.95, low: 0.45, back: 1.8 };
 let WD_SET = null;
@@ -60561,7 +60648,9 @@ function renderWorldDio(mp, ppx, ppy) {
   ctx.restore();
   }
   // planters' crops, flat on the ground
-  R.planters.forEach(p => { const q = G.planters[p.key]; if (!q) return; const [fx, fy] = pt(p.x + 0.5, p.y + 0.75), s2 = sqAt(p.y + 0.75);
+  R.planters.forEach(p => { const [fx, fy] = pt(p.x + 0.5, p.y + 0.75), s2 = sqAt(p.y + 0.75);
+    if (p.brine ? p.i >= ghTroughs() : p.gh && p.i >= ghPlanters()) { const [lx, ly] = pt(p.x, p.y), [rx, ry] = pt(p.x + 1, p.y + 1); ctx.fillStyle = 'rgba(40,30,30,.45)'; ctx.fillRect(lx, ly, rx - lx, ry - ly); drawSpr('ui_lock', fx - s2 / 4, fy - s2 * 0.6, s2 / 2); return; }
+    const q = G.planters[p.key]; if (!q) return;
     if (q.growth >= q.days) drawSpr(item(item(q.seed).grows).sprite, fx - s2 * 0.4, fy - s2 * 0.85, s2 * 0.8); else drawSpr(q.growth / q.days < 0.5 ? 'crop_sprout' : 'crop_young', fx - s2 / 2, fy - s2 * 0.95, s2); });
   // everything standing, back to front
   const stand = [], w = mp.tiles[0].length, h = mp.tiles.length, xA = Math.floor(ox - 7), xB = Math.ceil(ox + P.W + 7), yA = Math.floor(oy - 2), yB = Math.ceil(oy + P.R + 4);
@@ -61800,6 +61889,7 @@ function furnAt(x, y) { return placedFurniture().find(f => f.x === x && f.y === 
 function decorAt(x, y) { return (R.map.decor || []).find(d => d.x === x && d.y === y && d.solid && (!d.flag || G.flags[d.flag])); }
 function buyFurniture(id) {
   const it = item(id), h = home();
+  if (it.brine != null) { if (G.gh < 0) { toast('Restore the greenhouse first.', UI.red); return false; } if ((G.brine || 0) !== it.brine - 1) { toast('Not available yet.'); return false; } G.brine = it.brine; toast(`Brine troughs filled: ${ghTroughs()} in the greenhouse.`, UI.green); return true; }
   if (it.gh != null) { if (G.gh !== it.gh - 1) { toast('Not available yet.'); return false; } G.gh = it.gh; toast(it.gh === 0 ? "Gran's greenhouse is restored!" : `Greenhouse expanded: ${ghPlanters()} planters!`, UI.green); return true; }
   if (it.type === 'upgrade') {
     if (h.up[it.up]) { toast('You already own that.'); return false; }
