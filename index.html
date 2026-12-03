@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.0</title>
+<title>Reagents of Briarwick v0.39.1</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.0",
+  "version": "0.39.1",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -26521,12 +26521,12 @@ window.GAME_DATA = {
    ]
   },
   "appr_verdant": {
-   "name": "Fern, a merchant from Verdant Isles",
+   "name": "Fern, a merchant from the Verdant Isles",
    "sprite": "c_verdant_innkeeper",
    "role": "shop",
    "shop": "appr_verdant",
    "dialog": [
-    "All the way from Verdant Isles, and every crate carried by hand.",
+    "All the way from the Verdant Isles, and every crate carried by hand.",
     "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
@@ -26551,12 +26551,12 @@ window.GAME_DATA = {
    ]
   },
   "appr_ember": {
-   "name": "Ashlin, a merchant from Ember Isles",
+   "name": "Ashlin, a merchant from the Ember Isles",
    "sprite": "c_ember_innkeeper",
    "role": "shop",
    "shop": "appr_ember",
    "dialog": [
-    "All the way from Ember Isles, and every crate carried by hand.",
+    "All the way from the Ember Isles, and every crate carried by hand.",
     "You'll pay for the journey, mind. If you want it cheap, sail there yourself."
    ]
   },
@@ -27024,7 +27024,7 @@ window.GAME_DATA = {
    "stall": true
   },
   "appr_verdant": {
-   "name": "Fern's stall (Verdant Isles)",
+   "name": "Fern's stall (the Verdant Isles)",
    "sells": [
     "jadeleaf"
    ],
@@ -27049,7 +27049,7 @@ window.GAME_DATA = {
    "stall": true
   },
   "appr_ember": {
-   "name": "Ashlin's stall (Ember Isles)",
+   "name": "Ashlin's stall (the Ember Isles)",
    "sells": [
     "cinderlotus"
    ],
@@ -32939,7 +32939,7 @@ window.GAME_DATA = {
    "giver": "gideon",
    "intro": [
     "I have seen your cottage. I have counted your beds. And I have seen the number of people following you about. Friend, the sums do not work.",
-    "What you need is a Bunkhouse. What I need is 12 iron ore and 8 copper for the nails and brackets. Bring them, and I will have it on my list by morning."
+    "When you are ready to build on, I will move the walls out for you. Until then, beds. I need 12 iron ore and 8 copper for the nails and brackets. Bring them, and I will knock two together for nothing."
    ],
    "objectives": [
     {
@@ -32955,14 +32955,11 @@ window.GAME_DATA = {
    ],
    "done": [
     "Twelve and eight. Count them yourself if you like; I did, three times.",
-    "One Bunkhouse, room for 8 companions, ready to buy. Every one of them gets a bed of their own. I insist, and so will they."
+    "Two companion beds, on the house. And when the house itself is too small, come and talk to me about building on. Every one of them gets a bed of their own. I insist, and so will they."
    ],
    "reward": {
-    "shopUnlock": {
-     "shop": "homecenter",
-     "items": [
-      "bunkhouse"
-     ]
+    "items": {
+     "helper_bed": 2
     }
    },
    "unlockSeen": "iron_ore",
@@ -33893,14 +33890,16 @@ window.GAME_DATA = {
      "helper": "thorne",
      "lines": [
       "We buried him under his own name, beside his company's banner. Thorne asked to speak.",
-      "\"He taught half the guard to hold a line,\" Thorne said, \"and then he held one by himself.\" There was nothing to add to that. Thornhaven owes you, for as long as it stands."
+      "\"He taught half the guard to hold a line,\" Thorne said, \"and then he held one by himself.\" There was nothing to add to that. Thornhaven owes you, for as long as it stands.",
+      "This plate was forged for me, for the day I beat him. That day was never coming. It is yours, and it has earned a better wearer."
      ]
     },
     {
      "flag": null,
      "lines": [
       "We buried him under his own name, beside his company's banner, with his ring back on his hand.",
-      "Thornhaven owes you, for as long as it stands. I have said that before. This time I know what it cost."
+      "Thornhaven owes you, for as long as it stands. I have said that before. This time I know what it cost.",
+      "This plate was forged for me, for the day I beat him. That day was never coming. It is yours, and it has earned a better wearer."
      ]
     }
    ]
@@ -34128,7 +34127,8 @@ window.GAME_DATA = {
      "flag": null,
      "lines": [
       "It is done, and I have the shard. Black, cold, and lighter than it should be. It does not reflect anything.",
-      "Corvin was right: it is a piece of the Hollow King. Whatever he is, he can be broken into pieces. Remember that when you go to the Spire. I certainly shall."
+      "Corvin was right: it is a piece of the Hollow King. Whatever he is, he can be broken into pieces. Remember that when you go to the Spire. I certainly shall.",
+      "This robe has been worn by every Archmage of the Ember Isles. I am keeping the title; you may have the robe. I suspect you will make better use of it than I have."
      ]
     }
    ]
@@ -58335,7 +58335,7 @@ async function shopTalk(npc, skipIntro) {
         ids = ids.concat(shop.sells || []).concat(apprenticeIds(shop)).concat((G.shopUnlocks || {})[npc.def.shop] || []).concat(sid ? prosperIds(sid) : []).concat(Object.entries(shop.researchSells || {}).filter(([, r]) => (G.research || {})[r]).map(([i]) => i)).filter(id => D.items[id] && !(item(id).type === 'upgrade' && item(id).up && home().up[item(id).up]) && !(item(id).gh != null && G.gh !== item(id).gh - 1));
         const gd = guildFor(npc.def.shop); for (const g of Object.keys(gd)) if (!ids.includes(g)) ids.push(g);
         for (const [bid, kg] of Object.entries(shop.kingdomSells || {})) if ((G.kingdomDay || {})[kg] != null && !ids.includes(bid)) ids.push(bid);
-        ids = [...new Set(ids)]; const fromS = id => (shop.sells || []).includes(id) || apprenticeIds(shop).includes(id) || ((G.shopUnlocks || {})[npc.def.shop] || []).includes(id) || (sid && prosperIds(sid).includes(id));
+        ids = [...new Set(ids)].filter(id => !(D.items[id] || {}).retired); const fromS = id => (shop.sells || []).includes(id) || apprenticeIds(shop).includes(id) || ((G.shopUnlocks || {})[npc.def.shop] || []).includes(id) || (sid && prosperIds(sid).includes(id));
         return ids.map(id => { const left = gd[id] && !fromS(id) ? Infinity : stockLeft(sid, id); return { label: item(id).name + ownedLabel(id) + (gd[id] && !fromS(id) ? `  (Miners' Guild: ${gd[id].n} left)` : '') + (item(id).unique ? (left ? '  (one of a kind)' : '  (sold)') : ''), icon: item(id).sprite, right: (left === Infinity || item(id).unique ? '' : left ? `x${left}  ` : 'sold out  ') + buyPrice(id, sid) + 'g', desc: `${itemDesc(id)}  (You have ${count(id)})`, value: id, disabled: G.gold < buyPrice(id, sid) || left <= 0 }; });
       },
       onSelect: it => { if (!sid || keys.has('shift') || SHOPN) return shopBuy(it); const top = menus[menus.length - 1];
