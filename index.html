@@ -8,7 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.11</title>
+<link rel="manifest" href="manifest.json">
+<title>Reagents of Briarwick v0.39.12</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.11",
+  "version": "0.39.12",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -85673,7 +85674,8 @@ function fitCanvas() {
   else document.documentElement.style.height = document.body.style.height = '';
   const side = window.__mobileOn && W > H ? Math.min(120, W * 0.14) : 0;
   const s = Math.min((W - 2 * side) / VW, H / VH);
-  if (window.__mobileOn) { cv._bw = 0; cv.style.width = Math.floor(VW * s) + 'px'; cv.style.height = Math.floor(VH * s) + 'px'; }
+  if (window.__mobileOn) { const dpr = window.devicePixelRatio || 1, cw = Math.floor(VW * s), bw = Math.max(480, Math.min(1920, Math.round(cw * dpr)));      // v0.39.12: the phone too draws at the screen's pixels (no more than 1920 across, to keep it quick)
+    cv._bw = bw; cv._bh = Math.round(bw * VH / VW); cv.style.width = cw + 'px'; cv.style.height = Math.floor(VH * s) + 'px'; }
   else { const dpr = window.devicePixelRatio || 1, bw = Math.max(480, Math.min(3200, Math.round(Math.floor(VW * s) * dpr))), bh = Math.round(bw * VH / VW);      // computer: one canvas pixel per screen pixel
     cv._bw = bw; cv._bh = bh; cv.style.width = bw / dpr + 'px'; cv.style.height = bh / dpr + 'px'; }
   if (window.__MOB) window.__MOB.layout();
@@ -85756,9 +85758,11 @@ function canvasPos(e) { const r = cv.getBoundingClientRect(); return { x: (e.cli
 cv.addEventListener('mousemove', e => { const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; mouse.moved = true; });
 let lastTouch = 0, touchT = null;
 cv.addEventListener('mousedown', e => { if (e.button !== 0 || Date.now() - lastTouch < 900) return; const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; clicks.push(p); });
-cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; e.preventDefault(); lastTouch = Date.now(); const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; mouse.moved = true; touchT = { t: Date.now(), x: p.x, y: p.y }; });
-cv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || !touchT) return; const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; mouse.moved = true; });
-cv.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !touchT) return; lastTouch = Date.now(); const p = canvasPos(e); if (Date.now() - touchT.t < 420 && Math.hypot(p.x - touchT.x, p.y - touchT.y) < 24) clicks.push(p); touchT = null; });
+cv.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; e.preventDefault(); lastTouch = Date.now(); const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; mouse.moved = true; const tt = touchT = { t: Date.now(), x: p.x, y: p.y, lx: p.x, ly: p.y };
+  setTimeout(() => { if (touchT !== tt || Math.hypot(tt.lx - tt.x, tt.ly - tt.y) > 24) return; if (BAG && !dialogs.length && menus.length <= BAG.depth) { BAG.rc = { x: tt.x, y: tt.y }; tt.long = true; } }, 460); });      // v0.39.12: hold = what a right-click does there
+cv.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' || !touchT) return; const p = canvasPos(e); mouse.x = p.x; mouse.y = p.y; mouse.moved = true; touchT.lx = p.x; touchT.ly = p.y; });
+cv.addEventListener('pointerup', e => { if (e.pointerType !== 'touch' || !touchT) return; lastTouch = Date.now(); const p = canvasPos(e); if (!touchT.long && Date.now() - touchT.t < 420 && Math.hypot(p.x - touchT.x, p.y - touchT.y) < 24) clicks.push(p); touchT = null; });
+cv.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') touchT = null; });
 cv.addEventListener('contextmenu', e => { e.preventDefault(); if (Date.now() - lastTouch < 900) return; if (BAG && !dialogs.length && menus.length <= BAG.depth) { BAG.rc = canvasPos(e); return; } if (menus.length || dialogs.length || MASTER || (R.scene === 'combat' && C && C.mode && C.mode !== 'move')) hits.push('escape'); });
 let wheelAcc = 0;
 cv.addEventListener('wheel', e => { if (!menus.length) return; e.preventDefault(); wheelAcc += e.deltaY; const m = menus[menus.length - 1]; while (Math.abs(wheelAcc) >= 90) { const n = menuItems(m).length; m.index = Math.max(0, Math.min(n - 1, m.index + (wheelAcc > 0 ? 1 : -1))); wheelAcc -= Math.sign(wheelAcc) * 90; } }, { passive: false }); // scroll without wrapping
@@ -85930,6 +85934,7 @@ async function fadeTo(mid) {
 const SET = { walk: 'normal', battle: 'normal', stats: true, name: '', keys: {}, mobile: null };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('gt_settings') || '{}')); } catch (e) { /* storage unavailable */ }
 // ================= MOBILE PLAY: joystick (left) + A / B (right), rotate prompt =================
+{ const q = new URLSearchParams(location.search); if (q.has('mobile')) SET.mobile = true; else if (q.has('desktop')) SET.mobile = false; }      // v0.39.12: the mobile and desktop links
 if (SET.mobile == null) SET.mobile = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820);
 window.__mobileOn = !!SET.mobile;
 const MOB = (() => {
@@ -85947,11 +85952,14 @@ const MOB = (() => {
 #mp-rot .ph{width:56px;height:96px;border:5px solid #f2c862;border-radius:12px;animation:mprot 2.2s ease-in-out infinite}
 @keyframes mprot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #mp-tip{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(30,20,30,.92);color:#fff;font:bold 13px sans-serif;padding:8px 34px 8px 12px;border-radius:8px;display:none;z-index:8;max-width:80vw}
-#mp-tip b{position:absolute;right:10px;top:6px;font-size:16px}`;
+#mp-tip b{position:absolute;right:10px;top:6px;font-size:16px}
+#mp-fs,#mp-fs2{font:bold 13px "Trebuchet MS",Verdana,sans-serif;padding:6px 10px;border:2px solid #6b4423;border-radius:8px;background:rgba(246,235,210,.9);color:#3a2618;touch-action:manipulation}
+#mp-fs{position:fixed;left:8px;top:6px;z-index:6;display:none;opacity:.85}#mp-fs2{font-size:17px;padding:10px 18px;display:none}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.insertAdjacentHTML('beforeend', `<div id="mp-l"><div id="mp-joy"><div id="mp-knob"></div></div></div>
 <div id="mp-r"><div class="mp-btn" id="mp-b">B</div><div class="mp-lbl" style="margin-right:30px">back</div><div class="mp-btn" id="mp-a" style="margin-top:22px">A</div><div class="mp-lbl" style="margin-left:30px">use / OK</div></div>
-<div id="mp-rot"><div class="ph"></div>Turn your phone sideways to play<div style="font-size:14px;color:#cdbfa0">Reagents of Briarwick plays in landscape.</div></div>
+<div id="mp-rot"><div class="ph"></div>Turn your phone sideways to play<div style="font-size:14px;color:#cdbfa0">Reagents of Briarwick plays in landscape.</div><button type="button" id="mp-fs2">Play full screen</button></div>
+<button type="button" id="mp-fs">Full screen</button>
 <div id="mp-tip">Tip: tap Share, then <u>Add to Home Screen</u>, to play full-screen without the browser bars.<b>x</b></div>`);
   const $ = id => document.getElementById(id);
   const L = $('mp-l'), Rr = $('mp-r'), joy = $('mp-joy'), knob = $('mp-knob'), rot = $('mp-rot'), tip = $('mp-tip');
@@ -85984,12 +85992,20 @@ const MOB = (() => {
   }
   for (const el of [L, Rr, rot]) el.addEventListener('contextmenu', e => e.preventDefault());
   tip.addEventListener('click', () => { tip.style.display = 'none'; SET.tipSeen = true; saveSettings(); });
+  // v0.39.12: full screen hides the browser's bars and holds the phone in landscape (Android; iPhone Safari has no full screen for pages)
+  const de = document.documentElement, fsOk = !!(document.fullscreenEnabled && de.requestFullscreen), fs = $('mp-fs'), fs2 = $('mp-fs2');
+  const goFull = e => { e.preventDefault(); e.stopPropagation(); if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    Promise.resolve(de.requestFullscreen({ navigationUI: 'hide' })).then(() => { try { const p = screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); if (p && p.catch) p.catch(() => { /* not on this device */ }); } catch (er) { /* ok */ } }).catch(() => { /* refused */ }).then(() => { for (const ms of [60, 300, 800]) setTimeout(fitCanvas, ms); }); };
+  for (const b of [fs, fs2]) b.addEventListener('click', goFull);
+  document.addEventListener('fullscreenchange', () => { for (const ms of [0, 200, 600]) setTimeout(fitCanvas, ms); });
   const portrait = () => { const [W, H] = viewSize(); return H > W; };
   function layout() {
     const on = !!SET.mobile; window.__mobileOn = on;
     const side = Math.max(0, (viewSize()[0] - cv.getBoundingClientRect().width) / 2);
     for (const el of [L, Rr]) { el.style.display = on && !portrait() ? 'flex' : 'none'; el.style.width = Math.max(110, side) + 'px'; }
     rot.style.display = on && portrait() ? 'flex' : 'none';
+    { const full = !!document.fullscreenElement, open = !!(menus.length || dialogs.length || MASTER || BAG || TREE || DOLL || WMAP);
+      fs.textContent = full ? 'Leave full screen' : 'Full screen'; fs.style.display = on && fsOk && !portrait() && !open && (!full || R.scene === 'title') ? 'block' : 'none'; fs2.style.display = on && fsOk && !full ? 'block' : 'none'; }
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     tip.style.display = on && ios && !standalone && !SET.tipSeen && !portrait() && R.scene === 'title' ? 'block' : 'none';
     document.body.style.touchAction = on ? 'none' : '';
@@ -88182,7 +88198,7 @@ function renderBag() {
   ctx.fillStyle = 'rgba(20,12,6,.62)'; ctx.fillRect(0, 0, VW, VH); BAG._b0 = buttons.length; panel(20, 8, 920, 580);
   BAG._who = []; { let x = 36; for (const w of bagWho()) { const on = w === who, tw = 150; ctx.fillStyle = on ? UI.sel : UI.bg2; rr(x, 20, tw, 40, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
     text(bagName(w), x + 10, 24, { bold: true, size: 15 }); text(w === 'player' ? `Level ${heroLvl()}` : `${D.helpers[w].title} ${hLvl(w)}`, x + 10, 43, { size: 11, color: UI.dim }); BAG._who.push({ x, y: 20, w: tw, h: 40, who: w }); x += tw + 8; } }
-  text('Q / E: previous / next party member', 924, 33, { align: 'right', size: 12, color: UI.dim });
+  text(SET.mobile ? 'Tap a name to see what they carry' : 'Q / E: previous / next party member', 924, 33, { align: 'right', size: 12, color: UI.dim });
   const box = (bx, by, bw, bh, title, sub) => { ctx.fillStyle = UI.bg2; rr(bx, by, bw, bh, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke(); if (title) text(title, bx + 10, by + 8, { bold: true, size: 14 }); if (sub) text(sub, bx + bw - 10, by + 11, { align: 'right', size: 11, color: UI.dim }); };
   const cells = BAG._cells = [];
   const cell = (zi, i, cx, cy, s, c, per) => { const on = BAG.z === zi && BAG.i === i, H = BAG.hold, hd = H && (H.pouch ? curK === 'pouch' && c && c.id === H.pouch : H.who === who && H.k === curK && H.i === i); ctx.fillStyle = hd ? '#cfe3f7' : on ? UI.sel : UI.white; ctx.fillRect(cx, cy, s, s); ctx.lineWidth = on || hd ? 3 : 2; ctx.strokeStyle = hd ? UI.blue : on ? '#a8650a' : UI.border; ctx.strokeRect(cx, cy, s, s);
@@ -88194,7 +88210,7 @@ function renderBag() {
       text(sl.name, 86, y + 1, { size: 11, color: UI.dim }); text(id ? item(id).name : 'empty', 86, y + 14, { size: 13, bold: !!id, color: id ? UI.text : UI.dim }); y += 36; }
     const u = me ? null : helperUnit(who); y += 6; text(me ? `Health ${G.hp} / ${maxHp()}` : `Health ${u.maxHp}`, 48, y, { size: 13 }); text(`Attack ${me ? playerAtk() : u.atk}    Defence ${me ? playerDef() : u.def}`, 48, y + 18, { size: 13 }); if (me) text(`Spell power x${spellMult().toFixed(2)}`, 48, y + 36, { size: 13 });
     const [us, tot] = slotsUsed(who); text(`Carrying: ${us} of ${tot} slots`, 48, y + 58, { size: 12, color: us > tot ? UI.red : UI.dim });
-    button(48, 534, 150, 30, 'Change gear (C)', () => bagKey('c')); }
+    button(48, 534, 150, 30, SET.mobile ? 'Change gear' : 'Change gear (C)', () => bagKey('c')); }
   // middle: the pouch, then bag slots, the thing under the cursor, and messages
   box(298, 68, 300, 250, me ? 'Reagent pouch' : 'Carrying for the party', me ? 'spells use only what is here' : '');
   if (me) { const zi = 0, z = Z[0], sp = pouchSpec(); let y = 96; if (!sp) text('No pouch worn. Wear one from Gear.', 310, y, { size: 13, color: UI.red }); else { y += grid(zi, z, 310, y, 40, 6); const p = eqOf('player').pouch; text(`${item(p).name}: ${sp.slots > 90 ? 'any number of kinds' : sp.slots + ' kinds'}, ${sp.per > 900 ? 'no limit' : sp.per} of each`, 310, y, { size: 11, color: UI.dim }); y += 18; }
@@ -88205,13 +88221,15 @@ function renderBag() {
   box(298, 326, 300, 250, 'Bag slots'); { let y = 352; const mine = bagsOf(who); BAG._bags = []; for (let i = 0; i < Math.max(BG().bagSlots || 3, mine.length); i++) { const b = mine[i]; BAG._bags.push({ x: 304, y: y - 2, w: 288, h: 19, i }); text(String(i + 1), 310, y, { size: 13, color: UI.dim }); text(b ? item(b).name : 'empty: buy a bag at the Home Center', 330, y, { size: 13, color: b ? UI.text : UI.dim }); if (b) text(`${item(b).bag.slots} slots`, 586, y, { size: 12, align: 'right', color: UI.dim }); y += 20; }
     y += 6; const z = Z[BAG.z], c = z && z.cells[BAG.i]; if (c) { text(`${item(c.id).name} x${z.k === 'pouch' ? c.n : invOf(who)[c.id] || c.n}`, 310, y, { bold: true, size: 14 }); y += 20; for (const l of wrap(itemDesc(c.id), 276, 12).slice(0, 4)) { text(l, 310, y, { size: 12, color: UI.dim }); y += 15; } } else { text('Empty slot', 310, y, { size: 13, color: UI.dim }); y += 20; }
     if (BAG.msg) { const ls = wrap(BAG.msg, 262, 13).slice(0, 3), h = ls.length * 17 + 12, by = Math.min(Math.max(y + 6, 480), 566 - h); const bad = /No room|cannot|does not|Only |full|first|Nothing|Nobody|taken|stayed|would not|Empty the/i.test(BAG.msg); ctx.fillStyle = UI.white; ctx.fillRect(310, by, 276, h); ctx.lineWidth = 2; ctx.strokeStyle = bad ? UI.red : UI.border; ctx.strokeRect(310, by, 276, h); ls.forEach((l, i) => text(l, 318, by + 6 + i * 17, { size: 13, color: i || !bad ? UI.text : UI.red, bold: !i && bad })); }
-    else for (const [i, l] of wrap('Click a bag above (or B) to hand it to someone. Build materials (timber, stone, sailcloth) stay in ship holds and the storehouse.', 276, 11).entries()) text(l, 310, 532 + i * 13, { size: 11, color: UI.dim }); }
+    else for (const [i, l] of wrap((SET.mobile ? 'Tap a bag above to hand it to someone.' : 'Click a bag above (or B) to hand it to someone.') + ' Build materials (timber, stone, sailcloth) stay in ship holds and the storehouse.', 276, 11).entries()) text(l, 310, 532 + i * 13, { size: 11, color: UI.dim }); }
   // right: pockets, cases and bags
   { const R0 = me ? 1 : 0, zs = Z.slice(R0), cols = 6, rows = zs.reduce((a, z) => a + Math.ceil(z.slots / cols), 0), s = Math.max(22, Math.min(44, Math.floor((500 - zs.length * 24) / Math.max(1, rows)) - 4)); let y = 68;
     box(608, 68, 316, 508, '');
     zs.forEach((z, k) => { text(z.name, 620, y + 8, { bold: true, size: 13, color: z.k === 'over' ? UI.red : UI.text }); text(z.k === 'over' ? 'send, use or drop these' : `${z.slots} slots, ${z.per} per slot`, 912, y + 10, { align: 'right', size: 11, color: UI.dim }); y += 26; y += grid(R0 + k, z, 620 + Math.max(0, Math.floor((292 - cols * (s + 4)) / 2)), y, s, cols) - 2; }); }
   ctx.fillStyle = '#17100a'; ctx.fillRect(0, VH - 34, VW, 34);
-  keyBar([['Enter', 'pick up / put down'], ['Shift+Enter', 'split'], ['Space', 'use / send'], ['G', 'give'], ['P', 'pouch'], ['F', 'fill'], ['X', 'drop'], ['Esc', 'close']]);
+  if (SET.mobile) { text('Tap: pick up, then tap where it goes', 24, VH - 25, { size: 13, color: '#fff4c8' }); text('Hold an item: use, send, split, pouch, drop', 290, VH - 25, { size: 13, bold: true, color: '#f2c862' });      // v0.39.12
+    if (who === 'player') button(646, VH - 31, 120, 28, 'Fill pouch', () => bagKey('f')); button(776, VH - 31, 160, 28, BAG.hold ? 'Put it back' : 'Close', () => bagKey('escape')); }
+  else keyBar([['Enter', 'pick up / put down'], ['Shift+Enter', 'split'], ['Space', 'use / send'], ['G', 'give'], ['P', 'pouch'], ['F', 'fill'], ['X', 'drop'], ['Esc', 'close']]);
 }
 async function lootLeft(left) {      // spoils that did not fit: make space on the party screen, or leave them
   for (let turn = 0; turn < 8; turn++) {
@@ -89128,7 +89146,7 @@ function fitBacking() {      // the canvas's real size, and how many squares eac
   // On a computer the canvas has exactly the screen's pixels under it and the world's art is drawn at a whole number of them (n), so nothing is
   // resampled when the camera moves; each view then shows as many squares as fit (about 15, 20 or 30 across). In the phone view the canvas keeps
   // its fixed size (4/3 of it for Wide, where the art is 1.5 layout pixels = 2 real ones).
-  const nat = !window.__mobileOn && cv._bw > 0, mode = R.scene === 'world' && G ? wdMode() : null;
+  const nat = cv._bw > 0, mode = R.scene === 'world' && G ? wdMode() : null;
   const w = nat ? cv._bw : Math.round(VW * (mode === 'wide' ? 4 / 3 : 1)), h = nat ? cv._bh : Math.round(w * VH / VW);
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
   CS = w / VW; ctx.setTransform(CS, 0, 0, CS, 0, 0);
