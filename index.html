@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.5</title>
+<title>Reagents of Briarwick v0.39.6</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.5",
+  "version": "0.39.6",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -24991,7 +24991,8 @@ window.GAME_DATA = {
    "shipSprite": "v_corsair",
    "escort": "corsair",
    "escortCount": 3,
-   "music": "boss"
+   "music": "boss",
+   "tierScale": 0.75
   },
   "black_sail": {
    "name": "Black Sail Reaver",
@@ -25099,7 +25100,8 @@ window.GAME_DATA = {
    "shipSprite": "v_skelship",
    "escort": "skeleton_pirate",
    "escortCount": 3,
-   "music": "boss"
+   "music": "boss",
+   "tierScale": 0.72
   },
   "vine_creeper": {
    "name": "Vine Creeper",
@@ -39123,7 +39125,8 @@ window.GAME_DATA = {
     ],
     "tier": {
      "level": 15,
-     "mult": 1.6
+     "mult": 1.6,
+     "pirates": 3.5
     }
    },
    {
@@ -39148,7 +39151,8 @@ window.GAME_DATA = {
     ],
     "tier": {
      "level": 20,
-     "mult": 1.8
+     "mult": 1.8,
+     "pirates": 3.0
     }
    },
    {
@@ -39172,7 +39176,8 @@ window.GAME_DATA = {
     ],
     "tier": {
      "level": 25,
-     "mult": 2.0
+     "mult": 2.0,
+     "pirates": 3.0
     }
    },
    {
@@ -39196,7 +39201,8 @@ window.GAME_DATA = {
     ],
     "tier": {
      "level": 30,
-     "mult": 2.2
+     "mult": 2.2,
+     "pirates": 4.5
     }
    }
   ],
@@ -62427,7 +62433,7 @@ function zoneTier(mp) { if (!mp && SEA && (R.scene === 'sea' || (C && C.sea))) r
 function staleXp(level) { const f = (D.combat || {}).staleXp; if (!f || !G) return 1; return Math.max((D.combat || {}).staleFloor || 0.02, Math.pow(f, Math.max(0, heroLvl() - level))); }      // each level you are above a place halves what its monsters teach
 function scaled(def) {
   if (def.noScale) return { hp: def.hp, atk: def.atk, def: def.def, xpM: 1, goldM: 1 };
-  const d = dread(), s = DL().scaling || {}, z = (zoneTier().mult || 1) * (def.tierScale || 1);      // v0.28.3: tierScale lets a boss sit below its zone's strength, so one zone strength fits both
+  const d = dread(), s = DL().scaling || {}, zt = zoneTier(), z = ((def.pirate && zt.pirates) || zt.mult || 1) * (def.tierScale || 1);      // v0.39.6: pirates at sea use the zone's pirate strength      // v0.28.3: tierScale lets a boss sit below its zone's strength, so one zone strength fits both
   return { hp: Math.round(def.hp * z * (1 + (s.hp || 0) * d)), atk: Math.round(def.atk * z * (1 + (s.atk || 0) * d)), def: def.def + Math.floor((s.def || 0) * d) + Math.round((z - 1) * 3), xpM: (1 + (s.reward || 0) * d) * z, goldM: (1 + (s.reward || 0) * d) * z };
 }
 function morphShare(base) { return Math.min(DL().morphCap == null ? 0.95 : DL().morphCap, (DL().morphPerMonth == null ? 0.25 : DL().morphPerMonth) * ((G.morph || {})[base] || 0)); }
