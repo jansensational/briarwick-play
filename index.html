@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.9</title>
+<title>Reagents of Briarwick v0.39.10</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.9",
+  "version": "0.39.10",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -25656,8 +25656,8 @@ window.GAME_DATA = {
    ],
    "recruit": "recruit_brenna",
    "joinLines": [
-    "I have my trowel, my mother's seed tin and one clean apron. That is everything I own, and it is everything I need.",
-    "Show me the greenhouse. I want to see how bad it is."
+    "{happy}I have my trowel, my mother's seed tin and one clean apron. That is everything I own, and it is everything I need.",
+    "{stern}Show me the greenhouse. I want to see how bad it is."
    ],
    "greet": {
     "fresh": [
@@ -25716,12 +25716,12 @@ window.GAME_DATA = {
    ],
    "askLines": [
     "Caravan work taught me one way to fight. You have shown me three more. Pick one and I will drill it until it is mine.",
-    "I am not too proud to ask, {hero}. Where am I weakest?"
+    "{stern}I am not too proud to ask, {hero}. Where am I weakest?"
    ],
    "recruit": "recruit_kael",
    "joinLines": [
     "I travel light. A sword, a whetstone, and a debt I am working off.",
-    "Point me at the trouble and stand a little behind me. That is all the instruction I need."
+    "{stern}Point me at the trouble and stand a little behind me. That is all the instruction I need."
    ],
    "greet": {
     "fresh": [
@@ -25780,13 +25780,13 @@ window.GAME_DATA = {
     "destruction.deep_chill"
    ],
    "askLines": [
-    "I have had an idea. Several ideas. Possibly too many ideas. Could you pick one before I try them all at once?",
-    "{hero}! I worked out a new pattern last night, or the start of one. Which way should I take it?"
+    "{happy}I have had an idea. Several ideas. Possibly too many ideas. Could you pick one before I try them all at once?",
+    "{happy}{hero}! I worked out a new pattern last night, or the start of one. Which way should I take it?"
    ],
    "recruit": "recruit_pip",
    "joinLines": [
-    "I have packed. It did not take long. I own a book and half an eyebrow.",
-    "Where are we going? Is it dangerous? Do not tell me. Tell me. No, do not."
+    "{happy}I have packed. It did not take long. I own a book and half an eyebrow.",
+    "{surprised}Where are we going? Is it dangerous? Do not tell me. Tell me. No, do not."
    ],
    "greet": {
     "fresh": [
@@ -25841,7 +25841,7 @@ window.GAME_DATA = {
    ],
    "askLines": [
     "A sailor learns the knot the ship needs. So tell me what this crew needs, {hero}.",
-    "My hands want a new trick. You have the look of someone with an opinion."
+    "{happy}My hands want a new trick. You have the look of someone with an opinion."
    ],
    "wtype": "bow"
   },
@@ -25973,7 +25973,7 @@ window.GAME_DATA = {
     "guardian.riposte"
    ],
    "askLines": [
-    "A knight trains to his lord's need. I have no lord now, {hero}. I have you. Name the need.",
+    "{stern}A knight trains to his lord's need. I have no lord now, {hero}. I have you. Name the need.",
     "My old drill-master chose for me. I find I would rather you did."
    ]
   },
@@ -31981,9 +31981,9 @@ window.GAME_DATA = {
    "requires": null,
    "intro": [
     "{happy}So. Nell's own blood at last, {hero}. Sit, if you can find a rock you like. She talked about you every time she brought my order up the hill.",
-    "Your great-aunt grew reagents for me for forty years. Roots, caps, petals. When she died her beds went to seed, and for the first time since I was a boy this valley has no one growing magic.",
+    "{sad}Your great-aunt grew reagents for me for forty years. Roots, caps, petals. When she died her beds went to seed, and for the first time since I was a boy this valley has no one growing magic.",
     "{stern}Understand this before anything else. Magic here is not wished into being. It is GROWN. Every spell is paid for in reagents, and a mage with an empty pouch is a villager with a stick.",
-    "So we start where she started. The Whisperwood lies east of town. Emberroot smoulders at the foot of old stumps; Glowcap shines under the ferns. Bring me 3 Emberroot and 2 Glowcap.",
+    "{neutral}So we start where she started. The Whisperwood lies east of town. Emberroot smoulders at the foot of old stumps; Glowcap shines under the ferns. Bring me 3 Emberroot and 2 Glowcap.",
     "Do that and I will teach you your first spell. Go on. The wolves mostly keep to the deep wood before dark."
    ],
    "objectives": [
@@ -32001,8 +32001,8 @@ window.GAME_DATA = {
    "done": [
     "{surprised}Good, good. Hold them up. Smell that? Fire in the root, binding in the cap. Nell used to say Emberroot smells like a kitchen about to go wrong.",
     "{happy}Then here is SINGE. One Emberroot and one Glowcap, burned in the hand, and something in front of you has a very bad experience. It will grow stronger as your Magery does.",
-    "Now the real lesson. Anything you have found in the wild, you can grow. Marta at the Apothecary sells the seeds, and Nell's garden beds are waiting outside your door.",
-    "Keep them full, {hero}. A spell you cannot pay for is only words."
+    "{neutral}Now the real lesson. Anything you have found in the wild, you can grow. Marta at the Apothecary sells the seeds, and Nell's garden beds are waiting outside your door.",
+    "{stern}Keep them full, {hero}. A spell you cannot pay for is only words."
    ],
    "reward": {
     "gold": 80,
@@ -32025,7 +32025,7 @@ window.GAME_DATA = {
    "giver": "aldwin",
    "requires": "q1",
    "intro": [
-    "The Whisperwood road has grown teeth. Grey Wolves, bolder every week. Hal tells me a carter lost a mule to them within sight of the town.",
+    "{stern}The Whisperwood road has grown teeth. Grey Wolves, bolder every week. Hal tells me a carter lost a mule to them within sight of the town.",
     "Wolves do not come this close for no reason. Something deeper in the wood is pushing them out. I mean to learn what, but first the road must be safe to walk. Defeat 3 Grey Wolves.",
     "{stern}Take help if you can get it. Tobin at the Sleepy Toad knows who is looking for work. A wizard alone is a wizard eaten, and Singe will not stop three sets of jaws at once."
    ],
@@ -32038,7 +32038,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "{happy}You came back with all your fingers. Excellent. I had a small wager with myself.",
-    "You will not always be so lucky. So take MEND: one Moonpetal and one Glowcap, and a wound knits closed. It works outside a fight as well, which is when sensible people use it.",
+    "{stern}You will not always be so lucky. So take MEND: one Moonpetal and one Glowcap, and a wound knits closed. It works outside a fight as well, which is when sensible people use it.",
     "Moonpetal opens in the clearings of the Whisperwood. Pick some, plant some. And {hero}: those wolves were thin. Hungry. Remember that."
    ],
    "reward": {
@@ -32059,8 +32059,8 @@ window.GAME_DATA = {
    "giver": "aldwin",
    "requires": "q2",
    "intro": [
-    "A true reagent-mage grows what the work needs and never begs a shop for it. Nell could coax Moonpetal out of an old boot. Let us see what you can do.",
-    "Bring me 6 Moonpetal and 2 Ironbark. Moonpetal you know. Ironbark comes off the oldest trees in the Whisperwood, the ones too stubborn to fall.",
+    "{happy}A true reagent-mage grows what the work needs and never begs a shop for it. Nell could coax Moonpetal out of an old boot. Let us see what you can do.",
+    "{neutral}Bring me 6 Moonpetal and 2 Ironbark. Moonpetal you know. Ironbark comes off the oldest trees in the Whisperwood, the ones too stubborn to fall.",
     "Plant in Nell's garden beds; picking the wood bare is the slow way. And when you have the coin, see Gideon at the Home Center. Her greenhouse is in ruins, but he can restore it, and it holds many more planters."
    ],
    "objectives": [
@@ -32077,7 +32077,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "{happy}Fine, healthy petals. Nell would be proud, and she was not a woman who was proud easily.",
-    "You have earned more than praise. As you grow stronger you become more talented (press K, then Talent trees). Each school of magic opens with a spell: Enhancement begins with Stoneskin, which turns a friend's skin hard as old oak.",
+    "{neutral}You have earned more than praise. As you grow stronger you become more talented (press K, then Talent trees). Each school of magic opens with a spell: Enhancement begins with Stoneskin, which turns a friend's skin hard as old oak.",
     "You have fire and mending, and the start of a craft of your own. That is everything this valley can teach. To learn more you'll have to cross the water."
    ],
    "reward": {
@@ -32113,7 +32113,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "{happy}The sea's own tears. Now you can grow them too. In brine, mind: ask Gideon to fit you brine troughs in the greenhouse. Plant one in plain soil and you will get a very sad pebble.",
-    "Frostmint and Sea Pearl feed the ice spells of the Destruction school. Frost Lance bites and slows whatever it strikes. Slow a thing, and your friends reach it before it reaches you.",
+    "{neutral}Frostmint and Sea Pearl feed the ice spells of the Destruction school. Frost Lance bites and slows whatever it strikes. Slow a thing, and your friends reach it before it reaches you.",
     "{stern}Now I can tell you what is pushing the wolves out of the wood. Men. A camp of them, in the deep north-east. Come back when you are ready to hear it."
    ],
    "reward": {
@@ -32131,7 +32131,7 @@ window.GAME_DATA = {
    "giver": "aldwin",
    "requires": "q4",
    "intro": [
-    "Bandits have dug in at the deep north-east of the Whisperwood. They rob the carters on the Kingsroad, and the wolves they drove out are the ones at our door. Their chief is called the Red Hood.",
+    "{stern}Bandits have dug in at the deep north-east of the Whisperwood. They rob the carters on the Kingsroad, and the wolves they drove out are the ones at our door. Their chief is called the Red Hood.",
     "They hoard Shadebloom, the rarest reagent this side of the sea. It grows only in the deep wood, and they have taken the best of it. I want that wood open again.",
     "{stern}One warning, and listen to it. He wears a stolen ward-charm, and steel slides off him like rain. A spell breaks the ward: anything that burns or bites. Then your blades will find him, for a moment, before it closes again.",
     "A sword alone will not win this. Bring reagents enough to break that ward again and again, bring potions, and bring friends. Defeat the Red Hood."
@@ -32145,9 +32145,9 @@ window.GAME_DATA = {
    ],
    "done": [
     "{happy}The wood breathes easier, and so do I. And you have Shadebloom! Plant it and it will grow for you like anything else.",
-    "One spell for this. GATE. It wants a pinch of Waystone Dust, which only we hermits make, and two of whatever grows where you are going: Shadebloom for these woods, Sea Pearl for Saltmere. It is quick, and it is never cheap. Shadebloom also feeds Fireball, for those who walk the Destruction school.",
+    "{neutral}One spell for this. GATE. It wants a pinch of Waystone Dust, which only we hermits make, and two of whatever grows where you are going: Shadebloom for these woods, Sea Pearl for Saltmere. It is quick, and it is never cheap. Shadebloom also feeds Fireball, for those who walk the Destruction school.",
     "{stern}Now the part I kept from you. That charm was no bandit's work. It was old warding, the Hollow King's kind, and it means he is stirring. While the land lies open to him, no help can reach us from the kingdoms over the sea.",
-    "The hermits keep the old ward stones. Fill the stone in every town, then raise the great ward over the Mainland and over Saltmere. Old Fennick in Highmoor will show you how. Do that, {hero}, and we shall see who the tide brings in."
+    "{neutral}The hermits keep the old ward stones. Fill the stone in every town, then raise the great ward over the Mainland and over Saltmere. Old Fennick in Highmoor will show you how. Do that, {hero}, and we shall see who the tide brings in."
    ],
    "reward": {
     "gold": 500,
@@ -32187,8 +32187,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Grey Wolf has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Grey Wolf Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Grey Wolf has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Grey Wolf Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32227,8 +32227,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Moss Slime has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Moss Slime Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Moss Slime has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Moss Slime Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32267,8 +32267,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Reef Crab has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Reef Crab Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Reef Crab has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Reef Crab Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32307,8 +32307,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Brine Wisp has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Brine Wisp Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Brine Wisp has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Brine Wisp Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32347,8 +32347,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Wood Bandit has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Wood Bandit Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Wood Bandit has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Wood Bandit Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32387,8 +32387,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes... see here, and here. The Reef Shark has a weakness - and now you know it. You'll hit them harder from now on.",
-    "With Wardcraft (it needs Magery 5) you can craft a Reef Shark Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
+    "{surprised}Yes... see here, and here. The Reef Shark has a weakness - and now you know it. You'll hit them harder from now on.",
+    "{neutral}With Wardcraft (it needs Magery 5) you can craft a Reef Shark Ward at an alembic. Or tell Marta what you learned - she can have one made, for a price.",
     "Place a ward at a town's ward stone and that creature will never raid it again."
    ],
    "reward": {
@@ -32411,7 +32411,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Ironshell Crab... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Ironshell Crab... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32427,8 +32427,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Ironshell Crab's armour. You'll strike true now.",
-    "An Ironshell Crab Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Ironshell Crab's armour. You'll strike true now.",
+    "{neutral}An Ironshell Crab Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "ironshell_crab",
@@ -32450,7 +32450,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Storm Wisp... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Storm Wisp... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32466,8 +32466,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Storm Wisp's armour. You'll strike true now.",
-    "A Storm Wisp Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Storm Wisp's armour. You'll strike true now.",
+    "{neutral}A Storm Wisp Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "storm_wisp",
@@ -32489,7 +32489,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Dire Wolf... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Dire Wolf... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32505,8 +32505,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Dire Wolf's armour. You'll strike true now.",
-    "A Dire Wolf Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Dire Wolf's armour. You'll strike true now.",
+    "{neutral}A Dire Wolf Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "dire_wolf",
@@ -32528,7 +32528,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Rock Slime... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Rock Slime... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32544,8 +32544,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Rock Slime's armour. You'll strike true now.",
-    "A Rock Slime Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Rock Slime's armour. You'll strike true now.",
+    "{neutral}A Rock Slime Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "rock_slime",
@@ -32567,7 +32567,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Hollow Bandit... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Hollow Bandit... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32583,8 +32583,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Hollow Bandit's armour. You'll strike true now.",
-    "A Hollow Bandit Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Hollow Bandit's armour. You'll strike true now.",
+    "{neutral}A Hollow Bandit Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "hollow_bandit",
@@ -32606,7 +32606,7 @@ window.GAME_DATA = {
     "count": 8
    },
    "intro": [
-    "The Bone Shark... the Hollow King has hardened them against our wards. Clever. Cruel.",
+    "{stern}The Bone Shark... the Hollow King has hardened them against our wards. Clever. Cruel.",
     "Defeat 6 more and bring me 3 Hollow Shards. We'll find the crack in that armour."
    ],
    "objectives": [
@@ -32622,8 +32622,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "There - the seam in the Bone Shark's armour. You'll strike true now.",
-    "A Bone Shark Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
+    "{happy}There - the seam in the Bone Shark's armour. You'll strike true now.",
+    "{neutral}A Bone Shark Ward needs Wardcraft 5, or Marta can have one made - at a steeper price."
    ],
    "reward": {
     "research": "bone_shark",
@@ -32641,7 +32641,7 @@ window.GAME_DATA = {
    "requires": "q5",
    "unlockDread": 1.0,
    "intro": [
-    "You beat him in your own hall, and he fled to the place he still rules: the Hollow Spire, risen out of the Deep far to the south-east, where no chart shows land.",
+    "{stern}You beat him in your own hall, and he fled to the place he still rules: the Hollow Spire, risen out of the Deep far to the south-east, where no chart shows land.",
     "Malgrath was sealed once before, with reagent-magic: grown, gathered and spent by people like Nell. That is why he hunted the gardeners first, and why he fears what you grow.",
     "Six lands stand warded behind you. He cannot reach them now, so he will wait for you in the one place he still rules.",
     "{stern}Sail there. You will need Navigation to brave the Deep. Fill every pouch. Bring potions. Bring every friend you can. End this, {hero}."
@@ -32655,8 +32655,8 @@ window.GAME_DATA = {
    ],
    "done": [
     "{happy}You did it. The Hollow King is broken, and his shadow is scattered on the wind.",
-    "The monsters will lose their edge now, though some shadows linger. They always do. That is what wards and gardeners are for.",
-    "Eleanora Valewarden kept this valley alive with a trowel and a stubborn heart. You have done the same for six kingdoms. She would be so proud, {hero}. So am I."
+    "{neutral}The monsters will lose their edge now, though some shadows linger. They always do. That is what wards and gardeners are for.",
+    "{happy}Eleanora Valewarden kept this valley alive with a trowel and a stubborn heart. You have done the same for six kingdoms. She would be so proud, {hero}. So am I."
    ],
    "reward": {
     "gold": 2000,
@@ -32681,8 +32681,8 @@ window.GAME_DATA = {
    "name": "Copper Commission",
    "giver": "bram",
    "intro": [
-    "Hold on. Hold on. Is that copper on your boots? Where in the valley did you find copper?",
-    "I have been hammering bog iron into door hinges for ten years. Bring me 8 lumps of proper copper ore and I will make something I am not ashamed to hang in the window."
+    "{surprised}Hold on. Hold on. Is that copper on your boots? Where in the valley did you find copper?",
+    "{neutral}I have been hammering bog iron into door hinges for ten years. Bring me 8 lumps of proper copper ore and I will make something I am not ashamed to hang in the window."
    ],
    "objectives": [
     {
@@ -32692,7 +32692,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Look at the colour of that. Like a new penny.",
+    "{happy}Look at the colour of that. Like a new penny.",
     "Scale mail and bucklers, on my shelf from today. Tell people Bram made them. Tell them twice."
    ],
    "reward": {
@@ -32714,8 +32714,8 @@ window.GAME_DATA = {
    "name": "Steel for Briarwick",
    "giver": "bram",
    "intro": [
-    "Iron. Real iron, out of real rock, not scraped off a swamp.",
-    "There is a trick they use up in Highmoor to turn it into steel. Hilda showed me once and I pretended to follow. Bring me 10 ore and I will ruin nine of them learning it properly."
+    "{happy}Iron. Real iron, out of real rock, not scraped off a swamp.",
+    "{neutral}There is a trick they use up in Highmoor to turn it into steel. Hilda showed me once and I pretended to follow. Bring me 10 ore and I will ruin nine of them learning it properly."
    ],
    "objectives": [
     {
@@ -32725,7 +32725,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Got it on the seventh try. Do not ask about the first six.",
+    "{happy}Got it on the seventh try. Do not ask about the first six.",
     "Steel longswords and plate, from today. Briarwick has a real smithy now, and it only took a stranger to shame me into it."
    ],
    "reward": {
@@ -33002,8 +33002,8 @@ window.GAME_DATA = {
    "name": "A Bigger Crew",
    "giver": "gideon",
    "intro": [
-    "I have seen your cottage. I have counted your beds. And I have seen the number of people following you about. Friend, the sums do not work.",
-    "When you are ready to build on, I will move the walls out for you. Until then, beds. I need 12 iron ore and 8 copper for the nails and brackets. Bring them, and I will knock two together for nothing."
+    "{stern}I have seen your cottage. I have counted your beds. And I have seen the number of people following you about. Friend, the sums do not work.",
+    "{neutral}When you are ready to build on, I will move the walls out for you. Until then, beds. I need 12 iron ore and 8 copper for the nails and brackets. Bring them, and I will knock two together for nothing."
    ],
    "objectives": [
     {
@@ -33019,7 +33019,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "Twelve and eight. Count them yourself if you like; I did, three times.",
-    "Two companion beds, on the house. And when the house itself is too small, come and talk to me about building on. Every one of them gets a bed of their own. I insist, and so will they."
+    "{happy}Two companion beds, on the house. And when the house itself is too small, come and talk to me about building on. Every one of them gets a bed of their own. I insist, and so will they."
    ],
    "reward": {
     "items": {
@@ -34303,7 +34303,7 @@ window.GAME_DATA = {
    "survivor": "rowan",
    "step": 0,
    "intro": [
-    "Lay her down here. Gently. Look at the lips: that grey-green. Jungle-viper venom, and from no snake that lives in this valley.",
+    "{stern}Lay her down here. Gently. Look at the lips: that grey-green. Jungle-viper venom, and from no snake that lives in this valley.",
     "I can draw it out, but slowly, the way you draw a splinter you cannot see. Moonpetal to cool the blood and Glowcap to bind what it lets go. Bring me 4 and 3."
    ],
    "objectives": [
@@ -34338,8 +34338,8 @@ window.GAME_DATA = {
    "survivor": "rowan",
    "step": 1,
    "intro": [
-    "She opened her eyes this morning and asked whose roof it was. That is a good question from a patient. It means she intends to stay.",
-    "The venom is out of the blood and into the gut, where it does less harm and feels worse. A Greater Healing Draught and 3 Emberroot, to burn it through."
+    "{happy}She opened her eyes this morning and asked whose roof it was. That is a good question from a patient. It means she intends to stay.",
+    "{neutral}The venom is out of the blood and into the gut, where it does less harm and feels worse. A Greater Healing Draught and 3 Emberroot, to burn it through."
    ],
    "objectives": [
     {
@@ -34354,8 +34354,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "She will hate me for the taste and thank me for the rest.",
-    "One more draught after this. She is stronger than she looks."
+    "{happy}She will hate me for the taste and thank me for the rest.",
+    "{neutral}One more draught after this. She is stronger than she looks."
    ],
    "reward": {
     "xp": {
@@ -34373,8 +34373,8 @@ window.GAME_DATA = {
    "survivor": "rowan",
    "step": 2,
    "intro": [
-    "She has been correcting how I label my jars. I think we may call that a recovery.",
-    "One last draught to mend what the venom wore thin: 6 Moonpetal, and 2 Ironbark to put some strength back in the legs."
+    "{happy}She has been correcting how I label my jars. I think we may call that a recovery.",
+    "{neutral}One last draught to mend what the venom wore thin: 6 Moonpetal, and 2 Ironbark to put some strength back in the legs."
    ],
    "objectives": [
     {
@@ -34390,7 +34390,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "That is the last of it. Give it a moment.",
-    "There. Colour in the face. Watch, she is going to stand up before I say she can. Healers always make the worst patients."
+    "{happy}There. Colour in the face. Watch, she is going to stand up before I say she can. Healers always make the worst patients."
    ],
    "reward": {
     "xp": {
@@ -34408,8 +34408,8 @@ window.GAME_DATA = {
    "survivor": "marisol",
    "step": 0,
    "intro": [
-    "Salt-fever. See how she shivers in a warm room? She drifted for days with nothing to drink but what was killing her.",
-    "The cure is cold, and slow, and it does not care that I am in a hurry. Bring me 3 Frostmint and 2 Sea Pearl to start."
+    "{sad}Salt-fever. See how she shivers in a warm room? She drifted for days with nothing to drink but what was killing her.",
+    "{neutral}The cure is cold, and slow, and it does not care that I am in a hurry. Bring me 3 Frostmint and 2 Sea Pearl to start."
    ],
    "objectives": [
     {
@@ -34424,7 +34424,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Cold cloth, cold draught. Hold her hand; she thinks she is still in the water.",
+    "{sad}Cold cloth, cold draught. Hold her hand; she thinks she is still in the water.",
     "Now we wait. The sea took its time with her. So must we."
    ],
    "reward": {
@@ -34443,8 +34443,8 @@ window.GAME_DATA = {
    "survivor": "marisol",
    "step": 1,
    "intro": [
-    "She woke in the night and told me the stars were in the wrong place. She meant my ceiling. Her wits are coming back before her strength.",
-    "The fever has broken twice and returned twice. I want something stronger behind it. Bring me 2 Greater Healing Draughts."
+    "{happy}She woke in the night and told me the stars were in the wrong place. She meant my ceiling. Her wits are coming back before her strength.",
+    "{stern}The fever has broken twice and returned twice. I want something stronger behind it. Bring me 2 Greater Healing Draughts."
    ],
    "objectives": [
     {
@@ -34454,8 +34454,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Both, a spoon at a time. Do not let her gulp.",
-    "That should hold the fever down long enough for the rest of her to catch up."
+    "{stern}Both, a spoon at a time. Do not let her gulp.",
+    "{neutral}That should hold the fever down long enough for the rest of her to catch up."
    ],
    "reward": {
     "xp": {
@@ -34473,8 +34473,8 @@ window.GAME_DATA = {
    "survivor": "marisol",
    "step": 2,
    "intro": [
-    "She asked for the window over the harbour, and now she tells me when the tide turns before the gulls know. A navigator without the sea is a clock without hands.",
-    "One last thing to put back the salt in the right measure: 3 Sea Pearl and 1 Brinekelp."
+    "{happy}She asked for the window over the harbour, and now she tells me when the tide turns before the gulls know. A navigator without the sea is a clock without hands.",
+    "{neutral}One last thing to put back the salt in the right measure: 3 Sea Pearl and 1 Brinekelp."
    ],
    "objectives": [
     {
@@ -34490,7 +34490,7 @@ window.GAME_DATA = {
    ],
    "done": [
     "That is the last of it. Now watch her breathing.",
-    "Slow and even. There. She will be reading the sky from my roof by tomorrow night, and telling me my chimney is off true."
+    "{happy}Slow and even. There. She will be reading the sky from my roof by tomorrow night, and telling me my chimney is off true."
    ],
    "reward": {
     "xp": {
@@ -34508,7 +34508,7 @@ window.GAME_DATA = {
    "survivor": "thorne",
    "step": 0,
    "intro": [
-    "Help me turn him. There, under the ribs. A shard of the Hollow, and it is growing. Cut it out and the curse runs ahead of the knife.",
+    "{stern}Help me turn him. There, under the ribs. A shard of the Hollow, and it is growing. Cut it out and the curse runs ahead of the knife.",
     "So we starve it. Iron draws it, the way a lodestone draws a needle. Bring me 4 Ironbark and 3 Iron Ore, and we will give it something else to hold on to."
    ],
    "objectives": [
@@ -34524,8 +34524,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Bind it tight. Tighter. He will not thank us, but he will not feel it either.",
-    "Now we wait. He fought it alone for longer than I would have thought a man could."
+    "{stern}Bind it tight. Tighter. He will not thank us, but he will not feel it either.",
+    "{sad}Now we wait. He fought it alone for longer than I would have thought a man could."
    ],
    "reward": {
     "xp": {
@@ -34543,8 +34543,8 @@ window.GAME_DATA = {
    "survivor": "thorne",
    "step": 1,
    "intro": [
-    "He woke, saw me, and reached for a sword that was not there. Then he apologised. A knight to the marrow.",
-    "The iron is holding it still. Now I need to know it better. Bring me 2 Hollow Shards, clean ones, so I can learn what this one fears."
+    "{happy}He woke, saw me, and reached for a sword that was not there. Then he apologised. A knight to the marrow.",
+    "{neutral}The iron is holding it still. Now I need to know it better. Bring me 2 Hollow Shards, clean ones, so I can learn what this one fears."
    ],
    "objectives": [
     {
@@ -34554,8 +34554,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Yes. I see it now. It hates what every one of them hates.",
-    "Silver. One more step, and we break it."
+    "{surprised}Yes. I see it now. It hates what every one of them hates.",
+    "{stern}Silver. One more step, and we break it."
    ],
    "reward": {
     "xp": {
@@ -34573,8 +34573,8 @@ window.GAME_DATA = {
    "survivor": "thorne",
    "step": 2,
    "intro": [
-    "He has been doing sword drills with my fire-iron when he thinks I am asleep. I have pretended not to notice.",
-    "Time to finish it. 3 Silver Ore to break the shard, and 2 Greater Healing Draughts for what the breaking will cost him."
+    "{happy}He has been doing sword drills with my fire-iron when he thinks I am asleep. I have pretended not to notice.",
+    "{stern}Time to finish it. 3 Silver Ore to break the shard, and 2 Greater Healing Draughts for what the breaking will cost him."
    ],
    "objectives": [
     {
@@ -34589,8 +34589,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "That is the last of it. Stand back from the bed.",
-    "There. Did you hear that? Like ice letting go of a pond. He is his own man again, and I pity whoever put that shard in him."
+    "{stern}That is the last of it. Stand back from the bed.",
+    "{happy}There. Did you hear that? Like ice letting go of a pond. He is his own man again, and I pity whoever put that shard in him."
    ],
    "reward": {
     "xp": {
@@ -34608,7 +34608,7 @@ window.GAME_DATA = {
    "survivor": "sylas",
    "step": 0,
    "intro": [
-    "Do not touch him yet. Look at the frost on the blanket, in a warm room. This is a hex, and I know the hand. The Hollow King did this himself.",
+    "{stern}Do not touch him yet. Look at the frost on the blanket, in a warm room. This is a hex, and I know the hand. The Hollow King did this himself.",
     "He did not mean to kill this one. He meant to silence him, which tells me the man knows something worth hearing. Bring me 3 Amethyst and 1 Shadebloom, and we will begin to loosen it."
    ],
    "objectives": [
@@ -34624,8 +34624,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Amethyst at the temples, Shadebloom under the tongue. Do not breathe the smoke.",
-    "Now we wait. A hex like this was laid in a moment and will come off in weeks."
+    "{stern}Amethyst at the temples, Shadebloom under the tongue. Do not breathe the smoke.",
+    "{neutral}Now we wait. A hex like this was laid in a moment and will come off in weeks."
    ],
    "reward": {
     "xp": {
@@ -34643,8 +34643,8 @@ window.GAME_DATA = {
    "survivor": "sylas",
    "step": 1,
    "intro": [
-    "His lips move. No sound comes, but they move, and I have been reading them. He is reciting star charts. A scholar, even under a curse.",
-    "The hex is knotted round his voice. To pick the knot I need what it was tied with: 4 Hollow Shards, and 2 Sapphire to keep my hands cold while I work."
+    "{surprised}His lips move. No sound comes, but they move, and I have been reading them. He is reciting star charts. A scholar, even under a curse.",
+    "{neutral}The hex is knotted round his voice. To pick the knot I need what it was tied with: 4 Hollow Shards, and 2 Sapphire to keep my hands cold while I work."
    ],
    "objectives": [
     {
@@ -34659,8 +34659,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "One strand. Two. Do not speak to me for a moment.",
-    "It is looser. I heard him whisper a word just now. The word was 'finally'."
+    "{stern}One strand. Two. Do not speak to me for a moment.",
+    "{happy}It is looser. I heard him whisper a word just now. The word was 'finally'."
    ],
    "reward": {
     "xp": {
@@ -34678,8 +34678,8 @@ window.GAME_DATA = {
    "survivor": "sylas",
    "step": 2,
    "intro": [
-    "He can speak, a little, and every word costs him. He keeps trying to tell me something about the towers. I have told him it will keep.",
-    "One piece remains, and it needs something as old as the hex is strong: 1 Starstone, and 6 Moonpetal to ease him through it."
+    "{sad}He can speak, a little, and every word costs him. He keeps trying to tell me something about the towers. I have told him it will keep.",
+    "{neutral}One piece remains, and it needs something as old as the hex is strong: 1 Starstone, and 6 Moonpetal to ease him through it."
    ],
    "objectives": [
     {
@@ -34694,8 +34694,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "That is the last of it. Shield your eyes.",
-    "There. Hear that? He is laughing. He says the first thing he will do with his voice is argue with me about my method. I rather look forward to it."
+    "{stern}That is the last of it. Shield your eyes.",
+    "{happy}There. Hear that? He is laughing. He says the first thing he will do with his voice is argue with me about my method. I rather look forward to it."
    ],
    "reward": {
     "xp": {
@@ -35444,7 +35444,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "That's the smell of her kitchen. Thank you."
+    "{happy}That's the smell of her kitchen. Thank you."
    ],
    "reward": {
     "gold": 20,
@@ -35480,7 +35480,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "They're in the ground. I'll watch them like a hawk."
+    "{happy}They're in the ground. I'll watch them like a hawk."
    ],
    "reward": {
     "gold": 40,
@@ -35501,7 +35501,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Farmers on the Kingsroad say shadow hounds trample their fields at night.",
+    "{stern}Farmers on the Kingsroad say shadow hounds trample their fields at night.",
     "Mother would have marched out there herself. Will you? Eight of them should send the rest running."
    ],
    "objectives": [
@@ -35512,7 +35512,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "They'll have a harvest this year because of you."
+    "{happy}They'll have a harvest this year because of you."
    ],
    "reward": {
     "gold": 60,
@@ -35533,7 +35533,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Her seeds came up! I want to plant a herb from every kingdom around them.",
+    "{happy}Her seeds came up! I want to plant a herb from every kingdom around them.",
     "A cutting each of Jadeleaf, Tidecoral, Bloodmoss and Cinderlotus. Three of each."
    ],
    "objectives": [
@@ -35559,7 +35559,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "It's beautiful. She'd have loved it. And... I'm glad it was you who helped."
+    "{happy}It's beautiful. She'd have loved it. And... I'm glad it was you who helped."
    ],
    "reward": {
     "gold": 100,
@@ -35580,7 +35580,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 2,
    "intro": [
-    "The Red Hoods still work the roads. Every badge we take is one less crew on the Kingsroad.",
+    "{stern}The Red Hoods still work the roads. Every badge we take is one less crew on the Kingsroad.",
     "Six of them, and five of their badges."
    ],
    "objectives": [
@@ -35596,7 +35596,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The road's a little safer. That's what honest work looks like."
+    "{happy}The road's a little safer. That's what honest work looks like."
    ],
    "reward": {
     "gold": 20,
@@ -35616,7 +35616,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "My old captain sails with the corsairs now. I want his new crew to feel it.",
+    "{stern}My old captain sails with the corsairs now. I want his new crew to feel it.",
     "Five corsairs."
    ],
    "objectives": [
@@ -35627,7 +35627,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "He'll hear about this. Good."
+    "{stern}He'll hear about this. Good."
    ],
    "reward": {
     "gold": 40,
@@ -35664,7 +35664,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "They'll stand a chance now. So will the caravans."
+    "{happy}They'll stand a chance now. So will the caravans."
    ],
    "reward": {
     "gold": 60,
@@ -35685,7 +35685,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Last I heard, he's flying a black sail. I'm done running from it.",
+    "{stern}Last I heard, he's flying a black sail. I'm done running from it.",
     "Three black sails. Then it's over."
    ],
    "objectives": [
@@ -35696,7 +35696,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "It's finished. I can sleep. You stood with me, and I won't forget it."
+    "{happy}It's finished. I can sleep. You stood with me, and I won't forget it."
    ],
    "reward": {
     "gold": 100,
@@ -35728,7 +35728,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Look at that. A real page of a real spell. Mine!"
+    "{happy}Look at that. A real page of a real spell. Mine!"
    ],
    "reward": {
     "gold": 20,
@@ -35769,7 +35769,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Labelled, sorted, alphabetical. The conjurer never did that."
+    "{happy}Labelled, sorted, alphabetical. The conjurer never did that."
    ],
    "reward": {
     "gold": 40,
@@ -35806,7 +35806,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "It hums when I hold it! It actually hums!"
+    "{surprised}It hums when I hold it! It actually hums!"
    ],
    "reward": {
     "gold": 60,
@@ -35827,7 +35827,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "I want to see the Ember Isles: the place real mages come from. And a starstone, if we can find one, to remember it by."
+    "{happy}I want to see the Ember Isles: the place real mages come from. And a starstone, if we can find one, to remember it by."
    ],
    "objectives": [
     {
@@ -35841,7 +35841,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "I'm going to write to all six of my brothers and sisters. Every one. Thank you for believing me."
+    "{happy}I'm going to write to all six of my brothers and sisters. Every one. Thank you for believing me."
    ],
    "reward": {
     "gold": 100,
@@ -35862,7 +35862,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 2,
    "intro": [
-    "Saltmere's ferrymen keep a shrine for the ones the sea took. Shark teeth are the old offering.",
+    "{sad}Saltmere's ferrymen keep a shrine for the ones the sea took. Shark teeth are the old offering.",
     "Five Shark Teeth?"
    ],
    "objectives": [
@@ -35873,7 +35873,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "I'll lay them out for him next time we pass."
+    "{sad}I'll lay them out for him next time we pass."
    ],
    "reward": {
     "gold": 20,
@@ -35893,7 +35893,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "They say kraken ink, burned at the shrine, lets the drowned rest.",
+    "{sad}They say kraken ink, burned at the shrine, lets the drowned rest.",
     "Three Kraken Ink."
    ],
    "objectives": [
@@ -35925,7 +35925,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Some nights I see the drowned walking the shallows. I don't want him to be one of them.",
+    "{sad}Some nights I see the drowned walking the shallows. I don't want him to be one of them.",
     "Lay six of them to rest, please. Gently, if you can."
    ],
    "objectives": [
@@ -35936,7 +35936,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Quiet water tonight. Thank you."
+    "{sad}Quiet water tonight. Thank you."
    ],
    "reward": {
     "gold": 60,
@@ -35957,7 +35957,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "One more thing. Break the kraken's grip on that shore. Six of its arms should do it. Then walk Saltmere's beach with me."
+    "{stern}One more thing. Break the kraken's grip on that shore. Six of its arms should do it. Then walk Saltmere's beach with me."
    ],
    "objectives": [
     {
@@ -35971,7 +35971,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "...Goodbye, Father. I think I'm ready to sail somewhere new. With you, if you'll have me."
+    "{sad}...Goodbye, Father. I think I'm ready to sail somewhere new. With you, if you'll have me."
    ],
    "reward": {
     "gold": 100,
@@ -36003,7 +36003,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "They'll take years to grow. That's fine. Groves are patient."
+    "{happy}They'll take years to grow. That's fine. Groves are patient."
    ],
    "reward": {
     "gold": 20,
@@ -36024,7 +36024,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Vine creepers strangle anything new on Verdant. The saplings won't last a week.",
+    "{stern}Vine creepers strangle anything new on Verdant. The saplings won't last a week.",
     "Six of them."
    ],
    "objectives": [
@@ -36035,7 +36035,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The paths are clear. Grandmother kept them that way."
+    "{happy}The paths are clear. Grandmother kept them that way."
    ],
    "reward": {
     "gold": 40,
@@ -36057,7 +36057,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "The old roots are blighted, but not dead. Ironbark and moonpetal make a salve for them.",
+    "{sad}The old roots are blighted, but not dead. Ironbark and moonpetal make a salve for them.",
     "Six Ironbark and four Moonpetal."
    ],
    "objectives": [
@@ -36073,7 +36073,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "I felt them drink it in. The grove remembers."
+    "{happy}I felt them drink it in. The grove remembers."
    ],
    "reward": {
     "gold": 60,
@@ -36095,7 +36095,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "The jungle cats have made their dens where the grove stood. There are four of them. Come with me to the Verdant wilds?"
+    "{stern}The jungle cats have made their dens where the grove stood. There are four of them. Come with me to the Verdant wilds?"
    ],
    "objectives": [
     {
@@ -36109,7 +36109,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Saplings in the old ground. She'd be laughing at me for crying. Thank you, truly."
+    "{sad}Saplings in the old ground. She'd be laughing at me for crying. Thank you, truly."
    ],
    "reward": {
     "gold": 100,
@@ -36142,7 +36142,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The reefs are on paper again. That's half my old life back."
+    "{happy}The reefs are on paper again. That's half my old life back."
    ],
    "reward": {
     "gold": 20,
@@ -36163,7 +36163,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "The corsairs who took the flagship still raid the same lanes.",
+    "{stern}The corsairs who took the flagship still raid the same lanes.",
     "Five of them."
    ],
    "objectives": [
@@ -36174,7 +36174,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "One of them had a page of my old log. It's real, and it's mine."
+    "{happy}One of them had a page of my old log. It's real, and it's mine."
    ],
    "reward": {
     "gold": 40,
@@ -36196,7 +36196,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "The reef sirens lure ships onto the rocks. The admiral blamed those wrecks on me too.",
+    "{stern}The reef sirens lure ships onto the rocks. The admiral blamed those wrecks on me too.",
     "Four of them."
    ],
    "objectives": [
@@ -36207,7 +36207,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The lane is safe. They'll have to admit I was right about that reef."
+    "{happy}The lane is safe. They'll have to admit I was right about that reef."
    ],
    "reward": {
     "gold": 60,
@@ -36244,7 +36244,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The admiral read it twice. My name is cleared. And I know who to thank."
+    "{happy}The admiral read it twice. My name is cleared. And I know who to thank."
    ],
    "reward": {
     "gold": 100,
@@ -36266,7 +36266,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 2,
    "intro": [
-    "The orc raiders still come over the hills. Fight beside me, just once, so I know I didn't forget how.",
+    "{stern}The orc raiders still come over the hills. Fight beside me, just once, so I know I didn't forget how.",
     "Six of them."
    ],
    "objectives": [
@@ -36277,7 +36277,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "We held. Good."
+    "{happy}We held. Good."
    ],
    "reward": {
     "gold": 20,
@@ -36298,7 +36298,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "I want to forge a plaque with my company's names. Iron for the plate, bloodmoss for the red of Thornhaven.",
+    "{sad}I want to forge a plaque with my company's names. Iron for the plate, bloodmoss for the red of Thornhaven.",
     "Six Iron Ore and three Bloodmoss."
    ],
    "objectives": [
@@ -36314,7 +36314,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Every name. I remembered every name."
+    "{sad}Every name. I remembered every name."
    ],
    "reward": {
     "gold": 40,
@@ -36336,7 +36336,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "War hounds run the Iron Pass now. I won't have them fouling that ground.",
+    "{stern}War hounds run the Iron Pass now. I won't have them fouling that ground.",
     "Four of them."
    ],
    "objectives": [
@@ -36383,7 +36383,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "I obeyed, and I lived. I'm going to stop apologising for that. You helped me see it."
+    "{happy}I obeyed, and I lived. I'm going to stop apologising for that. You helped me see it."
    ],
    "reward": {
     "gold": 100,
@@ -36416,7 +36416,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "My notes, in proper ink again. Everything feels more real."
+    "{happy}My notes, in proper ink again. Everything feels more real."
    ],
    "reward": {
     "gold": 20,
@@ -36437,7 +36437,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "Fire imps have nested in the old observatory on the Ember Isles.",
+    "{stern}Fire imps have nested in the old observatory on the Ember Isles.",
     "Five of them, please."
    ],
    "objectives": [
@@ -36448,7 +36448,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The lenses are cracked, but they're mine to fix."
+    "{happy}The lenses are cracked, but they're mine to fix."
    ],
    "reward": {
     "gold": 40,
@@ -36470,7 +36470,7 @@ window.GAME_DATA = {
    "choice": true,
    "needTier": 3,
    "intro": [
-    "The council wants proof. Starstones and hollow shards together show the pattern plainly.",
+    "{stern}The council wants proof. Starstones and hollow shards together show the pattern plainly.",
     "Two Starstones and four Hollow Shards."
    ],
    "objectives": [
@@ -36486,7 +36486,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The pattern glows exactly as I predicted. They can't deny this."
+    "{happy}The pattern glows exactly as I predicted. They can't deny this."
    ],
    "reward": {
     "gold": 60,
@@ -36523,7 +36523,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "My tower is open. But I think I'd rather keep my feet on the ground now, beside you."
+    "{happy}My tower is open. But I think I'd rather keep my feet on the ground now, beside you."
    ],
    "reward": {
     "gold": 100,
@@ -36545,9 +36545,9 @@ window.GAME_DATA = {
    "choice": true,
    "unlockFlag": "stoneImported",
    "intro": [
-    "Thornhaven stone. Dressed, squared, and sitting in your storehouse. I have not seen the like on this coast in a hundred years.",
-    "There is a ruin north of the Kingsroad built of the same stone. Nobody goes there, and almost nobody remembers why it fell. I have thought about it often since before Nell was born.",
-    "Go and stand in it, {hero}. If anything stands there with you, deal with it: 3 Hollow Knights, if my guess is right. Then tell me what you find."
+    "{surprised}Thornhaven stone. Dressed, squared, and sitting in your storehouse. I have not seen the like on this coast in a hundred years.",
+    "{neutral}There is a ruin north of the Kingsroad built of the same stone. Nobody goes there, and almost nobody remembers why it fell. I have thought about it often since before Nell was born.",
+    "{stern}Go and stand in it, {hero}. If anything stands there with you, deal with it: 3 Hollow Knights, if my guess is right. Then tell me what you find."
    ],
    "objectives": [
     {
@@ -36561,8 +36561,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Hollow Knights, guarding a heap of rubble? Then it matters to him. And if it matters to him, it matters to us.",
-    "A castle fell there once, and stone like yours could raise its walls again. Think on that."
+    "{stern}Hollow Knights, guarding a heap of rubble? Then it matters to him. And if it matters to him, it matters to us.",
+    "{neutral}A castle fell there once, and stone like yours could raise its walls again. Think on that."
    ],
    "reward": {
     "gold": 150,
@@ -36992,8 +36992,8 @@ window.GAME_DATA = {
    "requires": "castle_throne",
    "group": "main",
    "intro": [
-    "Sit down, {hero}. I have kept something from you since the day you walked into my cave, and the castle has made a liar of me.",
-    "That ruin was the seat of the old wardens, the ones who sealed Malgrath the first time. When it fell, one child got out, and grew up, and grew herbs, and taught her children to grow them. Their name was Valewarden. The neighbours called your great-aunt Nell Brambly. She was born Eleanora Valewarden.",
+    "{sad}Sit down, {hero}. I have kept something from you since the day you walked into my cave, and the castle has made a liar of me.",
+    "{neutral}That ruin was the seat of the old wardens, the ones who sealed Malgrath the first time. When it fell, one child got out, and grew up, and grew herbs, and taught her children to grow them. Their name was Valewarden. The neighbours called your great-aunt Nell Brambly. She was born Eleanora Valewarden.",
     "{stern}I thought Eleanora was the last of that line, but here you are! He did not hunt the gardeners because they were gardeners. He hunted them because one of them was you."
    ],
    "objectives": [
@@ -37003,8 +37003,8 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "You stood in the throne room. Your family's throne. I am sorry I did not tell you sooner; Nell made me promise, and she was very frightening about promises.",
-    "A throne is not a crown, though. No monarch rules for long without the consent of those they rule. I must put this before them."
+    "{sad}You stood in the throne room. Your family's throne. I am sorry I did not tell you sooner; Nell made me promise, and she was very frightening about promises.",
+    "{neutral}A throne is not a crown, though. No monarch rules for long without the consent of those they rule. I must put this before them."
    ],
    "reward": {
     "gold": 0,
@@ -37022,8 +37022,8 @@ window.GAME_DATA = {
    "requires": "castle_lineage",
    "group": "main",
    "intro": [
-    "They are coming, {hero}. I sent word to every land you have warded, and they have sent their speakers to your castle: one for every craft and calling you learned along the way.",
-    "Go and hear them. A throne is only a chair until the people say otherwise."
+    "{happy}They are coming, {hero}. I sent word to every land you have warded, and they have sent their speakers to your castle: one for every craft and calling you learned along the way.",
+    "{neutral}Go and hear them. A throne is only a chair until the people say otherwise."
    ],
    "objectives": [
     {
@@ -37032,7 +37032,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "The courtyard was full. One by one, they stood and spoke up.",
+    "{happy}The courtyard was full. One by one, they stood and spoke up.",
     {
      "by": "marta",
      "as": "Marta, for the herb-growers",
@@ -37108,7 +37108,7 @@ window.GAME_DATA = {
    "group": "main",
    "intro": [
     "Tomorrow you sail for the Spire. Tonight you walk your castle, alone.",
-    "Kings and queens before you did the same. Ruling well is not an easy thing. You know many depend on you. You must make ready to go."
+    "{stern}Kings and queens before you did the same. Ruling well is not an easy thing. You know many depend on you. You must make ready to go."
    ],
    "objectives": [
     {
@@ -37138,7 +37138,7 @@ window.GAME_DATA = {
    "requires": "q_final",
    "group": "main",
    "intro": [
-    "It is over, {hero}. Truly over. And there is a chair in a castle north of the Kingsroad that has waited a hundred years for someone to sit in it.",
+    "{happy}It is over, {hero}. Truly over. And there is a chair in a castle north of the Kingsroad that has waited a hundred years for someone to sit in it.",
     "Go home. Your people are waiting."
    ],
    "objectives": [
@@ -37148,7 +37148,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "They crowned you in the courtyard, not the hall, because the hall would not hold everyone who came.",
+    "{happy}They crowned you in the courtyard, not the hall, because the hall would not hold everyone who came.",
     "Aldwin set the crown on your head. It was made from Thornhaven iron and Verdant heartwood, with a sea pearl from Saltmere, a tidecoral bead from Azure and an ember-glass stone from Starfall: one piece of every land you warded.",
     "Then the speakers knelt, all but King Aldric, who shook your hand, and Oakhollow, who voted.",
     "{happy}Long live the warden of the six lands."
@@ -37168,7 +37168,7 @@ window.GAME_DATA = {
    "requires": "castle_crown",
    "group": "main",
    "intro": [
-    "A crown is heavy, {hero}. It is lighter carried by two.",
+    "{happy}A crown is heavy, {hero}. It is lighter carried by two.",
     "There is someone who has walked every road with you. I am an old man and I notice these things. Go and ask them."
    ],
    "objectives": [
@@ -37178,7 +37178,7 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "You find them on the curtain wall, at the north-west tower, where the view could make a priest swear."
+    "{happy}You find them on the curtain wall, at the north-west tower, where the view could make a priest swear."
    ],
    "reward": {},
    "narrate": true,
@@ -37606,9 +37606,9 @@ window.GAME_DATA = {
    "group": "companion",
    "intro": [
     "You are the one who has taken on the old cottage, and the greenhouse. I have been trying to work up the nerve to speak to you for three days, so please let me finish before I lose it.",
-    "My mother and I had herb rows out past the Whisperwood until the Moss Slimes came up through the well. They sour the ground wherever they sit. Nothing has grown there since, and I have been carrying plates for Tobin instead.",
-    "Here is the odd part. Their gel, washed and worked into soil, holds water better than anything. Mother always said the cure grows next to the trouble.",
-    "Clear 4 of them out of the wood and bring me 3 Slime Gel. I will show you what I can do with it, and if you like what you see, I would much rather tend your beds than Tobin's tables."
+    "{sad}My mother and I had herb rows out past the Whisperwood until the Moss Slimes came up through the well. They sour the ground wherever they sit. Nothing has grown there since, and I have been carrying plates for Tobin instead.",
+    "{happy}Here is the odd part. Their gel, washed and worked into soil, holds water better than anything. Mother always said the cure grows next to the trouble.",
+    "{neutral}Clear 4 of them out of the wood and bring me 3 Slime Gel. I will show you what I can do with it, and if you like what you see, I would much rather tend your beds than Tobin's tables."
    ],
    "objectives": [
     {
@@ -37623,10 +37623,10 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "You did it. Four fewer of them sitting on good earth.",
+    "{happy}You did it. Four fewer of them sitting on good earth.",
     "Give me the gel. Look: rinse it, fold it in, and the soil stays dark all day. Nell's beds have been thirsty for years. I can hear them from here.",
     "I've told Tobin I'm done with plates. If you have a bed for me, I will bring my trowel.",
-    "I'll need four gold a day, if that is all right. Tobin paid three and my dinner, and I would like to send a little home."
+    "{neutral}I'll need four gold a day, if that is all right. Tobin paid three and my dinner, and I would like to send a little home."
    ],
    "reward": {
     "gold": 30,
@@ -37641,10 +37641,10 @@ window.GAME_DATA = {
    "choice": true,
    "group": "companion",
    "intro": [
-    "Sit, if you're staying. I won't bite. I'm only bad company.",
+    "{sad}Sit, if you're staying. I won't bite. I'm only bad company.",
     "I guarded caravans on the Kingsroad for ten years. Then the Red Hoods paid my captain more than the merchants did, and we were told to look the other way.",
     "I did not look away. Three of us walked off that job. The Red Hoods were waiting on the road. I'm the only one who reached Briarwick. It was half a year before I walked without a limp.",
-    "The caravan was taken all the same, and the woman who owned it lost everything on my watch. I cannot give her back a wagon. But I can make the road cost them something.",
+    "{stern}The caravan was taken all the same, and the woman who owned it lost everything on my watch. I cannot give her back a wagon. But I can make the road cost them something.",
     "Three of their bandits, and a badge off one so I can lay it on her counter. Do that and you will have shown me you finish what you start. I have been looking for someone who does."
    ],
    "objectives": [
@@ -37660,10 +37660,10 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Three. And a badge. Let me see it.",
-    "That's their mark, right enough. I'll take it to her in the morning. It's not a wagon, but it's the first thing I have brought her that was not an apology.",
-    "You did not have to do my fighting for me. Next time we do it together. I have a sword, and if you have a bed, you have a sword arm.",
-    "My price is seven gold a day, paid at nightfall. I do not haggle over it and I will not ask for more."
+    "{surprised}Three. And a badge. Let me see it.",
+    "{sad}That's their mark, right enough. I'll take it to her in the morning. It's not a wagon, but it's the first thing I have brought her that was not an apology.",
+    "{happy}You did not have to do my fighting for me. Next time we do it together. I have a sword, and if you have a bed, you have a sword arm.",
+    "{neutral}My price is seven gold a day, paid at nightfall. I do not haggle over it and I will not ask for more."
    ],
    "reward": {
     "gold": 40,
@@ -37678,11 +37678,11 @@ window.GAME_DATA = {
    "choice": true,
    "group": "companion",
    "intro": [
-    "You are {hero}, from the old cottage with the dead greenhouse. Good. I've been waiting for someone like you. Someone with pockets.",
+    "{happy}You are {hero}, from the old cottage with the dead greenhouse. Good. I've been waiting for someone like you. Someone with pockets.",
     "Here it is. I have a book. I came by it honestly, mostly. It has the words for a real spell in it, an actual spell, and I've learned them forwards, backwards and in my sleep.",
-    "What I haven't got is reagents, because reagents cost money, and I spent my money on the book. You see the difficulty.",
-    "So, two things. Bring me three Emberroot and three Glowcap. They grow wild in the Whisperwood, and old Aldwin up at the cave will show you how to pick them. And sell five of anything to a shop on the way, so I know you can turn a forest into coin. Just don't sell my three and three.",
-    "If the spell works, I'm a mage. If it doesn't, I'm a girl with a singed book, and either way I will carry your bags for life."
+    "{sad}What I haven't got is reagents, because reagents cost money, and I spent my money on the book. You see the difficulty.",
+    "{neutral}So, two things. Bring me three Emberroot and three Glowcap. They grow wild in the Whisperwood, and old Aldwin up at the cave will show you how to pick them. And sell five of anything to a shop on the way, so I know you can turn a forest into coin. Just don't sell my three and three.",
+    "{happy}If the spell works, I'm a mage. If it doesn't, I'm a girl with a singed book, and either way I will carry your bags for life."
    ],
    "objectives": [
     {
@@ -37703,10 +37703,10 @@ window.GAME_DATA = {
     }
    ],
    "done": [
-    "Three and three! Stand back. No, further. No, come back, I want a witness.",
-    "Ahem. ... ... ... Did you see that? DID YOU SEE THAT? That was a bolt! A real one! It went where I pointed it! Mostly!",
-    "My eyebrows itch, but it was REAL. Take me with you. I can haggle, I can carry, and now I can set things on fire on purpose.",
-    "One more thing, since you've sold five of something and so understand money. I cost 5 gold a day, paid every night. It's less than most things. I checked."
+    "{happy}Three and three! Stand back. No, further. No, come back, I want a witness.",
+    "{surprised}Ahem. ... ... ... Did you see that? DID YOU SEE THAT? That was a bolt! A real one! It went where I pointed it! Mostly!",
+    "{happy}My eyebrows itch, but it was REAL. Take me with you. I can haggle, I can carry, and now I can set things on fire on purpose.",
+    "{neutral}One more thing, since you've sold five of something and so understand money. I cost 5 gold a day, paid every night. It's less than most things. I checked."
    ],
    "reward": {
     "gold": 30,
