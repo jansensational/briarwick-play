@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
-<title>Reagents of Briarwick v0.39.7</title>
+<title>Reagents of Briarwick v0.39.9</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -31,7 +31,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.7",
+  "version": "0.39.9",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -40286,23 +40286,68 @@ window.GAME_DATA = {
   "selfDoubt": [
    "Can I take {foe} on my own?",
    "{Foe}... Am I ready for this?",
-   "Steady, {hero}. Can you handle {foe}?"
+   "Steady, {hero}. Can you handle {foe}?",
+   "Just me, then. I can do this.",
+   "No one to watch my back. Careful now.",
+   "{Foe}. I'd feel better with a friend beside me.",
+   "Easy now. One step at a time.",
+   "Alone against {foe}. Wonderful.",
+   "Deep breath. You've trained for this.",
+   "I really should find some help."
   ],
   "fightLines": [
    "For Briarwick!",
    "Have at you!",
    "Let's settle this!",
-   "Come on, then!"
+   "Come on, then!",
+   "Right. Let's get this over with.",
+   "Come and get it.",
+   "Let's see what you're made of.",
+   "Here goes nothing.",
+   "Not one step further.",
+   "On your guard!",
+   "This ends now.",
+   "Fine. The hard way, then.",
+   "Last chance to run. No? Have it your way.",
+   "Deep breath. Go!",
+   "Ready when you are.",
+   "I'll make this quick.",
+   "Hold still. This won't take long.",
+   "Back off, or I'll make you.",
+   "You picked the wrong path today.",
+   "I didn't come all this way to turn back.",
+   "Nobody threatens my home.",
+   "I've got beds to water. Let's be quick about it.",
+   "Here we go again.",
+   "Stand and fight, then!",
+   "One of us is leaving this field, and it's me.",
+   "I'm not afraid of {foe}.",
+   "You're between me and supper. Bad idea.",
+   "Easy... easy... now!",
+   "Briarwick stands, and so do I.",
+   "Eyes open. Here we go.",
+   "Let's finish this.",
+   "Today is not my day to lose."
   ],
   "fleeLines": [
    "Discretion is the better part of valour.",
    "Not today. I'll be back.",
-   "Time for a strategic retreat!"
+   "Time for a strategic retreat!",
+   "Run now, fight another day!",
+   "Nope. Absolutely not.",
+   "I'll come back better prepared.",
+   "Pick your battles, {hero}. This isn't one.",
+   "Feet, don't fail me now!"
   ],
   "ignoreLines": [
    "Not worth my time.",
    "Move along. I have better things to do.",
-   "I'll let you off this once."
+   "I'll let you off this once.",
+   "Go on. Shoo.",
+   "I've bigger things to worry about.",
+   "You're not worth the trouble.",
+   "Lucky for you, I'm busy.",
+   "Run along now."
   ],
   "humanoids": [
    "bandit",
@@ -40457,7 +40502,11 @@ window.GAME_DATA = {
   },
   "fleeFailLines": [
    "They cut off my escape! I'll have to fight.",
-   "No way out. Here they come!"
+   "No way out. Here they come!",
+   "Too slow! Fine, we fight.",
+   "So much for running.",
+   "Cornered. Then I'll make it count.",
+   "Faster than they look!"
   ],
   "fleeWords": [
    [
@@ -58338,14 +58387,17 @@ async function rebuildHero() {
   const sk = Object.keys(SP().options || {}).find(k => unspent(k)); if (sk) { const c = await choose(`You have ${totalUnspent()} skill points to spend.`, [{ label: 'Spend now', value: 'now' }, { label: 'Later', value: 'later', desc: 'They wait for you in Skills (K).' }], { width: 460 }); if (c === 'now') for (const k of Object.keys(SP().options || {})) if (unspent(k)) await pointsMenu(k); }
   saveGame(true);
 }
-function newGame() {
+function freshState() {      // a new game's state, before any map is loaded (v0.39.9: shared with the start screen's town)
   const s = D.start;
   G = { v: 1, map: s.map, x: s.x, y: s.y, day: 1, time: D.meta.dayStart * 60, gold: s.gold, inv: Object.assign({}, s.items), discovered: {}, spells: [], skills: {}, xp: 0, hp: 1,
         quests: {}, qprog: {}, helpers: {}, curveV: D.meta.curveVersion || 1, enchanted: {}, planters: {}, gh: D.greenhouse.startLevel == null ? 0 : D.greenhouse.startLevel, garden: { plan: 'same' }, stall: { items: {}, restock: 0 }, reports: [], forage: {}, defeated: {}, visited: {}, boat: false, flags: {}, equip: { player: Object.assign({}, s.equip || {}) }, perks: {}, home: { furn: {}, up: {} }, kills: {}, research: {}, wards: {}, ports: {}, dread: 0, morph: {}, visions: [], seen: {}, shopUnlocks: {}, charts: {}, caves: {} };
   SEA = null; G.house = { stage: 1, roof: 'R', wall: 'H' }; applyHouse();
   G.hp = maxHp();
-  loadMap(s.map, s.x, s.y); R.scene = 'world';
   G.sv2 = true; G.hxp = 0; G.tree = {}; G.pts = {}; G.pouch = {}; G.store = {}; G.yard = {}; if (s.beds) G.home.furn.bed = s.beds; if (D.items.gran_pouch && !eqOf('player').pouch) eqOf('player').pouch = 'gran_pouch';
+}
+function newGame() {
+  const s = D.start; R.titleDemo = false; freshState();
+  loadMap(s.map, s.x, s.y); R.scene = 'world';
   script(async () => { G.name = await askName(); await chooseLook(); await chooseCalling(); await say('', s.intro); });
 }
 function canSave() { return !!R.mapId && (R.mapId === 'house' || R.mapId === 'tavern' || /_inn$/.test(R.mapId)); }      // you save at your own cottage or in a tavern
@@ -60576,6 +60628,7 @@ const VIEWS = { auto: 'Auto', top: 'Close', wide: 'Wide', far: 'Far' };
 function viewMode() { const v = SET.view; return v === 'top' || v === 'wide' || v === 'far' ? v : window.__mobileOn ? 'top' : 'wide'; }      // Auto: wide on a computer, close in the phone view
 function wdMode(id = R.mapId) {
   if (SET.worldDio === 'off') return null; if (WDIO[SET.worldDio]) return SET.worldDio;
+  if (R.scene === 'title') return TITLE_ROAD.view;      // v0.39.9: the start screen's town, seen from further off
   if (!id || R.scene === 'sea') return null; return viewMode();      // every world map: straight top-down at an exact 2x (Nov 13); 'high' and 'battle' remain as SET.worldDio options
 }
 function wdProj(P, ox, oy) {      // map square (mx, my) at height z -> screen; sq(my) = screen size of one square at that depth
@@ -60854,7 +60907,7 @@ function renderWorldDio(mp, ppx, ppy) {
     ctx.restore(); }); };
   for (const n of R.npcs) figure(n.id, n.def.sprite, n.x + 0.5, n.y + 0.85, n.dir, false, 0);
   for (const e of R.enemies) { const k = 1 - e.anim; figure((D.lpcChars || {})[e.def.sprite] ? e.def.sprite : null, e.def.sprite, e.x - e.dx * k + 0.5, e.y - e.dy * k + 0.85, e.dir || 'left', e.anim < 1, R.t * 10, e); }
-  figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0);
+  if (R.scene !== 'title') figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0);
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   const hr = G.time / 60; let dark = mp.outdoor ? clamp((hr - 18) / 4, 0, 1) * clamp((dawnHour() - hr) / 2.5, 0, 1) * 0.5 : 0; dark += mp.dark || 0;   // night
   if (dark > 0) { ctx.fillStyle = `rgba(18,16,60,${dark})`; ctx.fillRect(0, 0, VW, VH); }
@@ -61600,18 +61653,42 @@ function renderCombat() {
 }
 function ring(u, col) { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); const [gx, gy] = gpos(u), [fx, fy] = dioPt(gx, gy + FOOT), k = dioScale(gy + FOOT) * (figureOf(u) ? 1.45 : 1); ctx.ellipse(fx, fy, 22 * k, 8 * k, 0, 0, 7); ctx.stroke(); }
 
+const TITLE_ROAD = { map: 'briarwick', view: 'far', y: 15, x0: 16, x1: 65, speed: 0.5, hour: 17.25 };      // the drift along Briarwick's main road
+function titleTown() {      // the throwaway town behind the start screen; false if it cannot be made (then the old tiles are drawn)
+  if (R.titleDemo && G && G.titleDemo && R.mapId === TITLE_ROAD.map) return true;
+  if (R.titleBroken || !D.maps[TITLE_ROAD.map]) return false;
+  try { freshState(); G.titleDemo = true; G.time = TITLE_ROAD.hour * 60; loadMap(TITLE_ROAD.map, Math.round(TITLE_ROAD.x0), Math.round(TITLE_ROAD.y)); R.enemies = []; toasts.length = 0; R.titleDemo = true; R.titleT0 = R.t; return true; }
+  catch (e) { console.error(e); R.titleBroken = true; G = null; R.titleDemo = false; return false; }
+}
 function renderTitle() {
-  const mp = D.maps[D.start.map === 'house' ? 'briarwick' : D.start.map] || D.maps[Object.keys(D.maps)[0]];
-  const mw = mp.tiles[0].length;
-  const cx = ((R.t * 20) % Math.max(1, mw * TILE - VW));
-  drawMapTiles(mp, cx, 0);
-  ctx.fillStyle = 'rgba(20,14,30,.35)'; ctx.fillRect(0, 0, VW, VH);
-  text(D.meta.title, VW / 2, 110, { bold: true, size: 52, align: 'center', color: '#fff4c8', shadow: true });
-  text('a reagent-magic farming adventure  -  v' + D.meta.version + (DRAFT ? '  (DRAFT DATA)' : ''), VW / 2, 176, { size: 18, align: 'center', color: '#fff', shadow: true });
+  const T = TITLE_ROAD, span = T.x1 - T.x0, d = ((R.t - (R.titleT0 || 0)) * T.speed) % (2 * span), tx = T.x0 + (d < span ? d : 2 * span - d);      // there and back again
+  let drawn = false;
+  ctx.fillStyle = '#120e18'; ctx.fillRect(0, 0, VW, VH);
+  if (titleTown()) try { drawn = !!(wdMode() && renderWorldDio(R.map, tx * TILE, T.y * TILE)); if (!drawn) { const mw = R.map.tiles[0].length; drawMapTiles(R.map, clamp(tx * TILE - VW / 2, 0, mw * TILE - VW), Math.max(0, T.y * TILE - VH / 2)); drawn = true; } } catch (e) { console.error(e); R.titleBroken = true; }
+  if (!drawn) { const mp = D.maps[T.map] || D.maps[Object.keys(D.maps)[0]], mw = mp.tiles[0].length; drawMapTiles(mp, (R.t * 20) % Math.max(1, mw * TILE - VW), 0); }
+  // late-afternoon light: warm wash, darker sky behind the title, a soft vignette at the foot and on the menu side
+  ctx.fillStyle = 'rgba(255,176,90,.10)'; ctx.fillRect(0, 0, VW, VH);
+  ctx.fillStyle = vgrad(0, 250, [[0, 'rgba(26,14,10,.62)'], [1, 'rgba(26,14,10,0)']]); ctx.fillRect(0, 0, VW, 250);
+  ctx.fillStyle = vgrad(VH - 170, VH, [[0, 'rgba(18,10,14,0)'], [1, 'rgba(18,10,14,.55)']]); ctx.fillRect(0, VH - 170, VW, 170);
+  { const g = ctx.createLinearGradient(0, 0, 380, 0); g.addColorStop(0, 'rgba(18,10,14,.45)'); g.addColorStop(1, 'rgba(18,10,14,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 380, VH); }
+  // the title plaque
+  const pw = Math.min(600, VW - 40), px = VW / 2 - pw / 2, py = 24, ph = 118;
+  panel(px, py, pw, ph);
+  text(D.meta.title, VW / 2 + 1, py + 22, { bold: true, size: 46, align: 'center', color: '#e9c983' });      // a gilt edge under the letters
+  text(D.meta.title, VW / 2, py + 20, { bold: true, size: 46, align: 'center', color: '#4a2812' });
+  ctx.fillStyle = vgrad(0, 1, [[0, '#ffe08a'], [1, '#a9781f']]); const rw = 150; ctx.fillRect(VW / 2 - rw - 20, py + 82, rw, 2); ctx.fillRect(VW / 2 + 20, py + 82, rw, 2);
+  ctx.save(); ctx.translate(VW / 2, py + 83); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#c8902e'; ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+  text('a reagent-magic farming adventure', VW / 2, py + 90, { size: 14, align: 'center', color: '#7a5230', bold: true });
+  // the menu, framed like every window in the game
   const opts = [['New Game', () => newGame()], ['Continue', () => loadGame(), !hasSave()], ['Import save file', () => importSave()], ['Settings', () => script(settingsMenu)], ['Credits', () => script(creditsMenu)], [`Mobile Play: ${SET.mobile ? 'On' : 'Off'}`, () => setMobile(!SET.mobile)], ['Game Wiki', () => openWiki()]];
   R.titleOpts = opts;
-  opts.forEach(([l, fn, dis], i) => button(VW / 2 - 110, 226 + i * 48, 220, 40, (R.titleIdx === i ? '> ' : '') + l, fn, { disabled: dis, hot: R.titleIdx === i }));
-  if (!UPD.online && !SET.mobile) text('Edit art, items, maps and quests with admin.html (in the same folder).', VW / 2, VH - 40, { size: 14, align: 'center', color: '#fff', shadow: true });
+  const bh = 38, gap = 8, mw = 252, mh = 34 + opts.length * (bh + gap) - gap, mx = 36, my = Math.max(py + ph + 26, Math.min(VH - mh - 40, 196));
+  panel(mx, my, mw, mh);
+  opts.forEach(([l, fn, dis], i) => button(mx + 18, my + 17 + i * (bh + gap), mw - 36, bh, (R.titleIdx === i ? '> ' : '') + l, fn, { disabled: dis, hot: R.titleIdx === i }));
+  // version tag, and the editor note when run from the folder
+  const vt = 'v' + D.meta.version + (DRAFT ? '  (DRAFT DATA)' : ''); ctx.font = `bold 13px ${FONT}`; const vw = ctx.measureText(vt).width + 22;
+  glass(VW - vw - 14, VH - 36, vw, 24, 6); text(vt, VW - vw / 2 - 14, VH - 31, { size: 13, bold: true, align: 'center', color: '#ffe9a8' });
+  if (!UPD.online && !SET.mobile) text('Edit art, items, maps and quests with admin.html (in the same folder).', mx + mw + 24, VH - 31, { size: 13, color: '#fff', shadow: true });
 }
 function openWiki() { const u = D.meta.wikiUrl || ((D.meta.playUrl || 'https://jansensational.github.io/briarwick-play/').replace(/\/?$/, '/') + 'wiki/'); try { window.open(u, '_blank', 'noopener'); } catch (e) { location.href = u; } }
 function titleKey(k) {
