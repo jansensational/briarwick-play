@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.12</title>
+<title>Reagents of Briarwick v0.39.13</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.12",
+  "version": "0.39.13",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -85954,12 +85954,16 @@ const MOB = (() => {
 #mp-tip{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(30,20,30,.92);color:#fff;font:bold 13px sans-serif;padding:8px 34px 8px 12px;border-radius:8px;display:none;z-index:8;max-width:80vw}
 #mp-tip b{position:absolute;right:10px;top:6px;font-size:16px}
 #mp-fs,#mp-fs2{font:bold 13px "Trebuchet MS",Verdana,sans-serif;padding:6px 10px;border:2px solid #6b4423;border-radius:8px;background:rgba(246,235,210,.9);color:#3a2618;touch-action:manipulation}
-#mp-fs{position:fixed;left:8px;top:6px;z-index:6;display:none;opacity:.85}#mp-fs2{font-size:17px;padding:10px 18px;display:none}`;
+#mp-fs{position:fixed;left:8px;top:6px;z-index:6;display:none;opacity:.85}
+#mp-m{position:fixed;left:0;top:48px;z-index:6;display:none;justify-content:center;gap:4px;touch-action:none;-webkit-user-select:none;user-select:none}
+.mp-sb{width:52px;height:44px;padding:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;font:bold 13px "Trebuchet MS",Verdana,sans-serif;border:2px solid #6b4423;border-radius:8px;background:rgba(246,235,210,.92);color:#3a2618;box-shadow:0 2px 5px rgba(0,0,0,.5);touch-action:none}
+.mp-sb.on{filter:brightness(1.2);transform:scale(.95)}#mp-fs2{font-size:17px;padding:10px 18px;display:none}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   document.body.insertAdjacentHTML('beforeend', `<div id="mp-l"><div id="mp-joy"><div id="mp-knob"></div></div></div>
 <div id="mp-r"><div class="mp-btn" id="mp-b">B</div><div class="mp-lbl" style="margin-right:30px">back</div><div class="mp-btn" id="mp-a" style="margin-top:22px">A</div><div class="mp-lbl" style="margin-left:30px">use / OK</div></div>
 <div id="mp-rot"><div class="ph"></div>Turn your phone sideways to play<div style="font-size:14px;color:#cdbfa0">Reagents of Briarwick plays in landscape.</div><button type="button" id="mp-fs2">Play full screen</button></div>
 <button type="button" id="mp-fs">Full screen</button>
+<div id="mp-m"><div class="mp-sb" data-k="mob:menu">Menu</div><div class="mp-sb" data-k="mob:map">Map</div><div class="mp-sb" data-k="mob:prev">&#9664; Tab</div><div class="mp-sb" data-k="mob:next">Tab &#9654;</div></div>
 <div id="mp-tip">Tip: tap Share, then <u>Add to Home Screen</u>, to play full-screen without the browser bars.<b>x</b></div>`);
   const $ = id => document.getElementById(id);
   const L = $('mp-l'), Rr = $('mp-r'), joy = $('mp-joy'), knob = $('mp-knob'), rot = $('mp-rot'), tip = $('mp-tip');
@@ -85990,7 +85994,9 @@ const MOB = (() => {
     const up = () => { b.classList.remove('on'); keys.delete(k); };
     b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
   }
-  for (const el of [L, Rr, rot]) el.addEventListener('contextmenu', e => e.preventDefault());
+  const side = $('mp-m'), sbs = [...side.children];
+  for (const b of sbs) { b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); b.classList.add('on'); hits.push(b.dataset.k); }); const up = () => b.classList.remove('on'); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up); }
+  for (const el of [L, Rr, rot, side]) el.addEventListener('contextmenu', e => e.preventDefault());
   tip.addEventListener('click', () => { tip.style.display = 'none'; SET.tipSeen = true; saveSettings(); });
   // v0.39.12: full screen hides the browser's bars and holds the phone in landscape (Android; iPhone Safari has no full screen for pages)
   const de = document.documentElement, fsOk = !!(document.fullscreenEnabled && de.requestFullscreen), fs = $('mp-fs'), fs2 = $('mp-fs2');
@@ -86001,9 +86007,12 @@ const MOB = (() => {
   const portrait = () => { const [W, H] = viewSize(); return H > W; };
   function layout() {
     const on = !!SET.mobile; window.__mobileOn = on;
-    const side = Math.max(0, (viewSize()[0] - cv.getBoundingClientRect().width) / 2);
-    for (const el of [L, Rr]) { el.style.display = on && !portrait() ? 'flex' : 'none'; el.style.width = Math.max(110, side) + 'px'; }
+    const sideW = Math.max(0, (viewSize()[0] - cv.getBoundingClientRect().width) / 2);
+    for (const el of [L, Rr]) { el.style.display = on && !portrait() ? 'flex' : 'none'; el.style.width = Math.max(110, sideW) + 'px'; }
     rot.style.display = on && portrait() ? 'flex' : 'none';
+    { const tabs = !!MASTER && !dialogs.length, hud = !tabs && performance.now() - (R._hudT || 0) < 400, show = on && !portrait() && (tabs || hud);
+      side.style.display = show ? 'flex' : 'none'; side.style.width = Math.max(110, sideW) + 'px';
+      sbs[0].style.display = sbs[1].style.display = hud ? 'flex' : 'none'; sbs[2].style.display = sbs[3].style.display = tabs ? 'flex' : 'none'; sbs[1].textContent = R.scene === 'sea' ? 'Chart' : 'Map'; }
     { const full = !!document.fullscreenElement, open = !!(menus.length || dialogs.length || MASTER || BAG || TREE || DOLL || WMAP);
       fs.textContent = full ? 'Leave full screen' : 'Full screen'; fs.style.display = on && fsOk && !portrait() && !open && (!full || R.scene === 'title') ? 'block' : 'none'; fs2.style.display = on && fsOk && !full ? 'block' : 'none'; }
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
@@ -88180,10 +88189,12 @@ function bagKey(k) {
   const cs = BAG._cells || [], cur = cs.find(c => c.z === BAG.z && c.i === BAG.i) || cs[0]; if (!cur) return; let best = null, bd = 1e9;
   for (const c of cs) { if (c === cur) continue; const dx = c.x - cur.x, dy = c.y - cur.y, along = dx * dir[0] + dy * dir[1], across = Math.abs(dx * dir[1]) + Math.abs(dy * dir[0]); if (along <= 2) continue; const d = along + across * 2.5; if (d < bd) { bd = d; best = c; } }
   if (best) { BAG.z = best.z; BAG.i = best.i; BAG.msg = ''; AU.sfx('menu'); }
+  else if (MASTER && dir[1] === -1) { MASTER.focus = 'bar'; AU.sfx('menu'); }      // v0.39.13: up from the top row: back to the tabs
 }
 function bagClick(c) {
   let hit = r => c.x >= r.x && c.x <= r.x + r.w && c.y >= r.y && c.y <= r.y + r.h;
-  if (MASTER && c.y < MB) { masterClick(c); return; }      // the tab strip above the party screen
+  if (MASTER && inStrip(c)) { masterClick(c); return; }      // the tab strip above the party screen
+  if (MASTER) MASTER.focus = 'screen';
   const b = buttons.slice(BAG._b0 || 0).reverse().find(hit); if (b) { if (!b.disabled) b.fn(); return; }
   c = xfPt(c);      // the screen is drawn a little smaller under the tab strip
   for (const w of BAG._who || []) if (hit(w)) { if (w.who !== BAG.who) { BAG.who = w.who; BAG.z = w.who === 'player' ? 1 : 0; BAG.i = 0; BAG.msg = ''; AU.sfx('menu'); } return; }
@@ -88342,6 +88353,8 @@ async function questMenu() {
 }
 // ================= MASTER MENU (top-right button or any screen key) =================
 const MB = 46;   // height of the tab strip
+const mbY = () => SET.mobile ? VH - MB : 0;      // v0.39.13: where the strip is; along the bottom in the phone view (a touch at the top of a phone brings out the browser's bars)
+const inStrip = c => c.y >= mbY() && c.y < mbY() + MB;
 const MTABS = [{ label: 'Items', key: 'i', id: 'inventory', run: () => inventoryMenu() }, { label: 'Equipment', key: 'p', id: 'gear', run: () => paperdoll() },
   { label: 'Spells', key: 'm', id: 'spells', run: () => spellMenu(), land: true }, { label: 'Skills', key: 'k', id: 'skills', run: () => skillsMenu() },
   { label: 'Companions', key: 'h', id: 'companions', run: () => helpersMenu() }, { label: 'Quests', key: 'j', id: 'quests', run: () => questMenu() },
@@ -88378,7 +88391,7 @@ function masterKey(k) {
   if (MASTER.focus === 'bar') {
     if (k === 'arrowleft' || k === 'a') stepMaster(-1);
     else if (k === 'arrowright' || k === 'd') stepMaster(1);
-    else if (['arrowdown', 's', 'enter', ' ', 'e'].includes(k)) masterEnter();
+    else if (['arrowdown', 's', 'enter', ' ', 'e'].includes(k) || (SET.mobile && k === 'arrowup')) masterEnter();
     else if (['escape', 'q', 'backspace'].includes(k)) closeMaster();
     else if (hot >= 0) { if (hot === MASTER.tab) closeMaster(); else if (!mtabOff(hot)) switchMaster(hot); }
     return true;
@@ -88394,11 +88407,11 @@ function masterClick(c) {
   const hit = r => c.x >= r.x && c.x <= r.x + r.w && c.y >= r.y && c.y <= r.y + r.h;
   if (MASTER._close && hit(MASTER._close)) { closeMaster(); return true; }
   for (const t of MASTER._tabs || []) if (hit(t)) { if (!mtabOff(t.i)) { if (t.i === MASTER.tab) MASTER.focus = 'bar'; else switchMaster(t.i); } return true; }
-  if (c.y < MB) return true;
+  if (inStrip(c)) return true;
   MASTER.focus = 'screen'; return false;
 }
 // equipment screen is drawn slightly smaller under the tab strip
-function masterXf() { const sc = (VH - MB - 4) / VH; return { sc, ox: VW * (1 - sc) / 2, oy: MB + 2 }; }
+function masterXf() { const sc = (VH - MB - 4) / VH; return { sc, ox: VW * (1 - sc) / 2, oy: SET.mobile ? 2 : MB + 2 }; }
 function xfPt(c) { if (!MASTER) return c; const t = masterXf(); return { x: (c.x - t.ox) / t.sc, y: (c.y - t.oy) / t.sc }; }
 function inMasterXf(fn) {
   if (!MASTER) return fn();
@@ -88410,11 +88423,12 @@ function inMasterXf(fn) {
 }
 function renderMaster() {
   if (!MASTER) return;
+  const Y = mbY(), my = mouse.y - Y; ctx.save(); ctx.translate(0, Y);
   ctx.fillStyle = vgrad(0, MB, [[0, '#7a4b26'], [0.5, '#4f2e17'], [1, '#2c180b']]); ctx.fillRect(0, 0, VW, MB); ctx.fillStyle = 'rgba(255,225,170,.18)'; ctx.fillRect(0, 0, VW, 3); ctx.fillStyle = vgrad(MB - 3, MB, [[0, '#ffe08a'], [1, '#a9781f']]); ctx.fillRect(0, MB - 3, VW, 3);
   const tw = (VW - 70) / MTABS.length; MASTER._tabs = [];
   MTABS.forEach((t, i) => {
-    const r = { x: 8 + i * tw, y: 7, w: tw - 6, h: 31, i }; MASTER._tabs.push(r);
-    const on = i === MASTER.tab, off = mtabOff(i), hov = mouse.x >= r.x && mouse.x <= r.x + r.w && mouse.y >= r.y && mouse.y <= r.y + r.h;
+    const r = { x: 8 + i * tw, y: 7, w: tw - 6, h: 31, i }; MASTER._tabs.push({ ...r, y: r.y + Y });
+    const on = i === MASTER.tab, off = mtabOff(i), hov = mouse.x >= r.x && mouse.x <= r.x + r.w && my >= r.y && my <= r.y + r.h;
     chip(r.x, r.y, r.w, r.h, off ? '#7a6a55' : on ? UI.sel : hov ? '#f7e4b0' : UI.bg2, 6); rr(r.x, r.y, r.w, r.h, 6);
     if (on && MASTER.focus === 'bar') { ctx.lineWidth = 3; ctx.strokeStyle = '#fff6c8'; ctx.stroke(); }
     const kl = SET.mobile ? '' : t.id ? K(t.id) : 'Esc';
@@ -88422,15 +88436,16 @@ function renderMaster() {
     if (kl) { ctx.font = `bold 11px ${FONT}`; const kw = ctx.measureText(kl).width + 8; ctx.fillStyle = 'rgba(0,0,0,.18)'; rr(r.x + r.w - kw - 5, r.y + 8, kw, 16, 4); ctx.fill();
     text(kl, r.x + r.w - kw / 2 - 5, r.y + 9, { align: 'center', size: 11, bold: true, color: UI.border }); }
   });
-  const cx = VW - 54; MASTER._close = { x: cx, y: 7, w: 46, h: 31 }; const ch = mouse.x >= cx && mouse.y <= 38 && mouse.y >= 7;
-  chip(cx, 7, 46, 31, ch ? UI.sel : UI.white, 6); text('X', cx + 23, 13, { bold: true, align: 'center' });
+  const cx = VW - 54; MASTER._close = { x: cx, y: 7 + Y, w: 46, h: 31 }; const ch = mouse.x >= cx && my <= 38 && my >= 7;
+  chip(cx, 7, 46, 31, ch ? UI.sel : UI.white, 6); text('X', cx + 23, 13, { bold: true, align: 'center' }); ctx.restore();
   if (DOLL || BAG) return;   // the equipment and party screens show their own key help
-  const hint = SET.mobile ? (MASTER.focus === 'bar' ? 'Joystick left/right: choose a tab     Down or A: go into it     B: close' : 'Up from the top row: back to the tabs     B: close') : MASTER.focus === 'bar' ? 'Left/Right: choose a tab     Down or Enter: go into it     Esc: close' : 'Up from the top row: back to the tabs     Esc: close';
-  ctx.font = `bold 13px ${FONT}`; const hw = ctx.measureText(hint).width + 24; glass((VW - hw) / 2, VH - 26, hw, 22, 6);
-  text(hint, VW / 2, VH - 23, { size: 13, bold: true, align: 'center', color: '#fff' });
+  const hint = SET.mobile ? (MASTER.focus === 'bar' ? 'Tab buttons or joystick left/right: choose a tab     A: go into it     B: close' : 'Tab buttons (left): another tab     B: close') : MASTER.focus === 'bar' ? 'Left/Right: choose a tab     Down or Enter: go into it     Esc: close' : 'Up from the top row: back to the tabs     Esc: close';
+  ctx.font = `bold 13px ${FONT}`; const hw = ctx.measureText(hint).width + 24, hy = SET.mobile ? 3 : VH - 26; glass((VW - hw) / 2, hy, hw, 22, 6);
+  text(hint, VW / 2, hy + 3, { size: 13, bold: true, align: 'center', color: '#fff' });
 }
 function hudButtons() {
   if (R.busy || overlayActive()) return;
+  if (SET.mobile) { R._hudT = performance.now(); return; }      // v0.39.13: in the phone view these are the side buttons above the joystick
   button(VW - 96, 10, 86, 40, 'Menu', () => openMaster());
   if (R.scene === 'world') button(VW - 184, 10, 82, 40, 'Map', () => openWorldMap());
   else if (R.scene === 'sea') button(VW - 184, 10, 82, 40, 'Chart', () => { R.chart = !R.chart; AU.sfx('menu'); });
@@ -90369,7 +90384,7 @@ function renderMenus(from = 0, to = menus.length) {
     if (m.index < m.scroll) m.scroll = m.index; if (m.index >= m.scroll + maxRows) m.scroll = m.index - maxRows + 1;
     const descH = 70, footH = m.footer ? 26 : 0;
     const tabH = m.tabs ? 34 : 0; const w = m.width, h = 56 + tabH + vis * rowH + descH + footH;
-    const x = (VW - w) / 2; let y = Math.max(MASTER ? MB + 8 : 10, (VH - h) / 2 - 20); if (MASTER && y + h > VH - 30) y = Math.max(MB + 4, VH - 30 - h);
+    const x = (VW - w) / 2; let y = Math.max(MASTER ? (SET.mobile ? 28 : MB + 8) : 10, (VH - h) / 2 - 20); if (MASTER && SET.mobile) { if (y + h > VH - MB - 4) y = Math.max(26, VH - MB - 4 - h); } else if (MASTER && y + h > VH - 30) y = Math.max(MB + 4, VH - 30 - h);
     panel(x, y, w, h); m._box = { x, y, w, h }; m._rows = [];
     titleBand(x, y, w, typeof m.title === 'function' ? m.title(m) : m.title);
     m._tabs = null;
@@ -90536,7 +90551,7 @@ function renderDoll() {
   ctx.fillStyle = '#cfe7a9'; rr(180, 104, 200, 316, 10); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = UI.bg2; ctx.stroke();
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(280, 320, 32, 7, 0, 0, 7); ctx.fill();
   const dirs = ['down', 'right', 'up', 'left']; const dir = dirs[Math.floor(R.t / 2) % 4];
-  if (!(walkerOf(st.sprite) && drawWalkerBox(st.sprite, 232, 228, dir, R.t * 5.4, true, 1, 96, who))) drawActor(st.sprite, 232, 228, dir, R.t * 6, true, 1, who, 96);      // v0.28.3: the world look, for the hero too
+  if (!drawWalkerBox(st.sprite, 232, 228, dir, R.t * 5.4, true, 1, 96, who)) drawActor(st.sprite, 232, 228, dir, R.t * 6, true, 1, who, 96);      // v0.28.3: the world look, for the hero too
   // slots
   (D.equipSlots || []).forEach((s, i) => {
     const r = slotRect(s, i), on = i === DOLL.slot, id = eq[s.id];
@@ -91725,10 +91740,11 @@ function handleInput() {
     if (R.scene === 'combat' && C) combatClick(c);
   }
   for (const raw of hs) {
+    if (raw.startsWith('mob:')) { if (raw === 'mob:menu') { if (!MASTER) openMaster(); } else if (raw === 'mob:map') { if (!R.busy && !overlayActive()) { if (R.scene === 'world') openWorldMap(); else if (R.scene === 'sea') { R.chart = !R.chart; AU.sfx('menu'); } } } else if (MASTER && !dialogs.length) stepMaster(raw === 'mob:prev' ? -1 : 1); continue; }      // v0.39.13: the phone's side buttons
     if (KBCAP) { kbCapture(raw); continue; }
     const quiet = !menus.length && !dialogs.length && !MASTER;
     const k = kbTranslate(raw, quiet && R.scene === 'combat' ? 'combat' : quiet && R.scene === 'sea' ? 'sea' : 'general'); if (k == null) continue;
-    if (BAG && !dialogs.length && menus.length <= BAG.depth) { bagKey(k); continue; }
+    if (BAG && !dialogs.length && menus.length <= BAG.depth) { if (MASTER && MASTER.focus === 'bar' && masterKey(k)) continue; bagKey(k); continue; }      // v0.39.13: with the strip in charge, left and right change tab
     if (TREE && !dialogs.length && menus.length <= TREE.depth) { treeKey(k); continue; }
     if (MASTER && !dialogs.length && masterKey(k)) continue;
     if (dialogs.length) { if (k === 'escape' && tutDialogSkip()) continue; if (['enter', ' ', 'e', 'escape'].includes(k)) advanceDialog(); continue; }
@@ -91750,7 +91766,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; R.t += dt;
   try {
     handleInput();
-    if (window.__mobileOn && Math.floor(R.t * 2) !== R._ml) { R._ml = Math.floor(R.t * 2); MOB.layout(); }
+    if (window.__mobileOn && Math.floor(R.t * 6) !== R._ml) { R._ml = Math.floor(R.t * 6); MOB.layout(); }
     for (const t of toasts) t.ttl -= dt; while (toasts.length && toasts[0].ttl <= 0) toasts.shift();
     if (R.scene === 'world' && G) updateWorld(dt);
     else if (R.scene === 'combat' && C) updateCombat(dt);
