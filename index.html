@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.14</title>
+<title>Reagents of Briarwick v0.39.15</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.14",
+  "version": "0.39.15",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -91820,6 +91820,9 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+// v0.39.15: the battle lab (?lab). Testers play the auto tester's saved battles and watch the auto player; see lab/lab.js
+if (new URLSearchParams(location.search).has('lab')) Promise.all(['lab/bot.js', 'lab/lab.js'].map(f => fetch(f + '?v=' + D.meta.version).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); })))
+  .then(([bot, lab]) => { window.__labBot = bot; eval(lab); }).catch(e => { console.error('battle lab', e); toast('The battle lab could not be loaded: ' + e.message, UI.red); });
 // debug/test hook (harmless in production)
 window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, heroCreator, heroRefresh, heroRandom, heroFix, heroCompose, HLOOK, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyCastle, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
 })();
