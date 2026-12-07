@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.15</title>
+<title>Reagents of Briarwick v0.39.16</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.15",
+  "version": "0.39.16",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -46,7 +46,7 @@ window.GAME_DATA = {
   "reportDays": 14,
   "playUrl": "https://jansensational.github.io/briarwick-play/",
   "updateUrl": "https://jansensational.github.io/briarwick-play/version.json",
-  "reportWebhook": "https://discord.com/api/webhooks/1566515455265349643/JyhpBnAjaNgwGaXYmk-v1CSGBU97GFoeodAeJKo3vFZct_p50jtApa7xBt8F6pNthWX1",
+  "reportUrl": "",
   "discordInvite": "https://discord.gg/KHZkNGfgjK",
   "curveVersion": 4,
   "clearBufferMax": 7,
@@ -91605,7 +91605,8 @@ async function showExpeditionReport(rp) {
   await openMenu({ title: `${rp.ok ? 'Back from' : 'Trouble at'}: ${rp.title}`, width: 620, items: () => rows, footer: rp.summary, onSelect: () => false });
 }
 
-// ================= PLAY STATS (sent to the developer's Discord when the game closes) =================
+// ================= PLAY STATS (sent to the developer through the report relay when the game closes) =================
+// v0.39.16: D.meta.reportUrl is the relay (tools/relay). The Discord webhook is the relay's secret and is never in the game.
 const SESSION = { start: Date.now(), errors: [], sent: 0, net: 'unchecked', asked: false, id: (() => { try { let v = localStorage.getItem('gt_pid'); if (!v) { v = Math.random().toString(36).slice(2, 8); localStorage.setItem('gt_pid', v); } return v; } catch (e) { return 'anon'; } })() };
 addEventListener('error', e => { SESSION.errors.push(String(e.message || e).slice(0, 160)); if (SESSION.errors.length > 5) SESSION.errors.shift(); });
 function stat(k, n = 1) { if (!G) return; G.stats = G.stats || {}; G.stats[k] = (G.stats[k] || 0) + n; }
@@ -91625,7 +91626,7 @@ function statsReport(why) {
   return lines.join('\n').slice(0, 1900);
 }
 function sendStats(why, now) {
-  const url = D.meta.reportWebhook; if (!url || DRAFT || !SET.stats) return false;
+  const url = D.meta.reportUrl; if (!url || DRAFT || !SET.stats) return false;
   if (!now && Date.now() - SESSION.sent < 60000) return false; SESSION.sent = Date.now();
   const body = JSON.stringify({ content: statsReport(why), allowed_mentions: { parse: [] } });
   if (now) {   // a real request we can check: tells the player if it didn't get through
@@ -91634,12 +91635,12 @@ function sendStats(why, now) {
       .catch(() => { SESSION.net = 'blocked'; script(() => reportBlocked(why)); });
     return true;
   }
-  try { return navigator.sendBeacon(url, new Blob([body], { type: 'application/json' })); } catch (e) { return false; }
+  try { return navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' })); } catch (e) { return false; }
 }
-// Ad and privacy blockers often block discord.com, which silently drops play reports. A minute into a session the game
+// Ad and privacy blockers can block the report address, which silently drops play reports. A minute into a session the game
 // quietly checks it can reach the report address (a read, so nothing is posted) and, if it can't, asks the player for help.
 async function checkReports() {
-  const url = D.meta.reportWebhook; if (!url || DRAFT || !SET.stats || SESSION.net === 'ok') return;
+  const url = D.meta.reportUrl; if (!url || DRAFT || !SET.stats || SESSION.net === 'ok') return;
   try { const r = await fetch(url, { cache: 'no-store' }); SESSION.net = r.ok ? 'ok' : 'error ' + r.status; } catch (e) { SESSION.net = 'blocked'; }
   if (SESSION.net !== 'ok' && !SESSION.asked) { const wait = () => G && R.scene === 'world' && !dialogs.length && !menus.length && !R.busy;
     const tick = setInterval(() => { if (wait()) { clearInterval(tick); script(() => reportBlocked('could not reach the report address')); } }, 2000); }
@@ -91668,7 +91669,7 @@ function screenContext() {
 function commentBody(kind, note, ctx) { return ['**Tester comment: ' + kind + '** - v' + D.meta.version + ' - ' + ((G && G.name) || 'no hero yet') + ' (' + SESSION.id + ')', '> ' + note.replace(/\n/g, '\n> '), '```', ...ctx, '```'].join('\n').slice(0, 1900); }
 function commentQueue() { try { return JSON.parse(localStorage.getItem('gt_comments') || '[]'); } catch (e) { return []; } }
 async function postComment(content, shot) {
-  const url = D.meta.reportWebhook; if (!url || DRAFT) return false;
+  const url = D.meta.reportUrl; if (!url || DRAFT) return false;
   try { let r;
     if (shot) { const fd = new FormData(); fd.append('payload_json', JSON.stringify({ content, allowed_mentions: { parse: [] } })); fd.append('files[0]', shot, 'screen.png'); r = await fetch(url, { method: 'POST', body: fd }); }
     else r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content, allowed_mentions: { parse: [] } }) });
@@ -91698,7 +91699,8 @@ function openComment() {
     const note = inp.value.replace(/[`@]/g, "'").trim(); if (!note) { inp.focus(); inp.style.borderColor = '#c0453a'; return; }
     const kind = (document.querySelector('input[name="cm-k"]:checked') || {}).value || 'Comment', content = commentBody(kind, note, ctx); close();
     if (await postComment(content, shot)) { toast('Comment sent - thank you!', UI.green); flushComments(); }
-    else { try { localStorage.setItem('gt_comments', JSON.stringify(commentQueue().concat([content]).slice(-30))); } catch (e) {} toast('Could not send right now. Your comment is saved and will be sent next time.', UI.red); }
+    else { try { localStorage.setItem('gt_comments', JSON.stringify(commentQueue().concat([content]).slice(-30))); } catch (e) {}
+      toast(D.meta.reportUrl ? 'Could not send right now. Your comment is saved and will be sent next time.' : 'Comments cannot be sent in this version. Yours is saved on this device and will be sent once they can.', UI.red); }
   });
 }
 (() => { if (typeof document === 'undefined' || DRAFT) return;
@@ -91712,7 +91714,7 @@ function openComment() {
 async function reportBlocked(why) {
   SESSION.asked = true;
   const pick = await choose('Your play reports are not getting through', [
-    { label: 'Try again', value: 'retry', desc: 'If you use an ad blocker or privacy extension (uBlock, Privacy Badger, Brave Shields...), allow this site or discord.com first, then try again.' },
+    { label: 'Try again', value: 'retry', desc: 'If you use an ad blocker or privacy extension (uBlock, Privacy Badger, Brave Shields...), allow this site first, then try again.' },
     { label: 'Copy my report', value: 'copy', desc: 'Copies the report so you can paste it into #bugs or #feedback on the testers\' Discord.' },
     { label: 'Turn off play reports', value: 'off', desc: 'Stops the game from trying to send reports. You can turn them back on in Settings.' },
     { label: 'Not now', value: 'later' }],

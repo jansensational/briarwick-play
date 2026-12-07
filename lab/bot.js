@@ -2,7 +2,7 @@
 // Everything here calls the engine's own functions (startCombat, attack, doTarget, enemyAct, victory...).
 (() => {
   const S = window.SIM = {};
-  try { AU.sfx = () => {}; AU.play = () => {}; D.meta.reportWebhook = ''; } catch (e) { /* audio is not needed; never send simulated play stats */ }      // thousands of battles would pile up sound nodes
+  try { AU.sfx = () => {}; AU.play = () => {}; D.meta.reportUrl = ''; } catch (e) { /* audio is not needed; never send simulated play stats */ }      // thousands of battles would pile up sound nodes
   S.snapshot = () => { S.base = JSON.stringify(G); };
   const price = id => (D.items[id] || {}).price || 0;
   // ---- build a hero ----
