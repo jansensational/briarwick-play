@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.18</title>
+<title>Reagents of Briarwick v0.39.19</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.18",
+  "version": "0.39.19",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -89177,7 +89177,7 @@ const WDIO = {   // board window: W squares across; far row FY .. near row NY on
   far: { W: 30, R: 19.5, FY: 0, NY: 624, FW: 960, NW: 960, back: 10.2, FIG: 1.5, ortho: true, k: 1 } };   // straight top-down: every art pixel is exactly 2x2 on screen     // interiors and caves: a steep, nearly top-down view
 const WD_ROOF = new Set('RngihG'.split('')), WD_HOUSE = new Set('RngihHlmDG'.split('')), WD_WALL = new Set('wX#lm'.split('')), WD_FLAT = new Set('pVUuDJ'.split(''));
 const WD_HEAD = 0.5;              // squares of head that must stay visible behind anything
-const WD_HOUSE_H = { wall: 1.3, ridge: 2.25, kitWall: 1.5, kitRidge: 2.35 }, WD_BLOCK = { out: 0.95, low: 0.45, back: 1.8 };
+const WD_HOUSE_H = { wall: 1.3, ridge: 2.25, kitWall: 1.5, kitRidge: 2.35 }, WD_BLOCK = { out: 0.95, low: 0.45, back: 1.8, cave: 0.4 };
 let WD_SET = null;
 function wdRegionMaps() {         // the Mainland's zones plus every interior reached from them through doors
   if (WD_SET) return WD_SET; const other = new Set(Object.entries(D.regions || {}).filter(([k]) => k !== 'mainland').flatMap(([, r]) => r.zones || []));
@@ -89343,7 +89343,7 @@ function wdWallH(mp, x, y) {      // height of a wall block (0 = not a wall)
   const row = mp.tiles[y], ch = row && row[x]; if (!ch) return 0;
   const mined = mp.cave && G.mined && G.mined[R.mapId + ':' + x + ',' + y];
   if (!WD_WALL.has(ch) && !mined) return 0; if (mp.outdoor && WD_HOUSE.has(ch)) return 0;
-  if (mp.outdoor || mp.cave) return WD_BLOCK.out;
+  if (mp.cave) return WD_BLOCK.cave; if (mp.outdoor) return WD_BLOCK.out;
   const open = (i, j) => { const r = mp.tiles[j]; return r && r[i] && !tileDef(r[i]).solid; };
   let below = false; for (let j = y + 1; j < mp.tiles.length; j++) if (open(x, j)) { below = true; break; }
   let above = false; for (let j = y - 1; j >= 0; j--) if (open(x, j)) { above = true; break; }
@@ -89438,6 +89438,39 @@ function wdLitWall(kit) {      // v0.39.18: a house's window panes, painted warm
     st = -1; } }
   g.putImageData(o, 0, 0); return (kit._lit = spots.length ? { c, spots } : null);
 }
+// ---- v0.39.19: room and cave lights ----
+function wdRoomSources(mp) {      // what gives light in an indoor map, found once from its tiles
+  if (mp._lsrc && mp._lsrcT === mp.tiles) return mp._lsrc; const L = [], candles = new Set(), h = mp.tiles.length, w = mp.tiles[0].length;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const ch = mp.tiles[y][x];
+    if (ch === 't') { L.push({ x: x + 0.5, y: y + 0.45, r: 3, col: '255,196,120', a: 0.95, fl: x * 3 + y, bloom: 0.5 }); candles.add(x + ',' + y); }
+    else if (ch === 'c' && mp.tiles[y][x - 1] !== 'c') { let n = 1; while (mp.tiles[y][x + n] === 'c') n++; const cx = x + Math.floor((n - 1) / 2); L.push({ x: cx + 0.5, y: y + 0.45, r: 2.6 + Math.min(1.2, n * 0.2), col: '255,190,112', a: 0.95, fl: x + y * 5, bloom: 0.5 }); candles.add(cx + ',' + y); }
+    else if (ch === '*') L.push({ x: x + 0.5, y: y + 0.5, r: 2.7, col: '110,140,255', a: 0.75, bloom: 1.25, bcol: '90,120,255', by: -0.45, mine: x + ',' + y });
+    else if (ch === 'j') L.push({ x: x + 0.5, y: y + 0.6, r: 1.5, col: '255,170,96', a: 0.4, mine: x + ',' + y });
+    else if (ch === 'M') L.push({ x: x + 0.5, y: y + 0.4, r: 2.2, col: '130,255,190', a: 0.6, bloom: 0.8, bcol: '90,230,160', by: -0.4 });
+    else if (ch === 'E') L.push({ x: x + 0.5, y: y + 0.5, r: 3.2, col: '226,236,255', a: 0.8, day: true });
+    else if (ch === 'D' && y > h / 2) L.push({ x: x + 0.5, y: y + 0.2, r: 2.6, col: '236,240,255', a: 0.6, day: true }); }
+  mp._lsrcT = mp.tiles; return (mp._lsrc = { L, candles });
+}
+function wdCandle(fx, fy, sq) {      // a small candle standing on a table or counter
+  const u = Math.max(1, Math.round(sq / 32)), x = Math.round(fx) - u, y = Math.round(fy), f = SET.still ? 0 : Math.floor(R.t * 9 + fx) % 3;
+  ctx.fillStyle = '#5a4630'; ctx.fillRect(x - u, y - u, 4 * u, u); ctx.fillStyle = '#efe6c8'; ctx.fillRect(x, y - 5 * u, 2 * u, 4 * u); ctx.fillStyle = '#c9bd98'; ctx.fillRect(x + u, y - 5 * u, u, 4 * u);
+  ctx.fillStyle = '#ff9a3c'; ctx.fillRect(x, y - 7 * u, 2 * u, 2 * u); ctx.fillStyle = '#ffe48a'; ctx.fillRect(x + (f === 1 ? u : 0), y - 8 * u, u, 2 * u);
+}
+function wdRoomLight(h, mp, V, px, py) {      // rooms and caves: a dim room with light where the candles, fires, crystals and doors are
+  const cave = (mp.dark || 0) > 0, dayK = 1 - nightK(hourLight(h)), sq = V.sq(py), src = wdRoomSources(mp), flick = SET.still ? () => 1 : n => 1 + 0.03 * Math.sin(R.t * 8.1 + n * 1.7) + 0.02 * Math.sin(R.t * 13.3 + n);
+  const k = cave ? clamp(((mp.dark || 0) - 0.12) / 0.33, 0, 1) : 0, mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const amb = cave ? mix([104, 106, 140], [54, 56, 88], k) : mix([104, 90, 100], [232, 224, 214], dayK);
+  if (!LT_LM) { LT_LM = document.createElement('canvas'); LT_LM.width = VW / 2; LT_LM.height = VH / 2; }
+  const g = LT_LM.getContext('2d'); g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${amb})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'lighter';
+  const glow = (c, x, y, r, col, al) => { if (al <= 0.01 || x < -r || y < -r || x > VW + r || y > VH + r) return; const gr = c.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al.toFixed(3)})`); gr.addColorStop(0.45, `rgba(${col},${(al * 0.45).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  const all = src.L.slice(); for (const f of placedFurniture()) if (f.k === 'hearth') all.push({ x: f.x + 0.5, y: f.y + 0.7, r: 4.2, col: '255,168,88', a: 0.95, fl: 7, bloom: 0.9, bcol: '255,150,60', by: -0.35 });
+  const blooms = [];
+  for (const l of all) { if (l.mine && G.mined && G.mined[R.mapId + ':' + l.mine]) continue; const [x, y] = V.pt(l.x, l.y), al = l.a * (l.day ? dayK : 1), fk = l.fl != null ? flick(l.fl) : 1;
+    glow(g, x, y, l.r * sq * fk, l.col, al); if (l.bloom) blooms.push([x, y + (l.by == null ? -0.62 : l.by) * sq, l.bloom * sq * 0.55 * fk, l.bcol || '255,190,90', l.bcol ? 0.3 : 0.22]); }
+  const [hx, hy] = V.pt(px, py - 0.2); glow(g, hx, hy, (cave ? 4.6 : 3.2) * sq * (cave ? flick(3) : 1), '255,214,160', cave ? 1 : 0.4); if (cave) blooms.push([hx, hy, 2.6 * sq, '255,190,120', 0.1]);
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(LT_LM, 0, 0, VW, VH);
+  ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r, col, al] of blooms) glow(ctx, x, y, r, col, al); ctx.restore();
+}
 function wdHourLight(h, mp, V, px, py) {      // the colour of the hour over the whole outdoor picture; at night, lamp light cut out of it
   const a = hourLight(h), nt = nightK(a), S = sunAt(h);
   if (nt <= 0.01) { if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
@@ -89476,13 +89509,40 @@ function wdCaveTop() {           // the top of a cave wall: dark rubble with bou
   [[-6, -8, 0], [26, -10, 1], [4, 18, 2], [34, 22, 3], [-10, 38, 4], [22, 40, 0], [44, 44, 2]].forEach(([x, y, i]) => { const r = rk[i]; g.drawImage(r, x, y, r.width * 0.6, r.height * 0.6); });
   g.fillStyle = 'rgba(20,14,24,.25)'; g.fillRect(0, 0, 64, 64); return (SZC.cave_top = c);
 }
-function wdDrawBlock(V, mp, x, y, h, camX) {   // one wall/rock square standing h squares tall: top, the faces that look at the camera, front
+// ---- v0.39.19: open-front rooms ----
+function wdThin(mp, x, y) { const r = mp.tiles[y], ch = r && r[x]; return !mp.outdoor && !mp.cave && !!ch && 'wl#'.includes(ch); }      // a room wall drawn in the open-front style
+const WD_THIN = { T: 0.2, cap: '#523826', hi: '#8a6440', lo: '#22160f', bg: '#0b090e' };
+function wdThinRect(V, x0, y0, x1, y1, z0, z1, col) { const [a, t] = V.pt(x0, y0, z1), [b] = V.pt(x1, y0, z1), [, u] = V.pt(x0, y1, z0); ctx.fillStyle = col; ctx.fillRect(Math.floor(a), Math.floor(t), Math.ceil(b - a), Math.ceil(u - t)); }
+function wdDrawThinWall(V, mp, x, y) {      // a side or front wall square: darkness, with a beam along the edge that faces the room
+  const W = WD_THIN, T = W.T, e = T * 0.24, R = (x0, y0, x1, y1, col, z) => wdThinRect(V, x0, y0, x1, y1, 0, z || 0, col);
+  const fl = (i, j) => { const r = mp.tiles[j]; return !!(r && r[i]) && wdWallH(mp, i, j) === 0; }, bk = (i, j) => wdThin(mp, i, j) && wdWallH(mp, i, j) === WD_BLOCK.back;
+  R(x - 0.02, y - 0.02, x + 1.02, y + 1.02, W.bg);
+  const beam = (x0, lit) => { R(x0, y, x0 + T, y + 1, W.cap); R(lit ? x0 : x0 + T - e, y, lit ? x0 + e : x0 + T, y + 1, W.hi); R(lit ? x0 + T - e : x0, y, lit ? x0 + T : x0 + e, y + 1, W.lo); };      // lit = the room is on its left
+  const post = (x0, lit) => { R(x0, y, x0 + T, y + 1, W.cap, WD_BLOCK.back); R(lit ? x0 : x0 + T - e, y, lit ? x0 + e : x0 + T, y + 1, W.hi, WD_BLOCK.back); R(lit ? x0 + T - e : x0, y, lit ? x0 + T : x0 + e, y + 1, W.lo, WD_BLOCK.back); };
+  if (fl(x - 1, y)) beam(x, true); if (fl(x + 1, y)) beam(x + 1 - T, false);
+  if (bk(x - 1, y)) post(x, true); if (bk(x + 1, y)) post(x + 1 - T, false);
+  if (fl(x, y + 1)) R(x, y + 1 - T, x + 1, y + 1, W.cap);
+  if (fl(x, y - 1)) { R(x, y, x + 1, y + 0.07, W.lo); const [a, t] = V.pt(x, y + 0.07, 0), [b, u] = V.pt(x + 1, y + 0.5, 0), g = ctx.createLinearGradient(0, t, 0, u); g.addColorStop(0, 'rgba(64,45,32,.55)'); g.addColorStop(1, 'rgba(64,45,32,0)'); ctx.fillStyle = g; ctx.fillRect(Math.floor(a), t, Math.ceil(b - a), u - t); }      // the open front: a lip, then the floor's colour fading into the dark
+  for (const dx of [-1, 1]) if (fl(x + dx, y - 1) && !fl(x + dx, y) && !fl(x, y - 1) && !bk(x, y - 1)) { const x0 = dx < 0 ? x : x + 1 - T; R(x0, y, x0 + T, y + 0.07, W.lo); }      // the beam's foot at a front corner
+}
+function wdRoomShade(mp, V) {      // soft shadows on the floor under the back and side walls, and a sill under a front door
+  const h = mp.tiles.length, w = mp.tiles[0].length, low = (i, j) => wdThin(mp, i, j) && wdWallH(mp, i, j) === WD_BLOCK.low, back = (i, j) => wdThin(mp, i, j) && wdWallH(mp, i, j) === WD_BLOCK.back;
+  const fade = (x0, y0, x1, y1, dir, al) => { const [a, t] = V.pt(x0, y0, 0), [b, u] = V.pt(x1, y1, 0), g = dir === 'd' ? ctx.createLinearGradient(0, t, 0, u) : dir === 'r' ? ctx.createLinearGradient(a, 0, b, 0) : ctx.createLinearGradient(b, 0, a, 0); g.addColorStop(0, `rgba(12,8,16,${al})`); g.addColorStop(1, 'rgba(12,8,16,0)'); ctx.fillStyle = g; ctx.fillRect(a, t, b - a, u - t); };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { if (wdWallH(mp, x, y) !== 0) continue;
+    if (back(x, y - 1)) fade(x, y, x + 1, y + 0.6, 'd', 0.42); if (low(x - 1, y)) fade(x, y, x + 0.45, y + 1, 'r', 0.32); if (low(x + 1, y)) fade(x + 0.55, y, x + 1, y + 1, 'l', 0.32);
+    if (mp.tiles[y][x] === 'D' && low(x - 1, y) && low(x + 1, y) && !mp.tiles[y + 1]) wdThinRect(V, x, y + 0.93, x + 1, y + 1, 0, 0, WD_THIN.lo); }
+}
+function wdDeep(mp, x, y) {      // v0.39.19: mine rock that touches no floor, even at a corner: not drawn, it is darkness behind the rim
+  if (!mp.cave) return false; for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) { const r = mp.tiles[j], c = r && r[i]; if (c && !tileDef(c).solid) return false; } return true;
+}
+function wdDrawBlock(V, mp, x, y, h, camX) {
+  if (h === WD_BLOCK.low && wdThin(mp, x, y)) return wdDrawThinWall(V, mp, x, y);   // one wall/rock square standing h squares tall: top, the faces that look at the camera, front
   const ch = mp.tiles[y][x], id = tileDef(ch).sprite; let spr = sprite(id), top = null;
   const kit = sz() && ({ X: ['cave_face', 'cave_top'], '#': ['castle_face', 'castle_top'], w: ['int_wall', '#3b2b20'], l: ['int_wall', '#3b2b20'], m: ['castle_face', 'castle_top'] })[ch];
-  if (kit) { const f = szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2; }
+  if (kit) { const f = szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = mp.cave ? Math.max(8, Math.round(h * 32)) : Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2; }
     top = kit[1].startsWith('#') ? kit[1] : kit[1] === 'cave_top' ? wdCaveTop() : szCan(kit[1]); }
   const c = spr.getContext('2d').getImageData(8, 8, 1, 1).data, col = `rgb(${c[0]},${c[1]},${c[2]})`;
-  const hh = (i, j) => wdWallH(mp, i, j);
+  const hh = (i, j) => wdDeep(mp, i, j) ? 0 : wdWallH(mp, i, j);
   ctx.save(); ctx.imageSmoothingEnabled = false;
   if (x + 0.5 > camX && hh(x - 1, y) < h) wdPoly(V, [[x, y + 1, 0], [x, y, 0], [x, y, h], [x, y + 1, h]], wdShade(col, 0.62));
   if (x + 0.5 < camX && hh(x + 1, y) < h) wdPoly(V, [[x + 1, y + 1, 0], [x + 1, y, 0], [x + 1, y, h], [x + 1, y + 1, h]], wdShade(col, 0.62));
@@ -89526,6 +89586,7 @@ function renderWorldDio(mp, ppx, ppy) {
     const L = fx - wSq * sq / 2, T = fy - hSq * sq, cover = seeThrough && heads.some(hd => my > hd[4] && L + wSq * sq * 0.12 < hd[2] && L + wSq * sq * 0.88 > hd[0] && T < hd[3] && fy > hd[1]);   // a canopy over the hero's head goes see-through
     ctx.save(); ctx.globalAlpha = (cover ? 0.45 : 1) * (P.ortho ? 1 : Math.min(1, (fy - P.FY + 1) / 14)); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, fx - wSq * sq / 2, fy - hSq * sq, wSq * sq, hSq * sq); ctx.restore(); });
   const LT = lightOn() && mp.outdoor && G ? sunAt((G.time / 60) % 24) : null, casts = []; LT_NT = LT ? nightK(hourLight((G.time / 60) % 24)) : 0;      // v0.39.17: outdoors, shadows follow the sun
+  const CND = lightOn() && !mp.outdoor ? wdRoomSources(mp).candles : null;      // v0.39.19: tables and counters that carry a candle
   let castNext = false;      // v0.39.18: by day the next standing picture casts its own outline as its shadow
   const up = (img, mx, my, wSq, hSq, seeThrough) => { if (castNext) { castNext = false; casts.push({ img, mx, my, w: wSq, h: hSq }); } up0(img, mx, my, wSq, hSq, seeThrough); };
   const shadowAt = (mx, my, r, fig) => { if (LT && LT.day && !fig) { castNext = true; return; } add(my - 0.01, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (!P.ortho && fy < P.FY + 8) return; ctx.fillStyle = LT ? 'rgba(8,10,30,.32)' : 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * r * (LT ? 0.85 : 1), sq * r * (LT ? 0.29 : 0.32), 0, 0, 7); ctx.fill(); }); };
@@ -89533,7 +89594,9 @@ function renderWorldDio(mp, ppx, ppy) {
   const decoAt = {}; for (const d of mp.decor || []) if (!d.flag || G.flags[d.flag]) decoAt[d.x + ',' + d.y] = d;
   for (let y = Math.max(0, yA); y < Math.min(h, yB); y++) for (let x = Math.max(0, xA); x < Math.min(w, xB); x++) {
     const ch = mp.tiles[y][x], wh = wdWallH(mp, x, y);
+    if (wh && wdDeep(mp, x, y)) { add(y, () => wdThinRect(V, x - 0.02, y - 0.02, x + 1.02, y + 1.02, 0, 0, WD_THIN.bg)); continue; }
     if (wh) { add(y + 1 - 0.001 * Math.abs(x + 0.5 - px), () => wdDrawBlock(V, mp, x, y, wh, px)); continue; }
+    if (CND && CND.has(x + ',' + y)) add(y + 0.96, () => { const [cx, cy] = pt(x + 0.5, y + 0.95), sq = sqAt(y); wdCandle(cx, cy - sq * 0.66, sq); });
     const art = wdPropArt(ch, x, y); if (ch === 'E' && wdExitGap(mp, x, y)) continue;
     if (art && ch === '"') { up(art.c, x + 0.5 + ((wdHash(x, y) >>> 5) % 5 - 2) * 0.06, y + 0.8, art.w, art.h); continue; }
     if (t32().chars[ch] || WD_FLAT.has(ch) || (mp.outdoor && WD_HOUSE.has(ch))) continue;
@@ -89567,10 +89630,11 @@ function renderWorldDio(mp, ppx, ppy) {
   for (const n of R.npcs) figure(n.id, n.def.sprite, n.x + 0.5, n.y + 0.85, n.dir, false, 0);
   for (const e of R.enemies) { const k = 1 - e.anim; figure((D.lpcChars || {})[e.def.sprite] ? e.def.sprite : null, e.def.sprite, e.x - e.dx * k + 0.5, e.y - e.dy * k + 0.85, e.dir || 'left', e.anim < 1, R.t * 10, e); }
   if (R.scene !== 'title') figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0);
+  if (!mp.outdoor && !mp.cave) wdRoomShade(mp, V);
   if (casts.length) wdCastShadows(casts, LT, pt, sqAt);
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
-  const hr = G.time / 60, lit = lightOn() && mp.outdoor; let dark = mp.outdoor && !lit ? clamp((hr - 18) / 4, 0, 1) * clamp((dawnHour() - hr) / 2.5, 0, 1) * 0.5 : 0; dark += mp.dark || 0;   // night (the old flat wash when Light and shadow is off)
-  if (lit) wdHourLight(hr % 24, mp, V, px, py);
+  const hr = G.time / 60, lit = lightOn() && mp.outdoor, roomLit = lightOn() && !mp.outdoor; let dark = mp.outdoor && !lit ? clamp((hr - 18) / 4, 0, 1) * clamp((dawnHour() - hr) / 2.5, 0, 1) * 0.5 : 0; if (!roomLit) dark += mp.dark || 0;   // night and cave darkness (the old flat washes when Light and shadow is off)
+  if (lit) wdHourLight(hr % 24, mp, V, px, py); if (roomLit) wdRoomLight(hr % 24, mp, V, px, py);
   if (dark > 0) { ctx.fillStyle = `rgba(18,16,60,${dark})`; ctx.fillRect(0, 0, VW, VH); }
   return true;
 }
@@ -91428,7 +91492,7 @@ async function settingsMenu() {
       { label: 'World view', right: VIEWS[SET.view] ? VIEWS[SET.view] + (SET.view === 'auto' ? ` (${VIEWS[viewMode()]})` : '') : `Auto (${VIEWS[viewMode()]})`, value: 'view', desc: 'How much of the world you see while exploring. Close: 15 squares across, big figures (best on a phone). Wide: 20 across. Far: 30 across, small figures. Auto picks Wide on a computer and Close in the phone view. Battles do not change.' },
       { label: 'Tutorials', right: SET.tutorials === false ? 'Off' : 'On', value: 'tutorials', desc: 'Short lessons the first time you fight and the first time you trade. Turning this on shows them again in the game you are playing.' },
       { label: 'Moving scenery', right: SET.still ? 'Off' : 'On', value: 'scenery', desc: 'Trees swaying, water rippling, lanterns swinging and fires flickering. Off holds them still.' },
-      { label: 'Light and shadow', right: lightOn() ? 'On' : 'Off', value: 'light', desc: 'Outdoors: shadows that follow the sun, the colour of the hour from dawn to night, flowers and patches in the grass. Off gives the plain picture and may run faster on an older phone.' },
+      { label: 'Light and shadow', right: lightOn() ? 'On' : 'Off', value: 'light', desc: 'Outdoors: shadows that follow the sun, the colour of the hour from dawn to night, flowers and patches in the grass. Indoors: candles, fires and glowing crystals. Off gives the plain picture and may run faster on an older phone.' },
       { label: 'Walking speed', right: SET.walk, value: 'walk', desc: 'How quickly you walk from tile to tile.' }, { label: 'Battle speed', right: SET.battle, value: 'battle', desc: 'How quickly enemies take their turns.' },
       { label: 'Share play stats', right: SET.stats ? 'On' : 'Off', value: 'stats', desc: 'When you close the game, a short summary (version, day, level, quests, settings, any errors) goes to the developer to help improve the game. No personal information.' },
       { label: 'Your name in reports', right: SET.name || '(not set)', value: 'name', desc: 'Optional. Lets the developer know whose play stats these are.' },
