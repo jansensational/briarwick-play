@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.16</title>
+<title>Reagents of Briarwick v0.39.17</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.16",
+  "version": "0.39.17",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -89350,7 +89350,7 @@ function wdWallH(mp, x, y) {      // height of a wall block (0 = not a wall)
   return below && !above ? WD_BLOCK.back : WD_BLOCK.low;     // indoors: the back wall stands, side and front walls are cut low
 }
 function wdGround(mp) {           // the whole map's ground at 32px per square, plus a margin of the nearest ground around it
-  if (mp._wdg && mp._wdgT === mp.tiles) return mp._wdg; const T = t32(); if (!T || (D.szadi && !sz())) return null;
+  if (mp._wdg && mp._wdgT === mp.tiles && mp._wdgL === lightOn()) return mp._wdg; const T = t32(); if (!T || (D.szadi && !sz())) return null;
   const M = 12, w = mp.tiles[0].length, h = mp.tiles.length, c = document.createElement('canvas'); c.width = (w + 2 * M) * 32; c.height = (h + 2 * M) * 32;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   const over = document.createElement('canvas'); over.width = c.width; over.height = c.height; const g2 = over.getContext('2d'); g2.imageSmoothingEnabled = false; const wet = []; let both = null;
@@ -89374,7 +89374,59 @@ function wdGround(mp) {           // the whole map's ground at 32px per square, 
       if (fl && ch === 'u') g.drawImage(fl, 48, 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); else if (fl) g.drawImage(fl, (x + M) * 32, (y + M) * 32); else if (ch !== 'D' || !D.szadi) g.drawImage(keyedSprite(tileDef(ch).sprite), (x + M) * 32, (y + M) * 32, 32, 32);
       else if (!mp.outdoor && !(mp.tiles[y - 1] && WD_WALL.has(mp.tiles[y - 1][x]))) { const X = (x + M) * 32, Y2 = (y + M) * 32; g.fillStyle = '#3a2418'; g.fillRect(X + 3, Y2 + 6, 26, 20); g.fillStyle = '#a8793f'; g.fillRect(X + 5, Y2 + 8, 22, 16); g.fillStyle = '#c99a58'; for (let i = 0; i < 4; i++) g.fillRect(X + 7 + i * 5, Y2 + 10, 2, 12); } }      // doormat in an exit doorway
   }
+  mp._wdgL = lightOn(); if (mp._wdgL) wdBakeGround(mp, c, M);
   mp._wdgT = mp.tiles; return (mp._wdg = { c, M, over, wet });
+}
+// ---- v0.39.17: light and shadow in the world view (Settings > Light and shadow) ----
+function lightOn() { return SET.light !== false; }
+const LT_KEYS = [[0, 128, 134, 182], [4.5, 128, 134, 182], [6, 236, 180, 160], [7.5, 255, 228, 200], [10, 255, 250, 240], [13, 255, 255, 255], [16.5, 255, 242, 216], [18.5, 255, 190, 140], [19.8, 206, 140, 160], [21.5, 128, 134, 182], [24, 128, 134, 182]];
+function hourLight(h) { for (let i = 1; i < LT_KEYS.length; i++) if (h <= LT_KEYS[i][0]) { const a = LT_KEYS[i - 1], b = LT_KEYS[i], t = (h - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(k => Math.round(a[k] + (b[k] - a[k]) * t)); } return LT_KEYS[0].slice(1); }
+function sunAt(h) {      // where shadows fall: west in the morning, east in the evening, long when the sun is low
+  const t = clamp((h - 5) / 15.5, 0, 1), up = Math.sin(t * Math.PI), day = h > 5.2 && h < 20.3;
+  return { day, up, dx: -Math.cos(t * Math.PI), len: day ? clamp(0.62 / Math.max(0.2, up), 0.62, 2.6) : 0, alpha: day ? 0.2 + 0.16 * up : 0 }; }
+function ltRnd(x, y, s = 0) { let h = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2147483647)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function ltNoise(x, y, s) { const xi = Math.floor(x), yi = Math.floor(y), u = x - xi, v = y - yi, fx = u * u * (3 - 2 * u), fy = v * v * (3 - 2 * v), a = ltRnd(xi, yi, s), b = ltRnd(xi + 1, yi, s), c = ltRnd(xi, yi + 1, s), d = ltRnd(xi + 1, yi + 1, s); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+function wdBakeGround(mp, c, M) {      // painted once into a map's ground: patches, flowers and stones on grass, shade at the foot of what stands
+  const W = c.width, H = c.height, tw = W / 32, th = H / 32, w = mp.tiles[0].length, h = mp.tiles.length, g = c.getContext('2d');
+  const orig = document.createElement('canvas'); orig.width = W; orig.height = H; orig.getContext('2d').drawImage(c, 0, 0);
+  const masked = draw => { const t = document.createElement('canvas'); t.width = W; t.height = H; const tg = t.getContext('2d'); tg.save(); draw(tg); tg.restore(); tg.globalCompositeOperation = 'destination-in'; tg.drawImage(orig, 0, 0); return t; };      // never paint where the map has no ground
+  g.save(); g.imageSmoothingEnabled = false;
+  if (mp.outdoor) { const n = document.createElement('canvas'); n.width = tw * 2; n.height = th * 2; const ng = n.getContext('2d');
+    for (let y = 0; y < th * 2; y++) for (let x = 0; x < tw * 2; x++) { const v = ltNoise(x / 9, y / 9, 3) * 0.6 + ltNoise(x / 3.5, y / 3.5, 7) * 0.4;
+      ng.fillStyle = v > 0.5 ? `rgba(255,232,120,${Math.min(0.38, (v - 0.5) * 1.2).toFixed(3)})` : `rgba(0,34,64,${Math.min(0.36, (0.5 - v) * 1.15).toFixed(3)})`; ng.fillRect(x, y, 1, 1); }
+    g.globalCompositeOperation = 'soft-light'; g.drawImage(masked(tg => { tg.imageSmoothingEnabled = true; tg.drawImage(n, 0, 0, W, H); }), 0, 0); g.globalCompositeOperation = 'source-over'; }
+  g.drawImage(masked(tg => { const q = document.createElement('canvas'); q.width = Math.ceil(W / 8); q.height = Math.ceil(H / 8); const qg = q.getContext('2d'); qg.scale(1 / 8, 1 / 8); qg.fillStyle = 'rgba(8,18,34,.42)';      // drawn small and stretched: soft edges without a blur filter
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const ch = mp.tiles[y][x], td = tileDef(ch); if (!td) continue;
+      if (WD_HOUSE.has(ch) && mp.outdoor) qg.fillRect((x + M) * 32 - 6, (y + M) * 32 - 2, 44, 46);
+      else if (td.solid && !td.water && !WD_FLAT.has(ch)) { qg.beginPath(); qg.ellipse((x + M + 0.5) * 32, (y + M + 0.86) * 32, 24, 15, 0, 0, 7); qg.fill(); } }
+    tg.imageSmoothingEnabled = true; tg.drawImage(q, 0, 0, W, H); }), 0, 0);
+  if (mp.outdoor) { const px = orig.getContext('2d').getImageData(0, 0, W, H).data, COL = [['#f6f1e4', '#e9c64a'], ['#f2cf52', '#b7791f'], ['#e79ab9', '#f6e58d'], ['#a9bdf5', '#f6f1e4'], ['#e8694a', '#f6d860']];
+    const grass = (tx, ty) => { let k = 0; for (const [a, b] of [[4, 4], [27, 5], [16, 16], [6, 26], [26, 27], [15, 3]]) { const i = ((ty * 32 + b) * W + tx * 32 + a) * 4; if (px[i + 3] > 200 && px[i + 1] > px[i] + 14 && px[i + 1] > px[i + 2] + 14) k++; } return k >= 5; };
+    for (let ty = 0; ty < th; ty++) for (let tx = 0; tx < tw; tx++) { if (!grass(tx, ty)) continue; const r = ltRnd(tx, ty, 11), cl = ltNoise(tx / 4, ty / 4, 21);
+      if (cl > 0.62 && r < 0.6) { const [pc, cc] = COL[Math.floor(ltNoise(tx / 7, ty / 7, 5) * COL.length) % COL.length], k = 1 + Math.floor(ltRnd(tx, ty, 2) * 3);
+        for (let i = 0; i < k; i++) { const fx = tx * 32 + 4 + Math.floor(ltRnd(tx, ty, 30 + i) * 24), fy = ty * 32 + 4 + Math.floor(ltRnd(tx, ty, 40 + i) * 24);
+          g.fillStyle = 'rgba(12,40,20,.45)'; g.fillRect(fx, fy + 2, 1, 2); g.fillStyle = pc; g.fillRect(fx - 1, fy, 3, 1); g.fillRect(fx, fy - 1, 1, 3); g.fillStyle = cc; g.fillRect(fx, fy, 1, 1); } }
+      else if (r > 0.955) { const fx = tx * 32 + 6 + Math.floor(ltRnd(tx, ty, 50) * 18), fy = ty * 32 + 8 + Math.floor(ltRnd(tx, ty, 51) * 16);
+        g.fillStyle = 'rgba(10,24,20,.4)'; g.fillRect(fx, fy + 3, 6, 1); g.fillStyle = '#7d7f86'; g.fillRect(fx, fy, 5, 3); g.fillStyle = '#a9abb0'; g.fillRect(fx + 1, fy, 3, 1); g.fillStyle = '#5c5e66'; g.fillRect(fx + 4, fy + 1, 1, 2); }
+      else if (r > 0.9) { const fx = tx * 32 + 5 + Math.floor(ltRnd(tx, ty, 60) * 20), fy = ty * 32 + 6 + Math.floor(ltRnd(tx, ty, 61) * 20); g.fillStyle = 'rgba(190,230,120,.5)'; g.fillRect(fx, fy, 1, 2); g.fillRect(fx + 2, fy - 1, 1, 3); g.fillRect(fx + 4, fy, 1, 2); } } }
+  g.restore();
+}
+let LT_SH = null;
+function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one layer, laid on the ground at one strength
+  if (!LT_SH) LT_SH = document.createElement('canvas'); if (LT_SH.width !== cv.width || LT_SH.height !== cv.height) { LT_SH.width = cv.width; LT_SH.height = cv.height; }
+  const g = LT_SH.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LT_SH.width, LT_SH.height); g.setTransform(CS, 0, 0, CS, 0, 0); g.fillStyle = '#0a102c';
+  const ang = Math.atan2(0.34, S.dx * 0.9), ca = Math.cos(ang), sa = Math.sin(ang);
+  for (const o of casts) {
+    if (Array.isArray(o)) { const [fx, fy] = pt(o[0], o[1]), rx = sqAt(o[1]) * o[2], L = rx * (1.1 + 2.3 * S.len); if (fx < -200 || fx > VW + 200 || fy < -200 || fy > VH + 200) continue;
+      g.beginPath(); g.ellipse(fx + ca * L * 0.5, fy + sa * L * 0.5, L * 0.5 + rx * 0.5, rx * 0.5, ang, 0, 7); g.fill(); }
+    else { const k = (o.wall || 1.4) * 0.62, sx = S.dx * 0.9 * S.len * k, sy = (0.34 * S.len + 0.08) * k, fr = o.y1 + 1, A = sx >= 0 ? o.x0 : o.x1 + 1, B = sx >= 0 ? o.x1 + 1 : o.x0;
+      g.beginPath(); [[A, fr], [A + sx, fr + sy], [B + sx, fr + sy], [B + sx, o.y0 + sy + 0.8], [B + sx * 0.45, o.y0 + sy * 0.45 + 0.1], [B, o.y0], [B, fr]].forEach(([x, y], i) => { const [a, b] = pt(x, y); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.closePath(); g.fill(); } }
+  ctx.save(); ctx.globalAlpha = S.alpha; ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
+}
+function wdHourLight(h) {      // the colour of the hour over the whole outdoor picture, and a warm haze from the low sun
+  const a = hourLight(h); if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
+  const S = sunAt(h); if (S.day && S.up < 0.55) { const k = (0.55 - S.up) / 0.55, gr = ctx.createLinearGradient(S.dx < 0 ? VW : 0, 0, S.dx < 0 ? 0 : VW, VH * 0.5); gr.addColorStop(0, `rgba(255,170,96,${(0.26 * k).toFixed(3)})`); gr.addColorStop(0.7, 'rgba(255,170,96,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gr; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
 }
 function wdShade(col, k) { const m = /rgb\((\d+),(\d+),(\d+)\)/.exec(col) || [0, 120, 110, 100]; return `rgb(${Math.round(m[1] * k)},${Math.round(m[2] * k)},${Math.round(m[3] * k)})`; }
 function wdPoly(V, pts, fill) { ctx.beginPath(); pts.forEach(([x, y, z], i) => { const [a, b] = V.pt(x, y, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
@@ -89449,8 +89501,9 @@ function renderWorldDio(mp, ppx, ppy) {
   const up = (img, mx, my, wSq, hSq, seeThrough) => add(my, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (fy < P.FY - 4) return;
     const L = fx - wSq * sq / 2, T = fy - hSq * sq, cover = seeThrough && heads.some(hd => my > hd[4] && L + wSq * sq * 0.12 < hd[2] && L + wSq * sq * 0.88 > hd[0] && T < hd[3] && fy > hd[1]);   // a canopy over the hero's head goes see-through
     ctx.save(); ctx.globalAlpha = (cover ? 0.45 : 1) * (P.ortho ? 1 : Math.min(1, (fy - P.FY + 1) / 14)); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, fx - wSq * sq / 2, fy - hSq * sq, wSq * sq, hSq * sq); ctx.restore(); });
-  const shadowAt = (mx, my, r) => add(my - 0.01, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (!P.ortho && fy < P.FY + 8) return; ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * r, sq * r * 0.32, 0, 0, 7); ctx.fill(); });
-  for (const b of wdHouses(mp)) if (b.x1 >= xA && b.x0 <= xB && b.y1 >= yA && b.y0 <= yB) add(b.y1 + 1, () => wdDrawHouse(V, b, px));
+  const LT = lightOn() && mp.outdoor && G ? sunAt((G.time / 60) % 24) : null, casts = [];      // v0.39.17: outdoors, shadows follow the sun
+  const shadowAt = (mx, my, r) => { if (LT && LT.day) casts.push([mx, my, r]); add(my - 0.01, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (!P.ortho && fy < P.FY + 8) return; ctx.fillStyle = LT ? 'rgba(8,10,30,.32)' : 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * r * (LT ? 0.85 : 1), sq * r * (LT ? 0.29 : 0.32), 0, 0, 7); ctx.fill(); }); };
+  for (const b of wdHouses(mp)) if (b.x1 >= xA && b.x0 <= xB && b.y1 >= yA && b.y0 <= yB) { if (LT && LT.day) casts.push(b); add(b.y1 + 1, () => wdDrawHouse(V, b, px)); }
   const decoAt = {}; for (const d of mp.decor || []) if (!d.flag || G.flags[d.flag]) decoAt[d.x + ',' + d.y] = d;
   for (let y = Math.max(0, yA); y < Math.min(h, yB); y++) for (let x = Math.max(0, xA); x < Math.min(w, xB); x++) {
     const ch = mp.tiles[y][x], wh = wdWallH(mp, x, y);
@@ -89485,8 +89538,10 @@ function renderWorldDio(mp, ppx, ppy) {
   for (const n of R.npcs) figure(n.id, n.def.sprite, n.x + 0.5, n.y + 0.85, n.dir, false, 0);
   for (const e of R.enemies) { const k = 1 - e.anim; figure((D.lpcChars || {})[e.def.sprite] ? e.def.sprite : null, e.def.sprite, e.x - e.dx * k + 0.5, e.y - e.dy * k + 0.85, e.dir || 'left', e.anim < 1, R.t * 10, e); }
   if (R.scene !== 'title') figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0);
+  if (casts.length) wdCastShadows(casts, LT, pt, sqAt);
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
-  const hr = G.time / 60; let dark = mp.outdoor ? clamp((hr - 18) / 4, 0, 1) * clamp((dawnHour() - hr) / 2.5, 0, 1) * 0.5 : 0; dark += mp.dark || 0;   // night
+  const hr = G.time / 60, lit = lightOn() && mp.outdoor; let dark = mp.outdoor && !lit ? clamp((hr - 18) / 4, 0, 1) * clamp((dawnHour() - hr) / 2.5, 0, 1) * 0.5 : 0; dark += mp.dark || 0;   // night (the old flat wash when Light and shadow is off)
+  if (lit) wdHourLight(hr % 24);
   if (dark > 0) { ctx.fillStyle = `rgba(18,16,60,${dark})`; ctx.fillRect(0, 0, VW, VH); }
   return true;
 }
@@ -91331,6 +91386,7 @@ async function settingsMenu() {
     if (it.value === 'look') { if (d > 0) script(async () => { if (await chooseLook(true)) toast('A new look.', UI.green); }); return; }
     if (it.value === 'send') { if (!SET.stats) toast('Turn on Share play stats first.'); else { SESSION.sent = 0; if (sendStats('sent a report from Settings', true)) toast('Sending...'); } }
     if (it.value === 'scenery') SET.still = !SET.still;
+    if (it.value === 'light') SET.light = !lightOn();
     if (it.value === 'tutorials') { SET.tutorials = SET.tutorials === false; if (SET.tutorials && G) for (const k of Object.keys(G.flags)) if (k.startsWith('tut_')) delete G.flags[k]; }
     if (it.value === 'view') { const ks = Object.keys(VIEWS), cur = VIEWS[SET.view] ? SET.view : 'auto'; SET.view = ks[(ks.indexOf(cur) + d + ks.length) % ks.length]; }
     if (it.value === 'portraits') { const M = ['anim', 'still', 'off']; SET.portraits = M[(M.indexOf(portraitMode()) + d + 3) % 3]; }
@@ -91343,6 +91399,7 @@ async function settingsMenu() {
       { label: 'World view', right: VIEWS[SET.view] ? VIEWS[SET.view] + (SET.view === 'auto' ? ` (${VIEWS[viewMode()]})` : '') : `Auto (${VIEWS[viewMode()]})`, value: 'view', desc: 'How much of the world you see while exploring. Close: 15 squares across, big figures (best on a phone). Wide: 20 across. Far: 30 across, small figures. Auto picks Wide on a computer and Close in the phone view. Battles do not change.' },
       { label: 'Tutorials', right: SET.tutorials === false ? 'Off' : 'On', value: 'tutorials', desc: 'Short lessons the first time you fight and the first time you trade. Turning this on shows them again in the game you are playing.' },
       { label: 'Moving scenery', right: SET.still ? 'Off' : 'On', value: 'scenery', desc: 'Trees swaying, water rippling, lanterns swinging and fires flickering. Off holds them still.' },
+      { label: 'Light and shadow', right: lightOn() ? 'On' : 'Off', value: 'light', desc: 'Outdoors: shadows that follow the sun, the colour of the hour from dawn to night, flowers and patches in the grass. Off gives the plain picture and may run faster on an older phone.' },
       { label: 'Walking speed', right: SET.walk, value: 'walk', desc: 'How quickly you walk from tile to tile.' }, { label: 'Battle speed', right: SET.battle, value: 'battle', desc: 'How quickly enemies take their turns.' },
       { label: 'Share play stats', right: SET.stats ? 'On' : 'Off', value: 'stats', desc: 'When you close the game, a short summary (version, day, level, quests, settings, any errors) goes to the developer to help improve the game. No personal information.' },
       { label: 'Your name in reports', right: SET.name || '(not set)', value: 'name', desc: 'Optional. Lets the developer know whose play stats these are.' },
