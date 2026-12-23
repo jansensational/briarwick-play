@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.20</title>
+<title>Reagents of Briarwick v0.39.21</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.20",
+  "version": "0.39.21",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -89227,7 +89227,7 @@ function szFrame(n, seed = 0) {    // an animated piece's frame for this moment 
   const A = sz(), an = A && A.anim && A.anim[n]; if (!an || SET.still) return szCan(n);
   const f = Math.floor(R.t * an[1] + seed) % an[0]; return szCan(f ? n + '~' + f : n) || szCan(n);
 }
-const TREE_FPS = [0, 3, 6, 10], TREE_HOLD = 5, GUST = new Map();      // still, speed 1, 2, 3; seconds in each state
+const TREE_FPS = [0, 1.2, 2.2, 3.5], TREE_HOLD = 7, GUST = new Map();      // still, speed 1, 2, 3; seconds in each state
 function gustFrame(n, seed) {      // a tree's frame: each tree is in one of four states and moves on to another every TREE_HOLD seconds
   const A = sz(), an = A && A.anim && A.anim[n]; if (!an || SET.still) return szCan(n);
   const key = n + ':' + seed; let g = GUST.get(key);
@@ -89356,6 +89356,20 @@ function wdWallH(mp, x, y) {      // height of a wall block (0 = not a wall)
   let above = false; for (let j = y - 1; j >= 0; j--) if (open(x, j)) { above = true; break; }
   return below && !above ? WD_BLOCK.back : WD_BLOCK.low;     // indoors: the back wall stands, side and front walls are cut low
 }
+const WD_EDGE = { R: 13, shore: 10, foam: [8, 10], FR: 17, pave: { plaza: 1, quay: 1 }, PR: 9 };
+function wdSheetPx(T) { if (T._px) return T._px; const c = document.createElement('canvas'); c.width = T.im.naturalWidth; c.height = T.im.naturalHeight; const g = c.getContext('2d'); g.drawImage(T.im, 0, 0); return (T._px = { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width }); }
+function wdEdgeDist(px, py, out, R) {      // how far a pixel of a cell lies inside its own ground, given which of the 8 neighbours are 'outside'; corners are rounded with radius R
+  const dN = out.N ? py + 0.5 : 99, dS = out.S ? 31.5 - py : 99, dW = out.W ? px + 0.5 : 99, dE = out.E ? 31.5 - px : 99; let d = Math.min(dN, dS, dW, dE);
+  const two = (a, b) => { if (a < R && b < R) d = Math.min(d, R - Math.hypot(R - a, R - b)); };      // two outside sides meet: round the corner (d < 0 beyond the arc)
+  two(dN, dW); two(dN, dE); two(dS, dW); two(dS, dE);
+  const one = (on, cx, cy) => { if (on) d = Math.min(d, Math.hypot(px + 0.5 - cx, py + 0.5 - cy)); };      // outside only across a corner
+  one(out.NW && !out.N && !out.W, 0, 0); one(out.NE && !out.N && !out.E, 32, 0); one(out.SW && !out.S && !out.W, 0, 32); one(out.SE && !out.S && !out.E, 32, 32);
+  return d; }
+function wdEdgePaint(T, x, y, fn) {      // a 32px patch built pixel by pixel: fn(px, py) -> [r, g, b, a] or null
+  const c = wdEdgePaint.c || (wdEdgePaint.c = document.createElement('canvas')); c.width = c.height = 32; const g = c.getContext('2d'), im = g.createImageData(32, 32); let any = false;
+  for (let py = 0; py < 32; py++) for (let px = 0; px < 32; px++) { const v = fn(px, py); if (!v) continue; const i = (py * 32 + px) * 4; im.data[i] = v[0]; im.data[i + 1] = v[1]; im.data[i + 2] = v[2]; im.data[i + 3] = v[3]; any = true; }
+  if (!any) return null; g.putImageData(im, 0, 0); return c; }
+function wdEdgeOut(T, mp, x, y, test) { const o = {}; let n = 0; for (const [k, dx, dy] of [...T32_SIDES, ...T32_CORN]) { const b = t32Terr(T, mp, x + dx, y + dy); if (b && test(b)) { o[k] = b; n++; } } return n ? o : null; }
 function wdGround(mp) {           // the whole map's ground at 32px per square, plus a margin of the nearest ground around it
   if (mp._wdg && mp._wdgT === mp.tiles && mp._wdgL === lightOn()) return mp._wdg; const T = t32(); if (!T || (D.szadi && !sz())) return null;
   const M = 12, w = mp.tiles[0].length, h = mp.tiles.length, c = document.createElement('canvas'); c.width = (w + 2 * M) * 32; c.height = (h + 2 * M) * 32;
@@ -89366,13 +89380,34 @@ function wdGround(mp) {           // the whole map's ground at 32px per square, 
     const cell = (row, col) => { g.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); if (both) { g2.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); both.o = 1; } };
     if (!inside) continue;      // nothing beyond the map's edge: it stays black
     cell(TA.row, ((x * 7 + y * 13) ^ (x * y)) & 3);
-    if (A === 'water' || A === 'deep') { both = { x, y, t: A, o: 0 }; wet.push(both); }      // from here on, what is drawn on this cell lies on top of the water
+    if (A === 'water' || A === 'deep') { both = { x, y, t: A, o: 0 }; wet.push(both);       // from here on, what is drawn on this cell lies on top of the water
+      const out = wdEdgeOut(T, mp, x, y, b => b !== 'water' && b !== 'deep');
+      if (out) { const E = WD_EDGE, pc = wdEdgePaint(T, x, y, (px, py) => { const d = wdEdgeDist(px, py, out, E.R); if (d >= E.foam[1] + 1) return null;
+          const wx = x * 32 + px, wy = y * 32 + py, n = ltRnd(wx >> 1, wy >> 1, 11), wob = (ltNoise(wx / 7, wy / 7, 5) - 0.5) * 3;
+          if (d + wob >= E.foam[0] && d + wob < E.foam[1] && ltNoise(wx / 9, wy / 9, 9) > 0.56 && n > 0.3) return [200, 228, 234, 96];
+          if (d < E.shore) return [6, 20, 30, Math.round(120 * (1 - d / E.shore))]; return null; });
+        if (pc) { g.drawImage(pc, (x + M) * 32, (y + M) * 32); g2.drawImage(pc, (x + M) * 32, (y + M) * 32); both.o = 1; } } }
     if (!inside) continue;
     if (TA.soft) { const at = (dx, dy) => t32Terr(T, mp, x + dx, y + dy), up = new Set();
       for (const [, dx, dy] of [...T32_SIDES, ...T32_CORN]) { const b = at(dx, dy); if (b && b !== A && T.terrain[b].soft && T.terrain[b].prio > TA.prio) up.add(b); }
       for (const b of [...up].sort((p, q) => T.terrain[p].prio - T.terrain[q].prio)) { const TB = T.terrain[b];
         T32_SIDES.forEach(([, dx, dy], i) => { if (at(dx, dy) === b) cell(TB.row, 4 + i); });
-        T32_CORN.forEach(([, dx, dy], i) => { if (at(dx, dy) === b && at(dx, 0) !== b && at(0, dy) !== b) cell(TB.row, 8 + i); }); } }
+        T32_CORN.forEach(([, dx, dy], i) => { if (at(dx, dy) === b && at(dx, 0) !== b && at(0, dy) !== b) cell(TB.row, 8 + i); }); }
+      const hi = (dx, dy) => { const b = at(dx, dy); return b && b !== A && T.terrain[b].soft && T.terrain[b].prio > TA.prio ? b : null; }, sides = { N: hi(0, -1), E: hi(1, 0), S: hi(0, 1), W: hi(-1, 0) };
+      if ((sides.N || sides.S) && (sides.E || sides.W)) { const SP = wdSheetPx(T), R = WD_EDGE.FR, col = ((x * 7 + y * 13) ^ (x * y)) & 3;
+        const pc = wdEdgePaint(T, x, y, (px, py) => { let best = null;
+          for (const [v, hz] of [['N', 'W'], ['N', 'E'], ['S', 'W'], ['S', 'E']]) { if (!sides[v] || !sides[hz]) continue; const a = v === 'N' ? py + 0.5 : 31.5 - py, b = hz === 'W' ? px + 0.5 : 31.5 - px; if (a >= R || b >= R) continue;
+            const wob = (ltRnd((x * 32 + px) >> 1, (y * 32 + py) >> 1, 21) - 0.5) * 3, d = R - Math.hypot(R - a, R - b) + wob; if (d < 0 && (!best || d < best[0])) best = [d, T.terrain[sides[v]].prio >= T.terrain[sides[hz]].prio ? sides[v] : sides[hz]]; }
+          if (!best) return null; const i = ((T.terrain[best[1]].row * 32 + py) * SP.w + col * 32 + px) * 4, k = best[0] > -2 ? 0.62 : 1; return [SP.d[i] * k, SP.d[i + 1] * k, SP.d[i + 2] * k, 255]; });
+        if (pc) { g.drawImage(pc, (x + M) * 32, (y + M) * 32); if (both) { g2.drawImage(pc, (x + M) * 32, (y + M) * 32); both.o = 1; } } } }
+    if (mp.outdoor && WD_EDGE.pave[A]) { const X0 = (x + M) * 32, Y0 = (y + M) * 32;      // paving: slabs of uneven tone, a kerb, rounded outer corners
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const r = ltRnd(x * 2 + i, y * 2 + j, 31); g.fillStyle = r < 0.5 ? `rgba(30,24,20,${(0.02 + r * 0.2).toFixed(3)})` : `rgba(255,250,236,${((r - 0.5) * 0.16).toFixed(3)})`; g.fillRect(X0 + i * 16, Y0 + j * 16, 16, 16); }
+      const out = wdEdgeOut(T, mp, x, y, b => !WD_EDGE.pave[b] && T.terrain[b].soft);
+      if (out) { const SP = wdSheetPx(T), R = WD_EDGE.PR, col = ((x * 7 + y * 13) ^ (x * y)) & 3, fill = out.N || out.S || out.E || out.W || 'grass';
+        const pc = wdEdgePaint(T, x, y, (px, py) => { const d = wdEdgeDist(px, py, out, R); if (d >= 4) return null;
+          if (d < 0) { const b = (py < 16 ? out.N : out.S) || (px < 16 ? out.W : out.E) || fill, i = ((T.terrain[b].row * 32 + py) * SP.w + col * 32 + px) * 4; return [SP.d[i], SP.d[i + 1], SP.d[i + 2], 255]; }
+          if (d < 2) return [44, 36, 32, 150]; if (d < 3) return [255, 248, 230, 70]; return [30, 24, 20, 26]; });
+        if (pc) g.drawImage(pc, X0, Y0); } }
     const ch = mp.tiles[y][x], dc = T.deco[ch]; if (dc && !(ch === '"' && D.szadi)) cell(dc.row, (x * 3 + y * 5) % dc.n);
     if (ch === 'E' && wdExitGap(mp, x, y)) { const X = (x + M) * 32, Y2 = (y + M) * 32, out = !(mp.tiles[y + 1] && !WD_WALL.has(mp.tiles[y + 1][x]));
       for (let i = 0; i < 32; i += 2) { const k = (out ? i : 30 - i) / 30; g.fillStyle = `rgba(236,226,186,${(0.08 + 0.62 * k * k).toFixed(3)})`; g.fillRect(X + 3, Y2 + i, 26, 2); }
@@ -89425,6 +89460,10 @@ function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one la
   const Ln = Math.min(S.len, 2.1), th = S.dx * 0.96, m = 0.16 + 0.42 * Ln, sx = Math.sin(th) * m, sy = Math.cos(th) * m, ang = Math.atan2(sy, sx);      // the shadow leans up to 55 degrees either side of straight down, and is 0.42 (noon) to 1.04 (low sun) of the picture's height
   const lay = (fx, fy) => g.setTransform(CS, 0, -sx * CS, -sy * CS, fx * CS, fy * CS);      // the picture's own shape, hinged where it stands and laid flat along the sun's line
   for (const o of casts) {
+    if (o.round) { const [fx, fy] = pt(o.mx, o.my), sq = sqAt(o.my), at = hh => [fx + sx * hh * sq, fy + sy * hh * sq]; g.setTransform(CS, 0, 0, CS, 0, 0);      // (a point hh squares up throws its shadow at at(hh))
+      for (let i = 0; i <= 6; i++) { const [ex, ey] = at(o.rim * i / 6); g.beginPath(); g.ellipse(ex, ey, o.rx * sq, o.ry * sq, 0, 0, 7); g.fill(); }      // the basin wall, ground to rim
+      const [tx, ty] = at(o.top), [bx, by] = at(o.bowl), nx = -(ty - fy), ny = tx - fx, nl = Math.hypot(nx, ny) || 1, wd = 0.1 * sq; g.beginPath(); g.moveTo(fx + nx / nl * wd, fy + ny / nl * wd); g.lineTo(tx + nx / nl * wd * 0.5, ty + ny / nl * wd * 0.5); g.lineTo(tx - nx / nl * wd * 0.5, ty - ny / nl * wd * 0.5); g.lineTo(fx - nx / nl * wd, fy - ny / nl * wd); g.fill();      // the spout
+      g.beginPath(); g.ellipse(bx, by, o.rx * 0.34 * sq, o.ry * 0.34 * sq, 0, 0, 7); g.fill(); continue; }      // its upper bowl
     if (o.img || o.fig) { const [fx, fy] = pt(o.mx, o.my), sq = sqAt(o.my); if (fx < -400 || fx > VW + 400 || fy < -400 || fy > VH + 400) continue; lay(fx, fy);
       if (o.img) g.drawImage(o.img, -o.w * sq / 2, -o.h * sq, o.w * sq, o.h * sq); else { const k = sq * o.k; g.drawImage(o.fig, o.f * 64, o.row * 64, 64, 64, -32 * k, -62 * k, 64 * k, 64 * k); } }
     else if (Array.isArray(o)) { const [fx, fy] = pt(o[0], o[1]), rx = sqAt(o[1]) * o[2], L = rx * (1.1 + 2.3 * S.len); g.setTransform(CS, 0, 0, CS, 0, 0);
@@ -89608,6 +89647,7 @@ function renderWorldDio(mp, ppx, ppy) {
     if (art && ch === '"') { up(art.c, x + 0.5 + ((wdHash(x, y) >>> 5) % 5 - 2) * 0.06, y + 0.8, art.w, art.h); continue; }
     if (t32().chars[ch] || WD_FLAT.has(ch) || (mp.outdoor && WD_HOUSE.has(ch))) continue;
     if (art && ch === 'C') { up(art.c, x + 0.5, y + 0.998, art.w, art.h); continue; }      // in front of the rocks beside it
+    if (art && ch === 'O' && LT && LT.day) { casts.push({ round: 1, mx: x + 0.5, my: y + 0.95 - art.w * 0.2, rx: art.w * 0.47, ry: art.w * 0.2, rim: 0.34, top: art.h * 0.8, bowl: art.h * 0.5 }); up(art.c, x + 0.5, y + 0.95, art.w, art.h); continue; }      // a round basin: its own round shadow
     if (art) { shadowAt(x + 0.5, y + 0.85, Math.min(0.9, art.w * 0.28)); up(art.c, x + 0.5, y + 0.95, art.w, art.h, art.tree); continue; }
     const tall = /[TYy]/.test(ch), shelf = ch === 'k'; shadowAt(x + 0.5, y + 0.85, tall ? 0.42 : 0.34);
     up(keyedSprite(tileDef(ch).sprite), x + 0.5, y + 0.92, tall ? 1.5 : 1, tall ? 1.5 : shelf ? 1.3 : 1); }
@@ -91545,43 +91585,92 @@ function openWorldMap() { if (R.busy || overlayActive()) return; WMAP = { t: 0 }
 function outdoorOf(id) { const WM = D.worldMap || {}; if ((WM.nodes || {})[id]) return id; if (String(id).startsWith('cave:')) { const cv = (D.caves || {})[id.split(':')[1]]; return cv && cv.exit ? cv.exit.map : null; }
   const m = D.maps[id]; for (const w of (m && m.warps) || []) if ((WM.nodes || {})[w.to]) return w.to; for (const w of (m && m.warps) || []) { const o = outdoorOf2(w.to); if (o) return o; } return null; }
 function outdoorOf2(id) { const m = D.maps[id]; for (const w of (m && m.warps) || []) if (((D.worldMap || {}).nodes || {})[w.to]) return w.to; return null; }
+function wmLandShape(L, ns, P, nodes) {      // an island's outline: a ring of points around its places, pushed in and out by a fixed noise
+  if (L._shape) return L._shape; const pts = ns.map(n => P(nodes[n])), cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length, seed = L.name.length * 7 + ns.length, N = 56, ring = [];
+  for (let i = 0; i < N; i++) { const th = i / N * Math.PI * 2, ux = Math.cos(th), uy = Math.sin(th); let r = 0;
+    for (const p of pts) { const along = (p[0] - cx) * ux + (p[1] - cy) * uy, off = Math.abs(-(p[0] - cx) * uy + (p[1] - cy) * ux), padX = pts.length > 1 ? 52 : 34, padY = pts.length > 1 ? 42 : 30, pad = Math.hypot(padX * ux, padY * uy); if (off < pad) r = Math.max(r, along + Math.sqrt(pad * pad - off * off * 0.6)); }
+    r = Math.max(r, 30) * (0.94 + 0.16 * ltNoise(i / 4.5, seed, 41)) + 6 * (ltNoise(i / 1.7, seed, 43) - 0.5); ring.push([cx + ux * r, cy + uy * r * 0.96, th]); }
+  const sm = ring.map((p, i) => { const a = ring[(i + N - 1) % N], c = ring[(i + 1) % N]; return [(a[0] + 2 * p[0] + c[0]) / 4, (a[1] + 2 * p[1] + c[1]) / 4]; });
+  return (L._shape = { ring: sm, cx, cy, top: Math.min(...sm.map(p => p[1])), bot: Math.max(...sm.map(p => p[1])) }); }
+function wmPath(ring, grow, cx, cy) { ctx.beginPath(); ring.forEach((p, i) => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1, q = [p[0] + dx / l * grow, p[1] + dy / l * grow]; i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath(); }
+function wmInside(ring, cx, cy, grow, x, y) { let c = false; const n = ring.length; for (let i = 0, j = n - 1; i < n; j = i++) { const g = p => { const dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1; return [p[0] + dx / l * grow, p[1] + dy / l * grow]; }, a = g(ring[i]), b = g(ring[j]); if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+function wmFerry(shown, from, to, names) {      // a route through open water from one place to another: grid search around the lands, then smoothed
+  const C = 10, W = Math.ceil(VW / C), H = Math.ceil(VH / C), cost = new Float32Array(W * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const x = i * C + C / 2, y = j * C + C / 2; let v = y < 56 || y > VH - 40 ? 9 : 1; for (const [, S] of shown) { if (wmInside(S.ring, S.cx, S.cy, 10, x, y)) { v = 0; break; } if (wmInside(S.ring, S.cx, S.cy, 30, x, y)) v = Math.max(v, 3.5); } if (v && names.some(t => x > t[0] - 8 && x < t[0] + t[2] + 8 && y > t[1] - 8 && y < t[1] + t[3] + 8)) v = 12; cost[j * W + i] = v; }
+  const near = ([x, y]) => { let best = -1, bd = 1e9; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (cost[j * W + i]) { const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y); if (d < bd) { bd = d; best = j * W + i; } } return best; };
+  const a = near(from), b = near(to); if (a < 0 || b < 0) return null; const dist = new Float32Array(W * H).fill(1e9), prev = new Int32Array(W * H).fill(-1), open = [a]; dist[a] = 0;
+  while (open.length) { let bi = 0; for (let k = 1; k < open.length; k++) if (dist[open[k]] < dist[open[bi]]) bi = k; const u = open.splice(bi, 1)[0]; if (u === b) break; const ux = u % W, uy = (u / W) | 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const vx = ux + dx, vy = uy + dy; if (vx < 0 || vy < 0 || vx >= W || vy >= H) continue; const v = vy * W + vx; if (!cost[v] || (dx && dy && (!cost[uy * W + vx] || !cost[vy * W + ux]))) continue;
+      const nd = dist[u] + Math.hypot(dx, dy) * cost[v]; if (nd < dist[v]) { if (dist[v] > 9e8) open.push(v); dist[v] = nd; prev[v] = u; } } }
+  if (prev[b] < 0 && a !== b) return null; let cells = []; for (let u = b; u >= 0; u = prev[u]) cells.push([u % W * C + C / 2, ((u / W) | 0) * C + C / 2]); cells.reverse();
+  let pts = cells.filter((p, i) => i === 0 || i === cells.length - 1 || i % 4 === 0);
+  for (let k = 0; k < 3; k++) { const o = [pts[0]]; for (let i = 0; i < pts.length - 1; i++) { const p = pts[i], q = pts[i + 1]; o.push([p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25], [p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]); } o.push(pts[pts.length - 1]); pts = o; }
+  return pts; }
 function renderWorldMap() {
   const WM = D.worldMap || {}; if (!WM.nodes) { WMAP = null; return; }
   const [gw, gh] = WM.size || [100, 64], X = 30, Y = 54, sx = (VW - 60) / gw, sy = (VH - 96) / gh, P = ([x, y]) => [X + x * sx, Y + y * sy];
-  ctx.fillStyle = '#1d4f7a'; ctx.fillRect(0, 0, VW, VH);
-  ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 40; i++) ctx.fillRect((i * 97) % VW, (i * 53) % VH, 18, 2);
+  const sea = ctx.createLinearGradient(0, 0, 0, VH); sea.addColorStop(0, '#1f557f'); sea.addColorStop(1, '#16405f'); ctx.fillStyle = sea; ctx.fillRect(0, 0, VW, VH);
+  ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1.5; for (let i = 0; i < 70; i++) { const wx = ltRnd(i, 1, 51) * VW, wy = 50 + ltRnd(i, 2, 51) * (VH - 60); ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(wx + 5, wy - 3, wx + 10, wy); ctx.quadraticCurveTo(wx + 15, wy + 3, wx + 20, wy); ctx.stroke(); }
   const known = id => !!G.visited[id], nodes = WM.nodes;
   const adj = {}; for (const id of Object.keys(nodes)) { adj[id] = new Set(); for (const w of ((D.maps[id] || {}).warps || [])) if (nodes[w.to]) adj[id].add(w.to); }
   for (const id of Object.keys(nodes)) for (const o of adj[id]) adj[o] && adj[o].add(id);
   const seen = id => known(id) || [...(adj[id] || [])].some(known);
+  const taken = [], free = r => !taken.some(t => r[0] < t[0] + t[2] && t[0] < r[0] + r[2] && r[1] < t[1] + t[3] && t[1] < r[1] + r[3]);      // name boxes already on the map
+  const tw = (str, size, bold) => { ctx.font = `${bold ? 'bold ' : ''}${size}px ${FONT}`; return ctx.measureText(str).width + 6; };
   // lands
-  for (const L of WM.lands || []) { const ns = L.nodes.filter(n => nodes[n]); const vis = L.always || ns.some(seen) || ns.some(n => { const p = ((D.sea || {}).ports || []).find(p => p.map === n); return p && ((G.charts || {})[p.id] || G.ports[p.id]); }); if (!vis) continue;
-    const xs = ns.map(n => P(nodes[n])[0]), ys = ns.map(n => P(nodes[n])[1]); const x0 = Math.min(...xs) - 54, y0 = Math.min(...ys) - 40, x1 = Math.max(...xs) + 54, y1 = Math.max(...ys) + 40;
-    ctx.fillStyle = '#c9b27a'; rr(x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12, 30); ctx.fill(); ctx.fillStyle = '#7fae5a'; rr(x0, y0, x1 - x0, y1 - y0, 26); ctx.fill();
-    text(L.name, (x0 + x1) / 2, y0 + 6, { size: 13, bold: true, align: 'center', color: '#2d4a1e' }); }
-  // paths
-  ctx.lineWidth = 3;
-  for (const id of Object.keys(nodes)) for (const o of adj[id]) { if (o < id || !(seen(id) && seen(o))) continue; const [ax, ay] = P(nodes[id]), [bx, by] = P(nodes[o]);
-    ctx.setLineDash(known(id) && known(o) ? [] : [6, 6]); ctx.strokeStyle = '#5b3b22'; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
-  // sea routes from home to every port you've used
+  const shown = [];
+  for (const L of WM.lands || []) { const ns = L.nodes.filter(n => nodes[n]); const vis = L.always || ns.some(seen) || ns.some(n => { const p = ((D.sea || {}).ports || []).find(p => p.map === n); return p && ((G.charts || {})[p.id] || G.ports[p.id]); }); if (!vis || !ns.length) continue; shown.push([L, wmLandShape(L, ns, P, nodes)]); }
+  for (const [, S] of shown) { ctx.fillStyle = 'rgba(120,190,214,.16)'; wmPath(S.ring, 16, S.cx, S.cy); ctx.fill(); }      // shallows
+  for (const [, S] of shown) { ctx.fillStyle = 'rgba(140,206,222,.2)'; wmPath(S.ring, 9, S.cx, S.cy); ctx.fill(); }
+  for (const [L, S] of shown) { ctx.fillStyle = '#d9c48a'; wmPath(S.ring, 4, S.cx, S.cy); ctx.fill(); ctx.strokeStyle = 'rgba(60,44,24,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#7fae5a'; wmPath(S.ring, -2, S.cx, S.cy); ctx.fill();
+    ctx.save(); wmPath(S.ring, -2, S.cx, S.cy); ctx.clip(); const sd = L.name.length;      // darker and lighter patches, and a few trees, inside the coast
+    for (let i = 0; i < 9; i++) { const a = ltRnd(i, sd, 61) * 7, r = ltRnd(i, sd, 62), px = S.cx + Math.cos(a) * r * 150, py = S.cy + Math.sin(a) * r * 70; ctx.fillStyle = i % 2 ? 'rgba(52,104,52,.22)' : 'rgba(196,214,120,.2)'; ctx.beginPath(); ctx.ellipse(px, py, 26 + ltRnd(i, sd, 63) * 30, 14 + ltRnd(i, sd, 64) * 14, 0, 0, 7); ctx.fill(); }
+    ctx.restore();
+    if (L.nodes.length === 1 && (D.maps[L.nodes[0]] || {}).name === L.name) continue; const nw = tw(L.name, 13, true), ny = Math.max(52, S.top - 22), nr = [S.cx - nw / 2, ny, nw, 15]; taken.push(nr); text(L.name, S.cx, ny, { size: 13, bold: true, align: 'center', color: '#e6dcb4', shadow: true }); }
+  // ferry routes from home to every port you've used: found once per opening of the map
   const home = ((D.sea || {}).ports || []).find(p => p.id === 'briarwick');
-  ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(220,240,255,.6)'; ctx.lineWidth = 2;
-  for (const p of (D.sea || {}).ports || []) { if (p === home || !nodes[p.map] || !(G.ports[p.id] || (G.charts || {})[p.id])) continue; const [ax, ay] = P(nodes[home.map]), [bx, by] = P(nodes[p.map]); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
-  ctx.setLineDash([]);
-  // caves
-  for (const [cid, pos] of Object.entries(WM.caves || {})) { const cv = (D.caves || {})[cid]; if (!cv || !seen(cv.exit && cv.exit.map)) continue; const [cx, cy] = P(pos), lv = (G.caves || {})[cid] || 0;
-    ctx.fillStyle = '#3b3346'; ctx.beginPath(); ctx.arc(cx, cy, 11, Math.PI, 0); ctx.lineTo(cx + 11, cy + 6); ctx.lineTo(cx - 11, cy + 6); ctx.fill();
-    text(lv ? `${cv.name} (${lv}/${cv.depth})` : `${cv.name} ?`, cx, cy + 9, { size: 11, align: 'center', color: '#fff', shadow: true }); }
+  if (home && nodes[home.map]) { const key = shown.map(([L]) => L.name).join('|') + '/' + ((D.sea || {}).ports || []).filter(p => G.ports[p.id] || (G.charts || {})[p.id]).map(p => p.id).join(',');
+    if (WMAP.fk !== key) { WMAP.fk = key; WMAP.ferry = []; for (const p of D.sea.ports) { if (p === home || !nodes[p.map] || !(G.ports[p.id] || (G.charts || {})[p.id])) continue; const r = wmFerry(shown, P(nodes[home.map]), P(nodes[p.map]), taken.slice()); if (r && r.length > 1) WMAP.ferry.push(r); } }
+    const line = r => { ctx.beginPath(); r.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); };
+    ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
+    for (const r of WMAP.ferry) { ctx.setLineDash([]); ctx.strokeStyle = 'rgba(14,44,70,.55)'; ctx.lineWidth = 4; line(r); }      // casing first, so shared stretches read as one line
+    for (const r of WMAP.ferry) { ctx.setLineDash([9, 5]); ctx.strokeStyle = '#f1ead2'; ctx.lineWidth = 1.8; line(r); }
+    ctx.setLineDash([]);
+    const boats = [];
+    for (const r of WMAP.ferry) { for (const q of [r[0], r[r.length - 1]]) { ctx.fillStyle = '#f1ead2'; ctx.strokeStyle = '#0e2c46'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(q[0], q[1], 3.2, 0, 7); ctx.fill(); ctx.stroke(); }
+      const i = Math.floor(r.length * 0.62), q = r[i], q2 = r[Math.min(r.length - 1, i + 1)], flip = q2[0] < q[0] ? -1 : 1; if (boats.some(b => Math.hypot(b[0] - q[0], b[1] - q[1]) < 90)) continue; boats.push(q); ctx.save(); ctx.translate(q[0], q[1] - 2); ctx.scale(flip, 1);      // a small ferry on the way
+      ctx.fillStyle = '#f6f1e2'; ctx.strokeStyle = '#0e2c46'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.lineTo(6, 5); ctx.lineTo(-7, 5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.rect(-5, -4, 8, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#b5483a'; ctx.fillRect(-1, -8, 3, 4); ctx.restore(); } }
+  // paths
+  ctx.lineWidth = 3; ctx.lineCap = 'round';
+  for (const id of Object.keys(nodes)) for (const o of adj[id]) { if (o < id || !(seen(id) && seen(o))) continue; const [ax, ay] = P(nodes[id]), [bx, by] = P(nodes[o]);
+    ctx.setLineDash(known(id) && known(o) ? [] : [6, 6]); ctx.strokeStyle = 'rgba(248,236,196,.5)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.strokeStyle = '#6b4728'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); }
+  ctx.setLineDash([]); ctx.lineCap = 'butt';
+  // places first take their own spot, so no name is written over a place
+  const vis = Object.entries(nodes).filter(([id]) => seen(id)); for (const [, pos] of vis) { const [x, y] = P(pos); taken.push([x - 11, y - 12, 22, 23]); }
+  const caves = Object.entries(WM.caves || {}).filter(([cid]) => { const cv = (D.caves || {})[cid]; return cv && seen(cv.exit && cv.exit.map); }); for (const [, pos] of caves) { const [x, y] = P(pos); taken.push([x - 12, y - 12, 24, 19]); }
+  const place = (str, x, y, size, bold) => { const w = tw(str, size, bold) + 4, h = size + 5;      // the first free spot: below, above, right, left, then further below
+    for (const [bx, by, al] of [[x - w / 2, y + 12, 'center'], [x - w / 2, y - 14 - h, 'center'], [x + 14, y - h / 2, 'left'], [x - 14 - w, y - h / 2, 'right'], [x - w / 2, y + 26, 'center'], [x - w / 2, y - 28 - h, 'center']]) { const r = [bx, by, w, h]; if (free(r)) { taken.push(r); return [al === 'center' ? x : al === 'left' ? bx + 3 : bx + w - 3, by, al]; } }
+    return [x, y + 12, 'center']; };
   // nodes
   const here = outdoorOf(R.scene === 'sea' ? 'sea' : R.mapId); let hover = null;
-  for (const [id, pos] of Object.entries(nodes)) { if (!seen(id)) continue; const [x, y] = P(pos), m = D.maps[id] || {}, k = known(id);
-    ctx.fillStyle = !k ? '#9a9a9a' : m.town ? '#f2c862' : '#e8e2cf'; ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 2; ctx.beginPath(); if (m.town) ctx.rect(x - 9, y - 9, 18, 18); else ctx.arc(x, y, 8, 0, 7); ctx.fill(); ctx.stroke();
-    const port = ((D.sea || {}).ports || []).find(p => p.map === id); if (port && k) text('⚓', x + 10, y - 20, { size: 13, color: '#123' });
-    text(k ? m.name : '???', x, y + 12, { size: 12, bold: !!m.town, align: 'center', color: k ? '#1a1208' : '#444' });
+  for (const [id, pos] of vis) { const [x, y] = P(pos), m = D.maps[id] || {}, k = known(id);
+    ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 2;
+    if (m.town) { ctx.fillStyle = k ? '#f4e6c2' : '#b0b0b0'; ctx.beginPath(); ctx.rect(x - 8, y - 3, 16, 11); ctx.fill(); ctx.stroke(); ctx.fillStyle = k ? '#b5483a' : '#8a8a8a'; ctx.beginPath(); ctx.moveTo(x - 11, y - 2); ctx.lineTo(x, y - 12); ctx.lineTo(x + 11, y - 2); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a2618'; ctx.fillRect(x - 2, y + 2, 4, 6); }
+    else { ctx.fillStyle = !k ? '#9a9a9a' : '#e8e2cf'; ctx.beginPath(); ctx.arc(x, y, 7, 0, 7); ctx.fill(); ctx.stroke(); if (k) { ctx.fillStyle = '#3a2618'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 7); ctx.fill(); } }
+    const str = k ? m.name : '???', [lx, ly, al] = place(str, x, y, 12, !!m.town); text(str, lx, ly, { size: 12, bold: !!m.town, align: al, color: k ? '#1a1208' : '#444' });
     if (Math.abs(mouse.x - x) < 14 && Math.abs(mouse.y - y) < 14) hover = { id, x, y, k }; }
-  if (here && nodes[here]) { const [x, y] = P(nodes[here]); const b = Math.abs(Math.sin(R.t * 4)) * 4; ctx.fillStyle = '#d9483b'; ctx.beginPath(); ctx.moveTo(x, y - 12 - b); ctx.lineTo(x - 7, y - 24 - b); ctx.lineTo(x + 7, y - 24 - b); ctx.fill(); }
+  // caves
+  for (const [cid, pos] of caves) { const cv = D.caves[cid], [cx, cy] = P(pos), lv = (G.caves || {})[cid] || 0;
+    ctx.fillStyle = '#6f6a62'; ctx.beginPath(); ctx.moveTo(cx - 14, cy + 6); ctx.lineTo(cx - 6, cy - 11); ctx.lineTo(cx + 2, cy - 4); ctx.lineTo(cx + 8, cy - 12); ctx.lineTo(cx + 14, cy + 6); ctx.fill(); ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#231c28'; ctx.beginPath(); ctx.arc(cx, cy + 6, 6, Math.PI, 0); ctx.fill();
+    const str = lv ? `${cv.name} (${lv}/${cv.depth})` : `${cv.name} ?`, [lx, ly, al] = place(str, cx, cy - 2, 11, false); text(str, lx, ly, { size: 11, align: al, color: '#3a2a4a' }); }
+  for (const [id, pos] of vis) { const port = ((D.sea || {}).ports || []).find(p => p.map === id); if (!port || !known(id)) continue; const [x, y] = P(pos), r = [[x + 12, y - 25, 14, 14], [x - 26, y - 25, 14, 14]].find(free); if (r) { taken.push(r); text('⚓', r[0], r[1], { size: 13, color: '#17384f' }); } }
+  if (here && nodes[here]) { const [x, y] = P(nodes[here]); const b = Math.abs(Math.sin(R.t * 4)) * 4; ctx.fillStyle = '#d9483b'; ctx.strokeStyle = '#5a1810'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y - 14 - b); ctx.lineTo(x - 7, y - 26 - b); ctx.lineTo(x + 7, y - 26 - b); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  { const cx = 64, cy = VH - 76; ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = 'rgba(240,228,190,.7)'; ctx.fillStyle = 'rgba(240,228,190,.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.stroke();      // compass
+    for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(4, -4); ctx.lineTo(-4, -4); ctx.closePath(); i === 3 ? ctx.fill() : ctx.stroke(); } ctx.restore(); text('N', cx, cy - 44, { size: 12, bold: true, align: 'center', color: 'rgba(240,228,190,.85)' }); }
   panel(10, 8, VW - 20, 40); text('World Map', 28, 18, { bold: true, size: 18, color: UI.border });
-  const vis = Object.keys(nodes).filter(known).length; text(`Explored ${vis} of ${Object.keys(nodes).length} regions   -   grey ??? = seen from a road but not yet visited   -   red marker = you`, 160, 21, { size: 13, color: UI.dim });
+  const nv = Object.keys(nodes).filter(known).length; text(`Explored ${nv} of ${Object.keys(nodes).length} regions   -   grey ??? = seen from a road but not yet visited   -   red marker = you`, 160, 21, { size: 13, color: UI.dim });
   text('N / Esc to close.  Hover a place for details.', VW / 2, VH - 26, { size: 13, align: 'center', color: '#fff', shadow: true });
   if (hover) { const m = D.maps[hover.id] || {}; const lines = [hover.k ? m.name : 'Unexplored'];
     if (hover.k) { const shops = (m.warps || []).map(w => D.maps[w.to]).filter(mm => mm && !mm.outdoor && !mm.town && (mm.npcs || []).length).map(mm => mm.name); if (shops.length) lines.push('Places: ' + shops.join(', '));
