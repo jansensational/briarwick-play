@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.19</title>
+<title>Reagents of Briarwick v0.39.20</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.19",
+  "version": "0.39.20",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -88907,6 +88907,13 @@ function flee() {
 }
 function enemyPhase() { if (checkEnd()) return; C.phase = 'enemy'; C.sel = null; C.queue = alive('enemy').slice(); C.timer = 0.5; }
 function eShoot(e, t) { if (longShot(e, t)) hit(e, t, Math.max(1, Math.round(e.atk * LONG_SHOT)), 'Long shot'); else hit(e, t, e.atk); }
+const DIFFS = { easy: 'Easy', normal: 'Normal', hard: 'Hard' };
+function diffMode() { return G && DIFFS[G.diff] ? G.diff : 'normal'; }      // v0.39.20: kept in the save; older saves are Normal
+function castRank(u) { try { const sp = unitSpells(u).map(id => D.spells[id] || id); return sp.some(x => x && x.kind === 'heal') ? 2 : sp.length ? 1 : 0; } catch (err) { return 0; } }      // 2 healer, 1 other caster, 0 neither
+function foePick(e, list) {      // whom a monster attacks, out of those it can reach
+  const m = diffMode(), key = m === 'easy' ? t => man(e, t) : m === 'hard' ? t => -castRank(t) : () => 0;
+  return list.slice().sort((a, b) => longShot(e, a) - longShot(e, b) || key(a) - key(b) || a.hp - b.hp)[0];
+}
 function enemyAct(e) {
   if (e.dead) return;
   if (e.stunT > 0) { float(e, 'stunned', '#ffe07a'); return; }
@@ -88927,13 +88934,13 @@ function enemyAct(e) {
     if (best) { e.x = best[0]; e.y = best[1]; overwatch(e); if (e.dead) return; }
   }
   if (C.sea && e.swim && !C.board) {
-    const near = targets.filter(t => man(e, t) <= 1).sort((a, b) => a.hp - b.hp)[0];
+    const near = foePick(e, targets.filter(t => man(e, t) <= 1));
     if (near) { hit(e, near, e.atk); return; }
     if (adjacentDeck(e)) { ramHull(e); return; }
-    const far = targets.filter(t => (man(e, t) <= e.range || e.range >= 2) && los(e, t)).sort((a, b) => longShot(e, a) - longShot(e, b) || a.hp - b.hp)[0]; if (far && e.range >= 2) eShoot(e, far);
+    const far = foePick(e, targets.filter(t => (man(e, t) <= e.range || e.range >= 2) && los(e, t))); if (far && e.range >= 2) eShoot(e, far);
     return;
   }
-  const t2 = targets.filter(t => (man(e, t) <= e.range || e.range >= 2) && los(e, t)).sort((a, b) => longShot(e, a) - longShot(e, b) || a.hp - b.hp)[0];
+  const t2 = foePick(e, targets.filter(t => (man(e, t) <= e.range || e.range >= 2) && los(e, t)));
   if (t2) { eShoot(e, t2); if (t2.side === 'party' && !t2.dead && man(e, t2) <= 1 && Math.random() < pk(t2, 'counter')) hit(t2, e, t2.atk, 'Riposte'); }
 }
 function endRound() {
@@ -91480,6 +91487,7 @@ async function settingsMenu() {
     if (it.value === 'send') { if (!SET.stats) toast('Turn on Share play stats first.'); else { SESSION.sent = 0; if (sendStats('sent a report from Settings', true)) toast('Sending...'); } }
     if (it.value === 'scenery') SET.still = !SET.still;
     if (it.value === 'light') SET.light = !lightOn();
+    if (it.value === 'diff' && G) { const ks = Object.keys(DIFFS); G.diff = ks[(ks.indexOf(diffMode()) + d + ks.length) % ks.length]; }
     if (it.value === 'tutorials') { SET.tutorials = SET.tutorials === false; if (SET.tutorials && G) for (const k of Object.keys(G.flags)) if (k.startsWith('tut_')) delete G.flags[k]; }
     if (it.value === 'view') { const ks = Object.keys(VIEWS), cur = VIEWS[SET.view] ? SET.view : 'auto'; SET.view = ks[(ks.indexOf(cur) + d + ks.length) % ks.length]; }
     if (it.value === 'portraits') { const M = ['anim', 'still', 'off']; SET.portraits = M[(M.indexOf(portraitMode()) + d + 3) % 3]; }
@@ -91488,6 +91496,7 @@ async function settingsMenu() {
   await openMenu({ title: 'Settings  (Left/Right or click to change)', width: 500,
     items: () => [{ label: 'Music volume', right: lbl(AU.volume.music), value: 'music' }, { label: 'Sound effects', right: lbl(AU.volume.sfx), value: 'sfx' },
       ...(G && !G.titleDemo && D.heroParts ? [{ label: 'Change your look', right: '>', value: 'look', desc: 'Open the hero creator: build, skin, face, hair, clothes and extras. Your equipment still shows over your clothes.' }] : []),
+      ...(G && !G.titleDemo ? [{ label: 'Difficulty', right: DIFFS[diffMode()], value: 'diff', desc: 'Whom monsters attack. Easy: the nearest of you. Normal: whoever has the least health. Hard: your healers and spell casters first. Monsters are no stronger or weaker. Kept with this game when you next save.' }] : []),
       { label: 'Conversation portraits', right: { anim: 'Animated', still: 'Still', off: 'Off' }[portraitMode()], value: 'portraits', desc: 'Large character portraits in conversations. Animated: they breathe and blink. Still: the painting only, changing with their mood. Off: the small sprite only.' },
       { label: 'World view', right: VIEWS[SET.view] ? VIEWS[SET.view] + (SET.view === 'auto' ? ` (${VIEWS[viewMode()]})` : '') : `Auto (${VIEWS[viewMode()]})`, value: 'view', desc: 'How much of the world you see while exploring. Close: 15 squares across, big figures (best on a phone). Wide: 20 across. Far: 30 across, small figures. Auto picks Wide on a computer and Close in the phone view. Battles do not change.' },
       { label: 'Tutorials', right: SET.tutorials === false ? 'Off' : 'On', value: 'tutorials', desc: 'Short lessons the first time you fight and the first time you trade. Turning this on shows them again in the game you are playing.' },
@@ -91976,7 +91985,7 @@ requestAnimationFrame(frame);
 if (new URLSearchParams(location.search).has('lab')) Promise.all(['lab/bot.js', 'lab/lab.js'].map(f => fetch(f + '?v=' + D.meta.version).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); })))
   .then(([bot, lab]) => { window.__labBot = bot; eval(lab); }).catch(e => { console.error('battle lab', e); toast('The battle lab could not be loaded: ' + e.message, UI.red); });
 // debug/test hook (harmless in production)
-window.__game = { tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, heroCreator, heroRefresh, heroRandom, heroFix, heroCompose, HLOOK, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyCastle, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
+window.__game = { foePick, diffMode, tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, heroCreator, heroRefresh, heroRandom, heroFix, heroCompose, HLOOK, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyCastle, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
 })();
 
 </script>
