@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.23</title>
+<title>Reagents of Briarwick v0.39.24</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.23",
+  "version": "0.39.24",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -31431,7 +31431,8 @@ window.GAME_DATA = {
      "scale": 0.8,
      "flag": "palaceBuilt"
     }
-   ]
+   ],
+   "ruin": true
   },
   "mistfen": {
    "name": "Mistfen Marsh",
@@ -89253,6 +89254,19 @@ function wdExitGap(mp, x, y) {    // a cave exit that is a gap in a wall line: w
   const r = mp.tiles[y], dn = mp.tiles[y + 1], up = mp.tiles[y - 1], W = c => !c || WD_WALL.has(c);
   return !mp.outdoor && r[x] === 'E' && W(r[x - 1]) && W(r[x + 1]) && (W(dn && dn[x]) || W(up && up[x]));
 }
+const WD_RUBBLE = [];
+function wdRubble(v) {      // a heap of fallen wall stones, one of eight, drawn once
+  v = ((v % 8) + 8) % 8; if (WD_RUBBLE[v]) return WD_RUBBLE[v];
+  const W = 40, H = 30, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), r = i => ltRnd(v * 31 + i, i * 7 + v, 131);
+  const stone = (x, y, w, h, tone) => { const base = [[136, 130, 118], [120, 115, 104], [150, 144, 130]][tone % 3], f = k => `rgb(${base.map(q => Math.round(q * k)).join(',')})`;
+    g.fillStyle = '#2a2622'; g.fillRect(x - 1, y - 1, w + 2, h + 2); g.fillStyle = f(1); g.fillRect(x, y, w, h); g.fillStyle = f(1.24); g.fillRect(x, y, w, Math.max(1, Math.round(h * 0.34))); g.fillStyle = f(0.7); g.fillRect(x, y + h - 1, w, 1); g.fillRect(x + w - 1, y + 1, 1, h - 1);
+    if (r(x + y) < 0.3) { g.fillStyle = f(0.62); g.fillRect(x + 1 + Math.floor(r(x) * (w - 3)), y + 2, 1, h - 3); } };      // a crack
+  const rows = [[5, 0], [3 + (v & 1), 1], [1 + ((v >> 1) & 1), 2]]; let n = 0;      // a mound: wide at the foot, one or two stones on top
+  for (const [count, lvl] of rows) { const y = H - 9 - lvl * 7 + Math.floor(r(lvl + 40) * 2), span = W - 6 - lvl * 9; let x = 3 + lvl * 4.5 + Math.floor(r(lvl + 50) * 3);
+    for (let i = 0; i < count; i++) { const w = Math.max(5, Math.round(span / count + (r(n + 60) - 0.5) * 5)), h = 6 + Math.floor(r(n + 70) * 3); if (x + w > W - 2) break; stone(Math.round(x), y - (h - 7), w, h, n + v); x += w + (r(n + 80) < 0.25 ? 2 : 0); n++; } }
+  for (let i = 0; i < 4; i++) { const x = 2 + Math.floor(r(i + 90) * (W - 8)), w = 3 + Math.floor(r(i + 95) * 3); g.fillStyle = '#2a2622'; g.fillRect(x - 1, H - 5, w + 2, 4); g.fillStyle = i % 2 ? '#8a8476' : '#a49e8e'; g.fillRect(x, H - 4, w, 2); }      // small stones at the foot
+  const d = g.getImageData(0, 0, W, H); for (let i = 0; i < 26; i++) { const x = Math.floor(r(i + 100) * W), y = Math.floor(r(i + 130) * (H - 6)); for (const [dx, dy] of [[0, 0], [1, 0], [0, 1]]) { const k = ((y + dy) * W + x + dx) * 4; if (x + dx < W && d.data[k + 3] > 200 && d.data[k] > 90) { d.data[k] = 92; d.data[k + 1] = 124 + (i % 3) * 8; d.data[k + 2] = 60; } } }      // moss, only on stone
+  g.putImageData(d, 0, 0); return (WD_RUBBLE[v] = c); }
 function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile, or null (keep the old sprite)
   if (!sz()) return null; const h = wdHash(x, y), bio = wdBiome(); let n = null, tree = false;
   if (ch === 'T') {               // every blocked tree cell shows a tree: full-size ones in sparse woods; in dense woods big trees on diagonal lines, young trees between
@@ -89261,6 +89275,7 @@ function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile,
     n = bio === 'marsh' && line && h % 3 ? 'marsh' + (h >>> 3) % 4 : line ? WD_TREES[(h >>> 3) % WD_TREES.length] : ['sap0', 'sap2', 'oaksm', 'pine'][(h >>> 2) % 4]; tree = true; }
   else if (ch === 'Y') { n = 'fruit'; tree = true; }
   else if (ch === 'y') n = 'palm' + (h >>> 2) % 3;
+  else if (ch === 'r' && R.map && R.map.ruin) { const c = wdRubble(h >>> 2); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 'r') n = bio === 'quarry' && h % 2 ? 'stone' + (h >>> 2) % 6 : 'rock' + (h >>> 2) % 6;
   else if (ch === '"') n = 'fern' + (h >>> 2) % 2;      // tall grass you can walk through: low ferns only
   else if (ch === 'c') { const f = szCan('f_counter'); if (!f) return null; const c = document.createElement('canvas'); c.width = 32; c.height = f.height; c.getContext('2d').drawImage(f, 32, 0, 32, f.height, 0, 0, 32, f.height); return { c, w: 1, h: f.height / 32 }; }
@@ -89345,11 +89360,12 @@ function wdHide(mp) {             // walkable cells behind a house where a chara
   for (const b of wdHouses(mp)) { let c = rows(b); while (c.some(k => keep.has(k)) && b.ridge > b.wall + 0.15) { b.ridge -= 0.05; if (b.ridge < b.wall + 0.6) b.wall = Math.max(0.9, b.wall - 0.05); c = rows(b); } c.forEach(k => out.add(k)); }
   return (mp._wdhide = out);
 }
+function wdRuinH(x, y) { if (ltRnd(x, y, 78) < 0.13) return 0.22; return Math.round((0.42 + 0.73 * ltNoise(x / 1.9, y / 1.9, 77)) * 20) / 20; }      // a ruined wall's height at one square
 function wdWallH(mp, x, y) {      // height of a wall block (0 = not a wall)
   const row = mp.tiles[y], ch = row && row[x]; if (!ch) return 0;
   const mined = mp.cave && G.mined && G.mined[R.mapId + ':' + x + ',' + y];
   if (!WD_WALL.has(ch) && !mined) return 0; if (mp.outdoor && WD_HOUSE.has(ch)) return 0;
-  if (mp.cave) return WD_BLOCK.cave; if (mp.outdoor) return WD_BLOCK.out;
+  if (mp.cave) return WD_BLOCK.cave; if (mp.outdoor) return mp.ruin ? wdRuinH(x, y) : WD_BLOCK.out;
   const open = (i, j) => { const r = mp.tiles[j]; return r && r[i] && !tileDef(r[i]).solid; };
   let below = false; for (let j = y + 1; j < mp.tiles.length; j++) if (open(x, j)) { below = true; break; }
   let above = false; for (let j = y - 1; j >= 0; j--) if (open(x, j)) { above = true; break; }
@@ -89408,6 +89424,9 @@ function wdGround(mp) {           // the whole map's ground at 32px per square, 
           if (d < 2) return [44, 36, 32, 150]; if (d < 3) return [255, 248, 230, 70]; return [30, 24, 20, 26]; });
         if (pc) g.drawImage(pc, X0, Y0); } }
     const ch = mp.tiles[y][x], dc = T.deco[ch]; if (dc && !(ch === '"' && D.szadi)) cell(dc.row, (x * 3 + y * 5) % dc.n);
+    if (mp.ruin && !tileDef(ch).solid && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (mp.tiles[y + dy] || '')[x + dx] === '#') && ltRnd(x, y, 91) < 0.6) { const X = (x + M) * 32, Y2 = (y + M) * 32, nS = 2 + Math.floor(ltRnd(x, y, 92) * 4);
+      for (let i = 0; i < nS; i++) { const sx2 = X + 3 + Math.floor(ltRnd(x * 5 + i, y, 93) * 24), sy2 = Y2 + 4 + Math.floor(ltRnd(x, y * 5 + i, 94) * 22), sw = 3 + Math.floor(ltRnd(x + i, y + i, 95) * 5), sh = 2 + Math.floor(ltRnd(x - i, y + i, 96) * 3);
+        g.fillStyle = 'rgba(20,18,16,.35)'; g.fillRect(sx2, sy2 + sh, sw + 1, 1); g.fillStyle = '#7d7a70'; g.fillRect(sx2, sy2, sw, sh); g.fillStyle = '#b4b0a2'; g.fillRect(sx2, sy2, sw - 1, 1); } }
     if (ch === 'E' && wdExitGap(mp, x, y)) { const X = (x + M) * 32, Y2 = (y + M) * 32, out = !(mp.tiles[y + 1] && !WD_WALL.has(mp.tiles[y + 1][x]));
       for (let i = 0; i < 32; i += 2) { const k = (out ? i : 30 - i) / 30; g.fillStyle = `rgba(236,226,186,${(0.08 + 0.62 * k * k).toFixed(3)})`; g.fillRect(X + 3, Y2 + i, 26, 2); }
       g.fillStyle = 'rgba(236,226,186,.16)'; g.fillRect(X + 1, Y2, 2, 32); g.fillRect(X + 29, Y2, 2, 32); }
@@ -89594,7 +89613,7 @@ function wdDrawBlock(V, mp, x, y, h, camX) {
   if (h === WD_BLOCK.low && wdThin(mp, x, y)) return wdDrawThinWall(V, mp, x, y);   // one wall/rock square standing h squares tall: top, the faces that look at the camera, front
   const ch = mp.tiles[y][x], id = tileDef(ch).sprite; let spr = sprite(id), top = null;
   const kit = sz() && ({ X: ['cave_face', 'cave_top'], '#': ['castle_face', 'castle_top'], w: ['int_wall', '#3b2b20'], l: ['int_wall', '#3b2b20'], m: ['castle_face', 'castle_top'] })[ch];
-  if (kit) { const f = szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = mp.cave ? Math.max(8, Math.round(h * 32)) : Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2; }
+  if (kit) { const f = szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = mp.cave || mp.ruin ? Math.max(8, Math.min(f.height, Math.round(h * 32))) : Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2; }
     top = kit[1].startsWith('#') ? kit[1] : kit[1] === 'cave_top' ? wdCaveTop() : szCan(kit[1]); }
   const c = spr.getContext('2d').getImageData(8, 8, 1, 1).data, col = `rgb(${c[0]},${c[1]},${c[2]})`;
   const hh = (i, j) => wdDeep(mp, i, j) ? 0 : wdWallH(mp, i, j);
@@ -89604,7 +89623,12 @@ function wdDrawBlock(V, mp, x, y, h, camX) {
   const [a, ay] = V.pt(x, y + 1, h), [b2] = V.pt(x + 1, y + 1, h), [, by] = V.pt(x, y + 1, 0);
   if (hh(x, y + 1) < h) ctx.drawImage(spr, a, ay, b2 - a, by - ay);                                                          // front face: the tile's own art
   const t0 = V.pt(x, y, h), t1 = V.pt(x + 1, y, h); ctx.beginPath(); ctx.moveTo(t0[0], t0[1]); ctx.lineTo(t1[0], t1[1]); ctx.lineTo(b2, ay); ctx.lineTo(a, ay); ctx.closePath();
-  ctx.save(); ctx.clip(); if (typeof top === 'string') { ctx.fillStyle = top; ctx.fill(); } else { ctx.drawImage(top || spr, Math.min(t0[0], a), t0[1], Math.max(t1[0], b2) - Math.min(t0[0], a), ay - t0[1]); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill(); } ctx.restore();   // top
+  ctx.save(); ctx.clip(); if (typeof top === 'string') { ctx.fillStyle = top; ctx.fill(); } else { ctx.drawImage(top || spr, Math.min(t0[0], a), t0[1], Math.max(t1[0], b2) - Math.min(t0[0], a), ay - t0[1]);
+    if (mp.ruin) { ctx.fillStyle = 'rgba(236,228,206,.26)'; ctx.fill(); const W = b2 - a, Ht = ay - t0[1];      // a ruin's top: pale worn stone, moss in patches
+      for (let i = 0; i < 3; i++) { if (ltRnd(x * 3 + i, y, 81) > 0.55) continue; ctx.fillStyle = i % 2 ? 'rgba(74,112,52,.5)' : 'rgba(98,128,58,.42)'; ctx.beginPath(); ctx.ellipse(a + W * (0.15 + 0.7 * ltRnd(x, y * 3 + i, 82)), t0[1] + Ht * (0.2 + 0.6 * ltRnd(x + i, y, 83)), W * (0.14 + 0.16 * ltRnd(x, y + i, 84)), Ht * (0.16 + 0.14 * ltRnd(x + i, y + i, 85)), 0, 0, 7); ctx.fill(); } }
+    else { ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill(); } } ctx.restore();   // top
+  if (mp.ruin) { ctx.lineWidth = 1.5; if (hh(x, y + 1) < h) { ctx.strokeStyle = 'rgba(255,250,232,.5)'; ctx.beginPath(); ctx.moveTo(a, ay); ctx.lineTo(b2, ay); ctx.stroke(); }      // the bright front lip, the dark back edge
+    if (hh(x, y - 1) < h) { ctx.strokeStyle = 'rgba(24,20,18,.5)'; ctx.beginPath(); ctx.moveTo(t0[0], t0[1]); ctx.lineTo(t1[0], t1[1]); ctx.stroke(); } }
   ctx.restore();
 }
 function renderWorldDio(mp, ppx, ppy) {
