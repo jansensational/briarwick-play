@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.21</title>
+<title>Reagents of Briarwick v0.39.22</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.21",
+  "version": "0.39.22",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -30560,8 +30560,7 @@ window.GAME_DATA = {
    "combat": {
     "ground": ".",
     "terrain": {
-     "r": 0.06,
-     "#": 0.04
+     "r": 0.1
     }
    },
    "dock": {
@@ -30714,8 +30713,7 @@ window.GAME_DATA = {
    "combat": {
     "ground": ".",
     "terrain": {
-     "r": 0.06,
-     "#": 0.04
+     "r": 0.1
     },
     "music": "battle"
    },
@@ -31373,8 +31371,7 @@ window.GAME_DATA = {
    "combat": {
     "ground": ".",
     "terrain": {
-     "#": 0.05,
-     "r": 0.06,
+     "r": 0.11,
      "\"": 0.08
     },
     "music": "battle"
@@ -56682,21 +56679,21 @@ window.GAME_DATA = {
    ],
    "stone3": [
     840,
-    1370,
-    86,
-    100
+    1412,
+    52,
+    58
    ],
    "stone4": [
     927,
-    1370,
-    77,
-    100
+    1406,
+    64,
+    64
    ],
    "stone5": [
     0,
-    1475,
+    1511,
     64,
-    100
+    64
    ],
    "h_pile": [
     65,
@@ -57274,12 +57271,6 @@ window.GAME_DATA = {
     160,
     64
    ],
-   "mush": [
-    948,
-    1922,
-    62,
-    64
-   ],
    "wall_brace": [
     0,
     1995,
@@ -57548,12 +57539,6 @@ window.GAME_DATA = {
     226,
     2112,
     51,
-    42
-   ],
-   "bush2": [
-    278,
-    2112,
-    53,
     42
    ],
    "palm0": [
@@ -86063,7 +86048,7 @@ const KB_DEF = [
   ['inventory', 'Items', 'i', 'Menu screens'], ['gear', 'Equipment', 'p', 'Menu screens'], ['spells', 'Spellbook', 'm', 'Menu screens'], ['skills', 'Skills & perks', 'k', 'Menu screens'],
   ['companions', 'Companions', 'h', 'Menu screens'], ['quests', 'Quests', 'j', 'Menu screens'], ['fleet', 'Fleet', 'o', 'Menu screens'],
   ['spell', 'Cast a spell', '1', 'Battle'], ['ability', 'Use ability', '2', 'Battle'], ['item', 'Use an item', '3', 'Battle'], ['defend', 'Defend', '4', 'Battle'], ['taunt', 'Taunt', '5', 'Battle'],
-  ['next', 'Next party member', 'tab', 'Battle'], ['flee', 'Flee', 'f', 'Battle'],
+  ['next', 'Next party member', 'tab', 'Battle'], ['flee', 'Flee', 'f', 'Battle'], ['undo', 'Undo a move (Easy)', 'z', 'Battle'],
   ['navigator', 'Navigator autopilot', 'g', 'Sailing'], ['course', 'Change course', 'c', 'Sailing']];
 const KB_RESERVED = ['escape', 'enter', ' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'backspace', 'shift', 'control', 'alt', 'meta', 'capslock', 'delete', 'contextmenu', 'os'];
 const KB_CTX = { general: ['Move & interact', 'Menu screens'], combat: ['Move & interact', 'Battle'], sea: ['Move & interact', 'Menu screens', 'Sailing'] };
@@ -88892,11 +88877,19 @@ async function confirmEndTurn() {
   if (idle.length) { const c = await choose(`End turn? ${idle.length === 1 ? (idle[0].isPlayer ? 'You haven\'t' : idle[0].name + ' hasn\'t') : idle.length + ' of your party haven\'t'} acted yet.`, [{ label: 'Keep fighting', value: 'n' }, { label: 'End turn', value: 'y' }], { width: 460 }); if (c !== 'y' || !C) return; }
   endTurn();
 }
+function mvSig(s) { return C.units.map(u => u.hp + ':' + (u.buffs || []).length + ':' + (u.dead ? 1 : 0)).join(',') + '|' + (s.cd || 0) + '|' + (s.tcd || 0) + '|' + (C.fx || []).length; }      // changes when anything has been done
+function mvBeside(x, y) { return alive('enemy').some(e => hexDist({ x, y }, e) <= 1); }
+function mvNote(s, cells) {      // before a walk: remember where the turn's walk began; cells = every hex the walk enters
+  if (!s.mv0 || s.mv0.sig !== mvSig(s)) { s.mv0 = { x: s.x, y: s.y, steps: s.steps || 0, sig: mvSig(s) }; s.mvNear = false; }
+  if (cells.some(([x, y]) => mvBeside(x, y))) s.mvNear = true; }
+function canUndoMove(s) { return !!(s && diffMode() === 'easy' && C.phase === 'party' && C.mode === 'move' && s.mv0 && !s.done && !s.mvNear && (s.x !== s.mv0.x || s.y !== s.mv0.y) && s.mv0.sig === mvSig(s) && !cUnitAt(s.mv0.x, s.mv0.y)); }
+function undoMove() { const s = C.sel; if (!canUndoMove(s)) { if (s && diffMode() === 'easy' && s.mvNear && s.mv0) toast('No undo: that walk went beside a monster.'); return; }
+  s.x = s.mv0.x; s.y = s.mv0.y; s.steps = s.mv0.steps; s.moved = false; s.mv0 = null; AU.sfx('menu'); clog(`${s.name} steps back.`); }
 function stepUnit(d) {
   const s = C.sel; if (!s) return; const [dx, dy] = DIRS[d]; const nx = s.x + dx, ny = s.y + dy; const o = cUnitAt(nx, ny);
   if (o && canAttack(s, o)) { attack(s, o); return; }
   const cost = fxAt(nx, ny, 'mire') ? 2 : 1; if (o || !cPass(nx, ny, s) || movesLeft(s) < cost) { AU.sfx('menu'); return; }
-  s.x = nx; s.y = ny; s.steps = (s.steps || 0) + cost; if (movesLeft(s) <= 0) s.moved = true;
+  mvNote(s, [[nx, ny]]); s.x = nx; s.y = ny; s.steps = (s.steps || 0) + cost; if (movesLeft(s) <= 0) s.moved = true;
 }
 function attackNearest() { const s = C.sel; if (!s) return; const t = alive('enemy').filter(e => canAttack(s, e)).sort((a, b) => longShot(s, a) - longShot(s, b) || man(s, a) - man(s, b) || a.hp - b.hp)[0]; if (t) attack(s, t); else if (!s.done) { toast('Nobody in reach - defending.'); waitUnit(); } }
 function cycleTarget(d) { if (!C.targets.length) return; const sorted = C.targets.slice().sort((a, b) => a.y - b.y || a.x - b.x); const i = sorted.indexOf(C.tsel); C.tsel = sorted[(i + d + sorted.length) % sorted.length]; }
@@ -88945,7 +88938,7 @@ function enemyAct(e) {
 }
 function endRound() {
   roundTicks(); if (checkEnd()) return;
-  for (const u of C.units) { if (u.dead) continue; u.buffs = u.buffs.filter(b => --b.turns > 0); if (u.slow > 0) u.slow--; if (u.cd > 0) u.cd--; if (u.tcd > 0) u.tcd--; if (u.tauntT > 0 && --u.tauntT <= 0) u.tauntBy = null; u.done = false; u.moved = false; u.steps = 0; if (u.wardOpen > 0 && --u.wardOpen <= 0) { float(u, 'Ward reforms', '#c9a0ff'); clog(`${u.name}'s ward closes again.`); } }
+  for (const u of C.units) { if (u.dead) continue; u.buffs = u.buffs.filter(b => --b.turns > 0); if (u.slow > 0) u.slow--; if (u.cd > 0) u.cd--; if (u.tcd > 0) u.tcd--; if (u.tauntT > 0 && --u.tauntT <= 0) u.tauntBy = null; u.done = false; u.moved = false; u.steps = 0; u.mv0 = null; u.mvNear = false; if (u.wardOpen > 0 && --u.wardOpen <= 0) { float(u, 'Ward reforms', '#c9a0ff'); clog(`${u.name}'s ward closes again.`); } }
   C.fx = (C.fx || []).filter(f => --f.turns > 0);
   C.round++; C.phase = 'party'; C.sel = null; clog(`- Round ${C.round} -`); selectNext();
 }
@@ -89027,7 +89020,9 @@ function combatClick(c) {
   if (u && u.side === 'party' && !u.done) { C.sel = u; return; }
   const s = C.sel; if (!s) return;
   if (u && canAttack(s, u)) { attack(s, u); return; }
-  if (!u && movesLeft(s) > 0) { const r = bfs(s, movesLeft(s)); if (r.has(t.x + ',' + t.y)) { s.x = t.x; s.y = t.y; s.moved = true; } }
+  if (!u && movesLeft(s) > 0) { const r = bfs(s, movesLeft(s)); if (r.has(t.x + ',' + t.y)) { const cells = []; let cx = t.x, cy = t.y, guard = 0;      // the way there, traced back along the search
+      while ((cx !== s.x || cy !== s.y) && guard++ < 40) { cells.push([cx, cy]); const d = r.get(cx + ',' + cy), back = d - (fxAt(cx, cy, 'mire') ? 2 : 1), nb = hexNb(cx, cy).find(([ax, ay]) => r.get(ax + ',' + ay) === back); if (!nb) break; cx = nb[0]; cy = nb[1]; }
+      mvNote(s, cells); s.x = t.x; s.y = t.y; s.moved = true; } }
 }
 function combatKey(k) {
   if ((C.phase === 'won' || C.phase === 'lost') && paced() && R.t - (C.endT || 0) < 0.7) return;      // a moment to see the result before it can be dismissed
@@ -89058,6 +89053,7 @@ function combatKey(k) {
   else if (k === '5') doTaunt();
   else if (k === 'enter') confirmEndTurn();
   else if (k === 'f') flee();
+  else if (k === 'z') undoMove();
   else if (k === 'escape') { C.mode = 'move'; C.targets = []; }
 }
 
@@ -89454,6 +89450,15 @@ function wdBakeGround(mp, c, M) {      // painted once into a map's ground: patc
   g.restore();
 }
 let LT_SH = null;
+const SH_BASE = new WeakMap();
+function shBase(img) {      // where a picture really stands: its lowest painted row (bot, 0..1 of its height) and the span of its foot (x0..x1 of its width). Found once per picture
+  let b = SH_BASE.get(img); if (b) return b; b = { bot: 1, x0: 0.35, x1: 0.65 };
+  try { const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 160 / Math.max(w, h)), cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, cw, ch); const d = g.getImageData(0, 0, cw, ch).data, solid = (x, y) => d[(y * cw + x) * 4 + 3] > 110;
+    let low = -1; for (let y = ch - 1; y >= 0 && low < 0; y--) { let n = 0; for (let x = 0; x < cw; x++) if (solid(x, y)) n++; if (n >= Math.max(1, cw * 0.02)) low = y; }
+    if (low >= 0) { let x0 = cw, x1 = -1; for (let y = Math.max(0, low - Math.max(1, Math.round(ch * 0.05))); y <= low; y++) for (let x = 0; x < cw; x++) if (solid(x, y)) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+      b = { bot: (low + 1) / ch, x0: x0 / cw, x1: (x1 + 1) / cw }; } } catch (err) {}
+  SH_BASE.set(img, b); return b; }
 function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one layer, laid on the ground at one strength
   if (!LT_SH) LT_SH = document.createElement('canvas'); if (LT_SH.width !== cv.width || LT_SH.height !== cv.height) { LT_SH.width = cv.width; LT_SH.height = cv.height; }
   const g = LT_SH.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, LT_SH.width, LT_SH.height); g.fillStyle = '#0a102c'; g.imageSmoothingEnabled = false;
@@ -89465,7 +89470,8 @@ function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one la
       const [tx, ty] = at(o.top), [bx, by] = at(o.bowl), nx = -(ty - fy), ny = tx - fx, nl = Math.hypot(nx, ny) || 1, wd = 0.1 * sq; g.beginPath(); g.moveTo(fx + nx / nl * wd, fy + ny / nl * wd); g.lineTo(tx + nx / nl * wd * 0.5, ty + ny / nl * wd * 0.5); g.lineTo(tx - nx / nl * wd * 0.5, ty - ny / nl * wd * 0.5); g.lineTo(fx - nx / nl * wd, fy - ny / nl * wd); g.fill();      // the spout
       g.beginPath(); g.ellipse(bx, by, o.rx * 0.34 * sq, o.ry * 0.34 * sq, 0, 0, 7); g.fill(); continue; }      // its upper bowl
     if (o.img || o.fig) { const [fx, fy] = pt(o.mx, o.my), sq = sqAt(o.my); if (fx < -400 || fx > VW + 400 || fy < -400 || fy > VH + 400) continue; lay(fx, fy);
-      if (o.img) g.drawImage(o.img, -o.w * sq / 2, -o.h * sq, o.w * sq, o.h * sq); else { const k = sq * o.k; g.drawImage(o.fig, o.f * 64, o.row * 64, 64, 64, -32 * k, -62 * k, 64 * k, 64 * k); } }
+      if (o.img) { const B = shBase(o.img), off = (1 - B.bot) * o.h * sq, W = o.w * sq; lay(fx, fy - off); g.drawImage(o.img, -W / 2, -o.h * sq + off, W, o.h * sq);
+        g.setTransform(CS, 0, 0, CS, 0, 0); const rx = Math.max(sq * 0.1, (B.x1 - B.x0) * W * 0.55); g.beginPath(); g.ellipse(fx + ((B.x0 + B.x1) / 2 - 0.5) * W, fy - off, rx, Math.min(rx * 0.34, sq * 0.16), 0, 0, 7); g.fill(); } else { const k = sq * o.k; g.drawImage(o.fig, o.f * 64, o.row * 64, 64, 64, -32 * k, -62 * k, 64 * k, 64 * k); } }
     else if (Array.isArray(o)) { const [fx, fy] = pt(o[0], o[1]), rx = sqAt(o[1]) * o[2], L = rx * (1.1 + 2.3 * S.len); g.setTransform(CS, 0, 0, CS, 0, 0);
       g.beginPath(); g.ellipse(fx + Math.cos(ang) * L * 0.5, fy + Math.sin(ang) * L * 0.5, L * 0.5 + rx * 0.5, rx * 0.5, ang, 0, 7); g.fill(); }
     else { const k = (o.wall || 1.4) * 0.62, hx = S.dx * 0.9 * S.len * k, hy = (0.34 * S.len + 0.08) * k, fr = o.y1 + 1, A = hx >= 0 ? o.x0 : o.x1 + 1, B = hx >= 0 ? o.x1 + 1 : o.x0; g.setTransform(CS, 0, 0, CS, 0, 0);
@@ -89780,7 +89786,7 @@ function dioBuild() {
       if (T && tt) { for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) cell32(tt, x * 2 + i, y * 2 + j, OX + (cx - 0.66 + i * 0.66) * S, (cy - 0.7 + j * 0.7) * S, 0.67 * S, 0.71 * S); const dc = T.deco[C.grid[y][x]]; if (dc) g.drawImage(T.im, ((x + y) % dc.n) * 32, dc.row * 32, 32, 32, OX + (cx - 0.5) * S, (cy - 0.5) * S, S, S); }
       else g.drawImage(sprite(t.sprite), OX + (cx - 0.6) * S, (cy - 0.66) * S, 1.2 * S, 1.32 * S); g.restore(); } }
   const grid = document.createElement('canvas'); grid.width = src.width; grid.height = src.height; const q = grid.getContext('2d');
-  q.strokeStyle = gi ? 'rgba(255,255,235,.32)' : 'rgba(255,255,240,.55)'; q.lineWidth = gi ? 2.5 : 3;
+  q.strokeStyle = gi ? 'rgba(255,255,235,.2)' : 'rgba(255,255,240,.3)'; q.lineWidth = gi ? 1.6 : 2;
   q.lineJoin = 'round'; for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { if (tileDef(C.grid[y][x]).solid) continue; const P = hexPoly(x, y, 0.07);   // every standable hex is its own outline with a gap to its neighbours; impassable hexes are simply not there
     q.beginPath(); P.forEach(([a, b], i) => i ? q.lineTo(OX + a * S, b * S) : q.moveTo(OX + a * S, b * S)); q.closePath(); q.stroke(); }
   C.dio = { ground: dioWarp(src), grid: dioWarp(grid), key: T ? 2 : 0 };
@@ -89803,8 +89809,9 @@ function dioBuild() {
       if (tt) { for (let j = j0; j < j0 + 3; j++) for (let i = i0; i < i0 + 3; i++) tile(tt, i, j); } else g2.drawImage(sprite(t.sprite), Math.round(sx - 40), Math.round(sy - 40), 80, 80);
       g2.restore(); }
     g2.fillStyle = '#0b090e'; g2.fillRect(0, 0, VW, DIO.FY - 6);
-    q2.strokeStyle = 'rgba(255,255,240,.5)'; q2.lineWidth = 2; q2.lineJoin = 'round';
-    for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (!tileDef(C.grid[y][x]).solid) { path(q2, x, y, 0.07); q2.stroke(); }
+    q2.lineJoin = 'round';      // v0.39.22: a faint grid, dark under light so it reads on grass and on sand alike
+    for (const [col, lw] of [['rgba(10,14,20,.2)', 2.6], ['rgba(255,255,240,.24)', 1.1]]) { q2.strokeStyle = col; q2.lineWidth = lw;
+      for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (!tileDef(C.grid[y][x]).solid) { path(q2, x, y, 0.045); q2.stroke(); } }
     return [G2, Q2]; }; const [G2, Q2] = buildTop(0);
     C.dio.ground = G2; C.dio.grid = Q2; C.dio.frames = [G2]; C.dio.build = buildTop; C.dio.wet = !!waterTile('water', 0, 0, 0) && (!!C.sea || C.grid.some(r => r.some(ch => tileDef(ch).water))); }
   if (!C.edge) {      // scenery beyond the playable squares: a few trees and rocks to the sides (no gameplay effect)
@@ -89813,6 +89820,22 @@ function dioBuild() {
       const near = x === -1 || x === AW, r = Math.random();
       if (kinds.length && r < (near ? 0.04 : 0.1)) C.edge.push({ x, y, ch: kinds[Math.floor(Math.random() * kinds.length)] });
       else if (deco.length && r < 0.32) C.edge.push({ x, y, deco: deco[0] }); } }
+}
+let DIO_AREA = null;
+function dioArea(cells, rgb, key) {      // a set of hexes as one area: a light wash and one outline around the whole of it (kept until the set changes)
+  if (!DIO_AREA) DIO_AREA = {}; let A = DIO_AREA[rgb];
+  if (!A || A.key !== key || A.c.width !== cv.width) { const mk = () => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; return c; }, m = mk(), mg = m.getContext('2d'), o = (A && A.c.width === cv.width ? A.c : mk()), og = o.getContext('2d');
+    mg.setTransform(CS, 0, 0, CS, 0, 0); mg.fillStyle = '#fff'; mg.strokeStyle = '#fff'; mg.lineWidth = 1.5; mg.lineJoin = 'round';
+    for (const [x, y] of cells) { const Pn = hexPoly(x, y, 0).map(([a, b]) => dioPt(a, b)); mg.beginPath(); Pn.forEach(([a, b], i) => i ? mg.lineTo(a, b) : mg.moveTo(a, b)); mg.closePath(); mg.fill(); mg.stroke(); }
+    og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = 'source-over'; og.clearRect(0, 0, o.width, o.height);
+    const r = Math.max(2, Math.round(2.2 * CS)); for (let i = 0; i < 12; i++) og.drawImage(m, Math.round(Math.cos(i / 12 * 6.2832) * r), Math.round(Math.sin(i / 12 * 6.2832) * r));      // the area grown by a line's width...
+    og.globalCompositeOperation = 'destination-out'; og.drawImage(m, 0, 0);      // ...less the area itself: its outline
+    og.globalCompositeOperation = 'source-in'; og.fillStyle = `rgba(${rgb},.9)`; og.fillRect(0, 0, o.width, o.height);
+    og.globalCompositeOperation = 'destination-over'; og.globalAlpha = 0.17; og.drawImage(m, 0, 0); og.globalAlpha = 1;      // the wash under it
+    og.globalCompositeOperation = 'source-over';
+    A = DIO_AREA[rgb] = { c: o, key, m }; A.tint = null; }
+  if (!A.tint) { const t = document.createElement('canvas'); t.width = A.c.width; t.height = A.c.height; const tg = t.getContext('2d'); tg.drawImage(A.c, 0, 0); tg.globalCompositeOperation = 'source-in'; tg.fillStyle = `rgb(${rgb})`; tg.fillRect(0, 0, t.width, t.height); A.tint = t; }      // the wash was white: colour the whole layer, keeping its strengths
+  ctx.drawImage(A.tint, 0, 0, VW, VH);
 }
 function dioQuad(x, y, fill, stroke, inset = 0.06) {     // one hex cell on the ground
   const P = hexPoly(x, y, inset).map(([a, b]) => dioPt(a, b));
@@ -89863,21 +89886,35 @@ function shipHull(g, x0, y0, x1, y1, pirate) {     // a ship seen from straight 
     box(L + 12, B + 8, 7, 7, P.pl[0]); box(R - 19, B + 8, 7, 7, P.pl[0]); }
   g.save(); g.imageSmoothingEnabled = false; g.drawImage(out, 0, 0, VW, VH); g.restore();
 }
+let DIO_COLLECT = null, DIO_SUN = null;      // v0.39.22: while collecting, obstacles hand over their picture for a shadow instead of drawing
+function dioSun() { if (!lightOn() || !G || !R.map || !R.map.outdoor || (C && C.sea)) return null; const S = sunAt((G.time / 60) % 24); return S.day ? S : null; }
+function dioCastShadows(casts, S) {      // each obstacle's own outline, hinged at its foot and laid flat along the sun's line: as wdCastShadows does in the world
+  if (!LT_SH) LT_SH = document.createElement('canvas'); if (LT_SH.width !== cv.width || LT_SH.height !== cv.height) { LT_SH.width = cv.width; LT_SH.height = cv.height; }
+  const g = LT_SH.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, LT_SH.width, LT_SH.height); g.fillStyle = '#0a102c'; g.imageSmoothingEnabled = false;
+  const Ln = Math.min(S.len, 2.1), th = S.dx * 0.96, m = 0.16 + 0.42 * Ln, sx = Math.sin(th) * m, sy = Math.cos(th) * m;
+  for (const o of casts) { const B = shBase(o.img), by = o.y + B.bot * o.h;      // hinged at the picture's real foot, not at its bottom edge
+    g.setTransform(CS, 0, -sx * CS, -sy * CS, o.fx * CS, by * CS); g.drawImage(o.img, o.x - o.fx, o.y - by, o.w, o.h);
+    g.setTransform(CS, 0, 0, CS, 0, 0); const rx = Math.max(o.w * 0.06, (B.x1 - B.x0) * o.w * 0.55); g.beginPath(); g.ellipse(o.x + (B.x0 + B.x1) / 2 * o.w, by, rx, Math.min(rx * 0.34, o.h * 0.08), 0, 0, 7); g.fill(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillRect(0, 0, LT_SH.width, LT_SH.height); g.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.globalAlpha = Math.min(0.46, S.alpha + 0.1); ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
+}
 function dioProp(ch, x, y) {      // a solid tile (tree, rock...) standing on its cell
   const pa = wdPropArt(ch, x + 100, y + 100);
   if (pa) { const [cx, cy] = hexG(x, y), [fx, fy] = dioPt(cx, cy + 0.28), sq = CT * dioScale(cy + 0.28) * (BOARD_TOP ? 1 : 1.25), k = Math.min(1, (pa.tree ? 2.6 : 1.45) / pa.w), w = pa.w * sq * k, h = pa.h * sq * k;   // an obstacle never spreads far over hexes you can stand on
-    ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, Math.min(sq * 0.8, w * 0.3), sq * 0.14, 0, 0, 7); ctx.fill();
+    if (DIO_COLLECT) { DIO_COLLECT.push({ img: pa.c, x: Math.round(fx - w / 2), y: Math.round(fy - h * 0.97), w: Math.round(w), h: Math.round(h), fx, fy }); return; }
+    if (!DIO_SUN) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, Math.min(sq * 0.8, w * 0.3), sq * 0.14, 0, 0, 7); ctx.fill(); }
     const see = h > sq * 1.6 && x >= 0 && x < AW && behindOf(cx, cy, 1.3, 3);
     ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = see ? 0.4 : 1; ctx.drawImage(pa.c, Math.round(fx - w / 2), Math.round(fy - h * 0.97), Math.round(w), Math.round(h)); ctx.restore(); return; }
   const art = dioArt(), list = (art.props || {})[ch], [cx, cy] = hexG(x, y), [fx, fy] = dioPt(cx, cy + 0.28), s = dioScale(cy + 0.28);
-  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, CT * s * 0.42, CT * s * 0.14, 0, 0, 7); ctx.fill();
+  if (!DIO_SUN && !DIO_COLLECT) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, CT * s * 0.42, CT * s * 0.14, 0, 0, 7); ctx.fill(); }
   const im = list && list.length ? dioImg(list[((x * 7 + y * 13) % list.length + list.length) % list.length]) : null;
   if (im) { const ratio = im.naturalHeight / im.naturalWidth, sq = CT * s;
     const tall = /tree|palm/i.test(tileDef(ch).name || '');      // trees stand well above the figures and may spread over neighbours
     let h = tall ? sq * 3.1 : sq * Math.min(3.4, 0.7 + 1.4 * ratio), w = h / ratio, wmax = sq * (tall ? 2.3 : 1.35); if (w > wmax) { w = wmax; h = w * ratio; }
+    if (DIO_COLLECT) { DIO_COLLECT.push({ img: im, x: fx - w / 2, y: fy - h * 0.96, w, h, fx, fy }); return; }
     const see = h > sq * 1.6 && x >= 0 && x < AW && behindOf(cx, cy, 1.3, 3);
     ctx.save(); ctx.imageSmoothingEnabled = !/^data:image\/png/.test(list[0]); ctx.globalAlpha = see ? 0.4 : 1; ctx.drawImage(im, fx - w / 2, fy - h * 0.96, w, h); ctx.restore(); }
-  else { const sz = CT * s * 1.45, cut = dioCut(ch); ctx.imageSmoothingEnabled = false; ctx.drawImage(cut, fx - sz / 2, fy - sz * 0.9, sz, sz); }
+  else { const sz = CT * s * 1.45, cut = dioCut(ch); if (DIO_COLLECT) { DIO_COLLECT.push({ img: cut, x: fx - sz / 2, y: fy - sz * 0.9, w: sz, h: sz, fx, fy }); return; } ctx.imageSmoothingEnabled = false; ctx.drawImage(cut, fx - sz / 2, fy - sz * 0.9, sz, sz); }
 }
 const DIO_CUT = {};
 function dioCut(ch) {     // a tile sprite with the ground it was painted on removed, so it can stand up
@@ -90296,6 +90333,7 @@ function dioBig(b) {
   const im = dioImg(b.img); if (!im) return; const cells = []; for (let yy = b.y; yy < b.y + b.h; yy++) for (let xx = b.x; xx < b.x + b.w; xx++) cells.push(hexG(xx, yy));
   const cx = cells.reduce((a, c) => a + c[0], 0) / cells.length, gy = Math.max(...cells.map(c => c[1])) + 0.3, [fx, fy] = dioPt(cx, gy), sq = CT * dioScale(gy);
   const w = sq * b.w * 1.18, h = w * im.naturalHeight / im.naturalWidth, see = behindOf(cx, gy - 0.3, b.w * 0.6 + 0.6, b.h * 0.9 + 2.6);
+  if (DIO_COLLECT) { DIO_COLLECT.push({ img: im, x: fx - w / 2, y: fy - h * 0.97, w, h, fx, fy }); return; }
   ctx.save(); ctx.globalAlpha = see ? 0.4 : 1; ctx.imageSmoothingEnabled = false; ctx.drawImage(im, fx - w / 2, fy - h * 0.97, w, h); ctx.restore();
 }
 function renderDiorama() {
@@ -90310,21 +90348,21 @@ function renderDiorama() {
     const hvT = arenaTile(mouse); if (hvT && C.tiles.has(hvT.x + ',' + hvT.y) && mouse.moved) C.cur = hvT;
     ctx.lineWidth = 3; for (const [x, y] of terrainTiles(C.sel, C.action.sp, C.cur.x, C.cur.y)) { if (x < 0 || y < 0 || x >= AW || y >= AH) continue; dioQuad(x, y, null, C.tiles.has(C.cur.x + ',' + C.cur.y) ? '#e8c0ff' : '#ff6060', 0.1); } }
   if (mine && s) {
-    if (C.mode === 'move' && movesLeft(s) > 0) for (const k of bfs(s, movesLeft(s)).keys()) { const [x, y] = k.split(',').map(Number); dioQuad(x, y, 'rgba(70,140,255,.38)'); }
+    if (C.mode === 'move' && movesLeft(s) > 0) { const ks = [...bfs(s, movesLeft(s)).keys()]; dioArea(ks.map(k => k.split(',').map(Number)), '120,180,255', 'mv' + ks.join(';')); }
     if (C.mode === 'move') for (const e of alive('enemy')) if (canAttack(s, e)) ring(e, longShot(s, e) ? '#b98a5a' : '#ff4030');
     if (C.mode === 'target') { if (!C.targets.includes(C.tsel)) C.tsel = C.targets[0]; for (const t of C.targets) ring(t, t === C.tsel ? '#ffffff' : '#ffd23a'); }
-    if (C.mode === 'target' && C.action && C.action.rng) for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const d = hexDist(s, { x, y }); if (d > 0 && d <= C.action.rng) dioQuad(x, y, 'rgba(190,130,255,.22)'); }
+    if (C.mode === 'target' && C.action && C.action.rng) { const cs = []; for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const d = hexDist(s, { x, y }); if (d > 0 && d <= C.action.rng) cs.push([x, y]); } dioArea(cs, '200,150,255', 'tg' + s.x + ',' + s.y + ',' + C.action.rng); }
     ctx.lineWidth = 2.5; dioQuad(s.x, s.y, null, '#fff3a0', 0.04);
   }
   const hv = arenaTile(mouse); if (hv && mine) { ctx.lineWidth = 2; dioQuad(hv.x, hv.y, null, 'rgba(255,255,255,.85)', 0.05); }
   for (const f of C.fx || []) { const [gx, gy] = hexG(f.x, f.y), [fx, fy] = dioPt(gx, gy + 0.1), sz = CT * dioScale(gy) * 1.1; drawSpr(f.type === 'wall' ? 'fx_bramble' : 'fx_mire', fx - sz / 2, fy - sz * 0.8, sz, false, 0.95); text(String(f.turns), fx + sz * 0.35, fy - sz * 0.8, { size: 11, bold: true, color: '#fff', shadow: true }); }
   // everything that stands on the ground, back to front (sorted by ground depth)
   const stand = [];
-  for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const ch = C.grid[y][x]; if (tileDef(ch).solid && !tileDef(ch).water && !(C.bigCells && C.bigCells.has(x + ',' + y))) stand.push({ y: hexG(x, y)[1], draw: () => dioProp(ch, x, y) }); }
-  for (const b of C.big || []) stand.push({ y: hexG(b.x, b.y + b.h - 1)[1], draw: () => dioBig(b) });
+  for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const ch = C.grid[y][x]; if (tileDef(ch).solid && !tileDef(ch).water && !(C.bigCells && C.bigCells.has(x + ',' + y))) stand.push({ y: hexG(x, y)[1], prop: 1, draw: () => dioProp(ch, x, y) }); }
+  for (const b of C.big || []) stand.push({ y: hexG(b.x, b.y + b.h - 1)[1], prop: 1, draw: () => dioBig(b) });
   const decoAt = (L, x, y, salt) => { const im = dioImg(L[((x * 5 + y * 11 + salt) % L.length + L.length) % L.length]); if (!im) return; const [gx, gy] = hexG(x, y), [fx, fy] = dioPt(gx, gy + 0.2), sq = CT * dioScale(gy + 0.2), w = sq * 0.95, h = w * im.naturalHeight / im.naturalWidth;
     ctx.imageSmoothingEnabled = false; ctx.drawImage(im, fx - w / 2, fy - h * 0.9, w, h); };
-  for (const e of C.edge || []) stand.push({ y: hexG(e.x, e.y)[1], draw: () => { if (e.ch) return dioProp(e.ch, e.x, e.y); const L = (dioArt().deco || {})[e.deco]; if (L) decoAt(L, e.x, e.y, 99); } });
+  for (const e of C.edge || []) stand.push({ y: hexG(e.x, e.y)[1], prop: e.ch ? 1 : 0, draw: () => { if (e.ch) return dioProp(e.ch, e.x, e.y); const L = (dioArt().deco || {})[e.deco]; if (L) decoAt(L, e.x, e.y, 99); } });
   const deco = dioArt().deco || {};   // low plants on cover cells: drawn before anyone standing in them
   for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const L = deco[C.grid[y][x]]; if (L && L.length) stand.push({ y: hexG(x, y)[1] - 0.05, draw: () => decoAt(L, x, y, 0) }); }
   for (const u of C.units) if (!u.dead || R.t < (u.goneT || 0)) stand.push({ y: gpos(u)[1] + 0.1, draw: () => { const ua = u.dead ? Math.max(0, Math.min(1, (u.goneT - R.t) / 0.25)) : u.done && mine && !(R.t - (u.atkT || -9) < 0.6 || R.t - (u.castT || -9) < 0.7) ? 0.55 : 1;
@@ -90342,6 +90380,7 @@ function renderDiorama() {
     if (u.buffs.length) text('+', x + sz - 10, y, { bold: true, color: '#ffe07a', shadow: true });
     if (u.slow > 0) text('*', x + 2, y, { bold: true, color: '#9fe0ff', shadow: true });
     if (shielded(u)) text('shielded', fx, y - 12, { bold: true, size: 11, align: 'center', color: '#c8a0ff', shadow: true }); } });
+  DIO_SUN = dioSun(); if (DIO_SUN) { DIO_COLLECT = []; try { for (const o of stand) if (o.prop) o.draw(); } finally { const casts = DIO_COLLECT; DIO_COLLECT = null; dioCastShadows(casts, DIO_SUN); } }      // shadows first, under everything that stands
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   return hv;
 }
@@ -90407,6 +90446,7 @@ function renderCombat() {
     button(bx, by, 66, 32, `Item (${K('item')})`, startItem); bx += 70;
     button(bx, by, 84, 32, `Defend (${K('defend')})`, waitUnit); bx += 88;
     if (canTaunt(s)) { button(bx, by, 84, 32, `Taunt (${K('taunt')})` + (s.tcd > 0 ? ` ${s.tcd}` : ''), doTaunt, { disabled: s.tcd > 0 }); bx += 88; }
+    if (canUndoMove(s)) { button(bx, by, 78, 32, `Undo (${K('undo')})`, undoMove); bx += 82; }
   }
   if (C.phase === 'party') { button(Math.max(470, (bx || 0) + 6), py + 82, 92, 32, 'End turn', () => script(confirmEndTurn), { hot: true }); button(Math.max(470, (bx || 0) + 6) + 96, py + 82, 54, 32, 'Flee', flee); }
   const logs = C.log.slice(-5); ctx.font = `13px ${FONT}`; logs.forEach((l, i) => { let t = l; while (t.length > 8 && ctx.measureText(t).width > VW - 660) t = t.slice(0, -2); text(t === l ? l : t + '...', 630, py + 12 + i * 20, { size: 13 }); });
@@ -91536,7 +91576,7 @@ async function settingsMenu() {
   await openMenu({ title: 'Settings  (Left/Right or click to change)', width: 500,
     items: () => [{ label: 'Music volume', right: lbl(AU.volume.music), value: 'music' }, { label: 'Sound effects', right: lbl(AU.volume.sfx), value: 'sfx' },
       ...(G && !G.titleDemo && D.heroParts ? [{ label: 'Change your look', right: '>', value: 'look', desc: 'Open the hero creator: build, skin, face, hair, clothes and extras. Your equipment still shows over your clothes.' }] : []),
-      ...(G && !G.titleDemo ? [{ label: 'Difficulty', right: DIFFS[diffMode()], value: 'diff', desc: 'Whom monsters attack. Easy: the nearest of you. Normal: whoever has the least health. Hard: your healers and spell casters first. Monsters are no stronger or weaker. Kept with this game when you next save.' }] : []),
+      ...(G && !G.titleDemo ? [{ label: 'Difficulty', right: DIFFS[diffMode()], value: 'diff', desc: 'Whom monsters attack. Easy: the nearest of you. Normal: whoever has the least health. Hard: your healers and spell casters first. Monsters are no stronger or weaker. On Easy you can also undo a move that did not go beside a monster. Kept with this game when you next save.' }] : []),
       { label: 'Conversation portraits', right: { anim: 'Animated', still: 'Still', off: 'Off' }[portraitMode()], value: 'portraits', desc: 'Large character portraits in conversations. Animated: they breathe and blink. Still: the painting only, changing with their mood. Off: the small sprite only.' },
       { label: 'World view', right: VIEWS[SET.view] ? VIEWS[SET.view] + (SET.view === 'auto' ? ` (${VIEWS[viewMode()]})` : '') : `Auto (${VIEWS[viewMode()]})`, value: 'view', desc: 'How much of the world you see while exploring. Close: 15 squares across, big figures (best on a phone). Wide: 20 across. Far: 30 across, small figures. Auto picks Wide on a computer and Close in the phone view. Battles do not change.' },
       { label: 'Tutorials', right: SET.tutorials === false ? 'Off' : 'On', value: 'tutorials', desc: 'Short lessons the first time you fight and the first time you trade. Turning this on shows them again in the game you are playing.' },
@@ -92074,7 +92114,7 @@ requestAnimationFrame(frame);
 if (new URLSearchParams(location.search).has('lab')) Promise.all(['lab/bot.js', 'lab/lab.js'].map(f => fetch(f + '?v=' + D.meta.version).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); })))
   .then(([bot, lab]) => { window.__labBot = bot; eval(lab); }).catch(e => { console.error('battle lab', e); toast('The battle lab could not be loaded: ' + e.message, UI.red); });
 // debug/test hook (harmless in production)
-window.__game = { foePick, diffMode, tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, heroCreator, heroRefresh, heroRandom, heroFix, heroCompose, HLOOK, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyCastle, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
+window.__game = { foePick, diffMode, canUndoMove, undoMove, tileDef, canAttack, longShot, isBow, attack, eqOf, get cv() { return cv; }, wdPropArt, wdMode, wdHide, wdHouses, wdRegionMaps, creditsMenu, lpcCreditGroups, chooseLook, heroBase, heroCreator, heroRefresh, heroRandom, heroFix, heroCompose, HLOOK, drawPortrait, lineText, portraitMode, checkReports, statsReport, reportBlocked, get SESSION() { return SESSION; }, get MASTER() { return MASTER; }, questMenu, shopRequests, requestTick, requestRows, notePartKill, makeRequest, rollLoot, add, resolveRoute, routeSellQuote, routeBuyPrice, routeBarter, crewBarter, shipBarter, demandCap, routeDays, routeSuccess, buyPrice, sellPrice, vendorBuys, haggleMenu, haggleLimit, haggleRoom, townLvl, demandLeft, tradeSellPrice, tradeBuyPrice, lotMenu, lotTick, apprenticeTick, apprenticeIds, stallTick, stallPrice, maxResale, applyCastle, applyHouse, houseState, houseMenu, yardCap, yardRoom, toYard, yardTake, yardMenu, chestCap, trainTick, buyBuilding, hXpFor, apprTick, appr, apprTier, apprName, addAppr, companionTalk, closeness, payLvl, hubItems, prosperLvl, prosperName, addProsper, stockLeft, stockCap, smithVisit, smithCost, eqOf, fleet, flagship, fleetMenu, fleetTick, routes, fleetLimit, shipyardMenu, unloadHold, holdLine, ordersMenu, shipActions, storehouseMenu, pouchPrompt, pocketCap, pocketUsed, pouchCount, townWarded, regionWarded, regionOf, champZones, guildTick, guildFor, placeTownWard, wardStatusLines, pointsMenu, companionPointsMenu, rebuildHero, chooseCalling, ptVal, unspent, totalUnspent, cpUnspent, cpAuto, autoCompanionPoints, skillLvl, playerLvl, addSkillXp, xpForSkill, encounter, markCleared, plural, askName, kingdomUnlocked, kingdomQuestIds, noteKingdoms, setMobile, MOB, openMaster, closeMaster, get MASTER() { return MASTER; }, keybindMenu, bind, setBind, SET, openWorldMap, adventureOdds, adventureZones, zoneTravel, resolveExpeditions, planAdventure, planTrade, tradePorts, tradeOdds, offerHome, finishEscort, enchantTalk, survDef, talk, playerRange, lvlProgress, harvestYield, spellMult, spellPower: s => spellPower(s), playerAtk, checkSpellLearn, spellMenu, castTile, doTaunt, startSpell, helpersMenu, plotKeys, autopilot, seaPath, shopTalk, campOut, revealDarkLord, threat, settingsMenu, newDay, startCombat, loadMap, weary, inventoryMenu, get G() { return G; }, get R() { return R; }, get C() { return C; }, get DOLL() { return DOLL; }, get SEA() { return SEA; }, exportSave, importSave, genCave, mine, ship, crewSkill, maxParty, checkSurvivorArrival, enterSea, placeWard, buyFurniture, brewMenu, home, addDread, dateStr, morphShare, scaled, D, newGame, loadMap, startCombat, newDay, menus, dialogs, perk, maxHp, playerAtk, playerDef, spellPower, autoEquip };
 })();
 
 </script>
