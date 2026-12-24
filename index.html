@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.22</title>
+<title>Reagents of Briarwick v0.39.23</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.22",
+  "version": "0.39.23",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -85630,7 +85630,8 @@ let SAVE_KEY = SAVE_BASE;
 const TS = D.meta.tileSize || 16, SC = D.meta.scale || 3, TILE = TS * SC;
 const VW = 960, VH = 624;
 const cv = document.getElementById('game');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');      // v0.39.23: swapped for the shadow layer's while fighters' shadows are drawn
+let DIO_SHPASS = false;
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -85813,6 +85814,7 @@ function titleBand(x, y, w, label, align = 'left') {
   text(label, align === 'center' ? x + w / 2 : x + 22, y + 14, { bold: true, size: 18, color: '#fff1cc', shadow: true, align });
 }
 function text(s, x, y, o = {}) {
+  if (DIO_SHPASS) return;
   const size = o.size || 16;
   ctx.font = `${o.bold ? 'bold ' : ''}${size}px ${FONT}`; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'top';
   if (o.shadow) { ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillText(s, x + 2, y + 2); }
@@ -85844,6 +85846,7 @@ function tooltip(lines, x, y, w = 300) {
   ls.forEach((l, i) => text(l, x + 12, y + 9 + i * 17, { size: 13, color: i === 0 ? '#ffe9a8' : '#fff', bold: i === 0 }));
 }
 function bar(x, y, w, h, frac, col) {
+  if (DIO_SHPASS) return;
   const r = Math.min(4, h / 2), fw = Math.max(0, (w - 4) * clamp(frac, 0, 1));
   ctx.fillStyle = 'rgba(255,240,200,.5)'; rr(x - 1, y, w + 2, h + 1.5, r + 1); ctx.fill();      // lit lip under the socket
   ctx.fillStyle = vgrad(y, y + h, [[0, '#1c120c'], [1, '#4a3222']]); rr(x, y, w, h, r); ctx.fill();
@@ -89887,15 +89890,25 @@ function shipHull(g, x0, y0, x1, y1, pirate) {     // a ship seen from straight 
   g.save(); g.imageSmoothingEnabled = false; g.drawImage(out, 0, 0, VW, VH); g.restore();
 }
 let DIO_COLLECT = null, DIO_SUN = null;      // v0.39.22: while collecting, obstacles hand over their picture for a shadow instead of drawing
+function dioOval() { return !DIO_SUN || DIO_SHPASS; }
+function dioFootPad(u, gy) {      // a beast's picture has empty rows under its feet: how far above its hex's foot point the feet really are
+  const B = beastOf(u.sprite); if (!B) return 0;
+  if (B._pad == null) { B._pad = 0; try { const c = document.createElement('canvas'); c.width = B.cw; c.height = B.ch; const g = c.getContext('2d'); g.drawImage(dioImg(B.img), 0, 0, B.cw, B.ch, 0, 0, B.cw, B.ch); const d = g.getImageData(0, 0, B.cw, B.ch).data;
+      for (let y = B.ch - 1; y >= 0; y--) { let n = 0; for (let x = 0; x < B.cw; x++) if (d[(y * B.cw + x) * 4 + 3] > 110) n++; if (n >= 2) { B._pad = B.ch - 1 - y; break; } } } catch (err) {} }
+  return B._pad * B.s * CT * dioScale(gy) * DIO.FIG / 48; }
 function dioSun() { if (!lightOn() || !G || !R.map || !R.map.outdoor || (C && C.sea)) return null; const S = sunAt((G.time / 60) % 24); return S.day ? S : null; }
-function dioCastShadows(casts, S) {      // each obstacle's own outline, hinged at its foot and laid flat along the sun's line: as wdCastShadows does in the world
+function dioCastShadows(casts, S, units) {      // each obstacle's own outline, hinged at its foot and laid flat along the sun's line: as wdCastShadows does in the world
   if (!LT_SH) LT_SH = document.createElement('canvas'); if (LT_SH.width !== cv.width || LT_SH.height !== cv.height) { LT_SH.width = cv.width; LT_SH.height = cv.height; }
   const g = LT_SH.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, LT_SH.width, LT_SH.height); g.fillStyle = '#0a102c'; g.imageSmoothingEnabled = false;
   const Ln = Math.min(S.len, 2.1), th = S.dx * 0.96, m = 0.16 + 0.42 * Ln, sx = Math.sin(th) * m, sy = Math.cos(th) * m;
   for (const o of casts) { const B = shBase(o.img), by = o.y + B.bot * o.h;      // hinged at the picture's real foot, not at its bottom edge
     g.setTransform(CS, 0, -sx * CS, -sy * CS, o.fx * CS, by * CS); g.drawImage(o.img, o.x - o.fx, o.y - by, o.w, o.h);
     g.setTransform(CS, 0, 0, CS, 0, 0); const rx = Math.max(o.w * 0.06, (B.x1 - B.x0) * o.w * 0.55); g.beginPath(); g.ellipse(o.x + (B.x0 + B.x1) / 2 * o.w, by, rx, Math.min(rx * 0.34, o.h * 0.08), 0, 0, 7); g.fill(); }
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillRect(0, 0, LT_SH.width, LT_SH.height); g.globalCompositeOperation = 'source-over';
+  if (units && units.length) { const real = ctx; DIO_SHPASS = true; ctx = g;      // each fighter once more, onto the shadow layer: about its feet, along the sun's line
+    try { for (const o of units) { const u = o.u; dioGlide(u, Math.min(0.05, R.t - (u.lastT || R.t))); u.lastT = R.t; const [gx, gy] = gpos(u), fy = dioPt(gx, gy + FOOT)[1] - dioFootPad(u, gy + FOOT);
+        g.save(); g.setTransform(CS, 0, -sx * CS, -sy * CS, sx * fy * CS, fy * (1 + sy) * CS); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; try { o.draw(); } finally { g.restore(); } } }
+    finally { ctx = real; DIO_SHPASS = false; } }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#0a102c'; g.globalCompositeOperation = 'source-in'; g.fillRect(0, 0, LT_SH.width, LT_SH.height); g.globalCompositeOperation = 'source-over';
   ctx.save(); ctx.globalAlpha = Math.min(0.46, S.alpha + 0.1); ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
 }
 function dioProp(ch, x, y) {      // a solid tile (tree, rock...) standing on its cell
@@ -89999,7 +90012,7 @@ function drawDoll(u, DC, sel, alpha) {          // a battle unit on the diorama
   let gx = u.gx, gy = u.gy + FOOT;
   if (o.lunge && u.atkTo) { const [tx, ty] = there(u.atkTo), d = Math.hypot(tx - me[0], ty - me[1]) || 1; gx += (tx - me[0]) / d * o.lunge; gy += (ty - me[1]) / d * o.lunge; }
   const [fx, fy] = dioPt(gx, gy), sq = CT * dioScale(gy), k = sq * DIO.FIG / (B.h * 0.9), hop = moving ? Math.abs(Math.sin(u.hop * Math.PI)) * sq * 0.12 : 0;
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill();
+  if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill(); }
   if (sel) { ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.42, sq * 0.15, 0, 0, 7); ctx.stroke(); }
   dollPaint(DC, 'side', fx, fy - hop, k, flip, o, alpha, DC.weapon || 'sword');
   bar(fx - sq * 0.38, fy + 3, sq * 0.76, 6, hpShown(u) / u.maxHp, u.side === 'party' ? '#4fc44a' : '#e0503c');
@@ -90093,7 +90106,7 @@ function drawWalkerUnit(u, key, sel, alpha) {     // a battle unit on the dioram
   let gx = u.gx, gy = u.gy + FOOT; const SW = (((D.walkSets || {})[(walkerOf(key) || {}).set]) || {}).swing, swinging = SW && at >= 0 && at < SW.dur;
   if (swinging && u.atkTo) { const l = Math.sin(Math.PI * Math.min(1, at / 0.5)) * 0.3, [tx, ty] = there(u.atkTo), d = Math.hypot(tx - me[0], ty - me[1]) || 1; gx += (tx - me[0]) / d * l; gy += (ty - me[1]) / d * l; }
   const [fx, fy] = dioPt(gx, gy), sq = CT * dioScale(gy), k = sq * DIO.FIG / WALK_FIG;
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill();
+  if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill(); }
   if (sel) { ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.42, sq * 0.15, 0, 0, 7); ctx.stroke(); }
   let ok;
   if (swinging) { const f = Math.min(SW.n - 1, Math.floor(at / SW.dur * SW.n)); ok = drawWalker(key, 'swing', f, fx, fy, k, flip, alpha);
@@ -90130,7 +90143,7 @@ function drawLpcUnit(u, L, sel, alpha) {     // a battle unit drawn from its LPC
   let gx = u.gx, gy = u.gy + FOOT;
   if (attacking && u.atkTo && atkAn !== 'spellcast' && atkAn !== 'shoot') { const l = Math.sin(Math.PI * Math.min(1, at / 0.5)) * 0.25, [tx, ty] = there(u.atkTo), d = Math.hypot(tx - me[0], ty - me[1]) || 1; gx += (tx - me[0]) / d * l; gy += (ty - me[1]) / d * l; }
   const [fx, fy] = dioPt(gx, gy), sq = CT * dioScale(gy), k = sq * DIO.FIG / 48;
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill();
+  if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.34, sq * 0.11, 0, 0, 7); ctx.fill(); }
   if (sel) { ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(fx, fy, sq * 0.42, sq * 0.15, 0, 0, 7); ctx.stroke(); }
   ctx.save(); ctx.globalAlpha = alpha; ctx.imageSmoothingEnabled = false; ctx.translate(fx, fy);
   const an = casting ? castAn : atkAn, HW = casting ? W : WA, strip = own && (casting || attacking) ? (gw && gearSheet(u.sprite, gw, an)) || dioImg(L.anims[an]) : null;
@@ -90255,7 +90268,7 @@ function drawBeastUnit(u, B, sel, alpha) {     // a battle unit drawn from its b
   let gx = u.gx, gy = u.gy + FOOT;
   if (attacking && u.atkTo && aim === u.atkTo) { const l = Math.sin(Math.PI * Math.min(1, at / 0.5)) * 0.25, [tx, ty] = there(u.atkTo), d = Math.hypot(tx - me[0], ty - me[1]) || 1; gx += (tx - me[0]) / d * l; gy += (ty - me[1]) / d * l; }
   const [fx, fy] = dioPt(gx, gy), sq = CT * dioScale(gy), k = sq * DIO.FIG / 48, wide = Math.max(sq * 0.34, B.cw * B.s * k * 0.3);
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, wide, wide * 0.32, 0, 0, 7); ctx.fill();
+  if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, wide, wide * 0.32, 0, 0, 7); ctx.fill(); }
   if (sel) { ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(fx, fy, wide * 1.2, wide * 0.4, 0, 0, 7); ctx.stroke(); }
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(fx, fy);
   if (attacking) beastDraw(B, 0, 0, k, left ? 2 : 3, Math.min(B.na - 1, Math.floor(at / 0.5 * B.na)), u.x);
@@ -90289,7 +90302,7 @@ function drawFigure(u, F, sel, alpha) {
   const shake = ht >= 0 && ht < 0.3 ? Math.sin(ht * 70) * 3 * (1 - ht / 0.3) : 0;
   const breathe = 1 + 0.01 * Math.sin(t * 1.8 + (u.x * 3 + u.y) % 6);
   const lean = moving ? (face === 'left' ? -1 : 1) * 4 : ht >= 0 && ht < 0.45 ? (face === 'left' ? 1 : -1) * 6 * (1 - ht / 0.45) : 0;
-  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy - F.baseW * k * 0.05, F.baseW * k * (0.5 - hop / sq * 0.25), F.baseW * k * 0.16, 0, 0, 7); ctx.fill();
+  if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy - F.baseW * k * 0.05, F.baseW * k * (0.5 - hop / sq * 0.25), F.baseW * k * 0.16, 0, 0, 7); ctx.fill(); }
   if (sel) { ctx.strokeStyle = '#fff3a0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(fx, fy - F.baseW * k * 0.08, F.baseW * k * 0.56, F.baseW * k * 0.2, 0, 0, 7); ctx.stroke(); }
   ctx.save(); ctx.globalAlpha = alpha; ctx.translate(fx + shake, fy - hop); ctx.rotate(lean * Math.PI / 180); ctx.scale(flip ? -k : k, k * breathe);
   ctx.imageSmoothingEnabled = true; ctx.drawImage(im, -F.foot[0], -F.foot[1], F.w, F.h);
@@ -90339,7 +90352,7 @@ function dioBig(b) {
 function renderDiorama() {
   if (!C.big) placeBig();
   if (!C.dio || C.dio.key !== (t32() && (!D.szadi || sz()) ? 2 : 0)) dioBuild();
-  const s = C.sel, mine = C.phase === 'party';
+  const s = C.sel, mine = C.phase === 'party', mine0 = mine;
   dioBackdrop(); ctx.drawImage(dioGroundNow(), 0, 0);
   if (mine) { ctx.drawImage(C.dio.grid, 0, 0);
     if (C.dio.key === 1) for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (tileDef(C.grid[y][x]).cover) dioQuad(x, y, 'rgba(40,90,20,.28)', 'rgba(170,230,120,.35)', 0.12); }
@@ -90365,7 +90378,7 @@ function renderDiorama() {
   for (const e of C.edge || []) stand.push({ y: hexG(e.x, e.y)[1], prop: e.ch ? 1 : 0, draw: () => { if (e.ch) return dioProp(e.ch, e.x, e.y); const L = (dioArt().deco || {})[e.deco]; if (L) decoAt(L, e.x, e.y, 99); } });
   const deco = dioArt().deco || {};   // low plants on cover cells: drawn before anyone standing in them
   for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) { const L = deco[C.grid[y][x]]; if (L && L.length) stand.push({ y: hexG(x, y)[1] - 0.05, draw: () => decoAt(L, x, y, 0) }); }
-  for (const u of C.units) if (!u.dead || R.t < (u.goneT || 0)) stand.push({ y: gpos(u)[1] + 0.1, draw: () => { const ua = u.dead ? Math.max(0, Math.min(1, (u.goneT - R.t) / 0.25)) : u.done && mine && !(R.t - (u.atkT || -9) < 0.6 || R.t - (u.castT || -9) < 0.7) ? 0.55 : 1;
+  for (const u of C.units) if (!u.dead || R.t < (u.goneT || 0)) stand.push({ y: gpos(u)[1] + 0.1, u, draw: () => { const mine = mine0 && !DIO_SHPASS, ua = DIO_SHPASS && !u.dead ? 1 : u.dead ? Math.max(0, Math.min(1, (u.goneT - R.t) / 0.25)) : u.done && mine && !(R.t - (u.atkT || -9) < 0.6 || R.t - (u.castT || -9) < 0.7) ? 0.55 : 1;
     const LU = lpcOf(u.sprite); if (LU && drawLpcUnit(u, LU, u === s && mine, ua)) return;
     const BU = beastOf(u.sprite); if (BU && drawBeastUnit(u, BU, u === s && mine, ua)) return;
     if (walkerOf(u.sprite) && drawWalkerUnit(u, u.sprite, u === s && mine, ua)) return;
@@ -90373,14 +90386,14 @@ function renderDiorama() {
     const F = figureOf(u); if (F && drawFigure(u, F, u === s && mine, ua)) return;
     dioGlide(u, Math.min(0.05, R.t - (u.lastT || R.t))); u.lastT = R.t;
     const [fx, fy] = dioPt(u.gx, u.gy + FOOT), sc = dioScale(u.gy + FOOT) * 1.35, sz = CT * sc, b = u === s ? Math.abs(Math.sin(R.t * 6)) * 4 * sc : 0;
-    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(fx, fy, sz * 0.3, sz * 0.1, 0, 0, 7); ctx.fill();
+    if (dioOval()) { ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.beginPath(); ctx.ellipse(fx, fy, sz * 0.3, sz * 0.1, 0, 0, 7); ctx.fill(); }
     const x = fx - sz / 2, y = fy - sz * 0.95;
     drawActor(u.sprite, x, y - b * 0.5, u.face || (u.side === 'enemy' ? 'left' : 'right'), R.t * (u === s ? 8 : 3), u === s, ua, u.who || null, sz);
     bar(fx - sz * 0.38, fy + 2, sz * 0.76, 6, hpShown(u) / u.maxHp, u.side === 'party' ? '#4fc44a' : '#e0503c');
     if (u.buffs.length) text('+', x + sz - 10, y, { bold: true, color: '#ffe07a', shadow: true });
     if (u.slow > 0) text('*', x + 2, y, { bold: true, color: '#9fe0ff', shadow: true });
     if (shielded(u)) text('shielded', fx, y - 12, { bold: true, size: 11, align: 'center', color: '#c8a0ff', shadow: true }); } });
-  DIO_SUN = dioSun(); if (DIO_SUN) { DIO_COLLECT = []; try { for (const o of stand) if (o.prop) o.draw(); } finally { const casts = DIO_COLLECT; DIO_COLLECT = null; dioCastShadows(casts, DIO_SUN); } }      // shadows first, under everything that stands
+  DIO_SUN = dioSun(); if (DIO_SUN) { DIO_COLLECT = []; try { for (const o of stand) if (o.prop) o.draw(); } finally { const casts = DIO_COLLECT; DIO_COLLECT = null; dioCastShadows(casts, DIO_SUN, stand.filter(o => o.u)); } }      // shadows first, under everything that stands
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
   return hv;
 }
