@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.31</title>
+<title>Reagents of Briarwick v0.39.33</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.31",
+  "version": "0.39.33",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -33730,8 +33730,8 @@ window.GAME_DATA = {
     "wwwwwwwwwwww",
     "wddddffddddw",
     "wffffffffffw",
-    "wdfdfffdfdfw",
-    "wffffffffffw",
+    "wffffccffffw",
+    "wfddffffddfw",
     "wffffffffffw",
     "wffffffffffw",
     "wwwwwwDwwwww"
@@ -33757,11 +33757,27 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
+     "x": 3,
      "y": 6,
-     "sprite": "sz_f_barrel",
+     "sprite": "i_stall",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 2,
+     "y": 6,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     },
     {
      "x": 10,
@@ -33769,8 +33785,36 @@ window.GAME_DATA = {
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 10,
+     "y": 5,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 3,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
     }
-   ]
+   ],
+   "bays": {
+    "1,1": "timber",
+    "2,1": "timber",
+    "3,1": "stone",
+    "4,1": "stone",
+    "7,1": "cloth",
+    "8,1": "cloth",
+    "9,1": "cargo",
+    "10,1": "cargo",
+    "2,4": "cargo",
+    "3,4": "cargo",
+    "8,4": "cargo",
+    "9,4": "cargo"
+   }
   },
   "training_hall": {
    "name": "Briarwick Training Hall",
@@ -91324,6 +91368,7 @@ function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile,
   else if (ch === 'c') { const f = szCan('f_counter') && wdWoodCounter(); if (!f) return null; const row = R.map.tiles[y], lf = row[x - 1] === 'c', rt = row[x + 1] === 'c', k = 'ctr' + (lf ? 1 : 0) + (rt ? 1 : 0); if (!WD_FCUT[k]) { const c = document.createElement('canvas'); c.width = 32; c.height = f.height; const g = c.getContext('2d');
       g.drawImage(f, 32, 0, 32, f.height, 0, 0, 32, f.height); g.fillStyle = '#3a2214'; if (!lf) g.fillRect(0, 0, 1, f.height); if (!rt) g.fillRect(31, 0, 1, f.height); g.fillStyle = 'rgba(255,220,170,.35)'; if (!lf) g.fillRect(1, 1, 1, f.height - 2); WD_FCUT[k] = c; }
     return { c: WD_FCUT[k], w: 1, h: f.height / 32, back: 1 }; }
+  else if (ch === 'd' && R.map.bays && R.map.bays[x + ',' + y]) { const c = wdBayArt(R.map.bays[x + ',' + y], wdBayLevel(R.map, x, y), (h >>> 4) % 2); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 'k' && R.map.stock && R.map.stock !== 'inn' && szCan('f_cabinet')) { const c = wdShelfArt(R.map.stock, (h >>> 4) % 4); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 'M' && szCan('f_cabinet')) { const c = wdAlembicArt(); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 't' && R.map.stock === 'inn' && szCan('f_table')) { const c = wdSetTable((h >>> 4) % 6); return { c, w: c.width / 32, h: c.height / 32, back: 1 }; }
@@ -91377,6 +91422,21 @@ function wdFixture(name) {      // v0.39.31: what a trade keeps on its floor, dr
     r(O, 3, 12, 28, 13); r(O, 5, 10, 24, 18); r('#2e3238', 4, 13, 26, 11); r('#2e3238', 6, 11, 22, 16); r('#565c66', 6, 13, 3, 10); r('#1e2228', 25, 13, 4, 11);
     r(O, 1, 6, 32, 6); r('#4a5058', 2, 7, 30, 4); r('#7a828c', 2, 7, 30, 1); r('#48c078', 5, 8, 24, 2); r('#8ae8b0', 8, 8, 5, 1); r('#c8f8d8', 18, 8, 2, 1); r('#c8f8d8', 23, 9, 1, 1); }
   return c || null; }
+function wdBayLevel(mp, x, y) {      // 0..3: how full this bay is, from what the storehouse holds
+  const B = mp.bays, kind = B[x + ',' + y], Y = (G && G.yard) || {}, cap = Math.max(1, yardCap()), same = Object.keys(B).filter(k => B[k] === kind).sort(), i = same.indexOf(x + ',' + y);
+  const n = kind === 'timber' ? Y.timber || 0 : kind === 'stone' ? Y.cut_stone || 0 : kind === 'cloth' ? Y.sailcloth || 0 : Object.entries(Y).reduce((a, [id, k]) => a + (id === 'timber' || id === 'cut_stone' || id === 'sailcloth' ? 0 : k), 0);
+  const f = Math.max(0, Math.min(1, Math.min(1, n / cap) * same.length - i)); return n > 0 && i === 0 ? Math.max(1, Math.ceil(f * 3)) : Math.ceil(f * 3); }
+function wdBayArt(kind, lvl, v) {      // a pallet with its stack, drawn once per kind and level
+  const key = 'bay' + kind + lvl + v; if (WD_FCUT[key]) return WD_FCUT[key]; const c = document.createElement('canvas'); c.width = 34; c.height = 48; const g = c.getContext('2d'), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, O = '#1c1412', rnd = wdFcutRnd(v * 41 + lvl * 7 + kind.charCodeAt(1));
+  r(O, 1, 41, 32, 7); r('#9a6c40', 2, 42, 30, 2); r('#b88a54', 2, 42, 30, 1); r('#5a3a20', 2, 44, 30, 3); r(O, 8, 44, 3, 3); r(O, 23, 44, 3, 3); r(O, 12, 42, 1, 2); r(O, 22, 42, 1, 2);
+  if (kind === 'timber') { for (let j = 0; j < lvl * 2; j++) { const y = 35 - j * 6, odd = j % 2; for (let i = 0; i < (odd ? 4 : 5); i++) { const x = 2 + i * 6 + (odd ? 3 : 0); r(O, x, y, 6, 6); r('#c89a5a', x + 1, y + 1, 4, 4); r('#e8c488', x + 1, y + 1, 3, 1); r('#9a6c40', x + 2, y + 2, 2, 2); r('#7a5232', x + 1, y + 4, 4, 1); } } }
+  else if (kind === 'stone') { for (let j = 0; j < [0, 1, 3, 5][lvl]; j++) { const y = 33 - j * 8, odd = j % 2; for (const x of odd ? [9] : [1, 17]) { const sh = rnd() < 0.5; r(O, x, y, 16, 9); r(sh ? '#a8a8a0' : '#9c9c96', x + 1, y + 1, 14, 7); r('#cacac2', x + 1, y + 1, 14, 1); r('#80807a', x + 1, y + 7, 14, 1); r('#8c8c86', x + 4 + Math.floor(rnd() * 6), y + 3, 2, 1); } if (odd) { r(O, 1, y, 8, 9); r('#9c9c96', 2, y + 1, 6, 7); r('#cacac2', 2, y + 1, 6, 1); r(O, 25, y, 8, 9); r('#a8a8a0', 26, y + 1, 6, 7); r('#cacac2', 26, y + 1, 6, 1); } } }
+  else if (kind === 'cloth') { for (let j = 0; j < lvl * 2; j++) { const y = 34 - j * 6, a = rnd() < 0.3 ? ['#c8bca0', '#e0d8c0'] : ['#e0d8c0', '#f6f0de'], x = j % 2; r(O, 1 + x, y, 31, 7); r(a[0], 2 + x, y + 1, 29, 5); r(a[1], 2 + x, y + 1, 29, 2); r('#b0a488', 2 + x, y + 5, 29, 1); r(O, 27 + x, y + 2, 4, 4); r('#f6f0de', 28 + x, y + 2, 3, 3); r(O, 29 + x, y + 3, 1, 1); r('#8a6a40', 8 + x, y + 1, 1, 5); r('#8a6a40', 20 + x, y + 1, 1, 5); } }
+  else { const crate = (x, y) => { r(O, x, y, 15, 14); r('#a87a44', x + 1, y + 1, 13, 12); r('#c89a5a', x + 1, y + 1, 13, 1); r('#7a5430', x + 1, y + 11, 13, 2); r('#7a5430', x + 4, y + 2, 1, 9); r('#7a5430', x + 10, y + 2, 1, 9); r('#8a6238', x + 5, y + 6, 5, 1); },
+      sack = (x, y) => { r(O, x, y + 1, 13, 10); r(O, x + 4, y, 5, 2); r('#cbb48a', x + 1, y + 2, 11, 8); r('#e2d0a8', x + 2, y + 2, 4, 5); r('#a89468', x + 9, y + 3, 2, 7); r('#8a6a40', x + 5, y + 1, 3, 1); },
+      barrel = (x, y) => { r(O, x, y, 12, 14); r('#8a5a36', x + 1, y + 1, 10, 12); r('#b08050', x + 2, y + 1, 2, 12); r('#6a4226', x + 8, y + 1, 2, 12); r('#5c5c64', x + 1, y + 3, 10, 1); r('#5c5c64', x + 1, y + 10, 10, 1); r('#a8a8b0', x + 2, y + 3, 2, 1); };
+    const alt = v % 2; if (lvl >= 1) { crate(2, 27); (alt ? barrel : sack)(19, alt ? 27 : 30); } if (lvl >= 2) { r('#5a3a20', 19, 39, 13, 2); crate(17, 27); (alt ? sack : crate)(alt ? 4 : 9, alt ? 17 : 13); } if (lvl >= 3) { if (alt) { crate(2, 13); barrel(19, 13); sack(8, 3); } else { crate(2, 13); crate(17, 13); barrel(11, 0); } } }
+  return (WD_FCUT[key] = c); }
 function wdShowTable(kind, v) {      // v0.39.31: a shop's display table with its wares laid out
   const key = 'show' + kind + v; if (WD_FCUT[key]) return WD_FCUT[key]; const src = szCan('f_table'); if (!src) return null; const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
   const rnd = wdFcutRnd(v * 53 + kind.charCodeAt(0) * 7), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, pick = a => a[Math.floor(rnd() * a.length)], O = '#2a1a12';
@@ -92872,13 +92932,55 @@ function drawPortrait(P, d, cx, by, height) {
     ctx.restore();
     if (P.particles && P.particles.from === p.id && !still) { ctx.save(); ctx.setTransform(c.m); drawSparks(P.particles, t, ease); ctx.restore(); } }
 }
+// ================= PIXEL PORTRAITS (v0.39.33): a face cut from the speaker's own figure =================
+const PIXEL_PORTRAITS = true;      // false: the painted portraits again
+const PXP = {}, PXP_BACK = { tavern: [[92, 58, 34], [150, 98, 52], [255, 196, 110]], green: [[46, 84, 58], [112, 150, 96], [220, 240, 170]], forge: [[44, 34, 38], [110, 58, 40], [255, 150, 70]], study: [[48, 44, 86], [104, 84, 150], [200, 190, 255]],
+  sea: [[36, 70, 100], [90, 140, 170], [200, 235, 250]], stone: [[62, 62, 70], [120, 120, 128], [230, 230, 240]], royal: [[84, 30, 40], [150, 60, 60], [255, 210, 130]] };
+function pxpKey(d) { const L = D.lpcChars || {}, id = speakerNpc(d); if (id && L[id]) return id; if (d.spr && /^c_hero/.test(d.spr)) { const hk = heroBase(); if (L[hk]) return hk; } const w = speakerWalker(d); return w && L[w] ? w : d.spr && L[d.spr] ? d.spr : null; }
+function pxpBackOf(key) {      // the backdrop that suits where this person works
+  const n = D.npcs[key] || {}, fixed = { brenna: 'green', c_brenna: 'green', aldwin: 'study', c_aldwin: 'study', aldwin_care: 'study', vesper: 'study', bram: 'forge', hilda: 'forge', hesk: 'stone', south_guard: 'stone', mason_edda: 'stone', tobias: 'tavern' }[key]; if (fixed) return fixed;
+  if (/harbor|dock|fen|orrin|isla|admiral|captain|sailor/.test(key)) return 'sea'; if (/hermit|chief|verdant/.test(key)) return 'green'; if (/king|archmage/.test(key)) return 'royal'; if (/enchanter|mirelle/.test(key)) return 'study';
+  for (const m of Object.values(D.maps)) if ((m.npcs || []).some(q => q.id === key)) { if (m.stock === 'arms') return 'forge'; if (m.stock === 'potions') return 'study'; if (m.stock === 'inn' || m.stock === 'goods') return 'tavern'; if (m.cave || m.dark) return 'stone'; }
+  if (/^e_/.test(key)) return 'stone'; return ['tavern', 'green', 'sea', 'stone'][wdHash(key.length * 7 + key.charCodeAt(0), key.charCodeAt(key.length - 1)) % 4]; }
+function pxpBackArt(name) { const k = 'bk_' + name; if (PXP[k]) return PXP[k]; const [a, b, gl] = PXP_BACK[name], n = 22, s = document.createElement('canvas'); s.width = s.height = n; const g = s.getContext('2d');
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const t = y / (n - 1), dx = (x - n / 2 + 0.5) / (n * 0.42), dy = (y - n * 0.36) / (n * 0.42), w = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy)) * 0.5; g.fillStyle = `rgb(${[0, 1, 2].map(i => Math.round((a[i] * (1 - t) + b[i] * t) * (1 - w) + gl[i] * w)).join(',')})`; g.fillRect(x, y, 1, 1); }
+  return (PXP[k] = s); }
+function pxpScale2x(src, w, h) { const o = new Uint32Array(w * h * 4), W2 = w * 2;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const p = src[y * w + x], A = src[Math.max(y - 1, 0) * w + x], B = src[y * w + Math.min(x + 1, w - 1)], C = src[y * w + Math.max(x - 1, 0)], E = src[Math.min(y + 1, h - 1) * w + x], i = y * 2 * W2 + x * 2;
+    o[i] = C === A && C !== E && A !== B ? A : p; o[i + 1] = A === B && A !== C && B !== E ? B : p; o[i + W2] = E === C && E !== B && C !== A ? C : p; o[i + W2 + 1] = B === E && B !== A && E !== C ? E : p; }
+  return o; }
+function pxpFace(key, mood, blink) {      // the 128px face for one mood, drawn once
+  const ck = key + ':' + mood + (blink ? 'b' : ''); if (PXP[ck]) return PXP[ck]; let L = (D.lpcChars || {})[key]; if (L && L.same) L = D.lpcChars[L.same]; const im = L && dioImg(L.img); if (!im) return null;
+  const f = document.createElement('canvas'); f.width = f.height = 64; const fg = f.getContext('2d'); fg.drawImage(im, 0, 128, 64, 64, 0, 0, 64, 64); const id = fg.getImageData(0, 0, 64, 64), p = id.data;
+  const at = (x, y) => { const i = (y * 64 + x) * 4; return [p[i], p[i + 1], p[i + 2], p[i + 3]]; }, px = (x, y, c) => { const i = (y * 64 + x) * 4; p[i] = c[0]; p[i + 1] = c[1]; p[i + 2] = c[2]; p[i + 3] = 255; }, dk = (c, k) => [Math.round(c[0] * k), Math.round(c[1] * k), Math.round(c[2] * k)];
+  let y0 = 99, lx = 99, rx = -1; for (let y = 25; y < 36; y++) for (let x = 20; x < 44; x++) { const c = at(x, y); if (c[3] && c[2] > 190 && c[1] > 170 && c[0] < 140) { y0 = Math.min(y0, y); if (x < 32) lx = Math.min(lx, x); else rx = Math.max(rx, x); } }
+  if (y0 < 99 && lx < 99 && rx > 0 && at(31, y0 + 1)[3]) { const Le = [lx, lx + 3], Re = [rx - 3, rx], skin = at(31, y0 + 1), sh = dk(skin, 0.62), mid = dk(skin, 0.8), hair = at(32, y0 - 6), brow = dk(hair, hair[0] + hair[1] + hair[2] < 560 ? 0.55 : 0.5), my = y0 + 5, mc = at(31, my), bare = Math.abs(mc[0] - skin[0]) + Math.abs(mc[1] - skin[1]) + Math.abs(mc[2] - skin[2]) < 40, lip = bare ? sh : dk(mc, 0.55);
+    if (blink) for (const [a, b] of [Le, Re]) for (let x = a; x <= b; x++) { px(x, y0, skin); px(x, y0 + 1, sh); px(x, y0 + 2, skin); }
+    else if (mood === 'happy') for (const [a, b] of [Le, Re]) for (let x = a; x <= b; x++) px(x, y0 + 2, mid);
+    else if (mood === 'surprised') for (const [a, b] of [Le, Re]) for (let x = a; x <= b; x++) px(x, y0 - 1, [245, 245, 250]);
+    if (mood === 'sad') { px(Le[0], y0 - 1, brow); px(Le[0] + 1, y0 - 1, brow); px(Le[1] - 1, y0 - 2, brow); px(Le[1], y0 - 2, brow); px(Re[1], y0 - 1, brow); px(Re[1] - 1, y0 - 1, brow); px(Re[0] + 1, y0 - 2, brow); px(Re[0], y0 - 2, brow); }
+    if (mood === 'stern') { px(Le[0], y0 - 2, brow); px(Le[0] + 1, y0 - 2, brow); px(Le[1] - 1, y0 - 1, brow); px(Le[1], y0 - 1, brow); px(Re[1], y0 - 2, brow); px(Re[1] - 1, y0 - 2, brow); px(Re[0] + 1, y0 - 1, brow); px(Re[0], y0 - 1, brow); }
+    if (mood === 'happy') { px(30, my - 1, lip); px(31, my, lip); px(32, my, lip); px(33, my - 1, lip); }
+    else if (mood === 'sad') { px(30, my, lip); px(31, my - 1, lip); px(32, my - 1, lip); px(33, my, lip); }
+    else if (mood === 'surprised') { px(31, my - 1, lip); px(32, my - 1, lip); px(31, my, bare ? dk(skin, 0.4) : lip); px(32, my, bare ? dk(skin, 0.4) : lip); }
+    else if (bare) { px(31, my, sh); px(32, my, sh); } }
+  const src = new Uint32Array(32 * 32), all = new Uint32Array(p.buffer); for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) src[y * 32 + x] = all[(y + 9) * 64 + x + 16];
+  const big = pxpScale2x(pxpScale2x(src, 32, 32), 64, 64), c = document.createElement('canvas'); c.width = c.height = 128; const o = c.getContext('2d').createImageData(128, 128); new Uint32Array(o.data.buffer).set(big); c.getContext('2d').putImageData(o, 0, 0);
+  return (PXP[ck] = c); }
+function pxpFor(d) { if (!PIXEL_PORTRAITS || portraitMode() === 'off' || !d || !d.spr) return null; const key = pxpKey(d); if (!key) return null;
+  const mood = lineExpr(d.lines[d.i]) || 'neutral', blink = portraitMode() === 'anim' && ((R.t + (key.length * 0.37) % 3) % 4.3) < 0.13, face = pxpFace(key, mood, blink); return face ? { face, back: pxpBackArt(PXP[key + ':bk'] || (PXP[key + ':bk'] = pxpBackOf(key))) } : null; }
+function pxpDraw(PX, x, y) {      // the framed plate, 136 square
+  ctx.fillStyle = '#3a2212'; rr(x, y, 136, 136, 8); ctx.fill(); ctx.fillStyle = '#8a562c'; rr(x + 1.5, y + 1.5, 133, 133, 7); ctx.fill(); ctx.fillStyle = '#e8c060'; rr(x + 3, y + 3, 130, 130, 5); ctx.fill(); ctx.fillStyle = '#3a2212'; ctx.fillRect(x + 4, y + 4, 128, 128);
+  const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(PX.back, x + 4, y + 4, 128, 128);
+  ctx.save(); ctx.beginPath(); ctx.rect(x + 4, y + 4, 128, 128); ctx.clip(); ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(PX.face, x + 4, y + 4); ctx.restore(); ctx.imageSmoothingEnabled = sm; }
 function renderDialog() {
   const d = dialogs[0]; if (!d) return;
   const x = 20, w = VW - 40, h = 150, y = VH - h - 16;
-  const PT = portraitFor(d); if (PT) drawPortrait(PT, d, x + (PT.style === 'art' ? 192 : PT.height > 600 ? 150 : 130), y + 120, 470);
+  const PX = pxpFor(d), PT = PX ? null : portraitFor(d); if (PT) drawPortrait(PT, d, x + (PT.style === 'art' ? 192 : PT.height > 600 ? 150 : 130), y + 120, 470);
   panel(x, y, w, h);
   let tx = x + 24;
-  if (PT) tx = x + 236;
+  if (PX) { pxpDraw(PX, x + 9, y + 7); tx = x + 164; }
+  else if (PT) tx = x + 236;
   else if (d.spr) { ctx.fillStyle = UI.bg2; rr(x + 18, y + 22, 104, 104, 6); ctx.fill(); { const wk = speakerWalker(d); if (!(wk && drawWalkerBox(wk, x + 22, y + 26, 'down', 0, false, 1, 96)) && !monPic(d.spr, x + 22, y + 26, 96, 'down')) drawSpr(d.spr, x + 22, y + 26, 96); } tx = x + 140; }      // v0.28.3: the speaker as they look in the world, not the old pixel sprite
   if (d.speaker) { ctx.font = `bold 18px ${FONT}`; const sw = ctx.measureText(d.speaker).width; chip(tx - 10, y + 13, sw + 20, 28, '#6b4222', 6, { stroke: '#d9a441' }); text(d.speaker, tx, y + 17, { bold: true, size: 18, color: '#fff1cc', shadow: true }); }
   wrap(lineText(d.lines[d.i]), w - (tx - x) - 30, 17).slice(0, 5).forEach((l, i) => text(l, tx, y + (d.speaker ? 50 : 26) + i * 22, { size: 17 }));
@@ -93822,7 +93924,7 @@ async function settingsMenu() {
     items: () => [{ label: 'Music volume', right: lbl(AU.volume.music), value: 'music' }, { label: 'Sound effects', right: lbl(AU.volume.sfx), value: 'sfx' },
       ...(G && !G.titleDemo && D.heroParts ? [{ label: 'Change your look', right: '>', value: 'look', desc: 'Open the hero creator: build, skin, face, hair, clothes and extras. Your equipment still shows over your clothes.' }] : []),
       ...(G && !G.titleDemo ? [{ label: 'Difficulty', right: DIFFS[diffMode()], value: 'diff', desc: 'Whom monsters attack. Easy: the nearest of you. Normal: whoever has the least health. Hard: your healers and spell casters first. Monsters are no stronger or weaker. On Easy you can also undo a move that did not go beside a monster. Kept with this game when you next save.' }] : []),
-      { label: 'Conversation portraits', right: { anim: 'Animated', still: 'Still', off: 'Off' }[portraitMode()], value: 'portraits', desc: 'Large character portraits in conversations. Animated: they breathe and blink. Still: the painting only, changing with their mood. Off: the small sprite only.' },
+      { label: 'Conversation portraits', right: { anim: 'Animated', still: 'Still', off: 'Off' }[portraitMode()], value: 'portraits', desc: 'Character portraits in conversations, changing with their mood. Animated: they blink. Still: no blinking. Off: the small figure only.' },
       { label: 'World view', right: VIEWS[SET.view] ? VIEWS[SET.view] + (SET.view === 'auto' ? ` (${VIEWS[viewMode()]})` : '') : `Auto (${VIEWS[viewMode()]})`, value: 'view', desc: 'How much of the world you see while exploring. Close: 15 squares across, big figures (best on a phone). Wide: 20 across. Far: 30 across, small figures. Auto picks Wide on a computer and Close in the phone view. Battles do not change.' },
       { label: 'Tutorials', right: SET.tutorials === false ? 'Off' : 'On', value: 'tutorials', desc: 'Short lessons the first time you fight and the first time you trade. Turning this on shows them again in the game you are playing.' },
       { label: 'Moving scenery', right: SET.still ? 'Off' : 'On', value: 'scenery', desc: 'Trees swaying, water rippling, lanterns swinging and fires flickering. Off holds them still.' },
