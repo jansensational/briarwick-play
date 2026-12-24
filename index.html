@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.25</title>
+<title>Reagents of Briarwick v0.39.29</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.25",
+  "version": "0.39.29",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -27852,7 +27852,31 @@ window.GAME_DATA = {
    "forage": [],
    "enemies": [],
    "signs": [],
-   "music": "village"
+   "music": "village",
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 8,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "potions"
   },
   "tavern": {
    "name": "The Sleepy Toad",
@@ -27926,7 +27950,34 @@ window.GAME_DATA = {
    "forage": [],
    "enemies": [],
    "signs": [],
-   "music": "village"
+   "music": "village",
+   "decor": [
+    {
+     "x": 6,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "cave": {
    "name": "Hermit's Cave",
@@ -28440,7 +28491,17 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "alchemist": {
    "name": "Mirelle's Alchemy",
@@ -28475,7 +28536,39 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "violet",
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "potions"
   },
   "saltmere_shore": {
    "name": "Saltmere Shore",
@@ -29040,7 +29133,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "hm_arcanum": {
    "name": "The Arcanum",
@@ -29075,7 +29199,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "violet",
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "hm_inn": {
    "name": "The Pickaxe Inn",
@@ -29110,7 +29265,48 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 9,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "highmoor": {
    "name": "Highmoor",
@@ -29313,7 +29509,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "gc_goods": {
    "name": "Gannet Goods",
@@ -29348,7 +29575,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "gannet": {
    "name": "Gannet Cove",
@@ -29558,7 +29816,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "southwatch": {
    "name": "Southwatch",
@@ -29769,7 +30058,55 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "red",
+   "decor": [
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "verdant_shop": {
    "name": "Oakhollow Market",
@@ -29804,7 +30141,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "verdant_craft": {
    "name": "Oakhollow Workshop",
@@ -29839,7 +30207,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "verdant_inn": {
    "name": "Oakhollow Inn",
@@ -29874,7 +30273,48 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 9,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "verdant_town": {
    "name": "Oakhollow",
@@ -30304,7 +30744,55 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "red",
+   "decor": [
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "azure_shop": {
    "name": "Port Azure Market",
@@ -30339,7 +30827,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "azure_craft": {
    "name": "Port Azure Workshop",
@@ -30374,7 +30893,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "azure_inn": {
    "name": "Port Azure Inn",
@@ -30409,7 +30959,48 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 9,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "azure_town": {
    "name": "Port Azure",
@@ -30839,7 +31430,55 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "red",
+   "decor": [
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "thornhaven_shop": {
    "name": "Thornhaven Market",
@@ -30874,7 +31513,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "thornhaven_craft": {
    "name": "Thornhaven Workshop",
@@ -30909,7 +31579,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "thornhaven_inn": {
    "name": "Thornhaven Inn",
@@ -30944,7 +31645,48 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 9,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "thornhaven_town": {
    "name": "Thornhaven",
@@ -31358,7 +32100,55 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "rug": "red",
+   "decor": [
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 8,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "ember_shop": {
    "name": "Starfall Market",
@@ -31393,7 +32183,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "goods"
   },
   "ember_craft": {
    "name": "Starfall Workshop",
@@ -31433,7 +32254,31 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "ember_inn": {
    "name": "Starfall Inn",
@@ -31468,7 +32313,48 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 9,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "inn"
   },
   "ember_town": {
    "name": "Starfall",
@@ -31936,7 +32822,24 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 5,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "potions"
   },
   "castle_ruins": {
    "name": "Castle Ruins",
@@ -32422,7 +33325,31 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "verdant_glades": {
    "name": "Oakhollow Glades",
@@ -32580,7 +33507,23 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ]
   },
   "training_hall": {
    "name": "Briarwick Training Hall",
@@ -32615,7 +33558,38 @@ window.GAME_DATA = {
    ],
    "forage": [],
    "enemies": [],
-   "signs": []
+   "signs": [],
+   "decor": [
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    }
+   ],
+   "stock": "arms"
   },
   "throne_room": {
    "name": "The Throne Room",
@@ -32625,7 +33599,7 @@ window.GAME_DATA = {
    "tiles": [
     "wwwwwwwwwwwwwwwww",
     "wwwwwwwwwwwwwwwww",
-    "wkkfffffcfffffkkw",
+    "wkkfffffffffffkkw",
     "wfffffffufffffffw",
     "wffffffuuuffffffw",
     "wfffffffufffffffw",
@@ -32662,7 +33636,59 @@ window.GAME_DATA = {
    "tier": {
     "level": 26,
     "mult": 3.0
-   }
+   },
+   "rug": "red",
+   "decor": [
+    {
+     "x": 8,
+     "y": 2,
+     "sprite": "wd_throne",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 6,
+     "y": 3,
+     "sprite": "sz_pillar",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "sprite": "sz_pillar",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 6,
+     "y": 6,
+     "sprite": "sz_pillar",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "sz_pillar",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 8,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 15,
+     "y": 8,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    }
+   ]
   }
  },
  "quests": [
@@ -88918,18 +89944,18 @@ function renderBag() {
   const who = BAG.who, me = who === 'player', Z = bagZones(who); if (BAG.z >= Z.length) { BAG.z = Z.length - 1; BAG.i = 0; }
   if (BAG.rc) { const p = xfPt(BAG.rc); BAG.rc = null; const q = (BAG._cells || []).find(r => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h); if (q && menus.length <= BAG.depth) { BAG.z = q.z; BAG.i = q.i; const z = Z[q.z]; if (z && z.cells[q.i]) bagAct(); } }
   let curK = '';
-  ctx.fillStyle = 'rgba(20,12,6,.62)'; ctx.fillRect(0, 0, VW, VH); BAG._b0 = buttons.length; panel(20, 8, 920, 580);
-  BAG._who = []; { let x = 36; for (const w of bagWho()) { const on = w === who, tw = 150; ctx.fillStyle = on ? UI.sel : UI.bg2; rr(x, 20, tw, 40, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
-    text(bagName(w), x + 10, 24, { bold: true, size: 15 }); text(w === 'player' ? `Level ${heroLvl()}` : `${D.helpers[w].title} ${hLvl(w)}`, x + 10, 43, { size: 11, color: UI.dim }); BAG._who.push({ x, y: 20, w: tw, h: 40, who: w }); x += tw + 8; } }
-  text(SET.mobile ? 'Tap a name to see what they carry' : 'Q / E: previous / next party member', 924, 33, { align: 'right', size: 12, color: UI.dim });
-  const box = (bx, by, bw, bh, title, sub) => { ctx.fillStyle = UI.bg2; rr(bx, by, bw, bh, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke(); if (title) text(title, bx + 10, by + 8, { bold: true, size: 14 }); if (sub) text(sub, bx + bw - 10, by + 11, { align: 'right', size: 11, color: UI.dim }); };
+  ctx.fillStyle = 'rgba(20,12,6,.62)'; ctx.fillRect(0, 0, VW, VH); BAG._b0 = buttons.length; panel(20, 8, 920, 580); titleBand(20, 8, 920, 'Items');
+  BAG._who = []; { let x = 112; for (const w of bagWho()) { const on = w === who, tw = 132; ctx.fillStyle = on ? UI.sel : UI.white; rr(x, 20, tw, 26, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
+    text(bagName(w), x + 9, 25, { bold: true, size: 14 }); text('Lv ' + (w === 'player' ? heroLvl() : hLvl(w)), x + tw - 8, 27, { size: 11, color: UI.dim, align: 'right' }); BAG._who.push({ x, y: 20, w: tw, h: 26, who: w }); x += tw + 6; } }
+  if (bagWho().length < 5) text(SET.mobile ? 'Tap a name' : 'Q / E: previous / next', 924, 27, { align: 'right', size: 12, color: '#ecd9ae' });
+  const box = (bx, by, bw, bh, title, sub) => { ctx.fillStyle = vgrad(by, by + bh, [[0, '#ead7a6'], [0.2, '#e6d19c'], [1, '#dcc48a']]); rr(bx, by, bw, bh, 7); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#a8803e'; ctx.stroke(); ctx.fillStyle = 'rgba(90,55,20,.10)'; rr(bx + 1, by + 1, bw - 2, 5, 4); ctx.fill(); if (title) text(title, bx + 10, by + 8, { bold: true, size: 14 }); if (sub) text(sub, bx + bw - 10, by + 11, { align: 'right', size: 11, color: UI.dim }); };
   const cells = BAG._cells = [];
-  const cell = (zi, i, cx, cy, s, c, per) => { const on = BAG.z === zi && BAG.i === i, H = BAG.hold, hd = H && (H.pouch ? curK === 'pouch' && c && c.id === H.pouch : H.who === who && H.k === curK && H.i === i); ctx.fillStyle = hd ? '#cfe3f7' : on ? UI.sel : UI.white; ctx.fillRect(cx, cy, s, s); ctx.lineWidth = on || hd ? 3 : 2; ctx.strokeStyle = hd ? UI.blue : on ? '#a8650a' : UI.border; ctx.strokeRect(cx, cy, s, s);
+  const cell = (zi, i, cx, cy, s, c, per) => { const on = BAG.z === zi && BAG.i === i, H = BAG.hold, hd = H && (H.pouch ? curK === 'pouch' && c && c.id === H.pouch : H.who === who && H.k === curK && H.i === i); ctx.fillStyle = hd ? '#cfe3f7' : on ? UI.sel : UI.white; rr(cx, cy, s, s, 5); ctx.fill(); ctx.lineWidth = on || hd ? 2.5 : 1.5; ctx.strokeStyle = hd ? UI.blue : on ? '#a8650a' : '#8a6a3a'; ctx.stroke();
     if (c) { const pad = Math.max(3, Math.round(s * 0.14)); if (item(c.id).sprite) drawSpr(item(c.id).sprite, cx + pad, cy + pad - 2, s - pad * 2); if (c.n > 1 || per > 1) text(String(c.n), cx + s - 3, cy + s - 13, { align: 'right', bold: true, size: 11, color: per > 1 && c.n >= per ? UI.red : UI.text }); }
     cells.push({ z: zi, i, x: cx, y: cy, w: s, h: s }); };
   const grid = (zi, z, gx, gy, s, cols) => { curK = z.k; for (let i = 0; i < z.slots; i++) cell(zi, i, gx + (i % cols) * (s + 4), gy + Math.floor(i / cols) * (s + 4), s, z.cells[i], z.k === 'pouch' ? z.per : stackOf((z.cells[i] || {}).id || '', z.per)); return Math.ceil(z.slots / cols) * (s + 4); };
   // left: gear
-  box(36, 68, 252, 508, 'Gear'); { const eq = eqOf(who); let y = 96; for (const sl of D.equipSlots || []) { const id = eq[sl.id]; ctx.fillStyle = UI.white; ctx.fillRect(48, y, 30, 30); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.strokeRect(48, y, 30, 30); if (id && item(id).sprite) drawSpr(item(id).sprite, 51, y + 3, 24);
+  box(36, 68, 252, 508, 'Gear'); { const eq = eqOf(who); let y = 96; for (const sl of D.equipSlots || []) { const id = eq[sl.id]; ctx.fillStyle = UI.white; rr(48, y, 30, 30, 5); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#8a6a3a'; ctx.stroke(); if (id && item(id).sprite) drawSpr(item(id).sprite, 51, y + 3, 24);
       text(sl.name, 86, y + 1, { size: 11, color: UI.dim }); text(id ? item(id).name : 'empty', 86, y + 14, { size: 13, bold: !!id, color: id ? UI.text : UI.dim }); y += 36; }
     const u = me ? null : helperUnit(who); y += 6; text(me ? `Health ${G.hp} / ${maxHp()}` : `Health ${u.maxHp}`, 48, y, { size: 13 }); text(`Attack ${me ? playerAtk() : u.atk}    Defence ${me ? playerDef() : u.def}`, 48, y + 18, { size: 13 }); if (me) text(`Spell power x${spellMult().toFixed(2)}`, 48, y + 36, { size: 13 });
     const [us, tot] = slotsUsed(who); text(`Carrying: ${us} of ${tot} slots`, 48, y + 58, { size: 12, color: us > tot ? UI.red : UI.dim });
@@ -89960,6 +90986,44 @@ function wdRubble(v) {      // a heap of fallen wall stones, one of eight, drawn
   for (let i = 0; i < 4; i++) { const x = 2 + Math.floor(r(i + 90) * (W - 8)), w = 3 + Math.floor(r(i + 95) * 3); g.fillStyle = '#2a2622'; g.fillRect(x - 1, H - 5, w + 2, 4); g.fillStyle = i % 2 ? '#8a8476' : '#a49e8e'; g.fillRect(x, H - 4, w, 2); }      // small stones at the foot
   const d = g.getImageData(0, 0, W, H); for (let i = 0; i < 26; i++) { const x = Math.floor(r(i + 100) * W), y = Math.floor(r(i + 130) * (H - 6)); for (const [dx, dy] of [[0, 0], [1, 0], [0, 1]]) { const k = ((y + dy) * W + x + dx) * 4; if (x + dx < W && d.data[k + 3] > 200 && d.data[k] > 90) { d.data[k] = 92; d.data[k + 1] = 124 + (i % 3) * 8; d.data[k + 2] = 60; } } }      // moss, only on stone
   g.putImageData(d, 0, 0); return (WD_RUBBLE[v] = c); }
+const WD_FCUT = {};
+function wdFcutRnd(seed) { let st = (seed * 2654435761) >>> 0; return () => { st = (Math.imul(st ^ (st >>> 15), 2246822519) + 0x9e3779b9) >>> 0; return ((st ^ (st >>> 13)) >>> 0) / 4294967296; }; }
+function wdWoodCounter() {      // the counter slab in wood tones (same light and dark as the stone one)
+  if (WD_FCUT.counter) return WD_FCUT.counter; const src = szCan('f_counter'), c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height), p = d.data; let sum = 0, n = 0; for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 0) { sum += p[i] + p[i + 1] + p[i + 2]; n += 3; } const mean = sum / (n || 1) || 120;
+  for (let i = 0; i < p.length; i += 4) { const l = Math.pow((p[i] + p[i + 1] + p[i + 2]) / 3 / mean, 1.5); p[i] = Math.min(255, 150 * l); p[i + 1] = Math.min(255, 100 * l); p[i + 2] = Math.min(255, 60 * l); }
+  g.putImageData(d, 0, 0); return (WD_FCUT.counter = c); }
+function wdShelfArt(kind, v) {      // the empty cabinet filled with what the room stocks; `v` picks one of four fillings
+  const key = kind + v; if (WD_FCUT[key]) return WD_FCUT[key]; const src = szCan('f_cabinet'); if (!src) return null;
+  const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0); const rnd = wdFcutRnd(v * 97 + kind.length * 13 + kind.charCodeAt(0)), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, pick = a => a[Math.floor(rnd() * a.length)], O = '#1c1412';
+  const bottle = (x, by) => { const w = 3 + Math.floor(rnd() * 2), h = 5 + Math.floor(rnd() * 3), col = pick([['#c8403c', '#e8706a'], ['#3c9a54', '#70c884'], ['#3a6cc0', '#74a0e8'], ['#8a4ab8', '#b884dc'], ['#d09a30', '#f0c868']]);
+    r(O, x - 1, by - h - 1, w + 2, h + 1); r(col[0], x, by - h, w, h); r(col[1], x, by - h, 1, h - 1); r(O, x + (w >> 1) - 1, by - h - 3, 3, 3); r('#d8d0c0', x + (w >> 1), by - h - 2, 1, 2); return w + 2; };
+  const jar = (x, by) => { r(O, x - 1, by - 7, 7, 7); r('#c8a878', x, by - 5, 5, 5); r('#e0c498', x, by - 5, 1, 4); r('#7a5a3a', x, by - 6, 5, 1); return 7; };
+  const sack = (x, by) => { r(O, x - 1, by - 6, 8, 6); r('#cbb48a', x, by - 5, 6, 5); r('#e2d0a8', x + 1, by - 5, 2, 3); r('#8a6a40', x + 2, by - 6, 2, 1); return 8; };
+  const bolt = (x, by) => { const col = pick([['#b04848', '#d87070'], ['#4a78b0', '#78a4d8'], ['#5a9a58', '#88c486'], ['#b89040', '#dcb868']]); r(O, x - 1, by - 5, 9, 5); r(col[0], x, by - 4, 7, 4); r(col[1], x, by - 4, 7, 1); r('#e8dcc0', x + 5, by - 3, 2, 2); return 9; };
+  const box = (x, by) => { r(O, x - 1, by - 6, 8, 6); r('#9a6a3c', x, by - 5, 6, 5); r('#b8864c', x, by - 5, 6, 1); r('#6a4424', x + 2, by - 4, 1, 4); return 8; };
+  const helm = (x, by) => { r(O, x - 1, by - 6, 8, 6); r('#8e96a2', x, by - 5, 6, 5); r('#c4ccd6', x + 1, by - 5, 3, 1); r('#2a2e36', x + 1, by - 2, 4, 1); return 8; };
+  const shield = (x, by) => { const col = pick(['#a83838', '#3a5ea8', '#3e8a4a']); r(O, x - 1, by - 8, 8, 8); r(col, x, by - 7, 6, 6); r(col, x + 1, by - 1, 4, 1); r('#d8c070', x + 2, by - 5, 2, 2); r('#e8e0d0', x, by - 7, 6, 1); return 8; };
+  const blade = (x, by) => { r(O, x - 1, by - 3, 11, 3); r('#c8d0da', x + 3, by - 2, 6, 1); r('#8a5a2c', x, by - 2, 2, 1); r('#d8b048', x + 2, by - 3, 1, 3); return 11; };
+  const ingots = (x, by) => { r(O, x - 1, by - 5, 9, 5); r('#7c848e', x, by - 2, 7, 2); r('#9aa2ac', x + 1, by - 4, 5, 2); r('#c0c8d0', x + 1, by - 4, 5, 1); return 9; };
+  const set = { potions: [bottle, bottle, bottle, jar], goods: [jar, sack, bolt, box, bolt], arms: [helm, shield, blade, ingots, shield] }[kind] || [jar];
+  for (const [x0, x1, by] of [[8, 26, 30], [30, 48, 30], [8, 26, 44], [30, 48, 44]]) { let x = x0 + 1 + Math.floor(rnd() * 2); for (let i = 0; i < 6; i++) { if (rnd() < 0.12) { x += 3; continue; } const f = pick(set), w = f === bottle ? 6 : f === blade ? 11 : f === bolt || f === ingots ? 9 : 8; if (x + w > x1) break; x += f(x, by) + (rnd() < 0.4 ? 1 : 0); } }
+  return (WD_FCUT[key] = c); }
+function wdAlembicArt() {      // the alchemy bench: a cabinet of bottles with glassware on top
+  if (WD_FCUT.alembic) return WD_FCUT.alembic; const base = wdShelfArt('potions', 2); if (!base) return null; const c = document.createElement('canvas'); c.width = base.width; c.height = base.height + 8; const g = c.getContext('2d'); g.drawImage(base, 0, 8);
+  const r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, O = '#1c1412';
+  r(O, 10, 9, 10, 10); r(O, 13, 3, 4, 7); r('#bfe6d8', 11, 10, 8, 8); r('#48c078', 11, 13, 8, 5); r('#8ae8b0', 12, 13, 2, 2); r('#dff4ee', 14, 4, 2, 6); r('#7a5a3a', 13, 2, 4, 2);      // round flask, green
+  r(O, 17, 5, 14, 2); r('#dff4ee', 18, 5, 12, 1); r(O, 29, 5, 3, 9);      // the arm across to the receiver
+  r(O, 26, 12, 9, 8); r('#bfe6d8', 27, 13, 7, 6); r('#d8a040', 27, 16, 7, 3); r('#f0d080', 28, 16, 2, 1);      // receiver, amber
+  r(O, 39, 8, 5, 12); r('#bfe6d8', 40, 9, 3, 10); r('#9a5ad0', 40, 13, 3, 6); r('#7a5a3a', 40, 8, 3, 1);      // tall vial, violet
+  return (WD_FCUT.alembic = c); }
+function wdSetTable(v) {      // an inn table with mugs and plates on it (candle space left in the middle)
+  const key = 'table' + v; if (WD_FCUT[key]) return WD_FCUT[key]; const src = szCan('f_table'); if (!src) return null; const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  const rnd = wdFcutRnd(v * 31 + 7), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, O = '#2a1a12';
+  const mug = (x, y) => { r(O, x - 1, y - 1, 6, 7); r('#b88a4a', x, y, 4, 5); r('#d8ae6c', x, y, 1, 5); r('#f4ecd8', x, y, 4, 2); r(O, x + 4, y + 1, 2, 3); r('#b88a4a', x + 4, y + 2, 1, 1); };
+  const plate = (x, y) => { r(O, x, y, 9, 5); r('#e6dcc6', x + 1, y + 1, 7, 3); r('#f6f0e0', x + 2, y + 1, 5, 1); r(rnd() < 0.5 ? '#a8683a' : '#c8a850', x + 3, y + 2, 3, 1); };
+  for (const sx of [4, 30]) { const yy = 5 + Math.floor(rnd() * 12); if (rnd() < 0.85) (rnd() < 0.5 ? mug : plate)(sx + Math.floor(rnd() * 5), yy); if (rnd() < 0.55) mug(sx + 3 + Math.floor(rnd() * 6), yy < 12 ? 18 : 4); }
+  return (WD_FCUT[key] = c); }
 function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile, or null (keep the old sprite)
   if (!sz()) return null; const h = wdHash(x, y), bio = wdBiome(); let n = null, tree = false;
   if (ch === 'T') {               // every blocked tree cell shows a tree: full-size ones in sparse woods; in dense woods big trees on diagonal lines, young trees between
@@ -89971,17 +91035,46 @@ function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile,
   else if (ch === 'r' && R.map && R.map.ruin) { const c = wdRubble(h >>> 2); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 'r') n = bio === 'quarry' && h % 2 ? 'stone' + (h >>> 2) % 6 : 'rock' + (h >>> 2) % 6;
   else if (ch === '"') n = 'fern' + (h >>> 2) % 2;      // tall grass you can walk through: low ferns only
-  else if (ch === 'c') { const f = szCan('f_counter'); if (!f) return null; const c = document.createElement('canvas'); c.width = 32; c.height = f.height; c.getContext('2d').drawImage(f, 32, 0, 32, f.height, 0, 0, 32, f.height); return { c, w: 1, h: f.height / 32 }; }
+  else if (ch === 'c') { const f = szCan('f_counter') && wdWoodCounter(); if (!f) return null; const row = R.map.tiles[y], lf = row[x - 1] === 'c', rt = row[x + 1] === 'c', k = 'ctr' + (lf ? 1 : 0) + (rt ? 1 : 0); if (!WD_FCUT[k]) { const c = document.createElement('canvas'); c.width = 32; c.height = f.height; const g = c.getContext('2d');
+      g.drawImage(f, 32, 0, 32, f.height, 0, 0, 32, f.height); g.fillStyle = '#3a2214'; if (!lf) g.fillRect(0, 0, 1, f.height); if (!rt) g.fillRect(31, 0, 1, f.height); g.fillStyle = 'rgba(255,220,170,.35)'; if (!lf) g.fillRect(1, 1, 1, f.height - 2); WD_FCUT[k] = c; }
+    return { c: WD_FCUT[k], w: 1, h: f.height / 32, back: 1 }; }
+  else if (ch === 'k' && R.map.stock && R.map.stock !== 'inn' && szCan('f_cabinet')) { const c = wdShelfArt(R.map.stock, (h >>> 4) % 4); return { c, w: c.width / 32, h: c.height / 32 }; }
+  else if (ch === 'M' && szCan('f_cabinet')) { const c = wdAlembicArt(); return { c, w: c.width / 32, h: c.height / 32 }; }
+  else if (ch === 't' && R.map.stock === 'inn' && szCan('f_table')) { const c = wdSetTable((h >>> 4) % 6); return { c, w: c.width / 32, h: c.height / 32, back: 1 }; }
+  else if (ch === 't' && szCan('f_table')) { const c = szCan('f_table'); return { c, w: c.width / 32, h: c.height / 32, back: 1 }; }
   else { n = WD_PIECE[ch] || null; if (ch === 'S') { const sg = (R.map.signs || []).find(sg => sg.x === x && sg.y === y); if (sg && sg.post) n = 'crosspost'; else if (sg && sg.small && szCan('sign_small')) n = 'sign_small'; }
     if (ch === 'E' && wdExitGap(R.map, x, y)) n = null; }
   const c = n && (tree ? gustFrame(n, h >>> 9) : szFrame(n, h >>> 9)); return c ? { c, w: c.width / 32, h: c.height / 32, tree } : null;
 }
+const WD_RUG = {};
+function wdRugArt(tint) {      // the rug art, or a tinted copy of it
+  const src = szCan('rug'); if (!tint) return src; if (WD_RUG[tint]) return WD_RUG[tint];
+  const c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  const T = { red: [150, 44, 52], violet: [104, 72, 150] }[tint] || [150, 44, 52], d = g.getImageData(0, 0, c.width, c.height), p = d.data; let sum = 0, n = 0;
+  for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 0) { sum += p[i] + p[i + 1] + p[i + 2]; n += 3; } const mean = sum / (n || 1) || 100;
+  for (let i = 0; i < p.length; i += 4) { const l = (p[i] + p[i + 1] + p[i + 2]) / 3 / mean; p[i] = Math.min(255, T[0] * l); p[i + 1] = Math.min(255, T[1] * l); p[i + 2] = Math.min(255, T[2] * l); }      // same light and dark, new colour
+  g.putImageData(d, 0, 0); return (WD_RUG[tint] = c); }
+function wdRugCell(g, mp, x, y, X, Y) {      // one rug square in four quarters: each takes border, corner or middle from the art by its own neighbours
+  const art = wdRugArt(mp.rug), is = (i, j) => (mp.tiles[j] || '')[i] === 'u', W = art.width, H = art.height;
+  for (let qy = 0; qy < 2; qy++) for (let qx = 0; qx < 2; qx++) { const ex = !is(x + (qx ? 1 : -1), y), ey = !is(x, y + (qy ? 1 : -1));
+    const sx = ex ? (qx ? W - 16 : 0) : 32 + ((x + qx) % 2) * 16 + (qx ? 16 : 0), sy = ey ? (qy ? H - 16 : 0) : 32 + qy * 16;
+    g.drawImage(art, Math.min(W - 16, sx), Math.min(H - 16, sy), 16, 16, X + qx * 16, Y + qy * 16, 16, 16); } }
+function wdThrone() {      // the king's seat, drawn once
+  const c = document.createElement('canvas'); c.width = 36; c.height = 60; const g = c.getContext('2d'), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const O = '#2a1a10', G1 = '#e8c060', G2 = '#b8862e', G3 = '#84601e', R1 = '#d05060', R2 = '#a82838', R3 = '#74182a';
+  r(O, 6, 3, 24, 36); r(O, 5, 0, 5, 7); r(O, 26, 0, 5, 7); r(O, 14, 0, 8, 5); r(O, 2, 30, 32, 24); r(O, 6, 52, 6, 8); r(O, 24, 52, 6, 8);      // outline
+  r(G2, 7, 4, 22, 34); r(G1, 7, 4, 22, 2); r(G3, 27, 6, 2, 32); r(G2, 6, 1, 3, 5); r(G1, 6, 1, 3, 1); r(G2, 27, 1, 3, 5); r(G1, 27, 1, 3, 1); r(G2, 15, 1, 6, 3); r(G1, 16, 1, 4, 1);      // back frame, finials, crest
+  r(R2, 10, 8, 16, 26); r(R1, 10, 8, 16, 3); r(R3, 24, 11, 2, 23); r(R3, 10, 32, 16, 2); for (let i = 0; i < 3; i++) { r(G1, 13 + i * 4, 15, 2, 2); r(G1, 15 + (i % 2) * 4, 22, 2, 2); }      // padded back with studs
+  r(G2, 3, 31, 6, 16); r(G1, 3, 31, 6, 2); r(G3, 7, 33, 2, 14); r(G2, 27, 31, 6, 16); r(G1, 27, 31, 6, 2); r(G3, 31, 33, 2, 14);      // arms
+  r(R2, 9, 36, 18, 8); r(R1, 9, 36, 18, 3); r(R3, 9, 43, 18, 1); r(G2, 3, 44, 30, 9); r(G1, 3, 44, 30, 2); r(G3, 3, 51, 30, 2); r(G3, 16, 46, 4, 4); r(G1, 17, 47, 2, 2);      // seat, apron, jewel
+  r(G3, 7, 53, 4, 6); r(G3, 25, 53, 4, 6); return c; }
 function wdDecorArt(name) {       // 32px versions of decor sprites: shop signs (on a post when free-standing), market stalls, greenhouse glass
   if (!sz()) return null; const k = 'wdd_' + name; if (SZC[k]) return SZC[k];
   let c = null;
   if (name.startsWith('b_') && szCan('sign_' + name.slice(2))) { const sg = szCan('sign_' + name.slice(2)), pa = szCan('post_arm');
     c = document.createElement('canvas'); c.width = 40; c.height = pa.height; const g = c.getContext('2d'); g.drawImage(pa, 0, 0); g.drawImage(sg, 8, 8); }
   else if (name.startsWith('sz_')) c = szCan(name.slice(3));      // v0.39: any Szadi piece as a decoration (the castle's towers and hall)
+  else if (name === 'wd_throne') c = wdThrone();
   else if (name === 'i_stall') c = szCan('cart'); else if (name === 't_glass') c = szCan('glass');
   return (SZC[k] = c);
 }
@@ -90124,7 +91217,7 @@ function wdGround(mp) {           // the whole map's ground at 32px per square, 
       for (let i = 0; i < 32; i += 2) { const k = (out ? i : 30 - i) / 30; g.fillStyle = `rgba(236,226,186,${(0.08 + 0.62 * k * k).toFixed(3)})`; g.fillRect(X + 3, Y2 + i, 26, 2); }
       g.fillStyle = 'rgba(236,226,186,.16)'; g.fillRect(X + 1, Y2, 2, 32); g.fillRect(X + 29, Y2, 2, 32); }
     if (WD_FLAT.has(ch) && !(mp.outdoor && WD_HOUSE.has(ch))) { const fl = D.szadi && szCan(ch === 'p' ? 'planter' : ch === 'u' ? 'rug' : '');
-      if (fl && ch === 'u') g.drawImage(fl, 48, 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); else if (fl) g.drawImage(fl, (x + M) * 32, (y + M) * 32); else if (ch !== 'D' || !D.szadi) g.drawImage(keyedSprite(tileDef(ch).sprite), (x + M) * 32, (y + M) * 32, 32, 32);
+      if (fl && ch === 'u') wdRugCell(g, mp, x, y, (x + M) * 32, (y + M) * 32); else if (fl) g.drawImage(fl, (x + M) * 32, (y + M) * 32); else if (ch !== 'D' || !D.szadi) g.drawImage(keyedSprite(tileDef(ch).sprite), (x + M) * 32, (y + M) * 32, 32, 32);
       else if (!mp.outdoor && !(mp.tiles[y - 1] && WD_WALL.has(mp.tiles[y - 1][x]))) { const X = (x + M) * 32, Y2 = (y + M) * 32; g.fillStyle = '#3a2418'; g.fillRect(X + 3, Y2 + 6, 26, 20); g.fillStyle = '#a8793f'; g.fillRect(X + 5, Y2 + 8, 22, 16); g.fillStyle = '#c99a58'; for (let i = 0; i < 4; i++) g.fillRect(X + 7 + i * 5, Y2 + 10, 2, 12); } }      // doormat in an exit doorway
   }
   mp._wdgL = lightOn(); if (mp._wdgL) wdBakeGround(mp, c, M);
@@ -90216,6 +91309,7 @@ function wdRoomSources(mp) {      // what gives light in an indoor map, found on
     else if (ch === 'M') L.push({ x: x + 0.5, y: y + 0.4, r: 2.2, col: '130,255,190', a: 0.6, bloom: 0.8, bcol: '90,230,160', by: -0.4 });
     else if (ch === 'E') L.push({ x: x + 0.5, y: y + 0.5, r: 3.2, col: '226,236,255', a: 0.8, day: true });
     else if (ch === 'D' && y > h / 2) L.push({ x: x + 0.5, y: y + 0.2, r: 2.6, col: '236,240,255', a: 0.6, day: true }); }
+  for (const d of mp.decor || []) if (d.sprite === 'sz_hearth' && !d.hide) L.push({ x: d.x + 0.5 + (d.dx || 0), y: d.y + 0.7, r: 4.2, col: '255,168,88', a: 0.95, fl: 7, bloom: 0.9, bcol: '255,150,60', by: -0.35 });      // v0.39.27: fireplaces
   mp._lsrcT = mp.tiles; return (mp._lsrc = { L, candles });
 }
 function wdCandle(fx, fy, sq) {      // a small candle standing on a table or counter
@@ -90238,6 +91332,32 @@ function wdRoomLight(h, mp, V, px, py) {      // rooms and caves: a dim room wit
   ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(LT_LM, 0, 0, VW, VH);
   ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r, col, al] of blooms) glow(ctx, x, y, r, col, al); ctx.restore();
 }
+function wdEmberSpots(mp) {      // Ember Isles: where the ground cracks glow, and where the crystals stand
+  if (mp._ember) return mp._ember; const vents = [], crys = [], t = mp.tiles, busy = new Set();
+  for (const k of ['npcs', 'signs', 'forage', 'warps', 'decor', 'lots']) for (const o of mp[k] || []) busy.add(o.x + ',' + o.y);
+  for (let y = 1; y < t.length - 1; y++) for (let x = 1; x < t[0].length - 1; x++) { if (t[y][x] === '*') { crys.push([x, y]); continue; }
+    if (t[y][x] !== 'x' || busy.has(x + ',' + y) || ltRnd(x, y, 301) > 0.034) continue; let open = true; for (let j = -1; j < 2 && open; j++) for (let i = -1; i < 2; i++) if (t[y + j][x + i] !== 'x') { open = false; break; } if (open) vents.push([x, y]); }
+  return (mp._ember = { vents, crys }); }
+function wdEmberPulse(x, y) { return SET.still ? 0.85 : 0.72 + 0.28 * Math.sin(R.t * 1.3 + x * 2.3 + y * 1.1); }
+function wdEmberCracks(mp, V, add, sqAt, xA, xB, yA, yB) {      // the cracks, drawn flat on the ground
+  if (mp.region !== 'ember' || !mp.outdoor) return;
+  for (const [x, y] of wdEmberSpots(mp).vents) { if (x < xA - 1 || x > xB + 1 || y < yA - 1 || y > yB + 1) continue;
+    add(y + 0.02, () => { const [cx, cy] = V.pt(x + 0.5, y + 0.55), sq = sqAt(y), p = wdEmberPulse(x, y), path = () => { ctx.beginPath();
+        for (let b = 0; b < 3; b++) { let ang = b * 2.1 + ltRnd(x, y, 310 + b) * 1.2, px2 = cx, py2 = cy; ctx.moveTo(px2, py2);
+          for (let sgm = 0; sgm < 3; sgm++) { ang += (ltRnd(x * 3 + sgm, y * 3 + b, 320) - 0.5) * 1.3; const l = sq * (0.13 + 0.1 * ltRnd(x + sgm, y + b, 330)); px2 += Math.cos(ang) * l; py2 += Math.sin(ang) * l * 0.6; ctx.lineTo(px2, py2); } } };
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; path(); ctx.strokeStyle = 'rgba(20,8,6,.8)'; ctx.lineWidth = sq * 0.13; ctx.stroke();
+      path(); ctx.strokeStyle = `rgba(255,96,24,${(0.95 * p).toFixed(3)})`; ctx.lineWidth = sq * 0.06; ctx.stroke(); path(); ctx.strokeStyle = `rgba(255,214,120,${p.toFixed(3)})`; ctx.lineWidth = sq * 0.018; ctx.stroke(); ctx.restore(); }); }
+}
+function wdEmberGlow(mp, V, sq, nt, S) {      // after the hour's light: halos on the crystals and cracks, rising sparks, a warm haze low down
+  const E = wdEmberSpots(mp), halo = (x, y, r, col, al) => { if (al <= 0.004 || x < -r || y < -r || x > VW + r || y > VH + r) return; const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al.toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = gr; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const [x, y] of E.crys) { if (G.mined && G.mined[R.mapId + ':' + x + ',' + y]) continue; const [cx, cy] = V.pt(x + 0.5, y + 0.9), tw = SET.still ? 1 : 0.88 + 0.12 * Math.sin(R.t * 2.1 + x * 1.9 + y); halo(cx, cy - sq * 0.75, sq * 1.25, '90,130,255', (0.13 + 0.25 * nt) * tw); }
+  for (const [x, y] of E.vents) { const [cx, cy] = V.pt(x + 0.5, y + 0.55), p = wdEmberPulse(x, y); halo(cx, cy, sq * 0.8, '255,110,40', (0.1 + 0.22 * nt) * p);
+    if (cx < -sq || cx > VW + sq || cy < -sq || cy > VH + sq * 2) continue;
+    for (let i = 0; i < 3; i++) { const a = SET.still ? (i + 0.4) / 3 : (R.t * (0.2 + 0.07 * ltRnd(x, y, 340 + i)) + i / 3 + ltRnd(x, y, 350)) % 1, sx = cx + (ltRnd(x + i, y, 360) - 0.5) * sq * 0.5 + Math.sin(a * 6 + i * 2) * sq * 0.12, sy = cy - a * sq * 1.7, u = Math.max(1, Math.round(sq / 32)), al = Math.sin(Math.min(1, a * 4) * Math.PI / 2) * (1 - a);
+      ctx.fillStyle = `rgba(255,${170 - Math.round(90 * a)},60,${(0.9 * al).toFixed(3)})`; ctx.fillRect(Math.round(sx), Math.round(sy), u, u); } }
+  const hz = ctx.createLinearGradient(0, VH, 0, VH * 0.45); hz.addColorStop(0, `rgba(255,96,40,${(0.07 - 0.03 * nt).toFixed(3)})`); hz.addColorStop(1, 'rgba(255,96,40,0)'); ctx.fillStyle = hz; ctx.fillRect(0, 0, VW, VH);
+  ctx.restore(); }
 function wdLamps(mp) {      // where the street lamps stand: lamp decorations and lot posts
   if (mp._lamps && mp._lampsD === mp.decor) return mp._lamps; const out = [];
   for (const d of mp.decor || []) if (d.sprite === 'sz_lantern') out.push([d.x, d.y]);
@@ -90291,7 +91411,7 @@ function wdBirds(mp, V, px, py, add, sqAt) {      // small birds on the plazas b
       const X = Math.round(fx), Y = Math.round(fy - up * sq); ctx.translate(X, Y); if (left) ctx.scale(-1, 1); ctx.drawImage(im, -6 * u, -10 * u, 13 * u, 11 * u); ctx.restore(); }); }
 }
 function wdHourLight(h, mp, V, px, py) {      // the colour of the hour over the whole outdoor picture; at night, lamp light cut out of it
-  const a = hourLight(h), nt = nightK(a), S = sunAt(h);
+  const a0 = hourLight(h), nt = nightK(a0), S = sunAt(h), ember = mp.region === 'ember', a = ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt)), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0;      // v0.39.26: the Ember Isles lean warm
   if (nt <= 0.01) { if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
   else { if (!LT_LM) { LT_LM = document.createElement('canvas'); LT_LM.width = VW / 2; LT_LM.height = VH / 2; }
     const g = LT_LM.getContext('2d'), sq = V.sq(py), fl = SET.still ? 1 : 1 + 0.018 * Math.sin(R.t * 7.3) + 0.012 * Math.sin(R.t * 12.1);
@@ -90300,12 +91420,15 @@ function wdHourLight(h, mp, V, px, py) {      // the colour of the hour over the
     if (R.scene !== 'title') { const [hx, hy] = V.pt(px, py - 0.2); glow(hx, hy, 3.1 * sq * fl, '255,214,160', 0.75 * nt); }      // the hero's lantern
     for (const b of wdHouses(mp)) { const kit = wdHouseArt(b, mp), L = kit && wdLitWall(kit); if (!L) continue; const [fx0, fy0] = V.pt(b.x0, b.y1 + 1, 0), [ex0, ey] = V.pt(b.x0, b.y1 + 1, b.wall), [ex1] = V.pt(b.x1 + 1, b.y1 + 1, b.wall);
       for (const [sx, sy] of L.spots) { const x = ex0 + (ex1 - ex0) * sx; glow(x, fy0 + sq * 0.25, sq * 2.3, '255,186,104', 0.85 * nt); glow(x, ey + (fy0 - ey) * sy, sq * 0.8, '255,226,170', nt); } }
+    if (ember) { const E = wdEmberSpots(mp); for (const [x, y] of E.crys) { if (G.mined && G.mined[R.mapId + ':' + x + ',' + y]) continue; const [cx, cy] = V.pt(x + 0.5, y + 0.8); glow(cx, cy, sq * 2.6, '110,140,255', 0.75 * nt); }
+      for (const [x, y] of E.vents) { const [cx, cy] = V.pt(x + 0.5, y + 0.55); glow(cx, cy, sq * 1.7, '255,120,56', 0.7 * nt * wdEmberPulse(x, y)); } }
     const lamps = wdLamps(mp); for (const [lx, ly] of lamps) { const [x, y] = V.pt(lx + 0.5, ly + 0.9), lf = SET.still ? 1 : 1 + 0.03 * Math.sin(R.t * 6.1 + lx * 1.7 + ly);
       glow(x + sq * 0.2, y - sq * 0.1, sq * 4.2 * lf, '255,196,120', nt); glow(x + sq * 0.2, y - sq * 0.1, sq * 2.2 * lf, '255,206,140', 0.8 * nt); glow(x + sq * 0.3, y - sq * 2.1, sq * 1.1, '255,226,170', nt); }
     ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(LT_LM, 0, 0, VW, VH);
     ctx.globalCompositeOperation = 'lighter'; for (const [lx, ly] of lamps) { const [x, y] = V.pt(lx + 0.5, ly + 0.9), bx = x + sq * 0.3, by = y - sq * 2.1, r = sq * 0.75; if (bx < -r || by < -r || bx > VW + r || by > VH + r) continue;
       const gr = ctx.createRadialGradient(bx, by, 0, bx, by, r); gr.addColorStop(0, `rgba(255,200,110,${(0.34 * nt).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = gr; ctx.fillRect(bx - r, by - r, r * 2, r * 2); }
     ctx.restore(); }
+  if (ember) wdEmberGlow(mp, V, V.sq(py), nt, S);
   if (S.day && S.up < 0.55) { const k = (0.55 - S.up) / 0.55, gr = ctx.createLinearGradient(S.dx < 0 ? VW : 0, 0, S.dx < 0 ? 0 : VW, VH * 0.5); gr.addColorStop(0, `rgba(255,170,96,${(0.26 * k).toFixed(3)})`); gr.addColorStop(0.7, 'rgba(255,170,96,0)');
     ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gr; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
 }
@@ -90420,25 +91543,26 @@ function renderWorldDio(mp, ppx, ppy) {
   const up = (img, mx, my, wSq, hSq, seeThrough) => { if (castNext) { castNext = false; casts.push({ img, mx, my, w: wSq, h: hSq }); } up0(img, mx, my, wSq, hSq, seeThrough); };
   const shadowAt = (mx, my, r, fig) => { if (LT && LT.day && !fig) { castNext = true; return; } add(my - 0.01, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (!P.ortho && fy < P.FY + 8) return; ctx.fillStyle = LT ? 'rgba(8,10,30,.32)' : 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * r * (LT ? 0.85 : 1), sq * r * (LT ? 0.29 : 0.32), 0, 0, 7); ctx.fill(); }); };
   for (const b of wdHouses(mp)) if (b.x1 >= xA && b.x0 <= xB && b.y1 >= yA && b.y0 <= yB) { if (LT && LT.day) casts.push(b); add(b.y1 + 1, () => wdDrawHouse(V, b, px)); if (mp.town) add(b.y1 + 1.0005, () => wdChimney(V, b, sqAt)); }
-  wdBirds(mp, V, px, py, add, sqAt);
+  wdBirds(mp, V, px, py, add, sqAt); wdEmberCracks(mp, V, add, sqAt, xA, xB, yA, yB);
   const decoAt = {}; for (const d of mp.decor || []) if (!d.flag || G.flags[d.flag]) decoAt[d.x + ',' + d.y] = d;
   for (let y = Math.max(0, yA); y < Math.min(h, yB); y++) for (let x = Math.max(0, xA); x < Math.min(w, xB); x++) {
     const ch = mp.tiles[y][x], wh = wdWallH(mp, x, y);
     if (wh && wdDeep(mp, x, y)) { add(y, () => wdThinRect(V, x - 0.02, y - 0.02, x + 1.02, y + 1.02, 0, 0, WD_THIN.bg)); continue; }
     if (wh) { add(y + 1 - 0.001 * Math.abs(x + 0.5 - px), () => wdDrawBlock(V, mp, x, y, wh, px)); continue; }
-    if (CND && CND.has(x + ',' + y)) add(y + 0.96, () => { const [cx, cy] = pt(x + 0.5, y + 0.95), sq = sqAt(y); wdCandle(cx, cy - sq * 0.66, sq); });
+    if (CND && CND.has(x + ',' + y)) add(y + 0.83, () => { const [cx, cy] = pt(x + 0.5, y + 0.82), sq = sqAt(y); wdCandle(cx, cy - sq * 0.66, sq); });
     const art = wdPropArt(ch, x, y); if (ch === 'E' && wdExitGap(mp, x, y)) continue;
     if (art && ch === '"') { up(art.c, x + 0.5 + ((wdHash(x, y) >>> 5) % 5 - 2) * 0.06, y + 0.8, art.w, art.h); continue; }
     if (t32().chars[ch] || WD_FLAT.has(ch) || (mp.outdoor && WD_HOUSE.has(ch))) continue;
     if (art && ch === 'C') { up(art.c, x + 0.5, y + 0.998, art.w, art.h); continue; }      // in front of the rocks beside it
     if (art && ch === 'O' && LT && LT.day) { casts.push({ round: 1, mx: x + 0.5, my: y + 0.95 - art.w * 0.2, rx: art.w * 0.47, ry: art.w * 0.2, rim: 0.34, top: art.h * 0.8, bowl: art.h * 0.5 }); up(art.c, x + 0.5, y + 0.95, art.w, art.h); continue; }      // a round basin: its own round shadow
+    if (art && art.back) { up(art.c, x + 0.5, y + 0.82, art.w, art.h); continue; }      // v0.39.29: a person beside a table or counter stands in front of it
     if (art) { shadowAt(x + 0.5, y + 0.85, Math.min(0.9, art.w * 0.28)); up(art.c, x + 0.5, y + 0.95, art.w, art.h, art.tree); continue; }
     const tall = /[TYy]/.test(ch), shelf = ch === 'k'; shadowAt(x + 0.5, y + 0.85, tall ? 0.42 : 0.34);
     up(keyedSprite(tileDef(ch).sprite), x + 0.5, y + 0.92, tall ? 1.5 : 1, tall ? 1.5 : shelf ? 1.3 : 1); }
   if (!mp.outdoor && sz()) for (let y = Math.max(0, yA); y < Math.min(h, yB); y++) for (let x = Math.max(0, xA); x < Math.min(w, xB); x++) if (mp.tiles[y][x] === 'D' && wdWallH(mp, x, y - 1) >= 1) {
     const dr = szCan('door'); add(y + 0.02, () => { const [fx, fy] = pt(x + 0.5, y + 0.02), sq = sqAt(y); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#1a1210'; ctx.fillRect(fx - sq * 0.56, fy - sq * 1.62, sq * 1.12, sq * 1.62); ctx.drawImage(dr, fx - sq / 2, fy - sq * 1.53, sq, sq * 1.53); ctx.restore(); }); }
   for (const hb of wdHarbor(mp)) { const c = szCan(hb.n); if (c) up(c, hb.at[0], hb.at[1], c.width / 32, c.height / 32); }
-  for (const d of Object.values(decoAt)) { const ch = (mp.tiles[d.y] || '')[d.x]; if (mp.outdoor && WD_HOUSE.has(ch)) continue; const da = d.sprite === 'sz_lantern' && sz() ? szFrame('lantern') : wdDecorArt(d.sprite), dsc = d.scale || 1; if (da && d.life) shadowAt(d.x + 0.5, d.y + 0.85, Math.min(0.5, da.width / 32 * 0.3)); if (da) up(da, d.x + 0.5, d.y + 0.95, da.width / 32 * dsc, da.height / 32 * dsc, d.see); else up(sprite(d.sprite), d.x + 0.5, d.y + 0.92, 1, 1); }
+  for (const d of Object.values(decoAt)) { const ch = (mp.tiles[d.y] || '')[d.x]; if (d.hide || (mp.outdoor && WD_HOUSE.has(ch))) continue; const da = d.sprite === 'sz_lantern' && sz() ? szFrame('lantern') : d.sprite === 'sz_hearth' && sz() ? szFrame('hearth') : wdDecorArt(d.sprite), dsc = d.scale || 1; if (da && d.life && mp.outdoor) shadowAt(d.x + 0.5, d.y + 0.85, Math.min(0.5, da.width / 32 * 0.3)); if (da) up(da, d.x + 0.5 + (d.dx || 0), d.y + 0.95, da.width / 32 * dsc, da.height / 32 * dsc, d.see); else up(sprite(d.sprite), d.x + 0.5, d.y + 0.92, 1, 1); }
   for (const f of placedFurniture()) { const fc = sz() && szFrame({ bed: 'f_bed', desk: 'f_table', hearth: 'hearth', alembic: 'f_cabinet', chest: 'f_crate', jars: 'f_shelf' }[f.k]); if (fc) up(fc, f.x + 0.5, f.y + 0.95, fc.width / 32, fc.height / 32); else up(sprite(f.sprite), f.x + 0.5, f.y + 0.92, 1, 1); }
   (mp.forage || []).forEach((f, i) => { const fade = wildFade(i); if (!forageReady(R.mapId, i) && !fade) return; const kind = wildKind(f), spr = sprite(item(f.item).sprite), yk = kind === 'tree' ? f.y + 0.99 : f.y + 0.86;
     if (fade) { add(yk - 0.02, () => { ctx.globalAlpha = fade; }); add(yk + 0.02, () => { ctx.globalAlpha = 1; }); }
@@ -91593,13 +92717,13 @@ function dollClick(c) {
 function renderDoll() {
   const who = DOLL.who, st = dollStats(who), eq = eqOf(who);
   panel(40, 20, 880, 584);
-  text('Equipment', 64, 36, { bold: true, size: 22, color: UI.border });
+  titleBand(40, 20, 880, 'Equipment');
   // character tabs
   DOLL._tabs = []; let tx = 220;
   for (const w of dollWho()) { const nm = w === 'player' ? 'You' : D.helpers[w].name; ctx.font = `bold 15px ${FONT}`; const tw = ctx.measureText(nm).width + 24;
     ctx.fillStyle = w === who ? UI.sel : UI.white; rr(tx, 34, tw, 28, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
     text(nm, tx + tw / 2, 40, { bold: true, size: 15, align: 'center' }); DOLL._tabs.push({ x: tx, y: 34, w: tw, h: 28, who: w }); tx += tw + 8; }
-  text('< >  switch', tx + 6, 41, { size: 13, color: UI.dim });
+  text('< >  switch', tx + 6, 41, { size: 13, color: '#ecd9ae' });
   DOLL._close = { x: 852, y: 32, w: 44, h: 30 }; ctx.fillStyle = UI.white; rr(852, 32, 44, 30, 6); ctx.fill(); ctx.stroke(); text('X', 874, 38, { bold: true, align: 'center' });
   // portrait: slowly turns and walks
   ctx.fillStyle = '#cfe7a9'; rr(180, 104, 200, 316, 10); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = UI.bg2; ctx.stroke();
