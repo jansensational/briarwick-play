@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.79</title>
+<title>Reagents of Briarwick v0.39.81</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.79",
+  "version": "0.39.81",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -99245,7 +99245,11 @@ function wdGround(mp) {      // v0.39.61: the ground in the colours of the seaso
   if (FL) { if (!gd._fl) { const o = document.createElement('canvas'); o.width = gd.c.width; o.height = gd.c.height; const g = o.getContext('2d'); g.drawImage(gd.c, 0, 0);      // v0.39.62: the region's floor
       mp.tiles.forEach((row, y) => { for (let x = 0; x < row.length; x++) { if (row[x] !== 'f') continue; const im = g.getImageData((x + gd.M) * 32, (y + gd.M) * 32, 32, 32), d = im.data; for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 3 + d[i + 1] * 4 + d[i + 2]) / 8, c = FL(L); d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } g.putImageData(im, (x + gd.M) * 32, (y + gd.M) * 32); } });
       gd._fl = Object.assign({}, gd, { c: o }); } return gd._fl; }
-  if (!s) return gd; if (gd._s !== s) { gd._sc = Object.assign({}, gd, { c: wdSeasonCan(gd.c, s, true), over: wdSeasonCan(gd.over, s, true) }); gd._s = s; } return gd._sc; }
+  if (!s) return gd; if (gd._s !== s) { gd._sc = Object.assign({}, gd, { c: wdSeasonCan(gd.c, s, true), over: wdSeasonCan(gd.over, s, true) }); gd._s = s;
+    if (s === 3 && gd.deco && !gd._sc.c._snowFl) { gd._sc.c._snowFl = 1; const g = gd._sc.c.getContext('2d');      // v0.39.81: flowers lie under the snow
+      for (const [x, y] of gd.deco) { const im = g.getImageData((x + gd.M) * 32, (y + gd.M) * 32, 32, 32), d = im.data; let ch = false; for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mx - mn < 44) continue; const w = 0.8; d[i] += (226 - d[i]) * w; d[i + 1] += (232 - d[i + 1]) * w; d[i + 2] += (244 - d[i + 2]) * w; ch = true; } if (ch) g.putImageData(im, (x + gd.M) * 32, (y + gd.M) * 32); } }
+    if (mp.sea && !gd._sc.c['_warm' + s]) { gd._sc.c['_warm' + s] = 1; for (const k of ['c', 'over']) { const cv = gd._sc[k], g = cv.getContext('2d'), X = (7 + gd.M) * 32, Y = (36 + gd.M) * 32; g.clearRect(X, Y, cv.width - X, cv.height - Y); g.drawImage(gd[k], X, Y, cv.width - X, cv.height - Y, X, Y, cv.width - X, cv.height - Y); } } }
+  return gd._sc; }
 function wdBeyond(T, mp, x, y) {      // v0.39.75: what lies on a square past the map's edge: [terrain, standing thing or null]
   const w = mp.tiles[0].length, h = mp.tiles.length, cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), A0 = t32Terr(T, mp, cx, cy), wetT = b => b === 'water' || b === 'deep';
   if (wetT(A0) || [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, -2], [2, 0], [-2, 0]].some(([i, j]) => cx + i >= 0 && cy + j >= 0 && cx + i < w && cy + j < h && wetT(t32Terr(T, mp, cx + i, cy + j)))) return [wetT(A0) ? A0 : 'water', null];
@@ -99312,7 +99316,7 @@ function wdGround0(mp) {           // the whole map's ground at 32px per square,
   if (mp._wdg && mp._wdgT === mp.tiles && mp._wdgL === lightOn()) return mp._wdg; const T = t32(); if (!T || (D.szadi && !sz())) return null;
   const M = mp.outdoor && !mp.cave ? 16 : 12, w = mp.tiles[0].length, h = mp.tiles.length, c = document.createElement('canvas'); c.width = (w + 2 * M) * 32; c.height = (h + 2 * M) * 32;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
-  const over = document.createElement('canvas'); over.width = c.width; over.height = c.height; const g2 = over.getContext('2d'); g2.imageSmoothingEnabled = false; const wet = []; let both = null;
+  const over = document.createElement('canvas'); over.width = c.width; over.height = c.height; const g2 = over.getContext('2d'); g2.imageSmoothingEnabled = false; const wet = [], deco = []; let both = null;
   for (let y = -M; y < h + M; y++) for (let x = -M; x < w + M; x++) { both = null;
     const inside = x >= 0 && y >= 0 && x < w && y < h, cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), A0 = t32Terr(T, mp, cx, cy), wetT = b => b === 'water' || b === 'deep', A = inside ? A0 : wdBeyond(T, mp, x, y)[0], TA = T.terrain[A];      // a pier that runs to the edge has sea beyond it too
     const cell = (row, col) => { g.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); if (both) { g2.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); both.o = 1; } };
@@ -99348,7 +99352,7 @@ function wdGround0(mp) {           // the whole map's ground at 32px per square,
           if (d < 0) { const b = (py < 16 ? out.N : out.S) || (px < 16 ? out.W : out.E) || fill, i = ((T.terrain[b].row * 32 + py) * SP.w + col * 32 + px) * 4; return [SP.d[i], SP.d[i + 1], SP.d[i + 2], 255]; }
           if (d < 2) return [44, 36, 32, 150]; if (d < 3) return [255, 248, 230, 70]; return [30, 24, 20, 26]; });
         if (pc) g.drawImage(pc, X0, Y0); } }
-    const ch = mp.tiles[y][x], dc = T.deco[ch]; if (dc && !(ch === '"' && D.szadi)) cell(dc.row, (x * 3 + y * 5) % dc.n);
+    const ch = mp.tiles[y][x], dc = T.deco[ch]; if (dc && !(ch === '"' && D.szadi)) { cell(dc.row, (x * 3 + y * 5) % dc.n); deco.push([x, y]); }
     if (mp.ruin && !tileDef(ch).solid && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (mp.tiles[y + dy] || '')[x + dx] === '#') && ltRnd(x, y, 91) < 0.6) { const X = (x + M) * 32, Y2 = (y + M) * 32, nS = 2 + Math.floor(ltRnd(x, y, 92) * 4);
       for (let i = 0; i < nS; i++) { const sx2 = X + 3 + Math.floor(ltRnd(x * 5 + i, y, 93) * 24), sy2 = Y2 + 4 + Math.floor(ltRnd(x, y * 5 + i, 94) * 22), sw = 3 + Math.floor(ltRnd(x + i, y + i, 95) * 5), sh = 2 + Math.floor(ltRnd(x - i, y + i, 96) * 3);
         g.fillStyle = 'rgba(20,18,16,.35)'; g.fillRect(sx2, sy2 + sh, sw + 1, 1); g.fillStyle = '#7d7a70'; g.fillRect(sx2, sy2, sw, sh); g.fillStyle = '#b4b0a2'; g.fillRect(sx2, sy2, sw - 1, 1); } }
@@ -99362,7 +99366,7 @@ function wdGround0(mp) {           // the whole map's ground at 32px per square,
   if (mp.greenhouse && !mp.outdoor) wdGhGround(mp, g, M);
   if (wet.length && lightOn()) wdDepth(wet, g, g2, M, w, h);
   mp._wdgL = lightOn(); if (mp._wdgL) wdBakeGround(mp, c, M);
-  mp._wdgT = mp.tiles; return (mp._wdg = { c, M, over, wet });
+  mp._wdgT = mp.tiles; return (mp._wdg = { c, M, over, wet, deco });
 }
 // ---- v0.39.17: light and shadow in the world view (Settings > Light and shadow) ----
 function lightOn() { return SET.light !== false; }
@@ -99561,8 +99565,9 @@ function wdBirds(mp, V, px, py, add, sqAt) {      // small birds on the plazas b
       ctx.fillStyle = `rgba(8,10,30,${(0.26 / (1 + up * 1.5)).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(fx, fy, u * (4 + up), u * (1.4 + up * 0.3), 0, 0, 7); ctx.fill();      // its shadow stays on the ground
       const X = Math.round(fx), Y = Math.round(fy - up * sq); ctx.translate(X, Y); if (left) ctx.scale(-1, 1); ctx.drawImage(im, -6 * u, -10 * u, 13 * u, 11 * u); ctx.restore(); }); }
 }
+function wdSeaWarm(mp, x, y) { return !!mp.sea && x >= 7 && y >= 36; }      // v0.39.81: on the sea map the southern lands (Azure, Ember, the Spire) keep their green
 function wdSeason(mp = R.map) {      // v0.39.61: 0 green, 1 autumn (Harvest), 2 bare (Frost), 3 snow (Deepwinter); only where the land is temperate grass
-  if (!G || !mp || !mp.outdoor || mp.ground !== 't_grass' || mp.region === 'ember' || mp.region === 'azure') return 0; const m = monthIndex() % cal().months.length; return m === 3 ? 1 : m === 4 ? 2 : m === 5 ? 3 : 0; }
+  if (!G || !mp || !mp.outdoor || (!mp.sea && (mp.ground !== 't_grass' || mp.region === 'ember' || mp.region === 'azure'))) return 0; const m = monthIndex() % cal().months.length; return m === 3 ? 1 : m === 4 ? 2 : m === 5 ? 3 : 0; }
 const WD_SEAS = new WeakMap();
 function wdSeasonCan(c, s, ground) {      // a picture with its green pixels turned to the season's colour; made once per picture
   if (!s || !c || !c.width) return c; let m = WD_SEAS.get(c); if (!m) WD_SEAS.set(c, m = {}); const key = s + (ground ? 'g' : ''); if (m[key]) return m[key];
@@ -99606,9 +99611,9 @@ function wdSky(mp, V, px, py) {      // v0.39.61: over the hour's light: weather
   if (LT_NT > 0.45 && !wx && mp.outdoor && mp.tiles) { const x0 = Math.max(0, Math.floor(px - 17)), x1 = Math.min(mp.tiles[0].length - 1, Math.ceil(px + 17)), y0 = Math.max(0, Math.floor(py - 12)), y1 = Math.min(mp.tiles.length - 1, Math.ceil(py + 12));      // v0.39.66: starlight on the water
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const ch = mp.tiles[y][x]; if ((ch !== '~' && ch !== 'W') || ltRnd(x, y, 77) > 0.2) continue; const ph = ltRnd(x, y, 78) * 30, tw = SET.still ? 0.7 : 0.5 + 0.5 * Math.sin(t * 1.1 + ph); if (tw < 0.25) continue;
       const [fx, fy] = V.pt(x + 0.15 + ltRnd(x, y, 79) * 0.7, y + 0.2 + ltRnd(x, y, 80) * 0.6); if (fx < 0 || fy < 0 || fx > VW || fy > VH) continue; ctx.fillStyle = `rgba(214,228,255,${(0.75 * LT_NT * tw).toFixed(3)})`; ctx.fillRect(Math.round(fx), Math.round(fy), 2, 2); } }
-  if (mp.canopy && LT_NT > 0.6 && !wx) for (let i = 0; i < 5; i++) { const X = wrap(ltRnd(i, 11, 93) * VW * 2.2 - px * sq, VW * 2.2) - VW * 0.6, Y = wrap(ltRnd(i, 12, 94) * VH * 2.2 - py * sq, VH * 2.2) - VH * 0.6, c = SET.still ? 0.5 : (t * 0.21 + ltRnd(i, 13, 95)) % 1;      // v0.39.66: eyes in the dark wood, never close
+  if (mp.canopy && LT_NT > 0.6 && !wx) for (let i = 0; i < 8; i++) { const X = wrap(ltRnd(i, 11, 93) * VW * 2.2 - px * sq, VW * 2.2) - VW * 0.6, Y = wrap(ltRnd(i, 12, 94) * VH * 2.2 - py * sq, VH * 2.2) - VH * 0.6, c = SET.still ? 0.5 : (t * 0.21 + ltRnd(i, 13, 95)) % 1;      // v0.39.66: eyes in the dark wood, never close
     if (c > 0.34 || Math.hypot(X - VW / 2, Y - VH / 2) < 230 || X < 0 || Y < 60 || X > VW || Y > VH - 60) continue; const a = Math.min(1, c / 0.05, (0.34 - c) / 0.05), bl = c > 0.16 && c < 0.185 ? 0 : 1; if (!bl) continue;
-    ctx.fillStyle = `rgba(255,214,90,${(0.2 * a).toFixed(3)})`; ctx.fillRect(Math.round(X) - 3, Math.round(Y) - 2, 16, 7); ctx.fillStyle = `rgba(255,226,120,${(0.9 * a).toFixed(3)})`; ctx.fillRect(Math.round(X), Math.round(Y), 3, 2); ctx.fillRect(Math.round(X) + 7, Math.round(Y), 3, 2); }
+    { const ex = Math.round(X), ey = Math.round(Y); for (const [r, al] of [[7, 0.07], [4, 0.1]]) { ctx.fillStyle = `rgba(255,214,90,${(al * a).toFixed(3)})`; ctx.beginPath(); ctx.arc(ex + 1.5, ey + 1, r, 0, 7); ctx.arc(ex + 8.5, ey + 1, r, 0, 7); ctx.fill(); } } ctx.fillStyle = `rgba(255,226,120,${(0.9 * a).toFixed(3)})`; ctx.fillRect(Math.round(X), Math.round(Y), 3, 2); ctx.fillRect(Math.round(X) + 7, Math.round(Y), 3, 2); }
   if (LT_NT < 0.2 && !wx && mp.dock) for (let i = 0; i < 3; i++) { const X = wrap(t * (30 + i * 9) + i * 420 - px * sq, VW + 240) - 120, Y = wrap(80 + i * 110 - py * sq, VH + 200) - 100 + Math.sin(t * 0.6 + i * 2) * 22, fl = SET.still ? 1 : Math.floor(t * 3 + i) % 3, u = 2;      // gulls gliding over
     ctx.fillStyle = 'rgba(8,10,30,.12)'; ctx.beginPath(); ctx.ellipse(X + 26, Y + 150, 12, 4, 0, 0, 7); ctx.fill(); const wy = [-2, 0, 1][fl];
     for (let j = 0; j < 6; j++) { const dy = Math.round([-0.9, -0.4, 0.5][fl] * j) * u; ctx.fillStyle = j > 3 ? '#4a4e58' : j > 2 ? '#c2c6cc' : '#f4f4ee'; ctx.fillRect(X - (3 + j * 2) * u, Y + dy, 2 * u, 2 * u); ctx.fillRect(X + (1 + j * 2) * u, Y + dy, 2 * u, 2 * u); }
@@ -99794,7 +99799,7 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
     if (wh && wdDeep(mp, x, y)) { add(y, () => wdThinRect(V, x - 0.02, y - 0.02, x + 1.02, y + 1.02, 0, 0, WD_THIN.bg)); continue; }
     if (wh) { add(y + 1 - 0.001 * Math.abs(x + 0.5 - px), () => wdDrawBlock(V, mp, x, y, wh, px)); continue; }
     if (CND && CND.has(x + ',' + y)) add(y + 0.83, () => { const [cx, cy] = pt(x + 0.5, y + 0.82), sq = sqAt(y); wdCandle(cx, cy - sq * 0.66, sq); });
-    let art = wdPropArt(ch, x, y); if (ch === 'E' && wdExitGap(mp, x, y)) continue; if (SEAS && art && (ch === '"' || (art.tree && !(SEAS < 3 && /pine|palm/.test(art.n))))) art = Object.assign({}, art, { c: wdSeasonCan(art.c, SEAS) });
+    let art = wdPropArt(ch, x, y); if (ch === 'E' && wdExitGap(mp, x, y)) continue; if (SEAS && !wdSeaWarm(mp, x, y) && art && (ch === '"' || (art.tree && !(SEAS < 3 && /pine|palm/.test(art.n))))) art = Object.assign({}, art, { c: wdSeasonCan(art.c, SEAS) });
     if (art && ch === '"') { up(art.c, x + 0.5 + ((wdHash(x, y) >>> 5) % 5 - 2) * 0.06, y + 0.8, art.w, art.h); continue; }
     if (t32().chars[ch] || WD_FLAT.has(ch) || (mp.outdoor && WD_HOUSE.has(ch))) continue;
     if (art && ch === 'C') { up(art.c, x + 0.5, y + 0.998, art.w, art.h); continue; }      // in front of the rocks beside it
@@ -101603,7 +101608,7 @@ function updateSeaMonsters(dt) {
     const nx = m.x + dx, ny = m.y + dy;
     if ((nx === S_.x && ny === S_.y) || (nx === pt.x && ny === pt.y)) { if (m.stun <= 0) { encounter(m, { sea: true }); return; } continue; }
     if (seaPass(nx, ny) && !portAt(nx, ny) && zoneOk(seaZone(nx, ny)) === zoneOk(seaZone(m.x, m.y)) && !S_.monsters.some(o => o !== m && o.x === nx && o.y === ny)) {
-      m.x = nx; m.y = ny; m.dx = dx; m.dy = dy; m.anim = 0; if (dx) m.dir = dx > 0 ? 'right' : 'left'; }
+      m.x = nx; m.y = ny; m.dx = dx; m.dy = dy; m.anim = 0; if (dx) m.dir = dx > 0 ? 'right' : 'left'; m.face = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up'; }
   }
 }
 async function autopilot() {
@@ -101633,15 +101638,28 @@ function seaKey(k) {
   if (['i', 'm', 'k', 'h', 'j', 'p', 'escape'].includes(k)) worldKey(k);
 }
 const WD_SKIFF = {}, WD_SAILS = { v_pirate: 'pirate', v_corsair: 'corsair', v_murk: 'murk', v_skelship: 'bones' };
-function wdSkiff(kind, flip) {      // v0.39.78: the kit's rowboat with a mast and a sail. hero: cream; pirate: black; corsair: red with a gold band; murk: green; bones: grey and torn. Faces right; `flip` faces left
-  const key = kind + (flip ? 'f' : ''); if (WD_SKIFF[key]) return WD_SKIFF[key]; const b = szCan('boat2'); if (!b) return null;
+function wdSkiff(kind, dir) {      // v0.39.78: the kit's rowboat with a mast and a sail. hero: cream; pirate: black; corsair: red with a gold band; murk: green; bones: grey and torn. Faces right; `flip` faces left
+  dir = dir === 'left' || dir === 'up' || dir === 'down' ? dir : 'right'; const flip = dir === 'left', end = dir === 'up' || dir === 'down', key = kind + dir; if (WD_SKIFF[key]) return WD_SKIFF[key]; const b = szCan('boat2'); if (!b) return null;
   const c = document.createElement('canvas'); c.width = 62; c.height = 78; const g = c.getContext('2d');
   if (flip) { g.translate(62, 0); g.scale(-1, 1); g.drawImage(wdSkiff(kind), 0, 0); return (WD_SKIFF[key] = c); }
   const r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); }, O = '#2a1c16', rgb = v => `rgb(${v.map(Math.round)})`;
   const S = { hero: [[232, 220, 192], [202, 186, 154], [164, 148, 122], [168, 58, 48]], pirate: [[78, 74, 84], [56, 52, 62], [38, 35, 44], [200, 192, 176]], corsair: [[150, 60, 52], [118, 44, 42], [86, 32, 34], [214, 178, 92]], murk: [[114, 134, 98], [88, 108, 80], [62, 82, 64], [58, 74, 52]], bones: [[188, 188, 178], [150, 152, 146], [112, 114, 112], [90, 90, 96]] }[kind];
-  g.drawImage(b, 0, 34);      // the hull: 44 tall
+  if (!end) g.drawImage(b, 0, 34);      // the hull: 44 tall
+  else {      // v0.39.81: the hull end-on, in the kit rowboat's colours. down: the bow towards you; up: the stern
+    const hw0 = ly => ly < 0 || ly > 30 ? -1 : ly < 3 ? 11 + ly : ly <= 16 ? 14 : Math.round(14 * Math.sqrt(Math.max(0, 1 - ((ly - 16) / 14.5) ** 2))), hw = ly => dir === 'down' ? hw0(ly) : hw0(30 - ly);
+    const ins = (x, ly) => { const w = hw(ly); return w > 0 && x >= 31 - w && x <= 30 + w; }, edge = (x, ly) => { for (let q = 1; q <= 3; q++) for (let j = -q; j <= q; j++) for (let i = -q; i <= q; i++) if (Math.max(Math.abs(i), Math.abs(j)) === q && !ins(x + i, ly + j)) return q; return 4; };
+    const face = (x, ly) => { for (let k = 1; k <= 8; k++) if (ins(x, ly - k)) return k; return 0; }, FACE = ['#835531', '#5b3928', '#5b3928', '#4c3023', '#1a1914', '#5b3928', '#442f24', '#3a281f'];
+    for (let ly = 0; ly < 44; ly++) for (let x = 12; x < 50; x++) { const Y = 34 + ly;
+      if (!ins(x, ly)) { const f = face(x, ly); if (f) { r(!ins(x - 1, ly) && !face(x - 1, ly) || !ins(x + 1, ly) && !face(x + 1, ly) ? '#0f0d0c' : dir === 'up' && (x - 31 + 100) % 6 === 3 && f > 1 && f !== 5 ? '#422b1f' : FACE[f - 1], x, Y, 1, 1); continue; }
+        let sh = 0; for (let k = 9; k <= 11; k++) if (ins(x, ly - k)) sh = k; if (sh === 9) r('#0f0d0c', x, Y, 1, 1); else if (sh) r('rgba(15,13,12,.3)', x, Y, 1, 1); continue; }
+      const e = edge(x, ly); if (e < 4) { r(e === 1 ? '#1a1914' : e === 3 ? '#472e21' : !ins(x, ly - 2) || !ins(x - 2, ly) ? '#a08150' : '#835531', x, Y, 1, 1); continue; }
+      let u = 0; while (u < 5 && edge(x, ly - u - 1) >= 4) u++;      // how far below the far gunwale: its inner side is in shadow
+      if (u < 1) { r('#2a2820', x, Y, 1, 1); continue; } if (u < 3) { r('#373327', x, Y, 1, 1); continue; } if (u === 3) { r('#1a1914', x, Y, 1, 1); continue; }
+      const seat = (dir === 'down' ? [[8, 11], [17, 20]] : [[12, 15], [21, 24]]).find(q => ly >= q[0] && ly <= q[1]);
+      if (seat) { r(ly === seat[0] ? '#9d8358' : ly === seat[1] ? '#1f1e19' : ltRnd(x, ly, 172) < 0.12 ? '#655436' : '#7d663c', x, Y, 1, 1); continue; }
+      const n = ltRnd(Math.floor((x - 31 + 100) / 5), ly >> 2, 171); r((x - 31 + 100) % 5 === 2 ? '#372a24' : n < 0.2 ? '#725941' : n < 0.36 ? '#523c31' : '#674533', x, Y, 1, 1); } }
   const mx = 30, y0 = 10, y1 = 38; r(O, mx - 1, 2, 4, 54); r('#6e4628', mx, 3, 2, 52); r('#9a6a40', mx, 3, 1, 52);      // the mast, stepped amidships
-  for (const [ax, bx] of [[16, 6], [46, 55]]) for (let i = 0; i <= 34; i++) r('rgba(42,28,22,.75)', Math.round(ax + (bx - ax) * i / 34), y0 + 1 + i, 1, 1);      // a stay from each end of the yard down to the gunwale
+  for (const [ax, bx] of end ? [[16, 18], [46, 44]] : [[16, 6], [46, 55]]) for (let i = 0; i <= 34; i++) r('rgba(42,28,22,.75)', Math.round(ax + (bx - ax) * i / 34), y0 + 1 + i, 1, 1);      // a stay from each end of the yard down to the gunwale
   const torn = kind === 'bones', foot = x => { const u = (x - 31) / 16; return y1 - Math.round(3 * (1 - u * u)) - (torn ? Math.floor(ltRnd(x >> 1, 0, 153) * 6) : 0); };
   const inS = (x, y) => { if (y < y0 || x < 12 || x > 50) return false; const t = (y - y0) / (y1 - y0), half = 14 + Math.round(2.4 * Math.sin(Math.PI * Math.min(1, t))); if (Math.abs(x - 31) > half || y > foot(x)) return false; return !(torn && y > y0 + 3 && ltNoise(x / 4.5, y / 4.5, 152) > 0.8); };
   for (let y = y0; y <= y1; y++) for (let x = 12; x <= 50; x++) { if (!inS(x, y)) continue; if (!inS(x - 1, y) || !inS(x + 1, y) || !inS(x, y - 1) || !inS(x, y + 1)) { r(O, x, y, 1, 1); continue; }
@@ -101649,25 +101667,46 @@ function wdSkiff(kind, flip) {      // v0.39.78: the kit's rowboat with a mast a
     if (kind === 'corsair' && (y === 21 || y === 22 || y === 23)) v = S[3]; if (kind === 'pirate' && ((y >= 19 && y <= 22 && x >= 29 && x <= 33 && !((y === 20) && (x === 30 || x === 32))) || (y >= 23 && y <= 24 && x >= 30 && x <= 32))) v = S[3];      // a gold band; a small skull
     r(rgb(v), x, y, 1, 1); }
   r(O, 14, y0 - 2, 35, 4); r('#8a5c36', 15, y0 - 1, 33, 2); r('#b07a48', 15, y0 - 1, 33, 1);      // the yard the sail hangs from
+  if (dir === 'up') { r('rgba(42,28,22,.5)', mx, y0 + 3, 2, y1 - y0 - 6); r('rgba(42,28,22,.22)', mx + 2, y0 + 3, 1, y1 - y0 - 6); }      // from astern the mast stands in front of the sail
   r(O, mx - 9, 1, 9, 5); r(rgb(S[3]), mx - 8, 2, 7, 3); r(O, mx - 9, 3, 2, 1);      // a pennant streaming aft
+  r(O, mx + 3, 41, 4, 1); r(O, mx + 4, 42, 4, 5); r('#d8ac58', mx + 5, 43, 2, 3); r('#f0d48a', mx + 5, 43, 1, 1);      // a lamp on an arm below the sail; lit at night (seaLamps)
   return (WD_SKIFF[key] = c); }
 function seaLook(S_) {      // v0.39.78: what the world's drawing needs to show a voyage: which squares are charted, the vessels, the fog over the rest
   const m = seaMap(), mw = m.tiles[0].length, mh = m.tiles.length, seen = (x, y) => seenAt(Math.max(0, Math.min(mw - 1, x)), Math.max(0, Math.min(mh - 1, y))), bobAt = n => SET.still ? 0 : Math.sin(R.t * 3 + n) * 0.03;
   const L = { view: WDIO[SET.worldDio] ? SET.worldDio : viewMode(), seen, pt: null, draw(o) { const { add, pt, sqAt, up, P } = o; L.pt = pt;
-    const me = wdSkiff('hero', S_.dir === 'left'); if (me) up(me, o.px, o.py + 0.6 + bobAt(0), me.width / 32, me.height / 32);
-    for (const mo of S_.monsters) { if (!seenAt(mo.x, mo.y) || Math.abs(mo.x - S_.x) + Math.abs(mo.y - S_.y) > revealRadius() + 2) continue; const k = 1 - mo.anim, mx = mo.x - mo.dx * k + 0.5, my = mo.y - mo.dy * k + 0.5, sail = WD_SAILS[mo.def.shipSprite], c = sail && wdSkiff(sail, mo.dir === 'left');
-      if (c) { up(c, mx, my + 0.6 + bobAt(mo.idx), c.width / 32, c.height / 32); if (mo.stun > 0) add(my + 0.61, () => { const [fx, fy] = pt(mx, my + 0.6), sq = sqAt(my), u = Math.max(2, Math.round(sq / 16)); ctx.fillStyle = '#ffe27a'; for (let i = 0; i < 3; i++) { const a = R.t * 4 + i * 2.1; ctx.fillRect(Math.round(fx + Math.cos(a) * sq * 0.4), Math.round(fy - sq * 2.5 + Math.sin(a) * sq * 0.12), u, u); } }); }
+    L.sqAt = sqAt; L.lamps = [];
+    const wake = (cx, cy, dir, k, seed) => { if (k <= 0.02) return; const [dx, dy] = DIRS[dir] || [1, 0], sx = cx - dx * 0.92, sy = cy + 0.42 - dy * 0.55;      // foam spreading astern
+      add(sy + (dy < 0 ? 0.3 : -0.05), () => { const sq = sqAt(sy), u = Math.max(2, Math.round(sq / 16)), ph = SET.still ? 0.1 : (R.t * 1.5 + seed) % 0.2;
+        for (let i = 0; i < 7; i++) { const d = i * 0.2 + ph, a = k * (0.95 - d * 0.56); if (a <= 0.03) continue; const sp = 0.1 + d * 0.3 + Math.sin(R.t * 5 + i * 1.7 + seed) * 0.015;
+          for (const sd of [-1, 1]) { const [fx, fy] = pt(sx - dx * d + dy * sd * sp, sy - dy * d + (dx ? sd * sp * 0.55 : 0)); ctx.fillStyle = `rgba(226,240,244,${a.toFixed(3)})`; ctx.fillRect(Math.round(fx) - u, Math.round(fy), dx ? u * 3 : u, dx ? u : u * 3); }
+          if (i % 2 === 0 && i < 5) { const [fx, fy] = pt(sx - dx * (d + 0.08), sy - dy * (d + 0.08)); ctx.fillStyle = `rgba(206,228,236,${(a * 0.55).toFixed(3)})`; ctx.fillRect(Math.round(fx) - u, Math.round(fy), dx ? u * 3 : u, dx ? u : u * 3); } } }); };
+    if (S_.moving) R.seaWk = R.t; wake(o.px, o.py, S_.dir, S_.moving ? 1 : 1 - (R.t - (R.seaWk == null ? -9 : R.seaWk)) / 0.5, 0);
+    const me = wdSkiff('hero', S_.dir); if (me) { up(me, o.px, o.py + 0.6 + bobAt(0), me.width / 32, me.height / 32); L.lamps.push([o.px, o.py + 0.6 + bobAt(0), S_.dir, 1]); }
+    for (const mo of S_.monsters) { if (!seenAt(mo.x, mo.y) || Math.abs(mo.x - S_.x) + Math.abs(mo.y - S_.y) > revealRadius() + 2) continue; const k = 1 - mo.anim, mx = mo.x - mo.dx * k + 0.5, my = mo.y - mo.dy * k + 0.5, sail = WD_SAILS[mo.def.shipSprite], fc = mo.face || mo.dir, c = sail && wdSkiff(sail, fc);
+      if (c) { wake(mx, my, fc, k > 0 ? 1 : 0, mo.idx || 1); up(c, mx, my + 0.6 + bobAt(mo.idx), c.width / 32, c.height / 32); L.lamps.push([mx, my + 0.6 + bobAt(mo.idx), fc, 0.7]); if (mo.stun > 0) add(my + 0.61, () => { const [fx, fy] = pt(mx, my + 0.6), sq = sqAt(my), u = Math.max(2, Math.round(sq / 16)); ctx.fillStyle = '#ffe27a'; for (let i = 0; i < 3; i++) { const a = R.t * 4 + i * 2.1; ctx.fillRect(Math.round(fx + Math.cos(a) * sq * 0.4), Math.round(fy - sq * 2.5 + Math.sin(a) * sq * 0.12), u, u); } }); }
       else add(my + 0.35, () => { const [fx, fy] = pt(mx, my + 0.35), sq = sqAt(my); if (!beastWorld(mo.def.sprite, fx, fy, sq * P.FIG / 48, mo.dir, k > 0, mo)) drawActor(mo.def.sprite, fx - sq * 0.6, fy - sq * 1.15, mo.dir, R.t * 3 + mo.idx, false, mo.stun > 0 ? 0.5 : 1, null, sq * 1.2); }); }
-    for (let y = o.yA - 1; y < o.yB + 3; y++) for (let x = o.xA - 2; x < o.xB + 2; x++) { if (seen(x, y)) continue; const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([i, j]) => seen(x + i, y + j));      // uncharted water: a fog bank, thinning over the first half square of charted water beside it
-      add(y + 1, () => { const [a, b] = pt(x, y), [c2, d] = pt(x + 1, y + 1), q = c2 - a; ctx.fillStyle = '#131d33'; ctx.fillRect(a, b, q, d - b); const n = ltRnd(x, y, 161); if (n < 0.45) { ctx.fillStyle = `rgba(150,168,196,${(0.05 + n * 0.12).toFixed(3)})`; ctx.fillRect(a + Math.round(q * ltRnd(x, y, 162) * 0.4), b + Math.round(q * (0.2 + ltRnd(x, y, 163) * 0.5)), Math.round(q * 0.6), Math.max(2, Math.round(q / 16))); }
-        for (const [i, j] of nb) for (let s2 = 0; s2 < 4; s2++) { ctx.fillStyle = `rgba(19,29,51,${[0.72, 0.5, 0.3, 0.14][s2]})`; const e = Math.round(q / 8), f = s2 * e; if (i) ctx.fillRect(i > 0 ? c2 + f : a - f - e, b, e, d - b); else ctx.fillRect(a, j > 0 ? d + f : b - f - e, q, e); } }); } } };
+    const FOG = '108,130,152', tm = SET.still ? 0 : R.t;      // v0.39.81: uncharted water lies under mist; it takes the hour's light like everything else
+    for (let y = o.yA - 1; y < o.yB + 3; y++) for (let x = o.xA - 2; x < o.xB + 2; x++) { if (seen(x, y)) continue;
+      add(y + 0.5, () => { const [a, b] = pt(x, y), [c2, d] = pt(x + 1, y + 1), q = c2 - a, hq = d - b; ctx.fillStyle = `rgb(${FOG})`; ctx.fillRect(a, b, q + 1, hq + 1);
+        const n = ltRnd(x, y, 161); if (n < 0.6) { const dr = Math.sin(tm * 0.12 + n * 40) * q * 0.3; ctx.fillStyle = `rgba(${n < 0.3 ? '204,216,226' : '92,112,134'},${(0.1 + n * 0.16).toFixed(3)})`; ctx.fillRect(Math.round(a + q * ltRnd(x, y, 162) * 0.3 + dr), b + Math.round(hq * (0.15 + ltRnd(x, y, 163) * 0.6)), Math.round(q * 0.75), Math.max(2, Math.round(q / 10))); } });
+      // the bank thins over the charted square beside it. Each fade is drawn with that square's own row, under whatever stands or sails there
+      const fade = (tx, ty, f) => add(ty + 0.02, () => { const [a, b] = pt(x, y), [c2, d] = pt(x + 1, y + 1), q = c2 - a, hq = d - b; const gr = f(a, b, c2, d, q, hq); gr[0].addColorStop(0, `rgba(${FOG},0.96)`); gr[0].addColorStop(0.45, `rgba(${FOG},0.5)`); gr[0].addColorStop(1, `rgba(${FOG},0)`); ctx.fillStyle = gr[0]; ctx.fillRect(gr[1], gr[2], gr[3], gr[4]); });
+      if (seen(x + 1, y)) fade(x + 1, y, (a, b, c2, d, q, hq) => [ctx.createLinearGradient(c2, 0, c2 + q, 0), c2, b, q, hq + 1]); if (seen(x - 1, y)) fade(x - 1, y, (a, b, c2, d, q, hq) => [ctx.createLinearGradient(a, 0, a - q, 0), a - q, b, q, hq + 1]);
+      if (seen(x, y + 1)) fade(x, y + 1, (a, b, c2, d, q, hq) => [ctx.createLinearGradient(0, d, 0, d + hq), a, d, q + 1, hq]); if (seen(x, y - 1)) fade(x, y - 1, (a, b, c2, d, q, hq) => [ctx.createLinearGradient(0, b, 0, b - hq), a, b - hq, q + 1, hq]);
+      for (const [i, j] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { if (!seen(x + i, y + j) || !seen(x + i, y) || !seen(x, y + j)) continue;      // an outer corner of the bank
+        fade(x + i, y + j, (a, b, c2, d, q, hq) => { const kx = i > 0 ? c2 : a, ky = j > 0 ? d : b; return [ctx.createRadialGradient(kx, ky, 0, kx, ky, q), i > 0 ? kx : kx - q, j > 0 ? ky : ky - hq, q, hq]; }); } } } };
   return L; }
 function renderSea() {
   const m = seaMap(), S_ = SEA; const mw = m.tiles[0].length, mh = m.tiles.length;
   let px = S_.x * TILE, py = S_.y * TILE;
   if (S_.moving) { const t = S_.moving.t; px = (S_.moving.fx + (S_.moving.tx - S_.moving.fx) * t) * TILE; py = (S_.moving.fy + (S_.moving.ty - S_.moving.fy) * t) * TILE; }
   const look = SET.worldDio !== 'off' && t32() && sz() ? seaLook(S_) : null;      // v0.39.78: the voyage in the world's own drawing; the old flat tiles only when that is switched off
-  if (look && renderWorldDio(m, px, py, look)) { if (look.pt) for (const p of D.sea.ports || []) if (G.ports[p.id] && seenAt(p.x, p.y)) { const [lx, ly0] = look.pt(p.x + 0.5, p.y), ly = p.x === S_.x && p.y === S_.y && !S_.moving ? look.pt(p.x + 0.5, p.y - 1.5)[1] : ly0; text(p.name + (p.soon ? ' (?)' : ''), lx, ly - 18, { bold: true, size: 14, align: 'center', color: '#fff4c8', shadow: true }); } }
+  if (look && renderWorldDio(m, px, py, look)) { if (look.pt) { const ves = (look.lamps || []).map(([vx, vy]) => { const [fx, fy] = look.pt(vx, vy), sq = look.sqAt(vy); return [fx - sq, fy - sq * 2.45, fx + sq, fy]; });
+      if (LT_NT > 0.2) for (const [vx, vy, dir, k] of look.lamps || []) { const [fx, fy] = look.pt(vx, vy), sq = look.sqAt(vy), lx = Math.round(fx + (dir === 'left' ? -0.156 : 0.156) * sq), ly = Math.round(fy - 1.047 * sq), u = Math.max(2, Math.round(sq / 16)), a = Math.min(1, (LT_NT - 0.2) / 0.3) * k, fl = SET.still ? 1 : 0.9 + 0.1 * Math.sin(R.t * 9 + vx * 3);      // v0.39.81: the mast lamp
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, sq * 1.1 * fl); gr.addColorStop(0, `rgba(255,206,130,${(0.5 * a).toFixed(3)})`); gr.addColorStop(0.35, `rgba(255,186,110,${(0.2 * a).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = gr; ctx.fillRect(lx - sq * 1.2, ly - sq * 1.2, sq * 2.4, sq * 2.4); ctx.restore();
+        ctx.fillStyle = `rgba(255,241,196,${a.toFixed(3)})`; ctx.fillRect(lx - u, ly - u, u * 2, u * 3); }
+      for (const p of D.sea.ports || []) if (G.ports[p.id] && seenAt(p.x, p.y)) { const nm = p.name + (p.soon ? ' (?)' : ''), [lx, y0] = look.pt(p.x + 0.5, p.y), hw = nm.length * 4.6 + 6, hit = ly => ves.some(v => lx + hw > v[0] && lx - hw < v[2] && ly + 4 > v[1] && ly - 14 < v[3]);      // v0.39.81: above the port; if a vessel is there, higher, or below
+        const opts = [y0 - 18, look.pt(p.x + 0.5, p.y - 1.6)[1] - 18, look.pt(p.x + 0.5, p.y + 1)[1] + 26, look.pt(p.x + 0.5, p.y - 2.7)[1] - 18], okY = v => v > 92 && v < VH - 60, l1 = opts.find(v => okY(v) && !hit(v)), ly = l1 != null ? l1 : opts.find(okY); text(nm, lx, ly == null ? opts[0] : ly, { bold: true, size: 14, align: 'center', color: '#fff4c8', shadow: true }); } } }
   else {
   const [cx, cy] = camera(px, py, mw, mh);
   ctx.fillStyle = '#0b1630'; ctx.fillRect(0, 0, VW, VH);
