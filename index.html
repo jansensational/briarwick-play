@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.66</title>
+<title>Reagents of Briarwick v0.39.75</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.66",
+  "version": "0.39.75",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -27200,29 +27200,29 @@ window.GAME_DATA = {
      "x": 33,
      "y": 18,
      "to": "apothecary",
-     "tx": 5,
-     "ty": 6
+     "tx": 6,
+     "ty": 7
     },
     {
      "x": 48,
      "y": 18,
      "to": "tavern",
-     "tx": 6,
-     "ty": 6
+     "tx": 8,
+     "ty": 7
     },
     {
      "x": 74,
      "y": 7,
      "to": "alchemist",
-     "tx": 6,
-     "ty": 6
+     "tx": 5,
+     "ty": 7
     },
     {
      "x": 74,
      "y": 18,
      "to": "homecenter",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 80,
@@ -27257,7 +27257,7 @@ window.GAME_DATA = {
      "y": 8,
      "to": "smithy",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 6,
@@ -27858,19 +27858,20 @@ window.GAME_DATA = {
    "outdoor": false,
    "ground": "t_floor",
    "tiles": [
-    "wwwwwwwwww",
-    "wkkkkkkkDw",
-    "wffffffffw",
-    "wfccccccfw",
-    "wffffffffw",
-    "wffffffffw",
-    "wffffffffw",
-    "wwwwwDwwww"
+    "wwwwwwwwwwww",
+    "wwwkkkkkDwww",
+    "wwffffffffww",
+    "wffccccccffw",
+    "wffffffffffw",
+    "wffffffffffw",
+    "wwffffffffww",
+    "wwwffffffwww",
+    "wwwwwwDwwwww"
    ],
    "warps": [
     {
-     "x": 5,
-     "y": 7,
+     "x": 6,
+     "y": 8,
      "to": "briarwick",
      "tx": 33,
      "ty": 19
@@ -27897,37 +27898,36 @@ window.GAME_DATA = {
    "decor": [
     {
      "x": 1,
+     "y": 4,
+     "sprite": "wd_herbs",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 4,
+     "sprite": "wd_cauldron",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 2,
      "y": 6,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 8,
+     "x": 9,
      "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 1,
+     "x": 2,
      "y": 2,
      "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 5,
-     "sprite": "wd_herbs",
-     "solid": true,
-     "life": 1,
-     "dx": 0.2
-    },
-    {
-     "x": 8,
-     "y": 5,
-     "sprite": "wd_cauldron",
      "solid": true,
      "life": 1
     }
@@ -27939,19 +27939,20 @@ window.GAME_DATA = {
    "outdoor": false,
    "ground": "t_floor",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wwwwwwwwwwww",
-    "wfffffffftfw",
-    "wccccffffffw",
-    "wfffffftftfw",
-    "wffffffffffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wffffffffffffw",
+    "wcccccfffftftw",
+    "wffffffffffffw",
+    "wfffffftfftftw",
+    "wwwwwffffffffw",
+    "wwwwwffffffffw",
+    "wwwwwwwwDwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 8,
+     "y": 8,
      "to": "briarwick",
      "tx": 48,
      "ty": 19
@@ -27960,45 +27961,45 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "tobin",
-     "x": 2,
+     "x": 3,
      "y": 2
     },
     {
      "id": "brenna",
-     "x": 8,
+     "x": 11,
      "y": 4
     },
     {
      "id": "kael",
-     "x": 10,
+     "x": 8,
      "y": 4
     },
     {
      "id": "pip",
-     "x": 8,
-     "y": 2
+     "x": 10,
+     "y": 4
     },
     {
      "id": "rowan",
-     "x": 3,
-     "y": 5,
+     "x": 6,
+     "y": 6,
      "flag": "avail_rowan"
     },
     {
      "id": "marisol",
-     "x": 5,
-     "y": 5,
+     "x": 10,
+     "y": 6,
      "flag": "avail_marisol"
     },
     {
      "id": "thorne",
-     "x": 7,
-     "y": 5,
+     "x": 12,
+     "y": 6,
      "flag": "avail_thorne"
     },
     {
      "id": "sylas",
-     "x": 9,
+     "x": 3,
      "y": 5,
      "flag": "avail_sylas"
     }
@@ -28009,7 +28010,35 @@ window.GAME_DATA = {
    "music": "village",
    "decor": [
     {
-     "x": 6,
+     "x": 1,
+     "y": 5,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 8,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
@@ -28018,19 +28047,12 @@ window.GAME_DATA = {
      "scale": 0.82
     },
     {
-     "x": 7,
+     "x": 9,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
      "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
     }
    ],
    "stock": "inn"
@@ -29244,19 +29266,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wfccccccccfw",
-    "wftfffffftfw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwkkkkkkkkwww",
+    "wwwffffffffwww",
+    "wwwfccccccfwww",
+    "wwwffffffffwww",
+    "wtfffffffffftw",
+    "wtfffffffffftw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "briarwick",
      "tx": 74,
      "ty": 19
@@ -29272,7 +29295,43 @@ window.GAME_DATA = {
    "forage": [],
    "enemies": [],
    "signs": [],
-   "decor": [],
+   "decor": [
+    {
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 7,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "sz_h_sacks",
+     "solid": true,
+     "life": 1
+    }
+   ],
    "stock": "goods",
    "show": [
     "tools",
@@ -29286,18 +29345,19 @@ window.GAME_DATA = {
    "music": "village",
    "tiles": [
     "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wfMfccccfMfw",
+    "wwwkkkkkkwww",
+    "wwffffffffww",
+    "wffccccccffw",
+    "wMffuuuuffMw",
     "wfffuuuufffw",
-    "wfffuuuufffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwffffffffww",
+    "wwwffffffwww",
+    "wwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 5,
+     "y": 8,
      "to": "briarwick",
      "tx": 74,
      "ty": 8
@@ -29316,44 +29376,23 @@ window.GAME_DATA = {
    "rug": "violet",
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
+     "x": 9,
      "y": 6,
      "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
      "x": 2,
-     "y": 5,
-     "sprite": "wd_cauldron",
+     "y": 6,
+     "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
      "x": 9,
-     "y": 5,
-     "sprite": "wd_herbs",
+     "y": 2,
+     "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     }
@@ -29620,6 +29659,130 @@ window.GAME_DATA = {
      "sprite": "sz_bush3",
      "life": 1,
      "solid": true
+    },
+    {
+     "x": 27,
+     "y": 9,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 22,
+     "y": 3,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 5,
+     "y": 17,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 29,
+     "y": 8,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 28,
+     "y": 17,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 9,
+     "y": 17,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 17,
+     "y": 17,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 29,
+     "y": 2,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 6,
+     "y": 2,
+     "sprite": "wd_lm_star"
+    },
+    {
+     "x": 24,
+     "y": 2,
+     "sprite": "wd_lm_shell1"
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 26,
+     "y": 17,
+     "sprite": "wd_lm_shell1"
+    },
+    {
+     "x": 1,
+     "y": 17,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 10,
+     "y": 3,
+     "sprite": "wd_lm_shell1"
+    },
+    {
+     "x": 1,
+     "y": 2,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 11,
+     "y": 17,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 28,
+     "y": 15,
+     "sprite": "wd_lm_shell1"
+    },
+    {
+     "x": 27,
+     "y": 12,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 3,
+     "y": 17,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 24,
+     "y": 16,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 29,
+     "y": 6,
+     "sprite": "wd_lm_shell1"
     }
    ]
   },
@@ -29634,7 +29797,7 @@ window.GAME_DATA = {
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~aaaaaaa~~~~~~~~~",
-    "~~~~~~~~~aaaaaaaaaaaaa~~~~~~",
+    "~~~~~~~~~aaayaaaaaaaaa~~~~~~",
     "~~~~~~~aaaa.........aaaa~~~~",
     "~~~~~~aaa.....BBBBB...aaa~~~",
     "~~~~~aaa.T...BBBBBBB...aaa~~",
@@ -29646,8 +29809,8 @@ window.GAME_DATA = {
     "~~~~~aaa.r.........T...aaa~~",
     "~~~~~~aaa............,aaa~~~",
     "~~~~~~~aaaa.....r...aaaa~~~~",
-    "~~~~~~~~~aaaaaaaaaaaaa~~~~~~",
-    "~~~~~~~~~~~~aaaaaaa~~~~~~~~~",
+    "~~~~~~~~~aaaaaaaaaaaya~~~~~~",
+    "~~~~~~~~~~~~yaaayay~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
    ],
@@ -29812,6 +29975,170 @@ window.GAME_DATA = {
      "sprite": "sz_h_anchor",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 13,
+     "y": 14,
+     "sprite": "sz_fern1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 20,
+     "y": 12,
+     "sprite": "sz_fern0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 8,
+     "y": 8,
+     "sprite": "sz_fern0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 17,
+     "y": 15,
+     "sprite": "sz_fern1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 7,
+     "y": 12,
+     "sprite": "sz_fern0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 15,
+     "y": 14,
+     "sprite": "sz_fern0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 11,
+     "y": 5,
+     "sprite": "sz_bush0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 10,
+     "y": 7,
+     "sprite": "sz_bush0",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 11,
+     "y": 15,
+     "sprite": "sz_bush3",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 22,
+     "y": 13,
+     "sprite": "sz_bush3",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 16,
+     "y": 3,
+     "sprite": "sz_rock5",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 23,
+     "y": 5,
+     "sprite": "sz_rock3",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 23,
+     "y": 7,
+     "sprite": "sz_rock5",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 5,
+     "y": 12,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 15,
+     "y": 17,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 14,
+     "y": 3,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 9,
+     "y": 16,
+     "sprite": "wd_lm_drift",
+     "solid": true
+    },
+    {
+     "x": 19,
+     "y": 16,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 17,
+     "y": 17,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 6,
+     "y": 14,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 13,
+     "y": 17,
+     "sprite": "wd_lm_pool",
+     "solid": true
+    },
+    {
+     "x": 12,
+     "y": 3,
+     "sprite": "wd_lm_star"
+    },
+    {
+     "x": 7,
+     "y": 5,
+     "sprite": "wd_lm_star"
+    },
+    {
+     "x": 18,
+     "y": 3,
+     "sprite": "wd_lm_star"
+    },
+    {
+     "x": 24,
+     "y": 14,
+     "sprite": "wd_lm_shell0"
+    },
+    {
+     "x": 25,
+     "y": 7,
+     "sprite": "wd_lm_star"
     }
    ]
   },
@@ -30588,19 +30915,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wcccccfffffw",
-    "wffffffffffw",
-    "wfffffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wffffwwwwwwwww",
+    "wffffwkkkkkkkw",
+    "wffffffffffffw",
+    "wfffffffccccfw",
+    "wffffffffffffw",
+    "wfffffffffftfw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "highmoor",
      "tx": 9,
      "ty": 11
@@ -30609,8 +30937,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hilda",
-     "x": 3,
-     "y": 2
+     "x": 10,
+     "y": 3
     }
    ],
    "forage": [],
@@ -30618,36 +30946,57 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_barrels",
+     "x": 3,
+     "y": 3,
+     "sprite": "wd_anvil",
      "solid": true,
      "life": 1
     },
     {
      "x": 1,
      "y": 2,
-     "sprite": "sz_barrels",
+     "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
+     "x": 1,
+     "y": 6,
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 4,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 8,
-     "y": 2,
+     "x": 4,
+     "y": 1,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
@@ -30655,32 +31004,19 @@ window.GAME_DATA = {
      "scale": 0.82
     },
     {
-     "x": 9,
-     "y": 2,
+     "x": 2,
+     "y": 1,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
      "hide": 1
-    },
-    {
-     "x": 7,
-     "y": 4,
-     "sprite": "wd_anvil",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 3,
-     "sprite": "wd_rack",
-     "solid": true,
-     "life": 1
     }
    ],
    "stock": "arms",
    "show": [
     "tools"
-   ]
+   ],
+   "floor": "slate"
   },
   "hm_arcanum": {
    "name": "The Arcanum",
@@ -30746,7 +31082,8 @@ window.GAME_DATA = {
      "solid": true,
      "life": 1
     }
-   ]
+   ],
+   "floor": "slate"
   },
   "hm_inn": {
    "name": "The Pickaxe Inn",
@@ -30754,19 +31091,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wwwwwwwwwwww",
-    "wffffffffffw",
-    "wffccccccffw",
-    "wffffffffffw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wffffffffffffw",
+    "wtftffffcccccw",
+    "wffffffffffffw",
+    "wtftfftffffffw",
+    "wffffffffwwwww",
+    "wffffffffwwwww",
+    "wwwwwDwwwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 5,
+     "y": 8,
      "to": "highmoor",
      "tx": 17,
      "ty": 9
@@ -30775,7 +31113,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hm_inn",
-     "x": 6,
+     "x": 10,
      "y": 2
     }
    ],
@@ -30784,32 +31122,15 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 9,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "dx": 0.5,
-     "scale": 0.82
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
+     "x": 12,
+     "y": 5,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 6,
+     "x": 1,
+     "y": 7,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
@@ -30820,9 +31141,34 @@ window.GAME_DATA = {
      "sprite": "sz_f_plant",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 8,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
-   "stock": "inn"
+   "stock": "inn",
+   "floor": "slate"
   },
   "highmoor": {
    "name": "Highmoor",
@@ -30868,8 +31214,8 @@ window.GAME_DATA = {
      "x": 9,
      "y": 10,
      "to": "hm_smith",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 11,
@@ -30882,8 +31228,8 @@ window.GAME_DATA = {
      "x": 17,
      "y": 8,
      "to": "hm_inn",
-     "tx": 6,
-     "ty": 6
+     "tx": 5,
+     "ty": 7
     },
     {
      "x": 29,
@@ -31186,19 +31532,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wftftfcccccw",
-    "wffffffffffw",
-    "wfftfffffffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwkkkkkkkkwww",
+    "wwwffffffffwww",
+    "wwwfccccccfwww",
+    "wwwffffffffwww",
+    "wtfffffffffftw",
+    "wtfffffffffftw",
+    "wffffffffffffw",
+    "wwwwwwDwwwwwww"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "gannet",
      "tx": 24,
      "ty": 9
@@ -31207,7 +31554,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "fen",
-     "x": 8,
+     "x": 7,
      "y": 2
     }
    ],
@@ -31216,30 +31563,37 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
+     "x": 3,
+     "y": 2,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
+     "x": 4,
      "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 1,
-     "y": 2,
+     "x": 12,
+     "y": 7,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_barrels",
+     "x": 1,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -31247,7 +31601,8 @@ window.GAME_DATA = {
    "stock": "goods",
    "show": [
     "fish"
-   ]
+   ],
+   "floor": "drift"
   },
   "gc_goods": {
    "name": "Gannet Goods",
@@ -31255,19 +31610,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wcccffffcccw",
-    "wffffffffffw",
-    "wfftfffftffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwkkkkkkkkwww",
+    "wwwffffffffwww",
+    "wwwfccccccfwww",
+    "wwwffffffffwww",
+    "wtfffffffffftw",
+    "wtfffffffffftw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "gannet",
      "tx": 33,
      "ty": 21
@@ -31276,7 +31632,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "gannet_trader",
-     "x": 2,
+     "x": 6,
      "y": 2
     }
    ],
@@ -31285,14 +31641,14 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_barrels",
+     "x": 10,
+     "y": 2,
+     "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
@@ -31300,15 +31656,22 @@ window.GAME_DATA = {
     },
     {
      "x": 1,
-     "y": 2,
-     "sprite": "sz_f_barrel",
+     "y": 7,
+     "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_barrel",
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -31317,7 +31680,8 @@ window.GAME_DATA = {
    "show": [
     "produce",
     "cloth"
-   ]
+   ],
+   "floor": "drift"
   },
   "gannet": {
    "name": "Gannet Cove",
@@ -31364,14 +31728,14 @@ window.GAME_DATA = {
      "y": 8,
      "to": "gc_fen",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 33,
      "y": 20,
      "to": "gc_goods",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 28,
@@ -31819,7 +32183,8 @@ window.GAME_DATA = {
      "life": 1
     }
    ],
-   "stock": "arms"
+   "stock": "arms",
+   "floor": "oxblood"
   },
   "southwatch": {
    "name": "Southwatch",
@@ -32357,19 +32722,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "forest",
    "tiles": [
-    "llllllllllll",
-    "lkkkkkkkkkkl",
-    "lffffffffffl",
-    "lcccccftftfl",
-    "lffffffffffl",
-    "lffffffftffl",
-    "lffffffffffl",
-    "llllllDlllll"
+    "llllllllllllll",
+    "lllkkkkkkkklll",
+    "lllfffffffflll",
+    "lllfccccccflll",
+    "lllfffffffflll",
+    "ltfffffffffftl",
+    "ltfffffffffftl",
+    "lffffffffffffl",
+    "llllllDlllllll"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "verdant_town",
      "tx": 12,
      "ty": 23
@@ -32378,7 +32744,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "verdant_trader",
-     "x": 3,
+     "x": 7,
      "y": 2
     }
    ],
@@ -32387,30 +32753,37 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
+     "x": 3,
      "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
+     "x": 12,
+     "y": 7,
      "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -32427,19 +32800,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "forest",
    "tiles": [
-    "llllllllllll",
-    "lkkkkkkkkkkl",
-    "lffffffffffl",
-    "lcccffffcccl",
-    "lffffffffffl",
-    "lfftfffffffl",
-    "lffffffffffl",
-    "llllllDlllll"
+    "llllllllllllll",
+    "lllllllllffffl",
+    "lkkkkkkklffffl",
+    "lffffffffffffl",
+    "lfccccfffffffl",
+    "lffffffffffffl",
+    "lftffffffffffl",
+    "lffffffffffffl",
+    "llllllDlllllll"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "verdant_town",
      "tx": 30,
      "ty": 8
@@ -32448,8 +32822,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "verdant_crafter",
-     "x": 9,
-     "y": 2
+     "x": 3,
+     "y": 3
     }
    ],
    "forage": [],
@@ -32457,53 +32831,70 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
      "x": 10,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 5,
-     "y": 5,
+     "y": 3,
      "sprite": "wd_anvil",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 5,
+     "x": 12,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 6,
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 4,
      "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
      "x": 1,
-     "y": 5,
-     "sprite": "wd_armour",
+     "y": 7,
+     "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "arms",
@@ -32518,19 +32909,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "forest",
    "tiles": [
-    "llllllllllll",
-    "llllllllllll",
-    "lffffffffffl",
-    "lffccccccffl",
-    "lffffffffffl",
-    "lftfffffftfl",
-    "lffffffffffl",
-    "llllllDlllll"
+    "llllllllllllll",
+    "llllllllllllll",
+    "lffffffffffffl",
+    "lcccccfffftftl",
+    "lffffffffffffl",
+    "lfffffftfftftl",
+    "lllllffffffffl",
+    "lllllffffffffl",
+    "llllllllDlllll"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 8,
+     "y": 8,
      "to": "verdant_town",
      "tx": 24,
      "ty": 25
@@ -32539,7 +32931,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "verdant_innkeeper",
-     "x": 6,
+     "x": 3,
      "y": 2
     }
    ],
@@ -32548,7 +32940,35 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 9,
+     "x": 1,
+     "y": 5,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 8,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
@@ -32557,33 +32977,12 @@ window.GAME_DATA = {
      "scale": 0.82
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
      "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_f_plant",
-     "solid": true,
-     "life": 1
     }
    ],
    "stock": "inn",
@@ -32641,21 +33040,21 @@ window.GAME_DATA = {
      "y": 22,
      "to": "verdant_shop",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 30,
      "y": 7,
      "to": "verdant_craft",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 24,
      "y": 24,
      "to": "verdant_inn",
-     "tx": 6,
-     "ty": 6
+     "tx": 8,
+     "ty": 7
     },
     {
      "x": 47,
@@ -33833,19 +34232,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "island",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wffffffffffw",
-    "wfffccccfffw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwkkkkkkkkwww",
+    "wwwffffffffwww",
+    "wwwfccccccfwww",
+    "wwwffffffffwww",
+    "wtfffffffffftw",
+    "wtfffffffffftw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "azure_town",
      "tx": 22,
      "ty": 23
@@ -33854,8 +34254,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "azure_trader",
-     "x": 5,
-     "y": 3
+     "x": 6,
+     "y": 2
     }
    ],
    "forage": [],
@@ -33863,30 +34263,37 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
      "x": 10,
-     "y": 6,
+     "y": 2,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 1,
-     "y": 2,
+     "x": 9,
+     "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
+     "x": 1,
+     "y": 7,
      "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -33904,19 +34311,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "island",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wftffffffffw",
-    "wfffccccfffw",
-    "wffffffffffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wffffwwwwwwwww",
+    "wffffwkkkkkkkw",
+    "wffffffffffffw",
+    "wfffffffccccfw",
+    "wffffffffffffw",
+    "wfffffffffftfw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "azure_town",
      "tx": 34,
      "ty": 9
@@ -33925,7 +34333,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "azure_crafter",
-     "x": 5,
+     "x": 10,
      "y": 3
     }
    ],
@@ -33934,35 +34342,7 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 9,
+     "x": 3,
      "y": 3,
      "sprite": "wd_anvil",
      "solid": true,
@@ -33970,17 +34350,62 @@ window.GAME_DATA = {
     },
     {
      "x": 1,
-     "y": 5,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 4,
      "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 5,
-     "sprite": "wd_armour",
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "arms",
@@ -33995,19 +34420,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "island",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wwwwwwwwwwww",
-    "wffffffffffw",
-    "wffccccccffw",
-    "wffffffffffw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wffffffffffffw",
+    "wtftffffcccccw",
+    "wffffffffffffw",
+    "wtftfftffffffw",
+    "wffffffffwwwww",
+    "wffffffffwwwww",
+    "wwwwwDwwwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 5,
+     "y": 8,
      "to": "azure_town",
      "tx": 32,
      "ty": 23
@@ -34016,7 +34442,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "azure_innkeeper",
-     "x": 6,
+     "x": 10,
      "y": 2
     }
    ],
@@ -34025,32 +34451,15 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 9,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "dx": 0.5,
-     "scale": 0.82
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
+     "x": 12,
+     "y": 5,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 6,
+     "x": 1,
+     "y": 7,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
@@ -34061,6 +34470,30 @@ window.GAME_DATA = {
      "sprite": "sz_f_plant",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 8,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "inn",
@@ -34117,22 +34550,22 @@ window.GAME_DATA = {
      "x": 22,
      "y": 22,
      "to": "azure_shop",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 34,
      "y": 8,
      "to": "azure_craft",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 32,
      "y": 22,
      "to": "azure_inn",
-     "tx": 6,
-     "ty": 6
+     "tx": 5,
+     "ty": 7
     },
     {
      "x": 47,
@@ -35087,19 +35520,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "############",
-    "#kkkkkkkkkk#",
-    "#qqqqqqqqqq#",
-    "#qtqtqccccc#",
-    "#qqqqqqqqqq#",
-    "#qqqqqqqqqq#",
-    "#qqqqqqqqqq#",
-    "######D#####"
+    "##############",
+    "###kkkkkkkk###",
+    "###qqqqqqqq###",
+    "###qccccccq###",
+    "###qqqqqqqq###",
+    "#tqqqqqqqqqqt#",
+    "#tqqqqqqqqqqt#",
+    "#qqqqqqqqqqqq#",
+    "######D#######"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "thornhaven_town",
      "tx": 15,
      "ty": 23
@@ -35108,7 +35542,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "thornhaven_trader",
-     "x": 8,
+     "x": 7,
      "y": 2
     }
    ],
@@ -35117,30 +35551,37 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
+     "x": 3,
      "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
+     "x": 12,
+     "y": 7,
      "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -35157,19 +35598,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "############",
-    "#kkkkkkkkkk#",
-    "#qqqqqqqqqq#",
-    "#qqqqqccccc#",
-    "#qqqqqqqqqq#",
-    "#qtqqqqqqqq#",
-    "#qqqqqqqqqq#",
-    "######D#####"
+    "##############",
+    "#########qqqq#",
+    "#kkkkkkk#qqqq#",
+    "#qqqqqqqqqqqq#",
+    "#qccccqqqqqqq#",
+    "#qqqqqqqqqqqq#",
+    "#qtqqqqqqqqqq#",
+    "#qqqqqqqqqqqq#",
+    "######D#######"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "thornhaven_town",
      "tx": 35,
      "ty": 9
@@ -35178,8 +35620,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "thornhaven_crafter",
-     "x": 8,
-     "y": 2
+     "x": 3,
+     "y": 3
     }
    ],
    "forage": [],
@@ -35187,36 +35629,57 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
+     "x": 10,
+     "y": 3,
+     "sprite": "wd_anvil",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 2,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
+     "x": 12,
      "y": 6,
-     "sprite": "sz_f_crate",
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 4,
+     "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
      "x": 1,
-     "y": 2,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 1,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_barrels",
+     "x": 4,
+     "y": 6,
+     "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
-     "x": 2,
-     "y": 2,
+     "x": 11,
+     "y": 1,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
@@ -35224,26 +35687,12 @@ window.GAME_DATA = {
      "scale": 0.82
     },
     {
-     "x": 3,
-     "y": 2,
+     "x": 12,
+     "y": 1,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
      "hide": 1
-    },
-    {
-     "x": 4,
-     "y": 4,
-     "sprite": "wd_anvil",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 3,
-     "sprite": "wd_rack",
-     "solid": true,
-     "life": 1
     }
    ],
    "stock": "arms",
@@ -35257,19 +35706,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "############",
-    "############",
-    "#qqqqqqqqqq#",
-    "#qqccccccqq#",
-    "#qqqqqqqqqq#",
-    "#qtqqqqqqtq#",
-    "#qqqqqqqqqq#",
-    "######D#####"
+    "##############",
+    "##############",
+    "#qqqqqqqqqqqq#",
+    "#cccccqqqqtqt#",
+    "#qqqqqqqqqqqq#",
+    "#qqqqqqtqqtqt#",
+    "#####qqqqqqqq#",
+    "#####qqqqqqqq#",
+    "########D#####"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 8,
+     "y": 8,
      "to": "thornhaven_town",
      "tx": 34,
      "ty": 23
@@ -35278,7 +35728,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "thornhaven_innkeeper",
-     "x": 6,
+     "x": 3,
      "y": 2
     }
    ],
@@ -35287,7 +35737,35 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 9,
+     "x": 1,
+     "y": 5,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 2,
+     "sprite": "sz_f_plant",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 8,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
@@ -35296,33 +35774,12 @@ window.GAME_DATA = {
      "scale": 0.82
     },
     {
-     "x": 10,
+     "x": 9,
      "y": 2,
      "sprite": "sz_hearth",
      "solid": true,
      "life": 1,
      "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_f_plant",
-     "solid": true,
-     "life": 1
     }
    ],
    "stock": "inn"
@@ -35379,21 +35836,21 @@ window.GAME_DATA = {
      "y": 22,
      "to": "thornhaven_shop",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 35,
      "y": 8,
      "to": "thornhaven_craft",
      "tx": 6,
-     "ty": 6
+     "ty": 7
     },
     {
      "x": 34,
      "y": 22,
      "to": "thornhaven_inn",
-     "tx": 6,
-     "ty": 6
+     "tx": 8,
+     "ty": 7
     },
     {
      "x": 47,
@@ -36517,19 +36974,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "cave",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wcccffffcccw",
-    "wffffffffffw",
-    "wftftffffffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwkkkkkkkkwww",
+    "wwwffffffffwww",
+    "wwwfccccccfwww",
+    "wwwffffffffwww",
+    "wtfffffffffftw",
+    "wtfffffffffftw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "ember_town",
      "tx": 17,
      "ty": 21
@@ -36538,7 +36996,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "ember_trader",
-     "x": 9,
+     "x": 6,
      "y": 2
     }
    ],
@@ -36547,30 +37005,37 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 1,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
      "x": 10,
-     "y": 6,
-     "sprite": "sz_barrels",
+     "y": 2,
+     "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
-     "x": 1,
-     "y": 2,
+     "x": 9,
+     "y": 6,
      "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_barrel",
+     "x": 1,
+     "y": 7,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 6,
+     "sprite": "sz_h_sacks",
      "solid": true,
      "life": 1
     }
@@ -36588,19 +37053,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "cave",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wcccffffcccw",
-    "wffffffffffw",
-    "wffffffftffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wffffwwwwwwwww",
+    "wffffwkkkkkkkw",
+    "wffffffffffffw",
+    "wfffffffccccfw",
+    "wffffffffffffw",
+    "wfffffffffftfw",
+    "wffffffffffffw",
+    "wwwwwwwDwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 7,
+     "y": 8,
      "to": "ember_town",
      "tx": 40,
      "ty": 22
@@ -36609,13 +37075,13 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "ember_crafter",
-     "x": 2,
-     "y": 2
+     "x": 10,
+     "y": 3
     },
     {
      "id": "ember_enchanter",
-     "x": 2,
-     "y": 5
+     "x": 5,
+     "y": 6
     }
    ],
    "forage": [],
@@ -36623,46 +37089,70 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 10,
-     "y": 6,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 2,
-     "sprite": "sz_barrels",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_f_crate",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 5,
-     "y": 5,
+     "x": 3,
+     "y": 3,
      "sprite": "wd_anvil",
      "solid": true,
      "life": 1
     },
     {
      "x": 1,
-     "y": 5,
+     "y": 2,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 6,
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 4,
      "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 5,
-     "sprite": "wd_armour",
+     "x": 12,
+     "y": 7,
+     "sprite": "sz_f_crate",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 4,
+     "y": 1,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 6,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 2,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "arms",
@@ -36677,19 +37167,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "cave",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wwwwwwwwwwww",
-    "wffffffffffw",
-    "wffccccccffw",
-    "wffffffffffw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwwwwww",
+    "wffffffffffffw",
+    "wtftffffcccccw",
+    "wffffffffffffw",
+    "wtftfftffffffw",
+    "wffffffffwwwww",
+    "wffffffffwwwww",
+    "wwwwwDwwwwwwww"
    ],
    "warps": [
     {
-     "x": 6,
-     "y": 7,
+     "x": 5,
+     "y": 8,
      "to": "ember_town",
      "tx": 23,
      "ty": 26
@@ -36698,7 +37189,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "ember_innkeeper",
-     "x": 6,
+     "x": 10,
      "y": 2
     }
    ],
@@ -36707,32 +37198,15 @@ window.GAME_DATA = {
    "signs": [],
    "decor": [
     {
-     "x": 9,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "dx": 0.5,
-     "scale": 0.82
-    },
-    {
-     "x": 10,
-     "y": 2,
-     "sprite": "sz_hearth",
-     "solid": true,
-     "life": 1,
-     "hide": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
+     "x": 12,
+     "y": 5,
      "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 6,
+     "x": 1,
+     "y": 7,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
@@ -36743,6 +37217,30 @@ window.GAME_DATA = {
      "sprite": "sz_f_plant",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 8,
+     "y": 7,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 4,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 5,
+     "y": 2,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "inn",
@@ -36799,22 +37297,22 @@ window.GAME_DATA = {
      "x": 17,
      "y": 20,
      "to": "ember_shop",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 40,
      "y": 21,
      "to": "ember_craft",
-     "tx": 6,
-     "ty": 6
+     "tx": 7,
+     "ty": 7
     },
     {
      "x": 23,
      "y": 25,
      "to": "ember_inn",
-     "tx": 6,
-     "ty": 6
+     "tx": 5,
+     "ty": 7
     },
     {
      "x": 47,
@@ -39827,6 +40325,293 @@ window.GAME_DATA = {
      "sprite": "sz_post_arm",
      "life": 1,
      "solid": true
+    },
+    {
+     "x": 44,
+     "y": 14,
+     "sprite": "wd_lm_crane",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 40,
+     "y": 23,
+     "sprite": "wd_lm_crane",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 31,
+     "y": 26,
+     "sprite": "wd_lm_crane",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 10,
+     "y": 23,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 39,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 39,
+     "y": 8,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 18,
+     "y": 25,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 18,
+     "y": 26,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 7,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 7,
+     "y": 2,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 10,
+     "y": 6,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 34,
+     "y": 25,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 34,
+     "y": 26,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 1,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 35,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 35,
+     "y": 8,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 33,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 33,
+     "y": 2,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 15,
+     "y": 6,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 15,
+     "y": 7,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 12,
+     "y": 23,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 12,
+     "y": 24,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 8,
+     "y": 23,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 7,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 7,
+     "y": 8,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 41,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 41,
+     "y": 8,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 36,
+     "y": 17,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 36,
+     "y": 18,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 24,
+     "y": 25,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 24,
+     "y": 26,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 16,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 16,
+     "y": 2,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 20,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 42,
+     "y": 23,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 42,
+     "y": 24,
+     "sprite": "wd_lm_bench2",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 43,
+     "y": 7,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 14,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 44,
+     "y": 13,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
+    },
+    {
+     "x": 25,
+     "y": 1,
+     "sprite": "wd_lm_bench1",
+     "life": 1,
+     "solid": true
     }
    ]
   },
@@ -39836,19 +40621,20 @@ window.GAME_DATA = {
    "ground": "t_floor",
    "music": "village",
    "tiles": [
-    "wwwwwwwwwwww",
-    "wkkkkkkkkkkw",
-    "wffffffffffw",
-    "wfccccccccfw",
-    "wftfffffftfw",
-    "wffffffffffw",
-    "wffffffffffw",
-    "wwwwwwDwwwww"
+    "wwwwwwwwwwwwww",
+    "wwwwwwwwwffffw",
+    "wkkkkkkkwffffw",
+    "wffffffffffffw",
+    "wfccccfffffffw",
+    "wffffffffffffw",
+    "wftffffffffffw",
+    "wffffffffffffw",
+    "wwwwwwDwwwwwww"
    ],
    "warps": [
     {
      "x": 6,
-     "y": 7,
+     "y": 8,
      "to": "briarwick",
      "tx": 66,
      "ty": 9
@@ -39857,8 +40643,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "bram",
-     "x": 6,
-     "y": 2
+     "x": 3,
+     "y": 3
     }
    ],
    "forage": [],
@@ -39867,38 +40653,69 @@ window.GAME_DATA = {
    "decor": [
     {
      "x": 10,
-     "y": 6,
+     "y": 3,
+     "sprite": "wd_anvil",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 2,
      "sprite": "sz_f_barrel",
      "solid": true,
      "life": 1
     },
     {
+     "x": 12,
+     "y": 6,
+     "sprite": "wd_armour",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 12,
+     "y": 4,
+     "sprite": "wd_rack",
+     "solid": true,
+     "life": 1
+    },
+    {
      "x": 1,
-     "y": 2,
+     "y": 7,
      "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 1,
+     "sprite": "sz_barrels",
      "solid": true,
      "life": 1
     },
     {
      "x": 4,
      "y": 6,
-     "sprite": "wd_armour",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 1,
-     "y": 6,
      "sprite": "wd_rack",
      "solid": true,
      "life": 1
     },
     {
-     "x": 8,
-     "y": 6,
-     "sprite": "wd_armour",
+     "x": 11,
+     "y": 1,
+     "sprite": "sz_hearth",
      "solid": true,
-     "life": 1
+     "life": 1,
+     "dx": 0.5,
+     "scale": 0.82
+    },
+    {
+     "x": 12,
+     "y": 1,
+     "sprite": "sz_hearth",
+     "solid": true,
+     "life": 1,
+     "hide": 1
     }
    ],
    "stock": "arms",
@@ -95721,6 +96538,7 @@ function loadMap(id, x, y) { TALKER = 'player'; if (id === 'castle_ruins') apply
   R.mapId = id; R.map = mp; G.map = id; G.x = x; G.y = y; R.moving = null; R.raidChecked = false;
   R.npcs = (mp.npcs || []).filter(n => { const nd = D.npcs[n.id]; return nd && (!n.flag || G.flags[n.flag]) && !(nd.role === 'helper' && (G.helpers[nd.helper] || G.flags['dead_' + nd.helper])); }).map(n => Object.assign({ dir: 'down', turn: 2 + Math.random() * 4 }, n, { def: D.npcs[n.id] }));
   placeWorkers(id, mp, x, y);
+  npcRoutineLoad(mp, id);      // v0.39.67: everyone is where the hour says
   const dead = G.defeated[id] || [];
   R.enemies = (mp.enemies || []).map((e, i) => { const mid = morphId(e.id); return Object.assign({}, e, { id: mid, idx: i, def: D.enemies[mid], hx: e.x, hy: e.y, cd: 1 + Math.random() * 1.5, anim: 1, dx: 0, dy: 0, stun: 0 }); }).filter(e => e.def && !dead.includes(e.idx) && !(isRegionBoss(e.id) && (G.bossDown || {})[e.id] != null) && (!e.flag || G.flags[e.flag]) && (!e.notFlag || !G.flags[e.notFlag]));
   if (applyRegionWard()) {} else applyChampion();
@@ -95739,8 +96557,46 @@ function heldDir() {   // the direction pressed most recently wins (pressing lef
 function dollTop() { return !!DOLL && menus.length <= DOLL.depth; }
 function overlayActive() { return COMMENTING || MOB.portrait() || menus.length || dialogs.length || fadeA > 0 || !!WMAP || !!MASTER || !!BAG; }
 
+const NPC_ROUTINE = { hermit: 1, talk: 1, shop: 1 };
+function npcPhase() { const h = (G.time / 60) % 24; return h >= 6.5 && h < 18.5 ? 'day' : h >= 18.5 && h < 21.5 ? 'dusk' : 'night'; }
+function npcRoutineOn() { return !window.__simFast && !SET.still && !!G; }
+function npcBusy(id) {      // someone with work for you keeps to their place
+  try { for (const q of Object.values(D.quests || {})) { if (!q || !q.id) continue; const st = G.quests[q.id]; if (st === 'active' && JSON.stringify(q).includes('"' + id + '"')) return true; if (!st && q.giver === id && questAvailable(q, id)) return true; } } catch (e) { return true; } return false; }
+function npcDoors(mp) { return (mp.warps || []).filter(w => D.maps[w.to] && !D.maps[w.to].outdoor && tileAt(w.x, w.y) === 'D').map(w => ({ x: w.x, y: w.y + 1, to: w.to })); }
+function npcInnGuests(townId) {      // who of a town's people sits in the inn this evening: at most four, a different four from day to day
+  const mp = D.maps[townId]; if (!mp) return []; const c = (mp.npcs || []).filter(n => { const d = D.npcs[n.id]; return d && NPC_ROUTINE[d.role] && (!n.flag || G.flags[n.flag]) && !npcBusy(n.id); });
+  return c.map((n, i) => [ltRnd(i, G.day, 97), n]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(c => c[1].id); }
+function npcWhere(n, mp, id) {      // 'out', 'inn' or 'home' for this hour
+  if (!NPC_ROUTINE[n.def.role] || npcBusy(n.id)) return 'out'; const ph = npcPhase(); if (ph === 'day') return 'out'; const doors = npcDoors(mp); if (!doors.length) return 'out';
+  if (ph === 'dusk') return doors.some(d => D.maps[d.to].stock === 'inn') && npcInnGuests(id).includes(n.id) ? 'inn' : 'home'; return 'home'; }
+function npcDoorFor(n, mp, where) { const doors = npcDoors(mp).filter(d => !blocked(d.x, d.y) || npcAt(d.x, d.y)), inn = doors.filter(d => D.maps[d.to].stock === 'inn'), pool = where === 'inn' && inn.length ? inn : doors.filter(d => D.maps[d.to].stock !== 'inn').concat(doors).slice(0, Math.max(1, doors.length - inn.length));
+  let best = null, bd = 1e9; for (const d of pool) { const k = Math.abs(d.x - (n.hx == null ? n.x : n.hx)) + Math.abs(d.y - (n.hy == null ? n.y : n.hy)); if (k < bd) { bd = k; best = d; } } return best; }
+function npcPath(ax, ay, bx, by, avoid) {      // shortest way over open ground, ignoring people (but round `avoid`, a square someone is standing on)
+  const mp = R.map, W = mp.tiles[0].length, H = mp.tiles.length, prev = new Map(), key = (x, y) => y * W + x, q = [[ax, ay]]; prev.set(key(ax, ay), -1); let qi = 0;
+  while (qi < q.length) { const [x, y] = q[qi++]; if (x === bx && y === by) break; for (const [dx, dy] of N4) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H || prev.has(key(nx, ny))) continue; if ((nx !== bx || ny !== by) && (tileDef(tileAt(nx, ny)).solid || decorAt(nx, ny) || isWarp(nx, ny) || tileAt(nx, ny) === 'B' || (avoid && avoid[0] === nx && avoid[1] === ny))) continue; prev.set(key(nx, ny), key(x, y)); q.push([nx, ny]); } }
+  if (!prev.has(key(bx, by))) return null; const out = []; let k = key(bx, by); while (k !== -1 && k !== key(ax, ay)) { out.push([k % W, (k / W) | 0]); k = prev.get(k); } return out.reverse(); }
+function npcRoutineLoad(mp, id) {      // on arriving: everyone is where the hour says
+  R.npcAway = {}; R.npcTick = 1; if (!npcRoutineOn()) return;
+  if (mp.town && mp.outdoor) { for (const n of R.npcs) { n.hx = n.x; n.hy = n.y; } R.npcs = R.npcs.filter(n => { const w = npcWhere(n, mp, id); if (w === 'out') return true; R.npcAway[n.id] = w; return false; }); return; }
+  if (mp.stock === 'inn' && npcPhase() === 'dusk') { const town = Object.keys(D.maps).find(t => D.maps[t].town && D.maps[t].outdoor && (D.maps[t].warps || []).some(w => w.to === id)); if (!town) return;
+    const free = []; mp.tiles.forEach((row, y) => { for (let x = 0; x < row.length; x++) { if (row[x] !== 'f' && row[x] !== 'q' && row[x] !== 'u') continue; if (blocked(x, y) || npcAt(x, y) || (mp.warps || []).some(w => Math.abs(w.x - x) + Math.abs(w.y - y) < 3)) continue; let open = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if ((i || j) && !blocked(x + i, y + j)) open++; if (open >= 7 && !R.npcs.some(n => Math.abs(n.x - x) < 2 && Math.abs(n.y - y) < 2)) free.push([x, y]); } });
+    free.sort((a, b) => ltRnd(a[0], a[1], 98) - ltRnd(b[0], b[1], 98));
+    for (const gid of npcInnGuests(town)) { const c = free.find(([x, y]) => !R.npcs.some(n => Math.abs(n.x - x) < 2 && Math.abs(n.y - y) < 2)); if (!c) break; R.npcs.push({ id: gid, x: c[0], y: c[1], dir: ['down', 'left', 'right'][Math.floor(ltRnd(c[0], c[1], 99) * 3)], turn: 3, def: D.npcs[gid], guest: true }); } } }
+function npcRoutineTick(dt) {      // on the map you are standing in: people set off when their hour comes, and come back out in the morning
+  const mp = R.map; if (!mp || !mp.town || !mp.outdoor || !npcRoutineOn() || R.busy || overlayActive()) return;
+  for (const n of R.npcs.slice()) { if (!n.path || (n.anim != null && n.anim < 1)) continue;      // one step at a time along the way
+    if (!n.path.length) { if (n.leave) { R.npcAway[n.id] = n.leave; R.npcs = R.npcs.filter(o => o !== n); } else { n.path = null; n.dir = 'down'; } continue; }
+    const [nx, ny] = n.path[0], other = npcAt(nx, ny), still = other && !other.path;      // two people on their way pass each other; someone standing is walked round
+    if ((nx === G.x && ny === G.y) || (R.moving && R.moving.tx === nx && R.moving.ty === ny) || still || enemyAt(nx, ny)) { n.wait = (n.wait || 0) + dt; if (n.wait > 1.2) { const g = n.path[n.path.length - 1], p = (g[0] !== nx || g[1] !== ny) && npcPath(n.x, n.y, g[0], g[1], [nx, ny]); n.wait = 0; if (p) n.path = p; } continue; }
+    n.wait = 0; n.path.shift(); n.dx = nx - n.x; n.dy = ny - n.y; n.dir = n.dx > 0 ? 'right' : n.dx < 0 ? 'left' : n.dy > 0 ? 'down' : 'up'; n.x = nx; n.y = ny; n.anim = 0; }
+  R.npcTick = (R.npcTick || 0) - dt; if (R.npcTick > 0) return; R.npcTick = 1.5;
+  for (const n of R.npcs) { if (n.path && n.leave && npcWhere(n, mp, R.mapId) === 'out') { const p = npcPath(n.x, n.y, n.hx, n.hy); if (p) { n.path = p; n.leave = null; } continue; }      // the hour turned while they were on the way: back to their place
+    if (n.path || n.hx == null) continue; const w = npcWhere(n, mp, R.mapId); if (w === 'out') continue; const d = npcDoorFor(n, mp, w); if (!d) continue; const p = npcPath(n.x, n.y, d.x, d.y); if (p) { n.path = p; n.leave = w; } }
+  for (const src of mp.npcs || []) { if (!R.npcAway[src.id] || R.npcs.some(n => n.id === src.id)) continue; const nd = D.npcs[src.id]; if (!nd || (src.flag && !G.flags[src.flag])) continue; const n = Object.assign({ dir: 'down', turn: 3 }, src, { def: nd, hx: src.x, hy: src.y });
+    if (npcWhere(n, mp, R.mapId) !== 'out') continue; const d = npcDoorFor(n, mp, R.npcAway[src.id]); if (!d || blocked(d.x, d.y) || (G.x === d.x && G.y === d.y)) continue; const p = npcPath(d.x, d.y, src.x, src.y); if (!p) continue;
+    n.x = d.x; n.y = d.y; n.path = p; n.leave = null; delete R.npcAway[src.id]; R.npcs.push(n); break; } }
 function npcStroll(n) {      // v0.39.61: by day a townsperson outdoors takes a step now and then, never far from their place and never into the way
-  const mp = R.map, hr = (G.time / 60) % 24; if (!mp || !mp.town || !mp.outdoor || window.__simFast || SET.still || hr < 6.5 || hr > 20.5 || n.def.still || Math.random() < 0.35) return false;
+  const mp = R.map, hr = (G.time / 60) % 24; if (!mp || !mp.town || !mp.outdoor || window.__simFast || SET.still || hr < 6.5 || hr > 20.5 || n.def.still || n.path || n.guest || Math.random() < 0.35) return false;
   if (n.hx == null) { n.hx = n.x; n.hy = n.y; } if (Math.abs(G.x - n.x) + Math.abs(G.y - n.y) < 4) return false;
   const [dx, dy] = N4[rnd(0, 3)], nx = n.x + dx, ny = n.y + dy; if (Math.abs(nx - n.hx) + Math.abs(ny - n.hy) > 2 || blocked(nx, ny) || npcAt(nx, ny) || enemyAt(nx, ny) || isWarp(nx, ny) || (nx === G.x && ny === G.y)) return false;
   const tl = tileAt(nx, ny); if (tl === 'B' || tl === 'D' || tileAt(nx, ny - 1) === 'D' || (mp.portal && mp.portal.x === nx && mp.portal.y === ny)) return false;
@@ -95782,7 +96638,8 @@ function updateWorld(dt) {
     }
   }
   updateEnemies(dt);
-  for (const n of R.npcs) { if (n.anim != null && n.anim < 1) n.anim = Math.min(1, n.anim + dt / 0.45); n.turn -= dt; if (n.turn <= 0) { n.turn = 2.5 + Math.random() * 5; if (!npcStroll(n)) n.dir = ['down', 'down', 'left', 'right'][rnd(0, 3)]; } }
+  npcRoutineTick(dt);
+  for (const n of R.npcs) { if (n.anim != null && n.anim < 1) n.anim = Math.min(1, n.anim + dt / (n.path ? 0.3 : 0.45)); n.turn -= dt; if (n.turn <= 0) { n.turn = 2.5 + Math.random() * 5; if (!npcStroll(n)) n.dir = ['down', 'down', 'left', 'right'][rnd(0, 3)]; } }
 }
 function onArrive() {
   const w = (R.map.warps || []).find(w => w.x === G.x && w.y === G.y);
@@ -97879,13 +98736,22 @@ function fitBacking() {      // the canvas's real size, and how many squares eac
     if (!nat) { P.W = d[0]; P.R = d[1]; P.back = d[2]; P.k = d[3]; continue; }
     let n = Math.max(1, Math.round(w / (32 * VIEW_SQ[k]))); if (k === 'far' && n > 1 && n === Math.max(1, Math.round(w / (32 * VIEW_SQ.wide)))) n--;      // Far is always further than Wide when the art can get smaller
     P.W = w / (32 * n); P.R = P.W * VH / VW; P.back = P.R * 0.533; P.k = n / CS; }
+  const T = WDIO.top, nn = Math.round(T.k * CS) + 1, nw = nat ? w / (32 * nn) : 10;      // v0.39.71: one step closer than Close
+  WDIO.near = Object.assign({}, T, { W: nw, R: nw * VH / VW, back: nw * VH / VW * 0.533, k: nat ? nn / CS : 3 });
 }
 const VIEWS = { auto: 'Auto', top: 'Close', wide: 'Wide', far: 'Far' };
 function viewMode() { const v = SET.view; return v === 'top' || v === 'wide' || v === 'far' ? v : window.__mobileOn ? 'top' : 'wide'; }      // Auto: wide on a computer, close in the phone view
+const WD_FIT = 0.6;      // squares of outer wall that may run off the screen and the room still counts as fitting
+function wdRoomFits(mp, P) { return [mp.tiles[0].length <= P.W + WD_FIT, mp.tiles.length <= P.R + WD_FIT]; }
+function wdRoomView(id, want) {      // v0.39.71: indoors, the closest view that shows the whole room, never further off than the player's own choice
+  const mp = D.maps[id] || (id === R.mapId ? R.map : null); if (!mp || mp.outdoor || mp.cave || !mp.tiles) return want;
+  const N = WDIO.near; if (N && mp.tiles[0].length <= N.W && mp.tiles.length <= N.R) return 'near';      // one step closer than Close, for a room that fits it whole
+  for (const k of ['top', 'wide', 'far']) { const f = wdRoomFits(mp, WDIO[k]); if (f[0] && f[1]) return k; if (k === want) break; }
+  return want; }
 function wdMode(id = R.mapId) {
   if (SET.worldDio === 'off') return null; if (WDIO[SET.worldDio]) return SET.worldDio;
   if (R.scene === 'title') return TITLE_ROAD.view;      // v0.39.9: the start screen's town, seen from further off
-  if (!id || R.scene === 'sea') return null; return viewMode();      // every world map: straight top-down at an exact 2x (Nov 13); 'high' and 'battle' remain as SET.worldDio options
+  if (!id || R.scene === 'sea') return null; return wdRoomView(id, viewMode());      // every world map: straight top-down at an exact 2x (Nov 13); 'high' and 'battle' remain as SET.worldDio options
 }
 function wdProj(P, ox, oy) {      // map square (mx, my) at height z -> screen; sq(my) = screen size of one square at that depth
   const H = homography([[0, 0], [P.W, 0], [P.W, P.R], [0, P.R]], [[VW / 2 - P.FW / 2, P.FY], [VW / 2 + P.FW / 2, P.FY], [VW / 2 + P.NW / 2, P.NY], [VW / 2 - P.NW / 2, P.NY]]);
@@ -98152,6 +99018,33 @@ function wdLandmark(name) {      // v0.39.56 (four fixes), v0.39.55 (volume), v0
       tint(t, (R0, G0, B0, x, y) => { const ax = (x - w / 2 + 0.5) / (w / 2), ay = (y - h / 2 + 0.5) / (h / 2), a = Math.atan2(ay, ax), rr = 0.82 + 0.1 * Math.sin(a * 5 + seed) + 0.07 * Math.sin(a * 9 + seed * 2.3), d = Math.hypot(ax, ay);
         if (d > rr) return [0, 0, 0, 0]; if (d > rr - 0.1) return [R0 * 0.42, G0 * 0.5, B0 * 0.38]; return ay > 0.35 ? [R0 * 0.8, G0 * 0.82, B0 * 0.78] : null; }); g.drawImage(t, dx, dy); };
     leaf(X - 16, RY - 8, 40, 28, 20, 22, 1); leaf(X + 44, RY - 10, 42, 30, 34, 30, 4); leaf(X + 16, RY - 14, 34, 22, 28, 18, 7); }      // leaves over the roof's top: the hut sits in the tree
+  else if (name === 'crane') { const pa = szCan('post_arm'), st = szCan('stone0'); if (!pa || !st) return null; c = mk(72, pa.height); g = c.getContext('2d'); g.drawImage(pa, 0, 0, 26, pa.height, 0, 0, 26, pa.height);      // v0.39.74
+    for (let x = 26; x < 58; x += 8) g.drawImage(pa, 16, 0, 8, 12, x, 0, 8, 12); g.drawImage(pa, 24, 0, 8, 12, 58, 0, 8, 12); r(O, 26, 12, 40, 1);      // the arm, carried further out
+    ln(O, 15, 34, 40, 11, 5); ln(WM, 15, 34, 40, 11, 3); ln(WL, 15, 33, 40, 10, 1);      // a brace under it
+    const RP = '#8a7858', RD = '#5e5038'; r(RD, 57, 12, 2, 22); r(RP, 57, 12, 1, 22); ln(RD, 57, 34, 47, 44, 1); ln(RD, 58, 34, 68, 44, 1); r(O, 56, 33, 4, 3); r('#6e6a66', 57, 34, 2, 1);
+    g.drawImage(st, 8, 0, 24, 22, 46, 42, 24, 22); r(O, 45, 46, 1, 18); r(O, 70, 46, 1, 18); tint(c, (R0, G0, B0, x, y) => x >= 46 && y >= 60 && y < 64 ? [R0 * 0.6, G0 * 0.6, B0 * 0.6] : null); r(O, 46, 64, 24, 1);
+    ln(RD, 6, 40, 6, 70, 1); r(O, 3, 68, 8, 6); r('#7a5a34', 4, 69, 6, 4); r('#a07a48', 4, 69, 6, 1); }      // a tied-off rope and its cleat on the post
+  else if (name === 'bench1' || name === 'bench2') { const st = szCan('stone4'); if (!st) return null; const top = name === 'bench1' ? 26 : 20, bot = name === 'bench1' ? 22 : 14; c = mk(st.width, top + bot); g = c.getContext('2d');
+    g.drawImage(st, 0, st.height - bot, st.width, bot, 0, top, st.width, bot); g.drawImage(st, 0, 0, st.width, top, 0, 0, st.width, top); }
+  else if (name === 'pool') { const w = szCan('w0_0'), rk = szCan('rock5'); if (!w || !rk) return null; c = mk(44, 28); g = c.getContext('2d'); const wd = w.getContext('2d').getImageData(0, 0, 32, 32).data, rd = rk.getContext('2d').getImageData(0, 0, rk.width, rk.height).data;
+    const rock = (x, y) => { const sx = 4 + x, sy = 9 + y, i = (sy * rk.width + sx) * 4; return rd[i + 3] > 200 ? [rd[i], rd[i + 1], rd[i + 2]] : [96, 98, 104]; };
+    for (let y = 0; y < 28; y++) for (let x = 0; x < 44; x++) { const a = Math.atan2(y - 13, x - 21.5), wob = 1 + 0.07 * Math.sin(a * 5 + 1) + 0.05 * Math.sin(a * 9), dx = (x - 21.5) / (20.5 * wob), dyo = (y - 13) / ((y > 13 ? 13.5 : 11.5) * wob), e = dx * dx + dyo * dyo; if (e > 1) continue;
+      const dyi = (y - 12) / (7.5 * wob), dxi = (x - 21.5) / (15.5 * wob), ei = dxi * dxi + dyi * dyi; let col;
+      if (e > 0.86) col = EDGE; else if (ei > 1) { const q = rock(x, y), kk = y < 8 ? 1.12 : y > 20 ? 0.8 : 1; col = [q[0] * kk, q[1] * kk, q[2] * kk]; if (ei < 1.18) col = y < 12 ? [38, 30, 30] : [q[0] * 1.3, q[1] * 1.3, q[2] * 1.3]; }
+      else { const i = ((y % 32) * 32 + (x % 32)) * 4, sh = ei > 0.6 ? 1.25 : 1; col = [wd[i] * 0.9 * sh + 26, wd[i + 1] * 1.0 * sh + 44, wd[i + 2] * 0.92 * sh + 34]; if (y < 9 + (x % 3 === 0 ? 1 : 0)) col = [col[0] * 0.6, col[1] * 0.62, col[2] * 0.66]; }
+      r(`rgb(${col.map(v => Math.max(0, Math.min(255, Math.round(v)))).join(',')})`, x, y, 1, 1); }
+    r('#b8744a', 25, 13, 3, 1); r('#b8744a', 26, 12, 1, 3); r('#d89a66', 26, 13, 1, 1); r('#7a8a5a', 14, 14, 2, 1); r('#5e6e48', 15, 15, 2, 1); r('#cfd8d0', 19, 11, 2, 1); }
+  else if (name === 'shell0' || name === 'shell1' || name === 'star') { c = mk(11, 10); g = c.getContext('2d'); const px = (rows, pal) => rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) r(pal[ch], x, y, 1, 1); }));
+    if (name === 'shell0') px(['...ooooo...', '..oabababo.', '.oabababaco', '.oabababaco', '..obababco.', '...occcco..', '....oooo...', '...sssss...'], { o: O, a: '#e6d6bc', b: '#c8ae90', c: '#a88a70', s: 'rgba(40,26,20,0.28)' });
+    else if (name === 'shell1') px(['....oo.....', '...oaao....', '..oabbaoo..', '.oabcbaaao.', '.oabbbbcco.', '..oaaacco..', '...ooooo...', '..ssssss...'], { o: O, a: '#dcc0b0', b: '#b88c84', c: '#96706a', s: 'rgba(40,26,20,0.28)' });
+    else px(['.....o.....', '....oao....', '.oo.oao.oo.', 'oabooaoobao', '.oabaaabao.', '..oabcbao..', '..oaoooao..', '.oao.s.oao.', '.oo.sss.oo.'], { o: O, a: '#c8845a', b: '#dca074', c: '#a8683e', s: 'rgba(40,26,20,0.28)' }); }
+  else if (name === 'drift') { const pa = szCan('post_arm'); if (!pa) return null; let px0 = 0, pw = 0; { const d = pa.getContext('2d').getImageData(0, 50, pa.width, 1).data; for (let x = 0; x < pa.width; x++) { if (d[x * 4 + 3] > 200) { if (!pw) px0 = x; pw++; } else if (pw) break; } } if (!pw) return null;
+    c = mk(46, pw + 6); g = c.getContext('2d'); g.fillStyle = 'rgba(40,26,20,0.28)'; g.fillRect(3, pw + 1, 40, 3); g.save(); g.translate(44, 1); g.rotate(Math.PI / 2); g.drawImage(pa, px0, 24, pw, 42, 0, 0, pw, 42); g.restore();
+    tint(c, (R0, G0, B0, x, y) => { if (y > pw || y < 1) return null; const t = y - 1, inset = x < 5 ? (5 - x) >> 1 : x > 34 ? (x - 34) >> 2 : 0; if (t < inset || t > pw - 1 - inset || x < 2 || x > 43) return [0, 0, 0, 0];
+      const L = (R0 * 3 + G0 * 4 + B0) / 8, kk = t < inset + 3 ? 1.1 : t > pw - 4 - inset ? 0.74 : 0.95; return [(L * 0.7 + 66) * kk, (L * 0.68 + 62) * kk, (L * 0.64 + 56) * kk]; });
+    r('#8e8474', 27, 0, 3, 3); r('#a89e8c', 27, 0, 2, 1); r('#6e6658', 20, 5, 3, 1); r('#6e6658', 12, 7, 2, 1);
+    { const q = g.getImageData(0, 0, c.width, pw + 2), d = q.data, W = c.width, op = (x, y) => x >= 0 && y >= 0 && x < W && y < pw + 2 && d[(y * W + x) * 4 + 3] > 200, ed = [];
+      for (let y = 0; y < pw + 2; y++) for (let x = 0; x < W; x++) if (op(x, y) && !(op(x - 1, y) && op(x + 1, y) && op(x, y - 1) && op(x, y + 1))) ed.push([x, y]); for (const [x, y] of ed) r(O, x, y, 1, 1); } }
   return c && (WD_FCUT[k] = c);
 }
 function wdWreck(name) {      // v0.39.45: what is left of a ship
@@ -98325,22 +99218,33 @@ function wdGhGround(mp, g, M) {      // the floor, beds and troughs, painted ove
       for (let i = 0; i < 5; i++) { const lx = X + a0 + 1 + Math.floor(rnd() * (a1 - a0 - 8)); r('#6bbbd8', lx, Y + 10 + Math.floor(rnd() * 11), 4 + Math.floor(rnd() * 3), 1); }
       for (let i = 0; i < 2; i++) r('#c8ecf4', X + a0 + 2 + Math.floor(rnd() * (a1 - a0 - 6)), Y + 9 + Math.floor(rnd() * 12), 2, 1); } }
 }
-const WD_FLOOR = { white: L => [L * 1.15 + 78, L * 1.18 + 84, L * 1.2 + 94], basalt: L => [L * 0.66 + 10, L * 0.64 + 10, L * 0.74 + 18], bamboo: L => [L * 1.1 + 50, L * 1.06 + 44, L * 0.74 + 18] };
+const WD_FLOOR = { white: L => [L * 1.15 + 78, L * 1.18 + 84, L * 1.2 + 94], basalt: L => [L * 0.66 + 10, L * 0.64 + 10, L * 0.74 + 18], bamboo: L => [L * 1.1 + 50, L * 1.06 + 44, L * 0.74 + 18],
+  slate: L => [L * 0.9 + 38, L * 0.9 + 38, L * 0.9 + 40], drift: L => [L * 1.08 + 58, L * 1.06 + 54, L * 0.98 + 46], oxblood: L => [L * 0.92 + 16, L * 0.62 + 10, L * 0.52 + 10] };
 function wdGround(mp) {      // v0.39.61: the ground in the colours of the season
   const gd = wdGround0(mp), s = gd && lightOn() ? wdSeason(mp) : 0; const FL = gd && !mp.outdoor && WD_FLOOR[mp.floor];
   if (FL) { if (!gd._fl) { const o = document.createElement('canvas'); o.width = gd.c.width; o.height = gd.c.height; const g = o.getContext('2d'); g.drawImage(gd.c, 0, 0);      // v0.39.62: the region's floor
       mp.tiles.forEach((row, y) => { for (let x = 0; x < row.length; x++) { if (row[x] !== 'f') continue; const im = g.getImageData((x + gd.M) * 32, (y + gd.M) * 32, 32, 32), d = im.data; for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 3 + d[i + 1] * 4 + d[i + 2]) / 8, c = FL(L); d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } g.putImageData(im, (x + gd.M) * 32, (y + gd.M) * 32); } });
       gd._fl = Object.assign({}, gd, { c: o }); } return gd._fl; }
   if (!s) return gd; if (gd._s !== s) { gd._sc = Object.assign({}, gd, { c: wdSeasonCan(gd.c, s, true) }); gd._s = s; } return gd._sc; }
+function wdBeyond(T, mp, x, y) {      // v0.39.75: what lies on a square past the map's edge: [terrain, standing thing or null]
+  const w = mp.tiles[0].length, h = mp.tiles.length, cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), A0 = t32Terr(T, mp, cx, cy), wetT = b => b === 'water' || b === 'deep';
+  if (wetT(A0) || [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, -2], [2, 0], [-2, 0]].some(([i, j]) => cx + i >= 0 && cy + j >= 0 && cx + i < w && cy + j < h && wetT(t32Terr(T, mp, cx + i, cy + j)))) return [wetT(A0) ? A0 : 'water', null];
+  if (!mp.outdoor || mp.cave) return [null, null];
+  const ch = mp.tiles[cy][cx], straight = cx === x || cy === y, d = Math.max(-x, x - w + 1, -y, y - h + 1), base = T.ground[mp.ground] || 'grass', soft = T.terrain[A0] && T.terrain[A0].soft, rr = ltRnd(x, y, 131);
+  if (straight && !soft && T.chars[ch]) return [A0, null];      // a road or paving that reaches the edge runs on
+  const A = soft ? A0 : base; let st = null;
+  if ('TYy'.includes(ch)) st = rr < (ch === 'y' ? 0.42 : 0.82) ? ch : null; else if (ch === 'r') st = rr < 0.85 ? 'r' : null; else if (A === 'grass' && d >= 2) st = rr < 0.62 ? 'T' : null;
+  if (st === 'T' && A !== 'grass') st = null; return [A, st]; }
 function wdGround0(mp) {           // the whole map's ground at 32px per square, plus a margin of the nearest ground around it
   if (mp._wdg && mp._wdgT === mp.tiles && mp._wdgL === lightOn()) return mp._wdg; const T = t32(); if (!T || (D.szadi && !sz())) return null;
-  const M = 12, w = mp.tiles[0].length, h = mp.tiles.length, c = document.createElement('canvas'); c.width = (w + 2 * M) * 32; c.height = (h + 2 * M) * 32;
+  const M = mp.outdoor && !mp.cave ? 16 : 12, w = mp.tiles[0].length, h = mp.tiles.length, c = document.createElement('canvas'); c.width = (w + 2 * M) * 32; c.height = (h + 2 * M) * 32;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   const over = document.createElement('canvas'); over.width = c.width; over.height = c.height; const g2 = over.getContext('2d'); g2.imageSmoothingEnabled = false; const wet = []; let both = null;
   for (let y = -M; y < h + M; y++) for (let x = -M; x < w + M; x++) { both = null;
-    const inside = x >= 0 && y >= 0 && x < w && y < h, cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), A0 = t32Terr(T, mp, cx, cy), wetT = b => b === 'water' || b === 'deep', A = !inside && !wetT(A0) && [[0, 1], [0, -1], [1, 0], [-1, 0], [0, 2], [0, -2], [2, 0], [-2, 0]].some(([i, j]) => cx + i >= 0 && cy + j >= 0 && cx + i < w && cy + j < h && wetT(t32Terr(T, mp, cx + i, cy + j))) ? 'water' : A0, TA = T.terrain[A];      // a pier that runs to the edge has sea beyond it too
+    const inside = x >= 0 && y >= 0 && x < w && y < h, cx = Math.max(0, Math.min(w - 1, x)), cy = Math.max(0, Math.min(h - 1, y)), A0 = t32Terr(T, mp, cx, cy), wetT = b => b === 'water' || b === 'deep', A = inside ? A0 : wdBeyond(T, mp, x, y)[0], TA = T.terrain[A];      // a pier that runs to the edge has sea beyond it too
     const cell = (row, col) => { g.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); if (both) { g2.drawImage(T.im, col * 32, row * 32, 32, 32, (x + M) * 32, (y + M) * 32, 32, 32); both.o = 1; } };
-    if (!inside && A !== 'water' && A !== 'deep') continue;      // beyond a land edge it stays black; beyond a sea edge the sea carries on (v0.39.64)
+    if (!A) continue;      // rooms and caves: nothing beyond the edge
+    if (!inside && A !== 'water' && A !== 'deep') { cell(TA.row, ((x * 7 + y * 13) ^ (x * y)) & 3); continue; }      // v0.39.75: land carries on past a land edge
     cell(TA.row, ((x * 7 + y * 13) ^ (x * y)) & 3);
     if (A === 'water' || A === 'deep') { both = { x, y, t: A, o: 0 }; wet.push(both);       // from here on, what is drawn on this cell lies on top of the water
       const out = wdEdgeOut(T, mp, x, y, b => b !== 'water' && b !== 'deep');
@@ -98474,7 +99378,10 @@ function wdRoomSources(mp) {      // what gives light in an indoor map, found on
     else if (ch === 'D' && y > h / 2) L.push({ x: x + 0.5, y: y + 0.2, r: 2.6, col: '236,240,255', a: 0.6, day: true }); }
   if (mp.greenhouse) { for (const lx of [3, 8]) L.push({ x: lx + 0.72, y: 1.15, r: 3.6, col: '255,196,120', a: 0.9, fl: lx, bloom: 0.55, by: -1.25 }); for (const ly of [3, 6.5]) L.push({ x: w / 2, y: ly, r: 7, col: '255,250,226', a: 0.32, day: true }); }      // v0.39.36: two lanterns on the glass, and the sun through the roof
   for (const d of mp.decor || []) if (d.sprite === 'sz_hearth' && !d.hide) L.push({ x: d.x + 0.5 + (d.dx || 0), y: d.y + 0.7, r: 4.2, col: '255,168,88', a: 0.95, fl: 7, bloom: 0.9, bcol: '255,150,60', by: -0.35 });      // v0.39.27: fireplaces
-  mp._lsrcT = mp.tiles; return (mp._lsrc = { L, candles });
+  const Wn = []; if (!mp.cave && !mp.greenhouse) { const fw = (szCan('int_wall') || {}).width || 160; for (let y = 0; y < h - 1; y++) for (let x = 0; x < w; x++) { const ch = mp.tiles[y][x], below = mp.tiles[y + 1][x]; if ((ch !== 'w' && ch !== 'l') || 'wl#XD'.includes(below)) continue;      // v0.39.70: where a window of the kit wall falls on a wall face
+      const sx = (x * 32) % (fw - 31), cx = 114 - sx; if (cx > 6 && cx < 26) Wn.push({ x: x + cx / 32, y: y + 1 }); } }
+  for (let y = 0; y < h - 1; y++) for (let x = 0; x < w; x++) if (wdStoneWin(mp, x, y)) Wn.push({ x: x + 0.5, y: y + 1 });
+  mp._lsrcT = mp.tiles; return (mp._lsrc = { L, candles, W: Wn });
 }
 function wdCandle(fx, fy, sq) {      // a small candle standing on a table or counter
   const u = Math.max(1, Math.round(sq / 32)), x = Math.round(fx) - u, y = Math.round(fy), f = SET.still ? 0 : Math.floor(R.t * 9 + fx) % 3;
@@ -98492,6 +99399,8 @@ function wdRoomLight(h, mp, V, px, py) {      // rooms and caves: a dim room wit
   const blooms = [];
   for (const l of all) { if (l.mine && G.mined && G.mined[R.mapId + ':' + l.mine]) continue; const [x, y] = V.pt(l.x, l.y), al = l.a * (l.day ? dayK : 1), fk = l.fl != null ? flick(l.fl) : 1;
     glow(g, x, y, l.r * sq * fk, l.col, al); if (l.bloom) blooms.push([x, y + (l.by == null ? -0.62 : l.by) * sq, l.bloom * sq * 0.55 * fk, l.bcol || '255,190,90', l.bcol ? 0.3 : 0.22]); }
+  if (src.W && src.W.length) { const sky = wdSkyCol(h), br = (sky[0] + sky[1] + sky[2]) / 3 / 212, al = clamp((br - 0.3) * 0.6, 0, 0.42), col = sky.map(v => Math.round(v + (255 - v) * 0.35)).join(',');      // v0.39.70: the sky's light through each window
+    for (const wn of src.W) { const [x, y] = V.pt(wn.x, wn.y + 1.0); glow(g, x, y, 1.9 * sq, col, al); } }
   const [hx, hy] = V.pt(px, py - 0.2); glow(g, hx, hy, (cave ? 4.6 : 3.2) * sq * (cave ? flick(3) : 1), '255,214,160', cave ? 1 : 0.4); if (cave) blooms.push([hx, hy, 2.6 * sq, '255,190,120', 0.1]);
   ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(LT_LM, 0, 0, VW, VH);
   ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r, col, al] of blooms) glow(ctx, x, y, r, col, al);
@@ -98668,8 +99577,15 @@ function wdHourLight0(h, mp, V, px, py) {      // the colour of the hour over th
 }
 function wdShade(col, k) { const m = /rgb\((\d+),(\d+),(\d+)\)/.exec(col) || [0, 120, 110, 100]; return `rgb(${Math.round(m[1] * k)},${Math.round(m[2] * k)},${Math.round(m[3] * k)})`; }
 function wdPoly(V, pts, fill) { ctx.beginPath(); pts.forEach(([x, y, z], i) => { const [a, b] = V.pt(x, y, z); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); }
+const WD_ROOFSNOW = new WeakMap();
+function wdRoofSnow(c, glass, seed) {      // v0.39.68: a roof under snow; made once per roof
+  let o = WD_ROOFSNOW.get(c); if (o) return o; o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const g = o.getContext('2d'); g.drawImage(c, 0, 0); const im = g.getImageData(0, 0, o.width, o.height), d = im.data, W = o.width, H = o.height;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < 3 || x >= W - 3 || y >= H - 4) continue;      // the edge boards stay dark
+    const L = (d[i] * 3 + d[i + 1] * 4 + d[i + 2]) / 8; let w = 0.62 + 0.3 * ltNoise((x + seed) / 26, y / 26, 35); if (ltNoise((((x + seed) >> 2) * 4) / 13, ((y >> 3) * 8) / 9, 36) < 0.2) w *= 0.3;      // thin patches, cut to the shingles: 4px across, a course (8px) deep if (y > H - 12) w *= (H - 4 - y) / 8 * 0.7 + 0.3; if (glass) w *= 0.55;
+    const sh = 0.84 + 0.16 * Math.min(1, L / 120); d[i] = (d[i] + (234 - d[i]) * w) * sh; d[i + 1] = (d[i + 1] + (240 - d[i + 1]) * w) * sh; d[i + 2] = (d[i + 2] + (250 - d[i + 2]) * w) * sh; }
+  g.putImageData(im, 0, 0); WD_ROOFSNOW.set(c, o); return o; }
 function wdDrawHouse(V, b, camX) {
-  const kit = wdHouseArt(b, R.map), fr = b.y1 + 1, L = b.x0, Rr = b.x1 + 1, art = kit ? kit.roof : b.art, rh = kit ? art.height : art.height - 16;
+  const kit = wdHouseArt(b, R.map), fr = b.y1 + 1, L = b.x0, Rr = b.x1 + 1, art = kit ? (lightOn() && wdSeason(R.map) === 3 ? wdRoofSnow(kit.roof, b.glass, b.x0 * 37 + b.y0 * 11) : kit.roof) : b.art, rh = kit ? art.height : art.height - 16;
   ctx.save(); ctx.imageSmoothingEnabled = false;
   for (const [X, see] of [[L, L > camX], [Rr, Rr < camX]]) if (see) {      // gable ends facing the camera: wall, then the roof's edge along the slope
     wdPoly(V, [[X, fr, 0], [X, b.y0, 0], [X, b.y0, b.wall], [X, b.ridgeY, b.ridge], [X, fr, b.wall]], wdShade(b.wallCol, 0.78));
@@ -98716,12 +99632,22 @@ function wdRoomShade(mp, V) {      // soft shadows on the floor under the back a
 function wdDeep(mp, x, y) {      // v0.39.19: mine rock that touches no floor, even at a corner: not drawn, it is darkness behind the rim
   if (!mp.cave) return false; for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) { const r = mp.tiles[j], c = r && r[i]; if (c && !tileDef(c).solid) return false; } return true;
 }
+const WD_SKYKEYS = [[0, [30, 40, 78]], [5, [30, 40, 78]], [6, [244, 170, 128]], [7.5, [176, 216, 244]], [17, [176, 216, 244]], [18.8, [246, 150, 90]], [20, [110, 70, 110]], [21, [30, 40, 78]], [24, [30, 40, 78]]], WD_INTWALL = {};
+function wdSkyCol(h) { h = ((h % 24) + 24) % 24; for (let i = 1; i < WD_SKYKEYS.length; i++) { const [h1, c1] = WD_SKYKEYS[i], [h0, c0] = WD_SKYKEYS[i - 1]; if (h <= h1) { const t = (h - h0) / (h1 - h0 || 1); return c0.map((v, k) => Math.round(v + (c1[k] - v) * t)); } } return [30, 40, 78]; }
+function wdIntWall() {      // v0.39.70: the room wall with the hour in its window panes
+  const src = szCan('int_wall'); if (!src || !G || !lightOn()) return src; const q = Math.round(((G.time / 60) % 24) * 4) % 96; if (WD_INTWALL[q]) return WD_INTWALL[q];
+  const sky = wdSkyCol(q / 4), c = document.createElement('canvas'); c.width = src.width; c.height = src.height; const g = c.getContext('2d'); g.drawImage(src, 0, 0); const im = g.getImageData(0, 0, c.width, c.height), d = im.data;
+  for (let i = 0; i < d.length; i += 4) { const r = d[i], gr = d[i + 1], b = d[i + 2], mn = Math.min(r, gr, b); if (!d[i + 3] || mn < 150 || Math.max(r, gr, b) - mn > 34) continue; const k = (r + gr + b) / 3 / 226; d[i] = Math.min(255, sky[0] * k); d[i + 1] = Math.min(255, sky[1] * k); d[i + 2] = Math.min(255, sky[2] * k); }
+  g.putImageData(im, 0, 0); return (WD_INTWALL[q] = c); }
+function wdStoneWin(mp, x, y) {      // v0.39.73: does this stone wall square of a room carry a window?
+  if (mp.outdoor || mp.cave || mp.ruin || mp.tiles[y][x] !== '#' || x % 2 !== 1) return false; const b = (mp.tiles[y + 1] || '')[x]; return !!b && !'#wlXDk'.includes(b); }
 function wdDrawBlock(V, mp, x, y, h, camX) {
   if (h === WD_BLOCK.low && wdThin(mp, x, y)) return wdDrawThinWall(V, mp, x, y);   // one wall/rock square standing h squares tall: top, the faces that look at the camera, front
   const ch = mp.tiles[y][x], id = tileDef(ch).sprite; let spr = sprite(id), top = null;
   const gh = mp.greenhouse && ch === 'w';
   const kit = !gh && sz() && ({ X: ['cave_face', 'cave_top'], '#': ['castle_face', 'castle_top'], w: ['int_wall', '#3b2b20'], l: ['int_wall', '#3b2b20'], m: ['castle_face', 'castle_top'] })[ch];
-  if (kit) { const f = szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = mp.cave || mp.ruin ? Math.max(8, Math.min(f.height, Math.round(h * 32))) : Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2; }
+  if (kit) { const f = kit[0] === 'int_wall' ? wdIntWall() : szCan(kit[0]); if (f) { const c2 = document.createElement('canvas'); c2.width = 32; c2.height = mp.cave || mp.ruin ? Math.max(8, Math.min(f.height, Math.round(h * 32))) : Math.min(64, f.height); const sx = (x * 32) % (f.width - 31); c2.getContext('2d').drawImage(f, sx, f.height - c2.height, 32, c2.height, 0, 0, 32, c2.height); spr = c2;
+      if (ch === '#' && c2.height === 64 && wdStoneWin(mp, x, y)) { const iw = wdIntWall(); if (iw) c2.getContext('2d').drawImage(iw, 99, 12, 26, 26, 3, 12, 26, 26); } }
     top = kit[1].startsWith('#') ? kit[1] : kit[1] === 'cave_top' ? wdCaveTop() : szCan(kit[1]); }
   if (gh) { spr = wdGhWall(x, Math.round(nightK(hourLight((G.time / 60) % 24)) * 4)); top = '#c2d0c2'; }
   const c = spr.getContext('2d').getImageData(8, 8, 1, 1).data, col = gh ? 'rgb(150,176,160)' : `rgb(${c[0]},${c[1]},${c[2]})`;
@@ -98742,7 +99668,7 @@ function wdDrawBlock(V, mp, x, y, h, camX) {
 }
 function renderWorldDio(mp, ppx, ppy) {
   const P = WDIO[wdMode()] || WDIO.battle, gd = wdGround(mp); if (!gd) return false;
-  const px = ppx / TILE + 0.5, py = ppy / TILE + 0.5, KZ = P.k || 2, snap = v => P.ortho ? Math.round(v * 32 * KZ * CS) / (32 * KZ * CS) : v, ox = snap(px - P.W / 2), oy = snap(py - P.back), V = wdProj(P, ox, oy), pt = P.ortho ? (a, b, z = 0) => { const q = V.pt(a, b, z); return [rdev(q[0]), rdev(q[1])]; } : V.pt, sqAt = V.sq;
+  const px = ppx / TILE + 0.5, py = ppy / TILE + 0.5, KZ = P.k || 2, snap = v => P.ortho ? Math.round(v * 32 * KZ * CS) / (32 * KZ * CS) : v, fit = P.ortho && !mp.outdoor && !mp.cave ? wdRoomFits(mp, P) : [false, false], ox = snap(fit[0] ? (mp.tiles[0].length - P.W) / 2 : px - P.W / 2), oy = snap(fit[1] ? (mp.tiles.length - P.R) / 2 - 0.1 : py - P.back), V = wdProj(P, ox, oy), pt = P.ortho ? (a, b, z = 0) => { const q = V.pt(a, b, z); return [rdev(q[0]), rdev(q[1])]; } : V.pt, sqAt = V.sq;
   ctx.fillStyle = '#0b090e'; ctx.fillRect(0, 0, VW, VH);      // beyond the map there is only darkness
   if (!mp.outdoor && !mp.cave && !mp.dark && lightOn()) { const gr = ctx.createRadialGradient(VW / 2, VH * 0.52, VH * 0.3, VW / 2, VH * 0.52, VW * 0.62); gr.addColorStop(0, 'rgba(74,46,24,0.62)'); gr.addColorStop(0.55, 'rgba(50,30,18,0.3)'); gr.addColorStop(1, 'rgba(30,18,12,0)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, VW, VH); }      // v0.39.35: a room's light reaches a little past its walls
   if (P.ortho) { ctx.save(); ctx.imageSmoothingEnabled = false; const sx = Math.round((ox + gd.M) * 32 * KZ * CS) / (KZ * CS), sy = Math.round((oy + gd.M) * 32 * KZ * CS) / (KZ * CS);      // ground: one copy at the view's scale (2x close, 1.5x wide, 1x far)
@@ -98796,6 +99722,9 @@ function renderWorldDio(mp, ppx, ppy) {
     if (art) { shadowAt(x + 0.5, y + 0.85, Math.min(0.9, art.w * 0.28)); up(art.c, x + 0.5, y + 0.95, art.w, art.h, art.tree); continue; }
     const tall = /[TYy]/.test(ch), shelf = ch === 'k'; shadowAt(x + 0.5, y + 0.85, tall ? 0.42 : 0.34);
     up(keyedSprite(tileDef(ch).sprite), x + 0.5, y + 0.92, tall ? 1.5 : 1, tall ? 1.5 : shelf ? 1.3 : 1); }
+  if (mp.outdoor && !mp.cave && t32()) for (let y = Math.floor(yA) - 1; y < yB + 3; y++) for (let x = Math.floor(xA) - 2; x < xB + 2; x++) { if (x >= 0 && y >= 0 && x < w && y < h) continue;      // v0.39.75: woods and rock beyond the map's edge
+    const st = wdBeyond(t32(), mp, x, y)[1]; if (!st) continue; let art = wdPropArt(st, x, y); if (!art) continue; if (SEAS && art.tree && !(SEAS < 3 && /pine|palm/.test(art.n))) art = Object.assign({}, art, { c: wdSeasonCan(art.c, SEAS) });
+    shadowAt(x + 0.5, y + 0.85, Math.min(0.9, art.w * 0.28)); up(art.c, x + 0.5, y + 0.95, art.w, art.h, art.tree); }
   if (!mp.outdoor && sz()) for (let y = Math.max(0, yA); y < Math.min(h, yB); y++) for (let x = Math.max(0, xA); x < Math.min(w, xB); x++) if (mp.tiles[y][x] === 'D' && wdWallH(mp, x, y - 1) >= 1) {
     const dr = szCan('door'); add(y + 0.02, () => { const [fx, fy] = pt(x + 0.5, y + 0.02), sq = sqAt(y); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#1a1210'; ctx.fillRect(fx - sq * 0.56, fy - sq * 1.62, sq * 1.12, sq * 1.62); ctx.drawImage(dr, fx - sq / 2, fy - sq * 1.53, sq, sq * 1.53); ctx.restore(); }); }
   for (const hb of wdHarbor(mp)) { const c = szCan(hb.n); if (c) up(c, hb.at[0], hb.at[1], c.width / 32, c.height / 32); }
@@ -100980,8 +101909,16 @@ function renderWorldMap() {
     ctx.fillStyle = '#7fae5a'; wmPath(S.ring, -2, S.cx, S.cy); ctx.fill();
     ctx.save(); wmPath(S.ring, -2, S.cx, S.cy); ctx.clip(); const sd = L.name.length;      // darker and lighter patches, and a few trees, inside the coast
     for (let i = 0; i < 9; i++) { const a = ltRnd(i, sd, 61) * 7, r = ltRnd(i, sd, 62), px = S.cx + Math.cos(a) * r * 150, py = S.cy + Math.sin(a) * r * 70; ctx.fillStyle = i % 2 ? 'rgba(52,104,52,.22)' : 'rgba(196,214,120,.2)'; ctx.beginPath(); ctx.ellipse(px, py, 26 + ltRnd(i, sd, 63) * 30, 14 + ltRnd(i, sd, 64) * 14, 0, 0, 7); ctx.fill(); }
-    for (let i = 0; i < 46; i++) { const a = ltRnd(i, sd, 65) * 7, r = Math.sqrt(ltRnd(i, sd, 66)), gx = Math.round(S.cx + Math.cos(a) * r * 170), gy = Math.round(S.cy + Math.sin(a) * r * 84);      // v0.39.64: small trees, and a few mountains
-      if (i % 8 === 0) { ctx.fillStyle = '#8c8676'; ctx.strokeStyle = 'rgba(52,40,26,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx - 9, gy + 5); ctx.lineTo(gx - 1, gy - 8); ctx.lineTo(gx + 3, gy - 2); ctx.lineTo(gx + 6, gy - 6); ctx.lineTo(gx + 12, gy + 5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#eef0ea'; ctx.beginPath(); ctx.moveTo(gx - 4, gy - 3); ctx.lineTo(gx - 1, gy - 8); ctx.lineTo(gx + 2, gy - 3); ctx.closePath(); ctx.fill(); }
+    const gl = [], pts = Object.values(nodes).map(P), ns = L.nodes.filter(n => nodes[n]);      // v0.39.75: each place's own map says what is drawn round it
+    for (const n of ns) { if (!seen(n)) continue; const m = D.maps[n]; if (!m || !m.tiles) continue; if (!m._wm) { const c = {}; let a = 0; for (const row of m.tiles) for (const ch of row) { c[ch] = (c[ch] || 0) + 1; a++; } m._wm = [((c.T || 0) + (c.Y || 0)) / a, (c.y || 0) / a, ((c.r || 0) + (c.X || 0) + (c.j || 0)) / a]; }
+      const [np, hs] = [P(nodes[n]), n.length * 7 + n.charCodeAt(0)], want = [['m', Math.min(5, Math.round(m._wm[2] * 16))], ['t', Math.min(14, Math.round(m._wm[0] * 70))], ['p', Math.min(8, Math.round(m._wm[1] * 110))]];
+      let i = 0; for (const [kind, cnt] of want) for (let k = 0; k < cnt; k++) { for (let tr = 0; tr < 6; tr++) { i++; const a = ltRnd(i, hs, 65) * 6.283, r = (kind === 'm' ? 20 : 15) + ltRnd(i, hs, 66) * (kind === 'm' ? 22 : 30), gx = Math.round(np[0] + Math.cos(a) * r * 1.25), gy = Math.round(np[1] + Math.sin(a) * r * 0.8);
+          if (pts.some(q => Math.abs(q[0] - gx) < 15 && Math.abs(q[1] - gy) < 14) || gl.some(q => Math.abs(q[0] - gx) < (kind === 'm' ? 16 : 7) && Math.abs(q[1] - gy) < (kind === 'm' ? 10 : 6))) continue; gl.push([gx, gy, kind]); break; } } }
+    for (const cid of Object.keys(WM.caves || {})) { const cv = (D.caves || {})[cid]; if (!cv || !cv.exit || !ns.includes(cv.exit.map) || !seen(cv.exit.map)) continue; const [cx, cy] = P(WM.caves[cid]); gl.push([Math.round(cx - 22), Math.round(cy - 4), 'm'], [Math.round(cx + 20), Math.round(cy - 8), 'm']); }      // a cave sits among mountains
+    gl.sort((p, q) => p[1] - q[1]);
+    for (const [gx, gy, kind] of gl) { const i = gx + gy;      // v0.39.64: small trees, and a few mountains
+      if (kind === 'm') { ctx.fillStyle = '#8c8676'; ctx.strokeStyle = 'rgba(52,40,26,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(gx - 9, gy + 5); ctx.lineTo(gx - 1, gy - 8); ctx.lineTo(gx + 3, gy - 2); ctx.lineTo(gx + 6, gy - 6); ctx.lineTo(gx + 12, gy + 5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#eef0ea'; ctx.beginPath(); ctx.moveTo(gx - 4, gy - 3); ctx.lineTo(gx - 1, gy - 8); ctx.lineTo(gx + 2, gy - 3); ctx.closePath(); ctx.fill(); }
+      else if (kind === 'p') { ctx.fillStyle = 'rgba(60,44,24,.75)'; ctx.fillRect(gx, gy - 2, 1, 7); ctx.fillStyle = '#4f8c46'; ctx.fillRect(gx - 4, gy - 3, 9, 1); ctx.fillRect(gx - 3, gy - 4, 3, 1); ctx.fillRect(gx + 1, gy - 4, 3, 1); ctx.fillRect(gx - 4, gy - 2, 2, 1); ctx.fillRect(gx + 3, gy - 2, 2, 1); }
       else { ctx.fillStyle = 'rgba(60,44,24,.7)'; ctx.fillRect(gx, gy + 2, 1, 3); ctx.fillStyle = i % 3 ? '#3f7a40' : '#4f8c46'; ctx.beginPath(); ctx.moveTo(gx - 3.5, gy + 3); ctx.lineTo(gx + 0.5, gy - 5); ctx.lineTo(gx + 4.5, gy + 3); ctx.closePath(); ctx.fill(); } }
     ctx.restore();
     ctx.strokeStyle = 'rgba(226,238,236,.22)'; ctx.lineWidth = 1; wmPath(S.ring, 10, S.cx, S.cy); ctx.stroke(); ctx.strokeStyle = 'rgba(226,238,236,.12)'; wmPath(S.ring, 17, S.cx, S.cy); ctx.stroke();      // coast lines
