@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.50</title>
+<title>Reagents of Briarwick v0.39.57</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.50",
+  "version": "0.39.57",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -23972,7 +23972,8 @@ window.GAME_DATA = {
    "music": "boss",
    "ward": {
     "turns": 2
-   }
+   },
+   "big": 1.3
   },
   "crab": {
    "name": "Reef Crab",
@@ -24576,7 +24577,8 @@ window.GAME_DATA = {
      "chance": 1,
      "qty": 2
     }
-   ]
+   ],
+   "big": 1.3
   },
   "hollow_king": {
    "name": "Malgrath, the Hollow King",
@@ -24606,7 +24608,8 @@ window.GAME_DATA = {
      "qty": 10
     }
    ],
-   "tierScale": 0.56
+   "tierScale": 0.56,
+   "big": 1.6
   },
   "cave_bat": {
    "name": "Cave Bat",
@@ -24759,7 +24762,8 @@ window.GAME_DATA = {
      "qty": 1
     }
    ],
-   "def": 4
+   "def": 4,
+   "big": 1.3
   },
   "golem_king": {
    "name": "The Golem King",
@@ -24797,7 +24801,8 @@ window.GAME_DATA = {
      "qty": 1
     }
    ],
-   "def": 8
+   "def": 8,
+   "big": 1.6
   },
   "kraken_tentacle": {
    "name": "Kraken Tentacle",
@@ -24999,7 +25004,8 @@ window.GAME_DATA = {
    "escort": "corsair",
    "escortCount": 3,
    "music": "boss",
-   "tierScale": 0.75
+   "tierScale": 0.75,
+   "big": 1.3
   },
   "black_sail": {
    "name": "Black Sail Reaver",
@@ -25108,7 +25114,8 @@ window.GAME_DATA = {
    "escort": "skeleton_pirate",
    "escortCount": 3,
    "music": "boss",
-   "tierScale": 0.72
+   "tierScale": 0.72,
+   "big": 1.3
   },
   "vine_creeper": {
    "name": "Vine Creeper",
@@ -25380,7 +25387,8 @@ window.GAME_DATA = {
     }
    ],
    "def": 7,
-   "tierScale": 0.65
+   "tierScale": 0.65,
+   "big": 1.6
   },
   "fire_imp": {
    "name": "Fire Imp",
@@ -25612,7 +25620,8 @@ window.GAME_DATA = {
    "escortCount": 2,
    "music": "darklord",
    "loot": [],
-   "tierScale": 0.6
+   "tierScale": 0.6,
+   "big": 1.6
   }
  },
  "helpers": {
@@ -28062,7 +28071,14 @@ window.GAME_DATA = {
    "forage": [],
    "enemies": [],
    "signs": [],
-   "music": "cave"
+   "music": "cave",
+   "combat": {
+    "ground": "x",
+    "terrain": {
+     "*": 0.05,
+     "r": 0.04
+    }
+   }
   },
   "whisperwood": {
    "name": "Whisperwood",
@@ -29257,7 +29273,7 @@ window.GAME_DATA = {
      "y": 7,
      "to": "highmoor",
      "tx": 9,
-     "ty": 14
+     "ty": 11
     }
    ],
    "npcs": [
@@ -29356,7 +29372,7 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "highmoor",
-     "tx": 9,
+     "tx": 11,
      "ty": 24
     }
    ],
@@ -29422,8 +29438,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "highmoor",
-     "tx": 22,
-     "ty": 14
+     "tx": 17,
+     "ty": 9
     }
    ],
    "npcs": [
@@ -29487,54 +29503,54 @@ window.GAME_DATA = {
    "tiles": [
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTzTTTTTTTTTTTTTTTTTT",
     "T............................z.................T",
-    "T............................z.................T",
-    "T............................z.................T",
-    "T............................z.................T",
-    "T...........................Tz.................T",
-    "T...............,.......,,...z.................T",
-    "T............................z.................T",
-    "T............................z.................T",
-    "T............................z.................T",
-    "T............................z.................T",
-    "T.....RRRRRR.......RRRRRR....z......T..........T",
-    "T..,..RRRRRR.T.....RRRRRR....z.....T...........T",
-    "T.....HHHDHH.......HHHDHH....z.................T",
-    "T........z............z......z............T....T",
-    "T........z..........qqzqqqqqqz.................T",
-    "zzzzzzzzzzzzzzzzzzzzqqqqqqqqqzzzzzzzzzzzzzzzzzzT",
-    "T..z................qqqqqqqqq..................T",
-    "T..z................qqqqqOqqq..................T",
-    "T..z..........,,.............T................,T",
-    "T..z...........................................T",
-    "T..z..RRRRRR.................................T.T",
-    "T..z..RRRRRR.......T.........,............T....T",
-    "T..z..HHHDHH...................................T",
-    "T..zzzzzzz.....................................T",
-    "T............,........T........................T",
+    "T........r........r..,T.r....z,.....,.,........T",
+    "T..........r.................z..........r..r...T",
+    "T.....,.................,T,r.z..r.r..,........,T",
+    "T........T......\"............z.........r.....,.T",
+    "T..........r..RRRRRRRR.......z.r...........r...T",
+    "T......,......RRRRRRRR....r..z..xxxxxxxxxxx..\"\"T",
+    "T.....RRRRRR..HHHDHHHH.......z..xxxxxxxxxxx....T",
+    "T.....RRRRRR...,.z.,.........z..xxxxxxxxxxx.r..T",
+    "T.....HHHDHH.,.T.z....,.,....zzzzxxxxxxxxxx....T",
+    "T........z.......z.....T.....z..xxxxxxxxxxx.\"..T",
+    "T........z.......z.,.........z..xxxxxxxxxxx,r..T",
+    "T........z.......z.qqqqqqqqzzz..xxxxxxxxxxx....T",
+    "T........z.r.....z.qqqqqqqqq...r...........r...T",
+    "T........z.......z.qqqqOqqqq.......r..r.....,..T",
+    "zzzzzzzzzzzzzzzzzzzqqqqqqqqq..............r..,.T",
+    "T...............z..qqqqqqqqq...............,...T",
+    "T.....r...T.....z..qqqqqqqqq......T.......,\"...T",
+    "T..........,..r.z..qqqqqqqqq..\"r....r.....T....T",
+    "T...............z...........\".......,..........T",
+    "T.....r\"RRRRRR..z.........r.....T...........r..T",
+    "T.......RRRRRR..z.,.r.\".......T........r.......T",
+    "T.......HHHDHH..z...............,...r\".,....r..T",
+    "T..........z....z...r...T.,....r............,..T",
+    "T......T...zzzzzz...,.....,.........r..T.,.....T",
+    "T........,.....................T............r..T",
+    "T.............................................,T",
+    "T........r.r............T.....r............T...T",
     "T..............................................T",
-    "T..............................T...............T",
-    "T............................,.....T..........,T",
-    "T.......T......T.........T......,..T.,,........T",
     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
      "x": 9,
-     "y": 13,
+     "y": 10,
      "to": "hm_smith",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 9,
+     "x": 11,
      "y": 23,
      "to": "hm_arcanum",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 22,
-     "y": 13,
+     "x": 17,
+     "y": 8,
      "to": "hm_inn",
      "tx": 6,
      "ty": 6
@@ -29557,8 +29573,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hermit_highmoor",
-     "x": 23,
-     "y": 15
+     "x": 26,
+     "y": 18
     }
    ],
    "signs": [],
@@ -29566,22 +29582,98 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 10,
+     "x": 37,
+     "y": 10,
+     "sprite": "wd_lm_mine",
+     "solid": true,
+     "life": 1,
+     "glow": [
+      0.8,
+      2.0,
+      "255,190,110",
+      0.5
+     ]
+    },
+    {
+     "x": 36,
+     "y": 10,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 38,
+     "y": 10,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 34,
+     "y": 12,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 41,
+     "y": 12,
+     "sprite": "sz_ore",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 8,
+     "sprite": "sz_ore",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 33,
+     "y": 8,
+     "sprite": "sz_ore",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 42,
+     "y": 10,
+     "sprite": "sz_stone3",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 39,
      "y": 13,
-     "sprite": "b_outfitter"
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 34,
+     "y": 9,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
     },
     {
      "x": 10,
+     "y": 10,
+     "sprite": "b_outfitter"
+    },
+    {
+     "x": 18,
+     "y": 8,
+     "sprite": "b_tavern"
+    },
+    {
+     "x": 12,
      "y": 23,
      "sprite": "b_alchemist"
     },
     {
-     "x": 23,
-     "y": 13,
-     "sprite": "b_tavern"
-    },
-    {
-     "x": 20,
+     "x": 18,
      "y": 15,
      "sprite": "sz_lantern",
      "solid": true,
@@ -29589,7 +29681,7 @@ window.GAME_DATA = {
     },
     {
      "x": 28,
-     "y": 15,
+     "y": 14,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
@@ -29602,13 +29694,6 @@ window.GAME_DATA = {
      "life": 1
     },
     {
-     "x": 43,
-     "y": 17,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
      "x": 30,
      "y": 3,
      "sprite": "sz_lantern",
@@ -29616,18 +29701,137 @@ window.GAME_DATA = {
      "life": 1
     },
     {
-     "x": 2,
-     "y": 24,
+     "x": 12,
+     "y": 12,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 11,
-     "y": 14,
-     "sprite": "sz_bush3",
+     "x": 20,
+     "y": 10,
+     "sprite": "sz_lantern",
      "solid": true,
      "life": 1
+    },
+    {
+     "x": 15,
+     "y": 26,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 31,
+     "y": 11,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 24,
+     "y": 20,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 17,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 11,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 9,
+     "sprite": "sz_well",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 14,
+     "y": 24,
+     "sprite": "sz_h_sacks",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 25,
+     "sprite": "sz_stone0",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 36,
+     "y": 21,
+     "sprite": "sz_stone1",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 27,
+     "y": 25,
+     "sprite": "sz_stone2",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 33,
+     "y": 26,
+     "sprite": "sz_rock3",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 26,
+     "y": 27,
+     "sprite": "sz_stone0",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 45,
+     "y": 17,
+     "sprite": "sz_stone1",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 41,
+     "y": 22,
+     "sprite": "sz_stone2",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 15,
+     "y": 2,
+     "sprite": "sz_rock3",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 35,
+     "y": 10,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 39,
+     "y": 10,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
     }
    ],
    "combat": {
@@ -30264,8 +30468,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 15,
-     "ty": 14
+     "tx": 13,
+     "ty": 8
     }
    ],
    "npcs": [
@@ -30347,8 +30551,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 13,
-     "ty": 24
+     "tx": 12,
+     "ty": 23
     }
    ],
    "npcs": [
@@ -30416,8 +30620,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 22,
-     "ty": 14
+     "tx": 30,
+     "ty": 8
     }
    ],
    "npcs": [
@@ -30506,8 +30710,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "verdant_town",
-     "tx": 25,
-     "ty": 24
+     "tx": 24,
+     "ty": 25
     }
    ],
    "npcs": [
@@ -30569,63 +30773,63 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "forest",
    "tiles": [
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-    "~~~~KK..................................\"\".....T",
-    "~~~~KK..................................\"\".....T",
-    "~~~~KK........................................TT",
-    "~~~~KK..................,,.....................T",
-    "~~~~KK..................,,.....................T",
-    "~~~~KK.........................................T",
-    "~~~~KK.\"\"....................\".............\"\"..T",
-    "~~~~KK.\"\"....................\".............\"\"..T",
-    "~~~~KK.......................................\".T",
-    "~~~~KK.......................,.................T",
-    "~~~~KK.....hhhhhhhhhhhhhh....,.................T",
-    "~~~~KK.....hhhhhhhhhhhhhh......................T",
-    "~~~~KK.....llllDllllllDll......................T",
-    "~~~~KK.........=......\"..=.....................T",
-    "~~~~KK.........=....aaaaa=aaa..................T",
-    "BBBBBB==============aaaaaaaaa===================",
-    "~~~~KK..=..........=aaaaaaaaa..................T",
-    "~~~~KK..=..........=aaaaaaaaa..................T",
-    "~~~~KK..=..........=aaaaaaaaa..................T",
-    "~~~~KK..=..........=aaaaaaa..,..........,,.\"\"..T",
-    "~~~~KK..=.hhhhhh...=aahhhhhh.,..........,,.\"\"..T",
-    "~~~~KK..=.hhhhhh...=aahhhhhh.\"..............T..T",
-    "~~~~KK..=.lllDll...=.alllDll.........VVV.......T",
-    "~~~~KK..======.....=======...........VVV.......T",
-    "~~~~KK.............................U.VVV.......T",
-    "~~~~KK.......,.................................T",
-    "~~~~KK..y....,.................................T",
-    "~~~~KK..................................,,T....T",
-    "~~~~KK.......\".................T.\"\"............T",
-    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+    "~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "~~~~KK..........................\"\"....~........T",
+    "~~~~KK.T..T.T..T...T..,\".\"T.\".T.T..T..~,....T..T",
+    "~~~~KK.............\"..,T,...T.........~.......,T",
+    "~~~~KK..\"....\"......T....T\".\".,,...\"..~...T..T.T",
+    "~~~~KK..Y.hhhhhhhh.........hhhhhh..T..~.T.....,T",
+    "~~~~KK....hhhhhhhh.Y.T.T...hhhhhh....~...\".....T",
+    "~~~~KK.T..lllDllll.......\".lllDll....~.T..VVV\".T",
+    "~~~~KK,......=.\".....T\"T.T....=,....~....,VVV..T",
+    "~~~~KK...T...=..,......,...T..=.\"...~.T.U.VVV.,T",
+    "~~~~KK.....T.=========.....,..=....\"~....=.....T",
+    "~~~~KK...T..\"........==========.T.T..~.T.=.....T",
+    "~~~~KK....,T.T.....,=.......=........~...=.....T",
+    "~~~~KK.........T..T.=.......=.\".,..T.,~..=.T...T",
+    "~~~~KK.,..T.........=.......=....T....~..=...T.T",
+    "~~~~KK.....,...,....=.......=...,.....~..=.....T",
+    "BBBBBB===============.......==========z=========",
+    "~~~~KK...........=...=======.....,....~....\"...T",
+    "~~~~KK.T...,,T.Y.=..............T..T..~.T\"..T..T",
+    "~~~~KK...........=..T....T...T........~..,,....T",
+    "~~~~KK...hhhhhh..=..............T..,~~~\"...T.T.T",
+    "~~~~KK..\"hhhhhh..=.T...............~~~~~.......T",
+    "~~~~KK..,lllDll..=...hhhhhhhh..,..~~~~~~~..T...T",
+    "~~~~KK......=.\".,=...hhhhhhhh..T...~~~~~.....Y.T",
+    "~~~~KK.T.T..======...lllDllll.......~~~......,.T",
+    "~~~~KK...........=.....,=..................T.T.T",
+    "~~~~KK.T..T....T.========..T..\".T..T...Y.......T",
+    "~~~~KK,.....\"................T,......T...T..T..T",
+    "~~~~KK..T.T..T.T..T..T.T.,......T,T...........,T",
+    "~~~~KK............\".\"....,............\"........T",
+    "~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
-     "x": 15,
-     "y": 13,
+     "x": 13,
+     "y": 7,
      "to": "verdant_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 13,
-     "y": 23,
+     "x": 12,
+     "y": 22,
      "to": "verdant_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 22,
-     "y": 13,
+     "x": 30,
+     "y": 7,
      "to": "verdant_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 25,
-     "y": 23,
+     "x": 24,
+     "y": 24,
      "to": "verdant_inn",
      "tx": 6,
      "ty": 6
@@ -30641,8 +30845,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hermit_verdant",
-     "x": 21,
-     "y": 15
+     "x": 27,
+     "y": 19
     }
    ],
    "signs": [],
@@ -30650,66 +30854,112 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 16,
-     "y": 13,
-     "sprite": "b_wizard"
-    },
-    {
-     "x": 14,
-     "y": 23,
-     "sprite": "b_apothecary"
+     "x": 24,
+     "y": 15,
+     "sprite": "wd_lm_treehouse",
+     "solid": true,
+     "life": 1,
+     "glow": [
+      2.4,
+      2.2,
+      "255,206,130",
+      0.6
+     ]
     },
     {
      "x": 23,
-     "y": 13,
+     "y": 15,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 25,
+     "y": 15,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 14,
+     "y": 7,
+     "sprite": "b_wizard"
+    },
+    {
+     "x": 31,
+     "y": 7,
      "sprite": "b_outfitter"
     },
     {
-     "x": 26,
-     "y": 23,
+     "x": 13,
+     "y": 22,
+     "sprite": "b_apothecary"
+    },
+    {
+     "x": 25,
+     "y": 24,
      "sprite": "b_tavern"
     },
     {
-     "x": 37,
-     "y": 23,
+     "x": 42,
+     "y": 7,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
     },
     {
-     "x": 38,
-     "y": 23,
+     "x": 43,
+     "y": 7,
      "sprite": "t_glass",
      "solid": true,
      "flag": "gh_verdant_town"
+    },
+    {
+     "x": 44,
+     "y": 7,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_verdant_town"
+    },
+    {
+     "x": 42,
+     "y": 8,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_verdant_town"
+    },
+    {
+     "x": 43,
+     "y": 8,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_verdant_town"
+    },
+    {
+     "x": 44,
+     "y": 8,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_verdant_town"
+    },
+    {
+     "x": 36,
+     "y": 22,
+     "sprite": "sz_lily",
+     "life": 1
     },
     {
      "x": 39,
      "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_verdant_town"
+     "sprite": "sz_lily",
+     "life": 1
     },
     {
-     "x": 37,
-     "y": 24,
-     "sprite": "t_glass",
+     "x": 19,
+     "y": 15,
+     "sprite": "sz_lantern",
      "solid": true,
-     "flag": "gh_verdant_town"
-    },
-    {
-     "x": 38,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_verdant_town"
-    },
-    {
-     "x": 39,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_verdant_town"
+     "life": 1
     },
     {
      "x": 29,
@@ -30719,58 +30969,58 @@ window.GAME_DATA = {
      "life": 1
     },
     {
+     "x": 14,
+     "y": 9,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 31,
+     "y": 9,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 25,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 25,
+     "y": 27,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
      "x": 39,
-     "y": 17,
+     "y": 15,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 9,
-     "y": 17,
+     "x": 42,
+     "y": 11,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 21,
-     "y": 25,
+     "x": 7,
+     "y": 15,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 8,
-     "y": 25,
+     "x": 18,
+     "y": 23,
      "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 20,
-     "y": 17,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 17,
-     "y": 14,
-     "sprite": "sz_bush4",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 19,
-     "y": 14,
-     "sprite": "sz_f_barrel",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 24,
-     "y": 14,
-     "sprite": "sz_bush4",
      "solid": true,
      "life": 1
     },
@@ -30783,8 +31033,154 @@ window.GAME_DATA = {
     },
     {
      "x": 6,
-     "y": 2,
+     "y": 21,
      "sprite": "sz_h_net",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 19,
+     "y": 9,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 15,
+     "y": 23,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 29,
+     "y": 25,
+     "sprite": "sz_h_sacks",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 33,
+     "y": 9,
+     "sprite": "sz_well",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 13,
+     "sprite": "sz_fern0",
+     "life": 1
+    },
+    {
+     "x": 26,
+     "y": 13,
+     "sprite": "sz_fern1",
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 16,
+     "sprite": "sz_fern0",
+     "life": 1
+    },
+    {
+     "x": 26,
+     "y": 16,
+     "sprite": "sz_fern1",
+     "life": 1
+    },
+    {
+     "x": 34,
+     "y": 20,
+     "sprite": "sz_fern0",
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 20,
+     "sprite": "sz_fern1",
+     "life": 1
+    },
+    {
+     "x": 33,
+     "y": 24,
+     "sprite": "sz_fern0",
+     "life": 1
+    },
+    {
+     "x": 41,
+     "y": 25,
+     "sprite": "sz_fern1",
+     "life": 1
+    },
+    {
+     "x": 39,
+     "y": 28,
+     "sprite": "sz_bush0",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 10,
+     "y": 18,
+     "sprite": "sz_bush3",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 42,
+     "y": 18,
+     "sprite": "sz_bush1",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 14,
+     "sprite": "sz_bush4",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 25,
+     "y": 6,
+     "sprite": "sz_bush0",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 45,
+     "y": 12,
+     "sprite": "sz_bush3",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 2,
+     "sprite": "sz_bush1",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 34,
+     "y": 7,
+     "sprite": "sz_bush4",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 31,
+     "y": 14,
+     "sprite": "sz_bush0",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 17,
+     "y": 3,
+     "sprite": "sz_bush3",
      "solid": true,
      "life": 1
     }
@@ -30802,13 +31198,13 @@ window.GAME_DATA = {
    },
    "portal": {
     "x": 22,
-    "y": 16
+    "y": 19
    },
    "region": "verdant",
    "lots": [
     {
-     "x": 35,
-     "y": 25,
+     "x": 40,
+     "y": 9,
      "kind": "greenhouse",
      "reagent": "jadeleaf"
     }
@@ -30977,8 +31373,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 15,
-     "ty": 14
+     "tx": 22,
+     "ty": 7
     }
    ],
    "npcs": [
@@ -31060,8 +31456,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 13,
-     "ty": 24
+     "tx": 22,
+     "ty": 23
     }
    ],
    "npcs": [
@@ -31130,8 +31526,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 22,
-     "ty": 14
+     "tx": 34,
+     "ty": 9
     }
    ],
    "npcs": [
@@ -31220,8 +31616,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "azure_town",
-     "tx": 25,
-     "ty": 24
+     "tx": 32,
+     "ty": 23
     }
    ],
    "npcs": [
@@ -31283,63 +31679,63 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "island",
    "tiles": [
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaa,aaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaa,aaaaaaaaaaaaraaaay",
-    "~~~~KKaaaaaaaraaaaaaaaaaaaaaaaaayaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaayaaaaaayaaaaaaaaaaaaaaaayaaaraaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaayaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaa,,aaaaaaaaaaaaaaay",
-    "~~~~KKaaaaannnnnnnnnnnnnnaaaaa,,aaaaaaaaaaaaaaay",
-    "~~~~KKaaaaannnnnnnnnnnnnnaaaaaayaaaaaaaaaa,araay",
-    "~~~~KKaaaaammmmDmmmmmmDmmaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaayazaaaaaaaaazaaaaaaaaaaaaaaaaaayaay",
-    "~~~~KKaaaaaaaaazaaaaqqqqqzqqqaaaaaaaaaaaaaaaaaay",
-    "BBBBBBzzzzzzzzzzzzzzqqqqqqqqqzzzzzzzzzzzzzzzzzzz",
-    "~~~~KKaazaaaaaaaaaazqqqqqqqqqaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaazaaaaaaaaaazqqqqqOqqqaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaazaaaaaaaaaazqqqqqqqaaa,,aaa,aaaaaaaaaaay",
-    "~~~~KKaazaaaaaaaaaazqqqqqqqaaaaaaaa,aaaaaaaaaaay",
-    "~~~~KKaazannnnnnaaazqqnnnnnnaaaaaaa,aaaaaaaaaaay",
-    "~~~~KKaazannnnnnaaazqqnnnnnnaaaaaaaa,VVV,,aaaaay",
-    "~~~~KKaazammmDmmaaazaqmmmDmmaaaaaaaaaVVVaa,aaaay",
-    "~~~~KKaazzzzzzaaaaazzzzzzzaaaaaaaaaUaVVVaa,aaayy",
-    "~~~~KKaaaaaraaaaaaaaaaaa,,aaaaaaaaaaaar,aaaaraay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaayy",
-    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaayaaaaay",
-    "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    "~~~~yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+    "~~~~ooaaaaaaaaaa,aaaaaaaa,aaaaaaaaaaaaaaaaaaaaay",
+    "~~~~ora,aaraaaaaaaaaaaayaaaaaaaayay,aa,aaaaraaay",
+    "~~~~oaayaaaayaayaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaay",
+    "~~~~oaaaaaaaaa,aaaaggggggggaaaaaaaaaaaayaaaaaaay",
+    "~~~~oaaaaaaaaaayaaaggggggggaaaaaaaaaaaaaaaaya,ay",
+    "~~~~oaaaaraaaaaaa,ammmDmmmmaaaaggggggaaaaaaaaaay",
+    "~~~~ooaaaaaaaaaaaaaaaazaaaaayaaggggggaaaaaaaaaay",
+    "~~~~ooKKKKKKKKKKKaaaaazaaaaaaaammmDmmaraaayaaaay",
+    "~~~~~~~~~~~~~~~KKaaaaazaaaraaaaaaazaaaaayaaaraay",
+    "~~~~~~~~~~~~~~~KKaaaaazaaaaaaaaaaazaaayaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKaaayazaaaaaaaaaaazaaa,aayayaaay",
+    "~~~~~~~~~~~~~~~KKaaaaazaaaqqqaaaaaz,,aaaaaaaa,ay",
+    "~~~~~~~~~~~~~~~KKaaayazaaqqqqqa,aazaaaaaaaaayaay",
+    "~~~~~~~~~BBBBBBKKaaaaazaqqqOqqqaaazaaaaaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKaaaaazaqqqqqqqaaazaaaaaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKzzzzzzzqqqqqqqzzzzzzzzzzzzzzzzz",
+    "~~~~~~~~~~~~~~~KKaaaaaaaqqqqqqqaaaaaaa,aaaaaaaay",
+    "~~~~~~~~~~~~~~~KKaaaaaaaaqqqqqaa,yayaaaaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKaaaaaaaaaqzqaaaaaaaaara,aaaaaay",
+    "~~~~~~~~~~~~~~~KKaaggggggaazaggggggggaaaayaaaaay",
+    "~~~~~~~~~~~~~~~KKaaggggggaazaggggggggaaaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKaammmDmmaazammmDmmmmaaa,ayayaay",
+    "~~~~~~~~~~~~~~~KKaaaaazaaaazaaaazaaaaaaaaaaaaaay",
+    "~~~~~~~~~~~~~~~KKzzzzzzzzzzzzzzzzzzzzzzzzVVVaaay",
+    "~~~~KKKKKKKKKKKKKa,aaaaaaaaaaaaaaaaaaaazaVVVaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaaaaaaaa,yaaaUaVVVaaay",
+    "~~~~KKayaaaaaaaaaaaaaaaaaaaaaaya,ya,aaaaaaaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaayaaaaaaaayaaaaayaaaaay",
+    "~~~~KKaaaaaaaaaaaaaaaaaaaaaa,aaaaaaaaaaaaaaaaaay",
+    "~~~~yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
    ],
    "warps": [
     {
-     "x": 15,
-     "y": 13,
+     "x": 22,
+     "y": 6,
      "to": "azure_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 13,
-     "y": 23,
+     "x": 22,
+     "y": 22,
      "to": "azure_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 22,
-     "y": 13,
+     "x": 34,
+     "y": 8,
      "to": "azure_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 25,
-     "y": 23,
+     "x": 32,
+     "y": 22,
      "to": "azure_inn",
      "tx": 6,
      "ty": 6
@@ -31355,8 +31751,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hermit_azure",
-     "x": 21,
-     "y": 15
+     "x": 29,
+     "y": 13
     }
    ],
    "signs": [],
@@ -31364,141 +31760,223 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 16,
-     "y": 13,
-     "sprite": "b_wizard"
+     "x": 7,
+     "y": 5,
+     "sprite": "wd_lm_lighthouse",
+     "solid": true,
+     "life": 1,
+     "glow": [
+      4.6,
+      6.0,
+      "255,226,150"
+     ]
     },
     {
-     "x": 14,
-     "y": 23,
-     "sprite": "b_apothecary"
+     "x": 6,
+     "y": 5,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 8,
+     "y": 5,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
     },
     {
      "x": 23,
-     "y": 13,
+     "y": 6,
+     "sprite": "b_wizard"
+    },
+    {
+     "x": 35,
+     "y": 8,
      "sprite": "b_outfitter"
     },
     {
-     "x": 26,
-     "y": 23,
+     "x": 23,
+     "y": 22,
+     "sprite": "b_apothecary"
+    },
+    {
+     "x": 33,
+     "y": 22,
      "sprite": "b_tavern"
     },
     {
+     "x": 41,
+     "y": 24,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 42,
+     "y": 24,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 43,
+     "y": 24,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 41,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 42,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 43,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_azure_town"
+    },
+    {
+     "x": 18,
+     "y": 10,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 18,
+     "y": 19,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 17,
+     "y": 12,
+     "sprite": "sz_h_crates",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 17,
+     "y": 22,
+     "sprite": "sz_h_net",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 7,
+     "sprite": "sz_h_anchor",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 17,
+     "y": 26,
+     "sprite": "sz_h_cratenet",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 25,
+     "y": 23,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
      "x": 37,
-     "y": 22,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_azure_town"
-    },
-    {
-     "x": 38,
-     "y": 22,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_azure_town"
-    },
-    {
-     "x": 39,
-     "y": 22,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_azure_town"
-    },
-    {
-     "x": 37,
      "y": 23,
-     "sprite": "t_glass",
+     "sprite": "sz_h_sacks",
      "solid": true,
-     "flag": "gh_azure_town"
+     "life": 1
     },
     {
-     "x": 38,
-     "y": 23,
-     "sprite": "t_glass",
+     "x": 12,
+     "y": 5,
+     "sprite": "sz_h_crates",
      "solid": true,
-     "flag": "gh_azure_town"
+     "life": 1
     },
     {
-     "x": 39,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_azure_town"
-    },
-    {
-     "x": 24,
+     "x": 17,
      "y": 15,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 26,
-     "y": 20,
+     "x": 23,
+     "y": 8,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 20,
-     "y": 22,
+     "x": 35,
+     "y": 10,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 10,
-     "y": 15,
+     "x": 31,
+     "y": 12,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 38,
-     "y": 15,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 9,
+     "x": 21,
      "y": 25,
      "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
-     "x": 12,
-     "y": 14,
-     "sprite": "sz_f_barrel",
+     "x": 33,
+     "y": 25,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 38,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 44,
+     "y": 17,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 7,
+     "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     },
     {
      "x": 17,
-     "y": 14,
-     "sprite": "sz_bush1",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 6,
-     "y": 9,
-     "sprite": "sz_h_crates",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 6,
-     "y": 2,
-     "sprite": "sz_h_net",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 6,
-     "y": 20,
-     "sprite": "sz_h_anchor",
+     "y": 23,
+     "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     }
@@ -31511,18 +31989,18 @@ window.GAME_DATA = {
     }
    },
    "dock": {
-    "x": 6,
-    "y": 16
+    "x": 15,
+    "y": 14
    },
    "portal": {
-    "x": 22,
-    "y": 16
+    "x": 27,
+    "y": 17
    },
    "region": "azure",
    "lots": [
     {
-     "x": 35,
-     "y": 24,
+     "x": 39,
+     "y": 26,
      "kind": "greenhouse",
      "reagent": "tidecoral"
     }
@@ -31692,7 +32170,7 @@ window.GAME_DATA = {
      "y": 7,
      "to": "thornhaven_town",
      "tx": 15,
-     "ty": 14
+     "ty": 9
     }
    ],
    "npcs": [
@@ -31774,8 +32252,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 13,
-     "ty": 24
+     "tx": 15,
+     "ty": 23
     }
    ],
    "npcs": [
@@ -31844,8 +32322,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 22,
-     "ty": 14
+     "tx": 35,
+     "ty": 9
     }
    ],
    "npcs": [
@@ -31944,8 +32422,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "thornhaven_town",
-     "tx": 25,
-     "ty": 24
+     "tx": 34,
+     "ty": 23
     }
    ],
    "npcs": [
@@ -32007,63 +32485,63 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "village",
    "tiles": [
-    "################################################",
-    "~~~~KK.........................................#",
-    "~~~~KK......................r..................#",
-    "~~~~KK.................................T.......#",
-    "~~~~KK.........................................#",
-    "~~~~KK...r...r..r...................r..........#",
-    "~~~~KK...............T.T.......................#",
-    "~~~~KK.........................................#",
-    "~~~~KK..T............T...TT...........r........#",
-    "~~~~KK.........................................#",
-    "~~~~KK.........................................#",
-    "~~~~KK.....nnnnnnnnnnnnnn..............r..r....#",
-    "~~~~KK...##nnnnnnnnnnnnnn.###..T...............#",
-    "~~~~KK.........D......D........................#",
-    "~~~~KK.........z.........z...................rr#",
-    "~~~~KK.........z....qqqqqzqqq..................#",
-    "BBBBBBzzzzzzzzzzzzzzqqqqqqqqqzzzzzzzzzzzzzzzzzzz",
-    "~~~~KK..z..........zqqqqqqqqq..................#",
-    "~~~~KK..z..........zqqqqqOqqq..................#",
-    "~~~~KK..z..........zqqqqqqq....................#",
-    "~~~~KK..z..........zqqqqqqq....................#",
-    "~~~~KK..z.nnnnnn...zqqnnnnnn....r..............#",
-    "~~~~KK..z#nnnnnn#..z##nnnnnn#..r...............#",
-    "~~~~KK..z....D.....z.....D...........VVV.......#",
-    "~~~~KK..zzzzzz.....zzzzzzz...........VVV.......#",
-    "~~~~KK.............................U.VVV.......#",
-    "~~~~KK.........................................#",
-    "~~~~KK......................................T..#",
-    "~~~~KK.....r.........T.......r.................#",
-    "~~~~KK.......................r.................#",
-    "################################################"
+    "~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "~~~~KK.,..............,........,.......,..\"..,\"T",
+    "~~~~KK,T....\".\",,......\".,\"......,..........,..T",
+    "~~~~KK...####################################..T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#.,T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz#.,T",
+    "~~~~KKzzz#zznnnnnnnnzzzzzzqzzzzznnnnnnzzzzzz#.\"T",
+    "~~~~KKzzz#zznnnnnnnnzzzzzzqzzzzznnnnnnzzzzzz#..T",
+    "~~~~KKzzz#zzHHHDHHHHzzzzzzqzzzzzHHHDHHzzzzzz#..T",
+    "~~~~KKzzz#zzzzzqzzzzzzzzzzqzzzzzzzzqzzzzzzzz#.,T",
+    "~~~~KKzzz#zzqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzqzzzzzzzzzzzzzzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqOqzzzzzzzzzzzz#.,T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#..T",
+    "BBBBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#,,T",
+    "~~~~KKzzz#zzzzzzzzzzzqqqqqqqqqqqzzzzzzzzzzzz#..T",
+    "~~~~KKzzz#zznnnnnnzzzqqqqqqqqqqnnnnnnnnzzzzz#..T",
+    "~~~~KKzzz#zznnnnnnzzzzzzzzqzzzznnnnnnnnzzzzz#..T",
+    "~~~~KKzzz#zzHHHDHHzzzzzzzzqzzzzHHHDHHHHzzzzz#..T",
+    "~~~~KKzzz#zzzzzqzzzzzzzzzzqzzzzzzzqzzzzzzzzz#..T",
+    "~~~~KKzzz#zzqqqqqqqqqqqqqqqqqqqqqqqqqqqqqzzz#,.T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzqzzzzzzzzqzVVVzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzqzzzzzzzzqzVVVzzzz#..T",
+    "~~~~KKzzz#zzzzzzzzzzzzzzzzzzzzzzzzzUzVVVzzzz#,.T",
+    "~~~~KK.,.####################################..T",
+    "~~~~KK.........,.....,..,....\"...,.,.........,.T",
+    "~~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
    ],
    "warps": [
     {
      "x": 15,
-     "y": 13,
+     "y": 8,
      "to": "thornhaven_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 13,
-     "y": 23,
+     "x": 15,
+     "y": 22,
      "to": "thornhaven_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 22,
-     "y": 13,
+     "x": 35,
+     "y": 8,
      "to": "thornhaven_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 25,
-     "y": 23,
+     "x": 34,
+     "y": 22,
      "to": "thornhaven_inn",
      "tx": 6,
      "ty": 6
@@ -32079,8 +32557,8 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hermit_thornhaven",
-     "x": 21,
-     "y": 15
+     "x": 28,
+     "y": 18
     }
    ],
    "signs": [],
@@ -32088,127 +32566,337 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 16,
-     "y": 13,
-     "sprite": "b_wizard"
-    },
-    {
-     "x": 14,
-     "y": 23,
-     "sprite": "b_apothecary"
-    },
-    {
-     "x": 23,
-     "y": 13,
-     "sprite": "b_outfitter"
-    },
-    {
      "x": 26,
-     "y": 23,
-     "sprite": "b_tavern"
-    },
-    {
-     "x": 37,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 38,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 39,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 37,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 38,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 39,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_thornhaven_town"
-    },
-    {
-     "x": 26,
-     "y": 15,
-     "sprite": "sz_lantern",
+     "y": 14,
+     "sprite": "wd_lm_monument",
      "solid": true,
      "life": 1
     },
     {
-     "x": 26,
-     "y": 20,
-     "sprite": "sz_lantern",
+     "x": 16,
+     "y": 8,
+     "sprite": "b_wizard"
+    },
+    {
+     "x": 36,
+     "y": 8,
+     "sprite": "b_outfitter"
+    },
+    {
+     "x": 16,
+     "y": 22,
+     "sprite": "b_apothecary"
+    },
+    {
+     "x": 35,
+     "y": 22,
+     "sprite": "b_tavern"
+    },
+    {
+     "x": 37,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 38,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 39,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 37,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 38,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 39,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_thornhaven_town"
+    },
+    {
+     "x": 9,
+     "y": 3,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 44,
+     "y": 3,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 28,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 44,
+     "y": 28,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 14,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 9,
+     "y": 18,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 44,
+     "y": 14,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 44,
+     "y": 18,
+     "sprite": "sz_castle_tower",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 15,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 17,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 42,
+     "y": 15,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 42,
+     "y": 17,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 20,
+     "y": 11,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 32,
+     "y": 11,
+     "sprite": "wd_lm_banner",
      "solid": true,
      "life": 1
     },
     {
      "x": 20,
      "y": 21,
-     "sprite": "sz_lantern",
+     "sprite": "wd_lm_banner",
      "solid": true,
      "life": 1
     },
     {
-     "x": 37,
-     "y": 15,
-     "sprite": "sz_lantern",
+     "x": 32,
+     "y": 21,
+     "sprite": "wd_lm_banner",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 12,
+     "sprite": "sz_crosspost",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 42,
+     "y": 13,
+     "sprite": "sz_crosspost",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 40,
+     "y": 14,
+     "sprite": "sz_crosspost",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 19,
+     "y": 22,
+     "sprite": "sz_h_sacks",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 21,
+     "y": 23,
+     "sprite": "i_stall",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 39,
+     "y": 22,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 9,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 38,
+     "y": 9,
+     "sprite": "sz_f_crate",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 13,
+     "sprite": "sz_well",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 7,
+     "y": 13,
+     "sprite": "sz_h_crates",
      "solid": true,
      "life": 1
     },
     {
      "x": 7,
      "y": 19,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 45,
-     "y": 17,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 6,
-     "y": 11,
-     "sprite": "sz_h_crates",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 6,
-     "y": 6,
      "sprite": "sz_h_net",
      "solid": true,
      "life": 1
     },
     {
      "x": 6,
-     "y": 27,
+     "y": 24,
      "sprite": "sz_h_anchor",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 14,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 11,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 30,
+     "y": 21,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 38,
+     "y": 17,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 25,
+     "y": 5,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 27,
+     "y": 27,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 16,
+     "y": 25,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 33,
+     "y": 11,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 7,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 45,
+     "y": 15,
+     "sprite": "sz_lantern",
      "solid": true,
      "life": 1
     }
@@ -32224,14 +32912,14 @@ window.GAME_DATA = {
     "y": 16
    },
    "portal": {
-    "x": 22,
-    "y": 16
+    "x": 26,
+    "y": 17
    },
    "region": "thornhaven",
    "lots": [
     {
      "x": 35,
-     "y": 25,
+     "y": 27,
      "kind": "greenhouse",
      "reagent": "bloodmoss"
     }
@@ -32399,8 +33087,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 15,
-     "ty": 14
+     "tx": 26,
+     "ty": 7
     }
    ],
    "npcs": [
@@ -32482,8 +33170,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 13,
-     "ty": 24
+     "tx": 17,
+     "ty": 21
     }
    ],
    "npcs": [
@@ -32552,8 +33240,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 22,
-     "ty": 14
+     "tx": 40,
+     "ty": 22
     }
    ],
    "npcs": [
@@ -32640,8 +33328,8 @@ window.GAME_DATA = {
      "x": 6,
      "y": 7,
      "to": "ember_town",
-     "tx": 25,
-     "ty": 24
+     "tx": 23,
+     "ty": 26
     }
    ],
    "npcs": [
@@ -32703,63 +33391,63 @@ window.GAME_DATA = {
    "ground": "t_grass",
    "music": "cave",
    "tiles": [
-    "*K**K**x**x***x**x**x***x**x**x**x***x**x**x****",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxx*xxxxxxxxxxxxxxrxxxxxxxxxxxxrxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxx*xxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxx*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxrxx*xxxxxxxxxrx*xxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxrxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxxxxxiiiiiiiiiiiiiixxxxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxiiiiiiiiiiiiiixxxxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxmmmmDmmmmmmDmmqxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxxxxxxxxqqxxxxxxxxqqxxxxxrxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxqqxxxxqqqqqqqqqxxxxxxxxxxxxxxxxxx*",
-    "BBBBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
-    "~~~~KKxqqxxxxxxxxxxqqqqqqqqqqxxxxxxxxxxxxxxxxxxq",
-    "~~~~KKxqqxxxxxxxxxxqqqqqqqqqqxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxqqqxxxxxxxxxqqqqqqqqxxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxqqqqqxxxxxxxqqqqqqqqxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxqqqiiiiiixxxqqqiiiiiixxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxqqqiiiiiixxxqqqiiiiiixxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxqqqmmmDmmxxxqqqmmmDmmxxxxxxxxxVVVxxxxxxxx",
-    "~~~~KKxqqqqqqqxxxxxqqqqqqqxxxxxxxxxxxVVVxxxx*xx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxUxVVVxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxrxxxxxxx*",
-    "~~~~KKxxxxxxxxxxxxxxxxxxxr*xxxxxxxxxxxxxxxxxxxx*",
-    "~~~~KKxxxxxxxxxxrxxrxxxxxxxxrxxrxxxxxxrxxxxxxxx*",
-    "*K**K**x**x***x**x**x***x**x**x**x***x**x**x****"
+    "~~~~rrr*rrrr**rrr**r*r*rrr****r*rrr*r***r*r*r***",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxxxxxxrxxxxxxxxrxxxxxxxxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxrxrxrxrxxxxx*",
+    "~~~~KKxx*x*xxxxxxxxxxxiiiiiiiixxxxxxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxxxxxiiiiiiiixx*xxxx*xxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxxxx*xxmmmmDmmmxxxxxxxxxxrxx*xxx*",
+    "~~~~KKxxxrxxxxxxrxxxxxxxxxqxxxxxxxxxxx*xxxxxxxx*",
+    "~~~~KKxxxxx*xxxxxxxxxxxxxxqxxxxxxxxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxqqqqqqqqqxxx*xxxxxxxxr",
+    "~~~~KKxxxxrxxxxxxrxxxxxxxxqxxxxxxxqxxxxxxxxxxxx*",
+    "~~~~KKxxxxxx*xxrrrxxxxxxxxqxxxxxxxqxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxxxxxrxxxxxxxxxqxxxxxxxqxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxqxxxxx*xqxxxx*xxxxxxxr",
+    "~~~~KKx*xxxxxrxxxxx*xxxxqqqqqqqxxxqxxxxxxxxxrxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxqqqqqqqqqxxqxxxxxxxxxxxx*",
+    "~~~~KKxxxxxxqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+    "~~~~KKxxxxrxqxxxxxxxxxxqqqqqqqqqxqxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxqxiiiiiixxxqqqqqqqqqxqx*xxxxxxxxxxxr",
+    "~~~~KKxxxxxxqxiiiiiixxxxqqqqqqqxxqxxxiiiiiixxxxr",
+    "~~~~KKxxxxrxqxmmmDmmxxxxxxxxxxxxxqxxxiiiiiixxxx*",
+    "~~~~KKxxxxxxqxxxxqxxxxxxxxxxxrxxxqxxxmmmDmmxxxxr",
+    "BBBBBBqqqqqqqqqqqqxxxxxxxxxxxxxxxqxxxxxxqxxxx*x*",
+    "~~~~KKxxxxxxqxxxxxxxiiiiiiiixxxrxqqqqqqqqxxxxxxr",
+    "~~~~KKxxxxxxqxxxxxxxiiiiiiiixxxxxqxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxqxxxxxxxmmmDmmmmxxxxxqxxxxxxVVVxx*x*",
+    "~~~~KKxxxxxxqxxxxxxxxxxqxxxxxxxxxqxxxxxxVVVxxxxr",
+    "~~~~KKxxx*xxqqqqqqqqqqqqqqqqqqqqqqqqqqUxVVVxxxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxr",
+    "~~~~KKxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxr",
+    "~~~~rrrrr**r*r***r*rrrrr***rr*rr**rrr*rrrrrrrr**"
    ],
    "warps": [
     {
-     "x": 15,
-     "y": 13,
+     "x": 26,
+     "y": 6,
      "to": "ember_hall",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 13,
-     "y": 23,
+     "x": 17,
+     "y": 20,
      "to": "ember_shop",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 22,
-     "y": 13,
+     "x": 40,
+     "y": 21,
      "to": "ember_craft",
      "tx": 6,
      "ty": 6
     },
     {
-     "x": 25,
-     "y": 23,
+     "x": 23,
+     "y": 25,
      "to": "ember_inn",
      "tx": 6,
      "ty": 6
@@ -32775,7 +33463,7 @@ window.GAME_DATA = {
    "npcs": [
     {
      "id": "hermit_ember",
-     "x": 21,
+     "x": 31,
      "y": 15
     }
    ],
@@ -32784,155 +33472,554 @@ window.GAME_DATA = {
    "enemies": [],
    "decor": [
     {
-     "x": 16,
-     "y": 13,
-     "sprite": "b_wizard"
-    },
-    {
-     "x": 14,
-     "y": 23,
-     "sprite": "b_apothecary"
-    },
-    {
-     "x": 23,
-     "y": 13,
-     "sprite": "b_outfitter"
-    },
-    {
-     "x": 26,
-     "y": 23,
-     "sprite": "b_tavern"
-    },
-    {
-     "x": 37,
-     "y": 23,
-     "sprite": "t_glass",
+     "x": 18,
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 38,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 39,
-     "y": 23,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 37,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 38,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 39,
-     "y": 24,
-     "sprite": "t_glass",
-     "solid": true,
-     "flag": "gh_ember_town"
-    },
-    {
-     "x": 24,
-     "y": 14,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 9,
-     "y": 19,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 26,
-     "y": 20,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
-    },
-    {
-     "x": 7,
-     "y": 24,
-     "sprite": "sz_lantern",
-     "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
      "x": 19,
-     "y": 24,
-     "sprite": "sz_lantern",
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
-     "x": 11,
-     "y": 14,
-     "sprite": "sz_bush1",
+     "x": 20,
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
-     "x": 13,
-     "y": 14,
-     "sprite": "sz_bush3",
+     "x": 21,
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
-     "x": 18,
-     "y": 14,
-     "sprite": "sz_bush0",
+     "x": 22,
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
-     "x": 15,
-     "y": 24,
-     "sprite": "sz_bush0",
+     "x": 23,
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 24,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 25,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
     },
     {
      "x": 27,
-     "y": 24,
-     "sprite": "sz_bush0",
+     "y": 11,
+     "sprite": "wd_lm_lava",
      "solid": true,
-     "life": 1
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 28,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 29,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 30,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 31,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 32,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 33,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 35,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 36,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 37,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 38,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 39,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 40,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 41,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 42,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 43,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 44,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 45,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 46,
+     "y": 11,
+     "sprite": "wd_lm_lava",
+     "solid": true,
+     "glow": [
+      0.4,
+      1.7,
+      "255,120,56",
+      0.8
+     ]
+    },
+    {
+     "x": 34,
+     "y": 8,
+     "sprite": "wd_lm_observatory",
+     "solid": true,
+     "life": 1,
+     "glow": [
+      1.0,
+      3.0,
+      "255,206,130",
+      0.7
+     ]
+    },
+    {
+     "x": 33,
+     "y": 8,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 35,
+     "y": 8,
+     "sprite": "wd_blk",
+     "solid": true,
+     "hide": true
+    },
+    {
+     "x": 27,
+     "y": 6,
+     "sprite": "b_wizard"
+    },
+    {
+     "x": 41,
+     "y": 21,
+     "sprite": "b_outfitter"
+    },
+    {
+     "x": 18,
+     "y": 20,
+     "sprite": "b_apothecary"
+    },
+    {
+     "x": 24,
+     "y": 25,
+     "sprite": "b_tavern"
+    },
+    {
+     "x": 40,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 41,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 42,
+     "y": 25,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 40,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 41,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 42,
+     "y": 26,
+     "sprite": "t_glass",
+     "solid": true,
+     "flag": "gh_ember_town"
+    },
+    {
+     "x": 27,
+     "y": 17,
+     "sprite": "sz_crystal",
+     "solid": true,
+     "life": 1,
+     "glow": [
+      0.6,
+      2.6,
+      "120,150,255",
+      0.8
+     ]
     },
     {
      "x": 6,
-     "y": 6,
+     "y": 20,
      "sprite": "sz_h_crates",
      "solid": true,
      "life": 1
     },
     {
      "x": 6,
-     "y": 12,
+     "y": 24,
      "sprite": "sz_h_net",
      "solid": true,
      "life": 1
     },
     {
-     "x": 6,
-     "y": 29,
+     "x": 7,
+     "y": 27,
      "sprite": "sz_h_anchor",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 19,
+     "y": 21,
+     "sprite": "sz_barrels",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 30,
+     "y": 8,
+     "sprite": "sz_f_barrel",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 11,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 22,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 32,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 27,
+     "y": 8,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 35,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 41,
+     "y": 15,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 13,
+     "y": 23,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 24,
+     "y": 28,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 34,
+     "y": 24,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 36,
+     "y": 26,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 18,
+     "y": 23,
+     "sprite": "sz_lantern",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 25,
+     "y": 18,
+     "sprite": "sz_crystal",
+     "solid": true,
+     "life": 1
+    },
+    {
+     "x": 29,
+     "y": 18,
+     "sprite": "sz_crystal",
      "solid": true,
      "life": 1
     }
@@ -32946,17 +34033,17 @@ window.GAME_DATA = {
    },
    "dock": {
     "x": 6,
-    "y": 16
+    "y": 22
    },
    "portal": {
-    "x": 22,
-    "y": 16
+    "x": 27,
+    "y": 15
    },
    "region": "ember",
    "lots": [
     {
-     "x": 35,
-     "y": 25,
+     "x": 38,
+     "y": 27,
      "kind": "greenhouse",
      "reagent": "cinderlotus"
     }
@@ -34245,7 +35332,10 @@ window.GAME_DATA = {
    ],
    "combat": {
     "ground": "f",
-    "terrain": {}
+    "terrain": {
+     "#": 0.05
+    },
+    "prop": "sz_pillar"
    },
    "tier": {
     "level": 26,
@@ -91077,7 +92167,7 @@ function encounter(en, opts = {}) {
 }
 function startCombat(en, opts = {}) {
   const sea = !!opts.sea; const board = sea && !!(en.def && en.def.pirate); const SA = board ? { deck: [2, 2, 6, 6], deck2: [8, 2, 12, 6], planks: [[7, 3], [7, 5]], monsterMinRange: 1 } : ((D.sea || {}).shipArena || { deck: [4, 3, 8, 5], arbalests: [[8, 4]] });
-  const zone = sea ? { ground: 'B', terrain: {}, music: (D.sea || {}).combatMusic } : (R.map.combat || { ground: '.', terrain: {} });
+  const zone = sea ? { ground: 'B', terrain: {}, music: (D.sea || {}).combatMusic } : (R.map.combat || (R.map.outdoor ? { ground: '.', terrain: {} } : (R.map.cave || R.map.dark) ? { ground: 'x', terrain: { '*': 0.05, 'r': 0.04 } } : { ground: 'f', terrain: {} }));
   const grid = [];
   for (let y = 0; y < AH; y++) { grid.push([]); for (let x = 0; x < AW; x++) {
     if (sea) { const [a, b, c, d] = SA.deck; const d2 = SA.deck2; const X = x - SO[0], Y = y - SO[1]; grid[y].push((X >= a && X <= c && Y >= b && Y <= d) || (SA.planks || []).some(([i, j]) => i === X && j === Y) ? 'B' : d2 && X >= d2[0] && X <= d2[2] && Y >= d2[1] && Y <= d2[3] ? 'P' : '~'); continue; }
@@ -91088,7 +92178,7 @@ function startCombat(en, opts = {}) {
   if (!sea) {                      // 4-5 obstacles in all (one may be a big painted feature): clear the random scatter, then place 3-4 clusters of 1-3 hexes
     const ground = D.tiles[zone.ground] ? zone.ground || '.' : '.', solids = Object.keys(zone.terrain || {}).filter(t => D.tiles[t] && tileDef(t).solid && !tileDef(t).water);
     for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) grid[y][x] = ground;      // (no water hexes either: an impassable hex is never drawn as a hex)
-    const kinds = solids.length ? solids : ['r'], nb = [[1, 0], [-1, 0], [0, 1], [0, -1]], waters = Object.keys(zone.terrain || {}).filter(t => D.tiles[t] && tileDef(t).water); let pond = waters.length && Math.random() < 0.6 ? 1 : 0;      // a zone with water may have one pond: no one can stand in it, shots pass over it
+    const kinds = solids.length ? solids : R.map.outdoor ? ['r'] : ['t'], nb = [[1, 0], [-1, 0], [0, 1], [0, -1]], waters = Object.keys(zone.terrain || {}).filter(t => D.tiles[t] && tileDef(t).water); let pond = waters.length && Math.random() < 0.6 ? 1 : 0;      // a zone with water may have one pond: no one can stand in it, shots pass over it
     for (let n = 0, want = 4 + (Math.random() < 0.5 ? 1 : 0), tries = 0; n < want && tries < 200; tries++) {
       const x = 4 + Math.floor(Math.random() * (AW - 8)), y = 1 + Math.floor(Math.random() * (AH - 2)), wet = pond > 0, ch = wet ? waters[0] : kinds[Math.floor(Math.random() * kinds.length)];
       const near = (a, b) => { for (let yy = b - 2; yy <= b + 2; yy++) for (let xx = a - 2; xx <= a + 2; xx++) if (grid[yy] && grid[yy][xx] !== undefined && tileDef(grid[yy][xx]).solid) return true; return false; };
@@ -91105,7 +92195,7 @@ function startCombat(en, opts = {}) {
   for (let i = 0; i < n; i++) foes.push(i === 0 ? en.id : morphId(def.baseOf || en.id));
   if (def.escort) for (let i = 0; i < (def.escortCount || 1); i++) foes.push(morphId(def.escort));
   const cm = (!sea && R.map && R.map.caveMult) || 1;
-  for (const fid of foes) { const f = D.enemies[fid]; if (!f) continue; const sc = scaled(f); const hp = Math.round(sc.hp * cm); units.push({ side: 'enemy', enemyId: fid, swim: !!f.sea, name: f.name, sprite: f.sprite, hp, maxHp: hp, atk: Math.round(sc.atk * (1 + (cm - 1) * 0.6)), def: sc.def + Math.floor((cm - 1) * 4), move: f.move, range: f.range || 1 }); }
+  for (const fid of foes) { const f = D.enemies[fid]; if (!f) continue; const sc = scaled(f); const hp = Math.round(sc.hp * cm); units.push({ side: 'enemy', enemyId: fid, big: f.big || 1, swim: !!f.sea, name: f.name, sprite: f.sprite, hp, maxHp: hp, atk: Math.round(sc.atk * (1 + (cm - 1) * 0.6)), def: sc.def + Math.floor((cm - 1) * 4), move: f.move, range: f.range || 1 }); }
   const mid = Math.floor(AH / 2), spots = [0, -1, 1, -2, 2, -3, 3, -4, 4].map(d => mid + d);
   let pi = 0, ei = 0;
   for (const u of units) {
@@ -91858,6 +92948,80 @@ function wdShowTable(kind, v) {      // v0.39.31: a shop's display table with it
     r(O, 18, 16, 16, 3); r(S2, 19, 17, 14, 1); r(O, 18, 20, 16, 3); r(S2, 19, 21, 14, 1); r(O, 30, 15, 4, 9); r(S2, 31, 16, 2, 7);      // tongs
     if (v % 2) { r(O, 37, 14, 8, 8); r('#7c848e', 38, 18, 6, 3); r('#c0c8d0', 38, 15, 6, 3); } }      // ingots
   return (WD_FCUT[key] = c); }
+function wdLandmark(name) {      // v0.39.56 (four fixes), v0.39.55 (volume), v0.39.54: one thing in each town that no other town has, built from the kit's own textures at its pixel size
+  const A = sz(); if (!A) return null; const an = A.anim && A.anim.water, f = name === 'lava' && an && !SET.still ? Math.floor(R.t * an[1] * 0.6) % an[0] : 0, k = 'lm_' + name + (name === 'lava' ? f : ''); if (WD_FCUT[k]) return WD_FCUT[k];
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'); q.imageSmoothingEnabled = false; return c; }; let c = null, g;
+  const r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
+  const ln = (col, x0, y0, x1, y1, t) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) r(col, x0 + (x1 - x0) * i / n - (t >> 1), y0 + (y1 - y0) * i / n - (t >> 1), t, t); };
+  const tint = (cv, fn) => { const q = cv.getContext('2d'), d = q.getImageData(0, 0, cv.width, cv.height), p = d.data, W = cv.width; for (let i = 0; i < p.length; i += 4) { if (!p[i + 3]) continue; const o = fn(p[i], p[i + 1], p[i + 2], (i >> 2) % W, ((i >> 2) / W) | 0); if (!o) continue; p[i] = Math.max(0, Math.min(255, o[0])); p[i + 1] = Math.max(0, Math.min(255, o[1])); p[i + 2] = Math.max(0, Math.min(255, o[2])); if (o[3] != null) p[i + 3] = o[3]; } q.putImageData(d, 0, 0); };
+  const O = '#2a1c16', WD = '#3a2618', WM = '#6b4a2c', WL = '#8a6238', WH = '#a87a44', EDGE = [42, 28, 22];
+  if (name === 'lighthouse') { const t = szCan('castle_tower'); if (!t) return null; const tc = mk(t.width, t.height); tc.getContext('2d').drawImage(t, 0, 0);
+    tint(tc, (R0, G0, B0, x, y) => { const mx = Math.max(R0, G0, B0), mn = Math.min(R0, G0, B0), L = (R0 * 3 + G0 * 4 + B0) / 8;
+      if (y < 74) return (y > 50 && L < 46 && B0 >= R0) ? [232, 190, 104] : null; if (mx - mn > 26) return null;
+      const band = (y >= 90 && y < 112) || (y >= 134 && y < 156) || (y >= 178 && y < 197); return band ? [58 + L * 1.0, 24 + L * 0.34, 26 + L * 0.32] : [92 + L * 1.0, 88 + L * 0.98, 76 + L * 0.92]; });
+    const r3 = szCan('rock3'), r4 = szCan('rock4'), r5 = szCan('rock5'); c = mk(120, t.height + 6); g = c.getContext('2d'); const H = c.height;      // v0.39.56: it stands among the kit's rocks, so its foot meets the ground
+    if (r5) g.drawImage(r5, 6, H - 8 - r5.height); if (r4) g.drawImage(r4, 64, H - 8 - r4.height); g.drawImage(tc, 30, 0);
+    if (r3) { g.drawImage(r3, 4, H - r3.height); g.drawImage(r3, 76, H - r3.height - 2); } }
+  else if (name === 'observatory') { const tw = szCan('castle_tower'), rf = szCan('roof2'), door = szCan('door'); if (!tw || !rf) return null; c = mk(100, 118); g = c.getContext('2d');
+    const DY0 = 52, SY = tw.height - 66;      // the drum: the kit's round tower, widened by repeating its middle
+    g.drawImage(tw, 0, SY, 30, 66, 0, DY0, 30, 66); g.drawImage(tw, 20, SY, 20, 66, 30, DY0, 20, 66); g.drawImage(tw, 20, SY, 20, 66, 50, DY0, 20, 66); g.drawImage(tw, 30, SY, 30, 66, 70, DY0, 30, 66);
+    tint(c, (R0, G0, B0, x) => { const dx = (x - 49.5) / 50, kk = dx < 0 ? 1.12 - 0.22 * dx * dx : 1.12 - 0.5 * dx * dx; return [R0 * kk, G0 * kk, B0 * kk * 1.03]; });
+    if (door) g.drawImage(door, 34, 116 - door.height); for (const x of [14, 81]) { r(O, x, 76, 5, 14); r('#d8b46a', x + 1, 77, 3, 12); r('#f0d898', x + 1, 79, 2, 5); }
+    const d = mk(100, 62), q = d.getContext('2d'); for (let x = 0; x < 100; x += 32) { q.drawImage(rf, 0, 0, 32, 62, x, 0, 32, 62); }
+    tint(d, (R0, G0, B0, x, y) => { const dx = (x - 49.5) / 49.5, up = y <= 50, dy = up ? (50 - y) / 46 : -(y - 50) / 11, e = dx * dx + dy * dy; if (e > 1) return [0, 0, 0, 0]; if (e > (up ? 0.93 : 0.86)) return EDGE;
+      const w = Math.sqrt(Math.max(0, 1 - dy * dy)), lon = dx / Math.max(0.05, w);      // where this pixel sits round the dome
+      if (!up || dy < 0.1) { const kk = 1.05 - 0.45 * dx; return dy < -0.45 || (up && dy < 0.05) ? [42 * kk + 30, 28 * kk + 20, 22 * kk + 12] : [107 * kk, 74 * kk, 44 * kk]; }      // the ring the dome turns on
+      if (lon > 0.02 && lon < 0.46 && dy > 0.16) return lon < 0.07 ? [60, 78, 76] : [22, 17, 26];      // v0.39.57: a wider opening, with the near edge of the shell showing
+      let kk = 0.58 + 0.78 * Math.max(0, -lon * 0.55 + dy * 0.45 + 0.42); const hx = lon + 0.45, hy = dy - 0.62; if (hx * hx + hy * hy < 0.03) kk += 0.22;
+      if (Math.abs(lon + 0.72) < 0.02 || Math.abs(lon + 0.3) < 0.022 || Math.abs(lon - 0.68) < 0.02 || Math.abs(lon - 0.02) < 0.02 || Math.abs(lon - 0.46) < 0.02) kk *= 0.6;
+      return [R0 * kk, G0 * kk, B0 * kk]; });
+    g.drawImage(d, 0, 0);
+    { const ax = 58, ay = 39, bx = 69, by = 12, L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, px = -uy, py = ux, BR = ['#d8b868', '#c9a55a', '#b08c44', '#93713a', '#75582a', '#5c4420'];      // v0.39.56: a brass refractor, lit from the upper left
+      const seg = (t0, t1, hw, band) => { for (let t = t0; t <= t1; t += 0.5) for (let w = -hw - 1; w <= hw + 1; w += 0.5) { const x = ax + ux * t + px * w, y = ay + uy * t + py * w, edge = Math.abs(w) > hw || t < t0 + 1 || t > t1 - 1, k = (w + hw) / (2 * hw);
+        r(edge ? O : band ? (k < 0.3 ? '#8a6238' : '#4a3420') : BR[Math.max(0, Math.min(5, Math.floor(k * 6)))], x, y, 1, 1); } };
+      seg(0, L * 0.55, 3, 0); seg(L * 0.55, L, 4, 0); seg(L * 0.53, L * 0.53 + 3, 4.6, 1); seg(L - 3.5, L, 4.8, 1);
+      for (let w = -3.8; w <= 3.8; w += 0.5) for (let t = -1.5; t <= 1; t += 0.5) { const x = bx + ux * (t + 1) + px * w, y = by + uy * (t + 1) + py * w; r(Math.abs(w) > 3.1 ? O : w < -1 ? '#bfe0ee' : w < 1.5 ? '#7fa8c0' : '#4c7088', x, y, 1, 1); }
+    }
+  }
+  else if (name === 'monument') { const face = szCan('castle_face'); if (!face) return null; c = mk(46, 116); g = c.getContext('2d'); g.drawImage(face, 40, 0, 46, 64, 0, 0, 46, 64); g.drawImage(face, 40, 0, 46, 52, 0, 64, 46, 52);
+    const HW = y => y < 12 ? (y + 1) * 0.75 : y < 85 ? 8 + (y - 12) * 4 / 73 : y < 97 ? 16 : 22.5, TOP = y => (y >= 85 && y < 88) || (y >= 97 && y < 100);
+    tint(c, (R0, G0, B0, x, y) => { const hw = HW(y), dx = x - 22.5, sp = hw * 0.36; if (Math.abs(dx) > hw) return [0, 0, 0, 0]; if (Math.abs(dx) > hw - 1 || y >= 115 || (y > 0 && Math.abs(dx) > HW(y - 1))) return EDGE;
+      if (TOP(y)) { const kk = dx > sp ? 1.25 : 1.6; return [R0 * kk + 12, G0 * kk + 12, B0 * kk + 8]; } if (y === 88 || y === 100) return [R0 * 0.55, G0 * 0.55, B0 * 0.55];
+      if (dx >= sp && dx < sp + 1) return [R0 * 0.45, G0 * 0.45, B0 * 0.45]; const kk = dx < sp ? 1.3 - 0.12 * (dx + hw) / hw : 0.62; return [R0 * kk, G0 * kk, B0 * kk]; });
+    r('#c8a858', 15, 34, 5, 1); r('#c8a858', 17, 30, 1, 9); r('#a08040', 18, 31, 1, 8); }
+  else if (name === 'banner') { const pa = szCan('post_arm'); if (!pa) return null; c = mk(32, pa.height); g = c.getContext('2d'); g.drawImage(pa, 0, 0);
+    const K = [1.18, 1.18, 1.02, 0.8, 0.72, 0.9, 1.12, 1.2, 1.05, 0.82, 0.7, 0.7], LEN = [27, 27, 28, 29, 29, 28, 27, 27, 28, 29, 29, 28];
+    for (let i = 0; i < 12; i++) { const x = 16 + i, kk = K[i]; r(O, x, 13, 1, LEN[i] + 2); for (let y = 0; y < LEN[i]; y++) { const sh = kk * (y < 2 ? 0.75 : 1) * (1 - y * 0.004); r(`rgb(${Math.round(142 * sh)},${Math.round(56 * sh)},${Math.round(58 * sh)})`, x, 14 + y, 1, 1); } }
+    r(O, 15, 13, 1, 29); r(O, 28, 13, 1, 30);
+    for (const [x, y, h] of [[21, 20, 12], [22, 20, 12]]) for (let j = 0; j < h; j++) r(K[x - 16] > 1 ? '#d2b062' : '#a8883e', x, y + j + (LEN[x - 16] - 27 > 1 ? 1 : 0), 1, 1); for (let x = 19; x < 25; x++) { r(K[x - 16] > 1 ? '#d2b062' : '#a8883e', x, 23 + (LEN[x - 16] - 27 > 1 ? 1 : 0), 1, 2); } }
+  else if (name === 'lava') { const w = szCan('w0_' + f); if (!w) return null; c = mk(32, 32); g = c.getContext('2d'); g.drawImage(w, 0, 0);
+    let lo = 255, hi = 0; tint(c, (R0, G0, B0) => { const L = (R0 * 3 + G0 * 4 + B0) / 8; if (L < lo) lo = L; if (L > hi) hi = L; return null; });
+    tint(c, (R0, G0, B0, x, y) => { const t = (((R0 * 3 + G0 * 4 + B0) / 8) - lo) / Math.max(1, hi - lo), n = ((x * 7 + y * 13) ^ (x * y)) & 3;
+      if (y < 4 || y >= 28) return [50 + n * 4 + t * 16, 34 + n * 3 + t * 10, 34 + n * 2 + t * 8]; if (y === 4 || y === 27) return [34, 20, 20];
+      const bk = y < 7 ? 0.62 : y === 7 ? 0.82 : 1, o = t < 0.45 ? [150 + t * 160, 44 + t * 100, 22 + t * 10] : t < 0.82 ? [222 + (t - 0.45) * 80, 90 + (t - 0.45) * 200, 28 + (t - 0.45) * 60] : [255, 196 + (t - 0.82) * 200, 96 + (t - 0.82) * 300]; return [o[0] * bk, o[1] * bk, o[2] * bk]; }); }
+  else if (name === 'mine') { const hole = szCan('cave_hole'), a = szCan('rock2'), b = szCan('rock1'), r0 = szCan('rock0'), r4 = szCan('rock4'); if (!hole || !a || !b) return null; c = mk(172, 92); g = c.getContext('2d');
+    if (r0) g.drawImage(r0, 34, 2); if (r4) g.drawImage(r4, 92, 8); g.drawImage(a, 0, 92 - a.height); g.drawImage(b, 108, 92 - b.height); g.drawImage(hole, 54, 92 - hole.height);
+    const pa = szCan('post_arm'); let px0 = 0, pw = 0; if (pa) { const d = pa.getContext('2d').getImageData(0, 50, pa.width, 1).data; for (let x = 0; x < pa.width; x++) { if (d[x * 4 + 3] > 200) { if (!pw) px0 = x; pw++; } else if (pw) break; } }      // v0.39.56: the frame is the kit's own timber (the lamp post's shaft), not drawn boxes
+    if (pw) { g.fillStyle = 'rgba(10,6,12,0.4)'; g.fillRect(64, 38 + pw, 44, 4); g.drawImage(pa, px0, 22, pw, 52, 60, 38, pw, 52); g.drawImage(pa, px0, 22, pw, 52, 112 - pw, 38, pw, 52);
+      g.save(); g.translate(118, 34); g.rotate(Math.PI / 2); g.drawImage(pa, px0, 20, pw, 64, 0, 0, pw, 64); g.restore(); r(O, 54, 34, 1, pw); r(O, 118, 34, 1, pw); } }
+  else if (name === 'treehouse') { const oak = szCan('oak'), ld = szCan('ladder'); if (!oak) return null;      // v0.39.56: the hut is a real small house, made by the same builder as the town's houses
+    const kit = wdHouseArt({ x0: 0, x1: 1, y0: 0, y1: 1, logs: true, green: true, roofCol: 1, flat: true }, { tiles: ['hh', 'Dl'], decor: [] }); if (!kit) return null;
+    c = mk(152, 214); g = c.getContext('2d'); g.drawImage(oak, 0, 14); g.drawImage(oak, 60, 8); g.drawImage(oak, 30, 42);
+    const X = 44, DY = 168, wl = kit.wall, rf = kit.roof;      // hut's left edge and the deck line
+    ln(O, X - 2, DY + 11, 68, DY + 32, 5); ln(WM, X - 2, DY + 11, 68, DY + 32, 3); ln(O, X + 66, DY + 11, 84, DY + 32, 5); ln(WD, X + 66, DY + 11, 84, DY + 32, 3);
+    r(WD, X - 15, DY - 1, 102, 7); r(WH, X - 14, DY, 100, 5); for (let x = X - 8; x < X + 86; x += 9) r(WL, x, DY, 1, 5);
+    r(WD, X - 15, DY + 5, 102, 7); r(WM, X - 14, DY + 6, 100, 5); r(WL, X - 14, DY + 6, 100, 1); for (let x = X - 6; x < X + 86; x += 10) r(WD, x, DY + 7, 1, 4);
+    g.drawImage(wl, X, DY + 3 - wl.height); g.drawImage(rf, X - 4, DY + 3 - wl.height - rf.height + 6, rf.width + 8, rf.height);
+    g.fillStyle = 'rgba(20,12,8,0.3)'; g.fillRect(X, DY + 3 - wl.height + 6, 64, 3);
+    for (const x of [X + 70, X + 78]) { r(WD, x, DY - 15, 3, 15); r(WM, x + 1, DY - 14, 1, 14); } r(WD, X + 66, DY - 16, 20, 3); r(WL, X + 67, DY - 15, 18, 1);
+    for (const x of [X - 13, X - 6]) { r(WD, x, DY - 15, 3, 15); r(WM, x + 1, DY - 14, 1, 14); } r(WD, X - 14, DY - 16, 13, 3); r(WL, X - 13, DY - 15, 11, 1);
+    if (ld) g.drawImage(ld, 0, ld.height - 40, 16, 40, X + 8, DY + 12, 16, 40);
+    const RY = DY + 3 - wl.height - rf.height + 6, leaf = (dx, dy, w, h, sx, sy, seed) => { const t = mk(w, h); t.getContext('2d').drawImage(oak, sx, sy, w, h, 0, 0, w, h);      // a clump of the oak's own leaves with a ragged edge
+      tint(t, (R0, G0, B0, x, y) => { const ax = (x - w / 2 + 0.5) / (w / 2), ay = (y - h / 2 + 0.5) / (h / 2), a = Math.atan2(ay, ax), rr = 0.82 + 0.1 * Math.sin(a * 5 + seed) + 0.07 * Math.sin(a * 9 + seed * 2.3), d = Math.hypot(ax, ay);
+        if (d > rr) return [0, 0, 0, 0]; if (d > rr - 0.1) return [R0 * 0.42, G0 * 0.5, B0 * 0.38]; return ay > 0.35 ? [R0 * 0.8, G0 * 0.82, B0 * 0.78] : null; }); g.drawImage(t, dx, dy); };
+    leaf(X - 16, RY - 8, 40, 28, 20, 22, 1); leaf(X + 44, RY - 10, 42, 30, 34, 30, 4); leaf(X + 16, RY - 14, 34, 22, 28, 18, 7); }      // leaves over the roof's top: the hut sits in the tree
+  return c && (WD_FCUT[k] = c);
+}
 function wdWreck(name) {      // v0.39.45: what is left of a ship
   const k = 'wreck_' + name; if (WD_FCUT[k]) return WD_FCUT[k]; const W = { ribs: [32, 46], mast: [44, 84], prow: [44, 60] }[name]; if (!W) return null;
   const c = document.createElement('canvas'); c.width = W[0]; c.height = W[1]; const g = c.getContext('2d'), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
@@ -91883,7 +93047,8 @@ function wdThrone() {      // the king's seat, drawn once
   r(G2, 3, 31, 6, 16); r(G1, 3, 31, 6, 2); r(G3, 7, 33, 2, 14); r(G2, 27, 31, 6, 16); r(G1, 27, 31, 6, 2); r(G3, 31, 33, 2, 14);      // arms
   r(R2, 9, 36, 18, 8); r(R1, 9, 36, 18, 3); r(R3, 9, 43, 18, 1); r(G2, 3, 44, 30, 9); r(G1, 3, 44, 30, 2); r(G3, 3, 51, 30, 2); r(G3, 16, 46, 4, 4); r(G1, 17, 47, 2, 2);      // seat, apron, jewel
   r(G3, 7, 53, 4, 6); r(G3, 25, 53, 4, 6); return c; }
-function wdDecorArt(name) {       // 32px versions of decor sprites: shop signs (on a post when free-standing), market stalls, greenhouse glass
+function wdDecorArt(name) { if (name === 'wd_lm_lava') return wdLandmark('lava');      // v0.39.54: lava moves, so it is not kept as one picture
+        // 32px versions of decor sprites: shop signs (on a post when free-standing), market stalls, greenhouse glass
   if (!sz()) return null; const k = 'wdd_' + name; if (SZC[k]) return SZC[k];
   let c = null;
   if (name.startsWith('b_') && szCan('sign_' + name.slice(2))) { const sg = szCan('sign_' + name.slice(2)), pa = szCan('post_arm');
@@ -91891,6 +93056,7 @@ function wdDecorArt(name) {       // 32px versions of decor sprites: shop signs 
   else if (name.startsWith('sz_')) c = szCan(name.slice(3));      // v0.39: any Szadi piece as a decoration (the castle's towers and hall)
   else if (name === 'wd_throne') c = wdThrone();
   else if (name === 'wd_ribs' || name === 'wd_mast' || name === 'wd_prow') c = wdWreck(name.slice(3));
+  else if (name.startsWith('wd_lm_')) c = wdLandmark(name.slice(6));
   else if (name.startsWith('wd_')) c = wdFixture(name.slice(3));
   else if (name === 'i_stall') c = szCan('cart'); else if (name === 't_glass') c = szCan('glass');
   return (SZC[k] = c);
@@ -92288,6 +93454,7 @@ function wdHourLight0(h, mp, V, px, py) {      // the colour of the hour over th
       for (const [sx, sy] of L.spots) { const x = ex0 + (ex1 - ex0) * sx; glow(x, fy0 + sq * 0.25, sq * 2.3, '255,186,104', 0.85 * nt); glow(x, ey + (fy0 - ey) * sy, sq * 0.8, '255,226,170', nt); } }
     if (ember) { const E = wdEmberSpots(mp); for (const [x, y] of E.crys) { if (G.mined && G.mined[R.mapId + ':' + x + ',' + y]) continue; const [cx, cy] = V.pt(x + 0.5, y + 0.8); glow(cx, cy, sq * 2.6, '110,140,255', 0.75 * nt); }
       for (const [x, y] of E.vents) { const [cx, cy] = V.pt(x + 0.5, y + 0.55); glow(cx, cy, sq * 1.7, '255,120,56', 0.7 * nt * wdEmberPulse(x, y)); } }
+    for (const d of mp.decor || []) if (d.glow && (!d.flag || G.flags[d.flag])) { const [x, y] = V.pt(d.x + 0.5, d.y + 0.9 - d.glow[0]); glow(x, y, sq * d.glow[1], d.glow[2] || '255,226,170', (d.glow[3] || 1) * nt); }      // v0.39.53: a decoration may shine
     const lamps = wdLamps(mp); for (const [lx, ly] of lamps) { const [x, y] = V.pt(lx + 0.5, ly + 0.9), lf = SET.still ? 1 : 1 + 0.03 * Math.sin(R.t * 6.1 + lx * 1.7 + ly);
       glow(x + sq * 0.2, y - sq * 0.1, sq * 4.2 * lf, '255,196,120', nt); glow(x + sq * 0.2, y - sq * 0.1, sq * 2.2 * lf, '255,206,140', 0.8 * nt); glow(x + sq * 0.3, y - sq * 2.1, sq * 1.1, '255,226,170', nt); }
     { const cap = [222, 192, 150].map((v, i) => Math.max(a[i], Math.round(255 + (v - 255) * Math.min(1, nt * 1.15)))); g.globalCompositeOperation = 'darken'; g.fillStyle = `rgb(${cap})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; }      // v0.39.35: lamp light is warm and dimmer than day
@@ -92574,7 +93741,13 @@ function dioBuild() {
   if (BOARD_TOP && T) {      // exact 2x: ground tiles on a 64px screen grid, hexes straight from above
     const buildTop = WF => { const mk = () => { const c = document.createElement('canvas'); c.width = VW; c.height = VH; return c; }, G2 = mk(), g2 = G2.getContext('2d'), Q2 = mk(), q2 = Q2.getContext('2d'); g2.imageSmoothingEnabled = false;
     const tile = (terr, i, j) => { const wtl = waterTile(terr, i, j, WF); if (wtl) return g2.drawImage(wtl, i * 64, DIO.FY % 64 - 64 + j * 64, 64, 64); const tr = T.terrain[terr]; g2.drawImage(T.im, (((i * 7 + j * 13) ^ (i * j)) & 3) * 32, tr.row * 32, 32, 32, i * 64, DIO.FY % 64 - 64 + j * 64, 64, 64); };
-    for (let j = 0; j * 64 < VH + 64; j++) for (let i = 0; i < 15; i++) tile(bt, i, j);
+    let btw = bt; const wmp = !C.sea && R.map && R.map.outdoor && R.map.tiles ? R.map : null, WG = wmp && wdGround(wmp);      // v0.39.51: the ground of the place itself
+    if (WG) { if (!C.wo) C.wo = [G.x - 7, G.y - 5]; const cnt = {}; for (let j = 0; j < 10; j++) for (let i = 0; i < 15; i++) { const r = wmp.tiles[C.wo[1] + j], ch = r && r[C.wo[0] + i], tr = ch && T.chars[ch]; if (tr && T.terrain[tr] && !tileDef(ch).solid && !tileDef(ch).water) cnt[tr] = (cnt[tr] || 0) + 1; }
+      const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0]; if (top) btw = top; }
+    for (let j = 0; j * 64 < VH + 64; j++) for (let i = 0; i < 15; i++) tile(btw, i, j);
+    if (WG) { const open = (x, y) => { const r = wmp.tiles[y]; if (!r || x < 0 || x >= r.length) return false; const t = tileDef(r[x]); return !t.water && !WD_HOUSE.has(r[x]) && r[x] !== ' '; };      // ground under a tree or rock is still ground
+      for (let j = 0; j * 64 < VH + 64; j++) for (let i = 0; i < 15; i++) { const x = C.wo[0] + i, y = C.wo[1] + j; if (!open(x, y)) continue;
+        g2.drawImage(WG.c, (x + WG.M) * 32, (y + WG.M) * 32, 32, 32, i * 64, DIO.FY % 64 - 64 + j * 64, 64, 64); } }
     const path = (c, x, y, inset) => { c.beginPath(); hexPoly(x, y, inset).forEach(([a, b], i) => { const [sx, sy] = dioPt(a, b); i ? c.lineTo(sx, sy) : c.moveTo(sx, sy); }); c.closePath(); };
     const plank = (x, y) => C.board && x - SO[0] === 7;
     if (C.sea) for (const [dk, pal] of [['B', 0], ['P', 1]]) {      // each ship: a hull drawn under its deck hexes, bow at the top and stern at the bottom (cosmetic, unreachable)
@@ -92589,7 +93762,7 @@ function dioBuild() {
       g2.save(); path(g2, x, y, -0.02); g2.clip(); const [sx, sy] = dioPt(...hexG(x, y)), i0 = Math.floor(sx / 64) - 1, j0 = Math.floor((sy - DIO.FY % 64 + 64) / 64) - 1;
       if (tt) { for (let j = j0; j < j0 + 3; j++) for (let i = i0; i < i0 + 3; i++) tile(tt, i, j); } else g2.drawImage(sprite(t.sprite), Math.round(sx - 40), Math.round(sy - 40), 80, 80);
       g2.restore(); }
-    g2.fillStyle = '#0b090e'; g2.fillRect(0, 0, VW, DIO.FY - 6);
+    dioFarEdge(g2);
     q2.lineJoin = 'round';      // v0.39.22: a faint grid, dark under light so it reads on grass and on sand alike
     for (const [col, lw] of [['rgba(10,14,20,.2)', 2.6], ['rgba(255,255,240,.24)', 1.1]]) { q2.strokeStyle = col; q2.lineWidth = lw;
       for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (!tileDef(C.grid[y][x]).solid) { path(q2, x, y, 0.045); q2.stroke(); } }
@@ -92602,6 +93775,38 @@ function dioBuild() {
       if (kinds.length && r < (near ? 0.04 : 0.1)) C.edge.push({ x, y, ch: kinds[Math.floor(Math.random() * kinds.length)] });
       else if (deco.length && r < 0.32) C.edge.push({ x, y, deco: deco[0] }); } }
 }
+function dioSetting() { const mp = R.map || {}, id = String(R.mapId || G.map); if (C.sea) return 'sea'; if (id.startsWith('cave:') || mp.cave || mp.dark || id === 'cave' || id === 'spire') return /lava|ember/.test(id) || mp.region === 'ember' ? 'ember' : 'cave';
+  if (!mp.outdoor) return 'hall'; if (mp.ruin) return 'ruins'; if (mp.region === 'ember') return 'ember'; if (wdBiome() === 'marsh') return 'marsh'; if ((mp.combat || {}).ground === 'a') return 'shore'; return wdHouses(mp).length ? 'town' : 'forest'; }
+const DIO_BD = {};
+function dioFarEdge(g2) {      // v0.39.51: the far edge of the battlefield, drawn once per setting at half size and doubled
+  const kind = C.bdKind || (C.bdKind = dioSetting()), W = 480, H = (DIO.FY >> 1), key = kind + ':' + (R.mapId || '');
+  if (!DIO_BD[key]) { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); let sd = 7 + key.length * 131; for (const ch of key) sd = (sd * 31 + ch.charCodeAt(0)) % 2147483647;
+    const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647, R4 = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }, blob = (col, x, y, r) => { g.fillStyle = col; for (let yy = -r; yy <= r; yy++) { const hw = Math.round(Math.sqrt(r * r - yy * yy)); g.fillRect(Math.round(x) - hw, Math.round(y) + yy, hw * 2 + 1, 1); } };
+    const trees = (dim) => { R4(dim ? '#0c1610' : '#0e1a12', 0, 0, W, H); for (let x = -4; x < W + 8; x += 6 + rn() * 5) blob(dim ? '#14281a' : '#1c3a22', x, 4 + rn() * 4, 5 + rn() * 3);
+      for (let x = -4; x < W + 8; x += 9 + rn() * 7) { const y = 9 + rn() * 3, r = 5 + rn() * 3; if (rn() < 0.28) { g.fillStyle = dim ? '#18301e' : '#1e4030'; g.beginPath(); g.moveTo(x, y - r - 5); g.lineTo(x + r, y + 5); g.lineTo(x - r, y + 5); g.fill(); R4('#2c5a44', x - 1, y - r - 2, 1, 4); }
+        else { blob(dim ? '#1e3c22' : '#28502c', x, y, r); blob(dim ? '#2a5028' : '#3c7038', x - 2, y - 2, Math.max(1, r - 4)); } R4('#2a1c12', x, y + r - 1, 2, H - y - r + 1); }
+      for (let x = 0; x < W; x += 5 + rn() * 6) blob('#16301a', x, H - 1, 2 + rn() * 2); };
+    if (kind === 'forest') trees(false);
+    else if (kind === 'town') { trees(true); for (let n = 0, x = 30 + rn() * 60; x < W - 40; x += 110 + rn() * 90, n++) { const w = 34 + rn() * 16, col = ['#8a3a2c', '#4a6a7a', '#6a5a3a'][n % 3]; g.fillStyle = col; g.beginPath(); g.moveTo(x - 3, 12); g.lineTo(x + w / 2, 1); g.lineTo(x + w + 3, 12); g.fill(); R4('#d8c8a4', x, 12, w, H - 12); R4('rgba(0,0,0,.25)', x, 12, w, 1); R4('#4a3020', x + 6, 14, 4, 4); R4('#ffd870', x + 7, 15, 2, 2); R4('#4a3020', x + w - 11, 14, 4, 4); R4('#ffd870', x + w - 10, 15, 2, 2); R4('#5a5a60', x + w * 0.7, 2, 3, 5); }
+      R4('#8a6238', 0, H - 9, W, 1); R4('#6a4a2a', 0, H - 8, W, 1); R4('#8a6238', 0, H - 5, W, 1); R4('#6a4a2a', 0, H - 4, W, 1); for (let x = 3; x < W; x += 12) { R4('#9a7044', x, H - 11, 2, 11); R4('#5a3c20', x + 2, H - 10, 1, 10); } }
+    else if (kind === 'shore') { R4('#1c4f78', 0, 0, W, H); R4('#16425f', 0, 0, W, 5); for (let n = 0; n < 90; n++) R4(rn() < 0.5 ? '#3a7aa8' : '#2a6492', rn() * W, 1 + rn() * (H - 7), 3 + rn() * 7, 1);
+      for (let x = 0; x < W; x += 2) { const y = H - 5 + Math.round(Math.sin(x / 9) * 1.2 + Math.sin(x / 3.7) * 0.8); R4('#f4fbff', x, y, 2, 1); R4('#9cd0e8', x, y - 1, 2, 1); R4('#c8b080', x, y + 1, 2, H - y); } for (let n = 0; n < 40; n++) R4('#b09868', rn() * W, H - 2, 2, 1); }
+    else if (kind === 'cave' || kind === 'ember') { const E = kind === 'ember', P = E ? ['#140c0c', '#2a1816', '#3c241e', '#52342a'] : ['#100e16', '#221e2c', '#2e283a', '#3e3650']; R4(P[0], 0, 0, W, H);
+      for (let x = -4; x < W; x += 7 + rn() * 8) { const w = 9 + rn() * 9, h = 6 + rn() * (H - 7); R4(P[1], x, H - h, w, h); R4(P[2], x + 1, H - h, w - 3, 1); R4(P[3], x + 1, H - h + 1, 1, Math.min(4, h - 1)); if (rn() < 0.5) R4(P[0], x + w - 1, H - h + 2, 1, h - 2); }
+      for (let x = 2; x < W; x += 5 + rn() * 12) { const h = 2 + rn() * 5; g.fillStyle = P[2]; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 3, 0); g.lineTo(x + 1.5, h); g.fill(); }
+      if (E) for (let n = 0; n < 14; n++) { let x = rn() * W, y = 3 + rn() * 6; for (let k = 0; k < 7; k++) { R4('rgba(255,110,20,.28)', x - 1, y - 1, 4, 3); R4('#ff7a20', x, y, 2, 1); R4('#ffd060', x, y, 1, 1); x += rn() < 0.5 ? 1 : -1; y += 1 + (rn() < 0.4 ? 1 : 0); if (y > H - 2) break; } }
+      else for (let n = 0; n < 9; n++) { const x = 10 + rn() * (W - 20), y = H - 2, h = 5 + rn() * 7; R4('rgba(90,140,255,.16)', x - 4, y - h - 2, 9, h + 4); g.fillStyle = '#3a5ad8'; g.beginPath(); g.moveTo(x - 2, y); g.lineTo(x, y - h); g.lineTo(x + 3, y); g.fill(); R4('#a8c4ff', x, y - h + 1, 1, h - 2); } }
+    else if (kind === 'hall') { R4('#4a4652', 0, 0, W, H); for (let y = 0; y < H; y += 4) { R4('#3a3642', 0, y + 3, W, 1); for (let x = (y % 8 ? 5 : 0); x < W; x += 11) R4('#3a3642', x, y, 1, 3); } R4('#5c5866', 0, 0, W, 1); R4('#3a2a1e', 0, H - 4, W, 4); R4('#5a4028', 0, H - 4, W, 1);
+      for (let x = 24; x < W; x += 76) { R4('#2a1e16', x - 1, 2, 12, H - 8); R4('#9cc8e8', x, 3, 10, H - 10); R4('#d8ecf8', x + 1, 4, 3, 4); R4('#2a1e16', x + 4, 3, 1, H - 10); R4('#2a1e16', x, 3 + ((H - 10) >> 1), 10, 1); R4('rgba(190,220,255,.12)', x - 3, H - 4, 16, 4);
+        const bx = x + 34; R4('#7a1a22', bx - 1, 1, 14, H - 6); R4('#b0283a', bx, 1, 12, H - 8); R4('#d8a828', bx, 1, 12, 1); R4('#d8a828', bx + 5, 5, 2, 5); R4('#d8a828', bx + 3, 7, 6, 1); g.fillStyle = '#4a4652'; g.beginPath(); g.moveTo(bx - 1, H - 5); g.lineTo(bx + 6, H - 9); g.lineTo(bx + 13, H - 5); g.fill();
+        const tx = x + 58; R4('#5a3c20', tx, 8, 2, 6); R4('#ff9a30', tx - 1, 4, 4, 4); R4('#ffe070', tx, 5, 2, 2); R4('rgba(255,160,60,.14)', tx - 6, 0, 14, 14); } }
+    else if (kind === 'ruins') { trees(true); for (let x = -2; x < W; ) { if (rn() < 0.22) { x += 12 + rn() * 22; continue; } const w = 14 + rn() * 26, h = 5 + rn() * (H - 7); R4('#5e5c62', x, H - h, w, h); R4('#7c7a80', x, H - h, w, 1); for (let y = H - h + 3; y < H; y += 4) { R4('#46444a', x, y, w, 1); for (let xx = x + ((y >> 2) % 2 ? 4 : 0); xx < x + w; xx += 8) R4('#46444a', xx, y - 3, 1, 3); }
+        for (let n = 0; n < 4; n++) R4('#4a7a3a', x + rn() * w, H - h + rn() * 3, 2 + rn() * 3, 1); if (rn() < 0.5) R4('#5e5c62', x + w, H - h * 0.5, 3, h * 0.5); x += w + 1; } }
+    else if (kind === 'marsh') { R4('#102822', 0, 0, W, H); for (let n = 0; n < 60; n++) R4('#18382e', rn() * W, rn() * H, 4 + rn() * 9, 1); for (let n = 0; n < 7; n++) { const x = rn() * W; R4('#1a1410', x, 2, 2, H - 2); R4('#1a1410', x - 4, 5, 5, 1); R4('#1a1410', x + 2, 8, 5, 1); R4('#1a1410', x - 4, 3, 1, 2); R4('#1a1410', x + 6, 6, 1, 2); }
+      for (let x = 0; x < W; x += 2 + rn() * 4) { const h = 5 + rn() * 10; R4(rn() < 0.5 ? '#5a6a2a' : '#44582a', x, H - h, 1, h); if (rn() < 0.3) R4('#5a3a1c', x - 0.5, H - h - 2, 2, 3); } for (let n = 0; n < 5; n++) R4('rgba(200,220,210,.10)', rn() * W - 40, 3 + rn() * (H - 8), 90 + rn() * 80, 3); }
+    else { R4('#173f5c', 0, 0, W, H); R4('#12334c', 0, 0, W, 6); R4('#5a8aa8', 0, 0, W, 1); for (let n = 0; n < 110; n++) R4(rn() < 0.5 ? '#2f6a92' : '#24587c', rn() * W, 2 + rn() * (H - 3), 3 + rn() * 8, 1); for (let n = 0; n < 5; n++) { const x = rn() * W, y = 5 + rn() * 8; R4('#0e2a3e', x, y, 6 + rn() * 5, 2); R4('#0e2a3e', x + 2, y - 1, 3, 1); } }
+    DIO_BD[key] = c; }
+  const hh = DIO.FY - 2; g2.save(); g2.imageSmoothingEnabled = false; g2.drawImage(DIO_BD[key], 0, 0, W, DIO.FY >> 1, 0, 0, VW, hh); const gr = g2.createLinearGradient(0, hh, 0, hh + 14); gr.addColorStop(0, 'rgba(8,10,16,.5)'); gr.addColorStop(1, 'rgba(8,10,16,0)'); g2.fillStyle = gr; g2.fillRect(0, hh, VW, 14); g2.fillStyle = 'rgba(8,10,16,.55)'; g2.fillRect(0, hh - 1, VW, 2); g2.restore(); }
 let DIO_AREA = null;
 function dioArea(cells, rgb, key) {      // a set of hexes as one area: a light wash and one outline around the whole of it (kept until the set changes)
   if (!DIO_AREA) DIO_AREA = {}; let A = DIO_AREA[rgb];
@@ -92690,7 +93895,7 @@ function dioCastShadows(casts, S, units) {      // each obstacle's own outline, 
   ctx.save(); ctx.globalAlpha = Math.min(0.46, S.alpha + 0.1); ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
 }
 function dioProp(ch, x, y) {      // a solid tile (tree, rock...) standing on its cell
-  const pa = wdPropArt(ch, x + 100, y + 100);
+  const pn = !C.sea && R.map && R.map.combat && R.map.combat.prop, pc = pn && wdDecorArt(pn), pa = pc ? { c: pc, w: pc.width / 32, h: pc.height / 32 } : wdPropArt(ch, x + 100, y + 100);      // v0.39.51: a map may name what its obstacles are
   if (pa) { const [cx, cy] = hexG(x, y), [fx, fy] = dioPt(cx, cy + 0.28), sq = CT * dioScale(cy + 0.28) * (BOARD_TOP ? 1 : 1.25), k = Math.min(1, (pa.tree ? 2.6 : 1.45) / pa.w), w = pa.w * sq * k, h = pa.h * sq * k;   // an obstacle never spreads far over hexes you can stand on
     if (DIO_COLLECT) { DIO_COLLECT.push({ img: pa.c, x: Math.round(fx - w / 2), y: Math.round(fy - h * 0.97), w: Math.round(w), h: Math.round(h), fx, fy }); return; }
     if (!DIO_SUN) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, Math.min(sq * 0.8, w * 0.3), sq * 0.14, 0, 0, 7); ctx.fill(); }
@@ -93127,6 +94332,20 @@ function dioBig(b) {
   if (DIO_COLLECT) { DIO_COLLECT.push({ img: im, x: fx - w / 2, y: fy - h * 0.97, w, h, fx, fy }); return; }
   ctx.save(); ctx.globalAlpha = see ? 0.4 : 1; ctx.imageSmoothingEnabled = false; ctx.drawImage(im, fx - w / 2, fy - h * 0.97, w, h); ctx.restore();
 }
+function dioHourLight() {      // v0.39.52: the colour of the hour over a battle
+  if (!lightOn() || !G || !R.map || !(R.map.outdoor || C.sea)) return; const h = (G.time / 60) % 24, a0 = hourLight(h), nt = nightK(a0), S = sunAt(h), ember = R.map.region === 'ember' && !C.sea;
+  const a = (ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt)), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0).map(v => Math.round(v + (255 - v) * 0.3 * nt));
+  if (nt <= 0.01) { if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
+  else { if (!LT_LM) { LT_LM = document.createElement('canvas'); LT_LM.width = VW / 2; LT_LM.height = VH / 2; }
+    const g = LT_LM.getContext('2d'), fl = SET.still ? 1 : 1 + 0.018 * Math.sin(R.t * 7.3) + 0.012 * Math.sin(R.t * 12.1);
+    g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${a})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'lighter';
+    const glow = (x, y, r, col, al) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al.toFixed(3)})`); gr.addColorStop(0.45, `rgba(${col},${(al * 0.45).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    for (const u of C.units) { if (u.dead) continue; const [gx, gy] = gpos(u), [x, y] = dioPt(gx, gy + FOOT); if (u.side === 'party') glow(x, y - 22, 132 * fl, '255,214,160', 0.62 * nt); else glow(x, y - 22 * (u.big || 1), 84 * (u.big || 1), '190,205,255', 0.3 * nt); }
+    { const cap = [222, 192, 150].map((v, i) => Math.max(a[i], Math.round(255 + (v - 255) * Math.min(1, nt * 1.15)))); g.globalCompositeOperation = 'darken'; g.fillStyle = `rgb(${cap})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'source-over'; }
+    ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.imageSmoothingEnabled = true; ctx.drawImage(LT_LM, 0, 0, VW, VH); ctx.restore(); }
+  if (S.day && S.up < 0.55) { const k = (0.55 - S.up) / 0.55, gr = ctx.createLinearGradient(S.dx < 0 ? VW : 0, 0, S.dx < 0 ? 0 : VW, VH * 0.5); gr.addColorStop(0, `rgba(255,170,96,${(0.26 * k).toFixed(3)})`); gr.addColorStop(0.7, 'rgba(255,170,96,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = gr; ctx.fillRect(0, 0, VW, VH); ctx.restore(); }
+  const mk = ember ? 0 : clamp(1 - Math.abs(h - 6.1) / 1.4, 0, 1); if (mk > 0.01) { ctx.save(); ctx.fillStyle = `rgba(222,230,244,${(0.09 * mk).toFixed(3)})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
 function renderDiorama() {
   if (!C.big) placeBig();
   if (!C.dio || C.dio.key !== (t32() && (!D.szadi || sz()) ? 2 : 0)) dioBuild();
@@ -93172,7 +94391,9 @@ function renderDiorama() {
     if (u.slow > 0) text('*', x + 2, y, { bold: true, color: '#9fe0ff', shadow: true });
     if (shielded(u)) text('shielded', fx, y - 12, { bold: true, size: 11, align: 'center', color: '#c8a0ff', shadow: true }); } });
   DIO_SUN = dioSun(); if (DIO_SUN) { DIO_COLLECT = []; try { for (const o of stand) if (o.prop) o.draw(); } finally { const casts = DIO_COLLECT; DIO_COLLECT = null; dioCastShadows(casts, DIO_SUN, stand.filter(o => o.u)); } }      // shadows first, under everything that stands
+  for (const o of stand) if (o.u && o.u.big > 1 && !o.bigW) { const d0 = o.draw, u = o.u; o.bigW = 1; o.draw = () => { const [bx, by] = gpos(u), [px, py] = dioPt(bx, by + FOOT); ctx.save(); ctx.translate(px, py); ctx.scale(u.big, u.big); ctx.translate(-px, -py); try { d0(); } finally { ctx.restore(); } }; }      // v0.39.51: a boss stands larger
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
+  dioHourLight();
   return hv;
 }
 
@@ -93221,6 +94442,7 @@ function renderCombat() {
   for (const f of C.floats) if (f.t >= 0) text(f.s, f.x, f.y - f.t * 40, { bold: true, size: 20, align: 'center', color: f.col, shadow: true });
   ctx.restore();
   const banner = C.phase === 'party' ? `Round ${C.round} - Your turn` : C.phase === 'enemy' ? `Round ${C.round} - Enemy turn` : '';
+  if (banner) { ctx.fillStyle = 'rgba(8,6,12,.62)'; const bw = banner.length * 8 + 28; ctx.beginPath(); ctx.roundRect(VW / 2 - bw / 2, 2, bw, 22, 8); ctx.fill(); }
   if (banner) text(banner, VW / 2, 6, { bold: true, align: 'center', color: '#fff', shadow: true });
   if (C.sea && !C.board) { text('Hull', 16, 8, { bold: true, size: 13, color: '#fff', shadow: true }); bar(52, 10, 110, 12, ship().hull / ship().max, '#e0a040'); text(`${ship().hull}/${ship().max}`, 168, 8, { size: 12, color: '#fff', shadow: true }); }
   // bottom panel
