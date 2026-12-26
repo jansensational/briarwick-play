@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.97</title>
+<title>Reagents of Briarwick v0.39.98</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.97",
+  "version": "0.39.98",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -97040,7 +97040,13 @@ const pickOne = a => a[Math.floor(Math.random() * a.length)];
 function fillLine(t, v) { return t.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m); }
 function shopTownName(sid) { const v = mkV(sid); return v ? ((MK().towns || {})[v.town] || {}).name || v.town : ''; }
 const ITEM_KIND = { reagent: 'Reagent', seed: 'Seed', consumable: 'Supplies', gear: 'Gear', furniture: 'Furniture', upgrade: 'House upgrade', material: 'Material', ward: 'Ward', metal: 'Metal', gem: 'Gem', tool: 'Tool', build: 'Building material (bulky, goes in a ship\'s hold)', scroll: 'Scroll', bag: 'Bag' };
-function shopPage(id, o) { const it = item(id); return Object.assign({ pic: it.sprite, head: it.name, sub: ITEM_KIND[it.type] || '', body: itemDesc(id) }, o); }      // v0.39.94: an item's page in the shop book
+function gearCompare(id) {      // v0.39.98: what each of the party wears in this gear's slot, and what would change
+  const it = item(id), ss = slotsFor(id), KS = ['atk', 'def', 'hp', 'move'], tot = x => KS.reduce((a, k) => a + ((x.stats || {})[k] || 0), 0); if (it.type !== 'gear' || !ss.length) return null;
+  return ['player'].concat(partyIds()).map(w => { const eq = eqOf(w), nm = w === 'player' ? 'You' : D.helpers[w].name; if (ss.some(s => eq[s.id] === id)) return [nm, 'wearing one', '', 0];
+    const free = ss.find(s => !eq[s.id] || !D.items[eq[s.id]]), old = free ? null : ss.map(s => D.items[eq[s.id]]).sort((a, b) => tot(a) - tot(b))[0];
+    const ds = KS.map(k => [k, ((it.stats || {})[k] || 0) - ((old && old.stats || {})[k] || 0)]).filter(d => d[1]);
+    return [nm, old ? old.name : 'nothing', ds.length ? ds.map(([k, d]) => `${k.toUpperCase()} ${d > 0 ? '+' : ''}${d}`).join('  ') : 'same figures', ds.length && ds.every(d => d[1] > 0) ? 1 : ds.length && ds.every(d => d[1] < 0) ? -1 : 0]; }); }
+function shopPage(id, o) { const it = item(id); return Object.assign({ pic: it.sprite, head: it.name, sub: ITEM_KIND[it.type] || '', body: itemDesc(id), cmp: gearCompare(id) }, o); }      // v0.39.94: an item's page in the shop book
 function shopKeeper(sid) { const k = Object.entries(D.npcs).find(([, n]) => n.shop === sid); return k ? k[1].name : 'the shopkeeper'; }
 function partEnemies(id) { return Object.keys(D.enemies).filter(e => !D.enemies[e].baseOf && !e.startsWith('champ_') && (D.enemies[e].loot || []).some(l => l.item === id)); }
 function notePartKill(eid) { const d = D.enemies[eid] || {}; G.partSeen = G.partSeen || {}; for (const l of d.loot || []) if (item(l.item).type === 'material' && isTradeGood(l.item) && !G.partSeen[l.item]) G.partSeen[l.item] = { enemy: eid, day: G.day }; }
@@ -101152,6 +101158,9 @@ function renderBookMenu(m) {      // v0.39.76: an open book. The list on the lef
     for (const ln of cur.lines || []) { const mk = /^\[(x| )\]\s*/.exec(ln); if (yy > PY + PH - 60) break; if (mk) { ctx.strokeStyle = '#5a3c1e'; ctx.lineWidth = 1.5; ctx.strokeRect(RX + 1.5, yy + 2.5, 12, 12); if (mk[1] === 'x') { ctx.strokeStyle = '#3d7a34'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(RX + 3, yy + 9); ctx.lineTo(RX + 7, yy + 13); ctx.lineTo(RX + 15, yy + 2); ctx.stroke(); } para(ln.slice(mk[0].length), { in: 22, color: mk[1] === 'x' ? DIM : INK }); yy += 3; } else para(ln); }
     if (cur.lines && cur.lines.length) yy += 6; const body = cur.body != null ? cur.body : cur.lines ? '' : cur.desc; if (body) { para(body); yy += 8; }
     if (cur.quote && yy < PY + PH - 130) { const q0 = yy; ctx.font = `italic 14px ${FONT}`; for (const l of wrap(cur.quote, RW - 18, 14).slice(0, 5)) { if (yy > PY + PH - 76) break; ctx.fillStyle = '#6a5436'; ctx.font = `italic 14px ${FONT}`; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText(l, RX + 14, yy); yy += 19; } ctx.fillStyle = ACC; ctx.globalAlpha = 0.55; ctx.fillRect(RX + 2, q0 + 1, 3, yy - q0 - 4); ctx.globalAlpha = 1; yy += 8; }
+    if (cur.cmp && cur.cmp.length && yy < PY + PH - 84) { text('Against what is worn', RX, yy, { size: 13, bold: true, color: ACC }); yy += 20;
+      for (const [who, worn, dl, sg] of cur.cmp) { if (yy > PY + PH - 62) break; ctx.font = `bold 13px ${FONT}`; const dw = dl ? ctx.measureText(dl).width + 10 : 0; ctx.font = `14px ${FONT}`; let lb = `${who}: ${worn}`; while (lb.length > 8 && ctx.measureText(lb).width > RW - dw) lb = lb.slice(0, -2); if (lb !== `${who}: ${worn}`) lb = lb.trimEnd() + '...';
+        text(lb, RX, yy, { size: 14, color: INK }); if (dl) text(dl, RX + RW, yy + 1, { size: 13, bold: true, align: 'right', color: sg > 0 ? '#3d7a34' : sg < 0 ? '#a8382e' : DIM }); ctx.fillStyle = 'rgba(90,60,30,.14)'; ctx.fillRect(RX, yy + 18, RW, 1); yy += 22; } yy += 6; }
     if (cur.cost && cur.cost.length) { text(cur.costHead || 'Reagents', RX, yy, { size: 13, bold: true, color: ACC }); yy += 20; for (const [id, need, have] of cur.cost) { if (yy > PY + PH - 56) break; drawSpr(item(id).sprite, RX, yy - 3, 24); text(`${item(id).name}`, RX + 30, yy + 1, { size: 14, color: INK }); text(`${have} / ${need}`, RX + RW, yy + 1, { size: 14, bold: true, align: 'right', color: have >= need ? '#3d7a34' : '#a8382e' }); yy += 25; } }
     if (cur.back) wrap(cur.back, RW, 13).slice(0, 2).forEach((l, i) => text(l, RX, PY + PH - 54 + i * 16, { size: 13, color: DIM })); }
   if (m.footer) { const ft = typeof m.footer === 'function' ? m.footer(m) : m.footer; ctx.font = `bold 12px ${FONT}`; const two = ft.split(/\s{4,}/), fl = ctx.measureText(ft).width <= RW ? [ft] : two.length === 2 ? two : wrap(ft.replace(/\s{3,}/g, '   '), RW - 12, 12).slice(0, 2); fl.forEach((l, i) => text(l, RX, PY + PH - 20 - (fl.length - 1 - i) * 15, { size: 12, color: DIM, bold: true })); }
