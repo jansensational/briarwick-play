@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.39.98</title>
+<title>Reagents of Briarwick v0.39.99</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.39.98",
+  "version": "0.39.99",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -39919,34 +39919,34 @@ window.GAME_DATA = {
    "region": "mainland",
    "tiles": [
     "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr",
-    "r..aaaaaa...a\"..aaa.aa.\"\".a.....a..aaa..aaa.....aar",
-    "r...aaaaa...a\".aaaa....\"\"a.......aaaa.a..aa.....aar",
-    "ra.....aa...a..aaaa.............a.aaa.....a.....aar",
+    "r..aaaaaa...a\"..aaa.aa.\"\"..........aaa..aaa.....aar",
+    "r...aaaaa...a\".aaaa....\"\"........aaaaa...aa.....aar",
+    "ra.....aa...a..aaaa..............aaaaa....a.....aar",
     "raaarrrrrrrrr...rrrrrr...aaaarrrrrrraarrrrrrrraa\".r",
     "raaarrrrrrrrr..rrrrrrj...aaaarrrrrrraarrrrrrrrar\".r",
     "raaarrrrrraarr.....r.....aaaarrrrrrrrrrrrrrrrraa..r",
-    "raaaaaa...aar.aa....a....aaaaaaaraaaaaaaaa...raaaar",
-    "raaaaa....aaj.aaa...aa..aaaaaaaajaaaaaaaaa...jaaaar",
-    "raaa.....a.a..aaa....aaaaa..a..a...aaa.aaa...aa.a.r",
-    "raa.....aa..aaaaaa...aaaaa.aa..a...aaa.aaaa..a.a..r",
-    "raa...aaaa..aaaaaazzzzzzzzzzzzzzzzzzzzzzzza..aaa.ar",
-    "raaa.aaaaaaaa.....zaaa...aaaa.aa......rrrrraraa.a.r",
-    "r...a.arrrrrrr....zaaa.\"\"aaaaaaa..aaaarrrrr..aaaaar",
-    "r.aa..arrrrrrr....zaaa.\"\"aaaaaa..aaaaarrrrr..aaaaar",
-    "raaaaaarrrrrrrrj..z.aaaaaaaaaa...aaa..rr..rrr.\"\"aar",
-    "r......rr.rrrraa..zzzzzzzzz.aaa..aaarjrarrrrraaa..r",
+    "raaaaaa...aar.aa.........aaaaaaaraaaaaaaaa...raaaar",
+    "raaaaa....aaj.aaa.......aaaaaaaajaaaaaaaaa...jaaaar",
+    "raaa..........aaa....aaaaaaaa..a...aaaaaaa...aaa..r",
+    "raa.....aa..aaaaaa...aaaaaaaa..a...aaaaaaaa..aaa..r",
+    "raa...aaaa..aaaaaazzzzzzzzzzzzzzzzzzzzzzzza..aaa..r",
+    "raa.a.aaaaaaa.....zaaa...aaaaaaa......rrrrraraaaaar",
+    "r.aa.aarrrrrrr....zaaa.\"\"aaaaaaa..aaaarrrrr..aaaaar",
+    "r.aaaaarrrrrrr....zaaa.\"\"aaaaaa..aaaaarrrrr..aaaaar",
+    "raaaaaarrrrrrrrj..z.aaaaaaaaaaa..aaa..rr..rrr.\"\"aar",
+    "r......rr.rrrraa..zzzzzzzzz.aaa..aaarjrarrrrraaaa.r",
     "raaaa..rrrrrra.........aa.z..aaa\".aa..rrrrrrraaaa.r",
     "raaaaa.rrrrrra.........aa.z...aa\".aa..rrrrrrraaaa.r",
-    "r..aaaarrrrrrraaaaaaaaaaaTz......aaaaarrrrrrraaa..r",
+    "raaaaaarrrrrrraaaaaaaaaaaTz......aaaaarrrrrrraaa..r",
     "raa....rrrrrr.aaaaaaaaarr.z\"\"....aaaaarrrrrrr.....r",
-    "raa.a.arrrrrr.aaaaaaaa.rj.z\"\"a...aaaaarrrrrrr.....r",
-    "raa..aarrrrrraaa.rrrrrrrrrz..rrrrrraaarrrrrrr..a..r",
-    "r......aaa..aaaaarrrrrrrrrz..rrrrrr.aaa.aa....aaaar",
+    "raa...arrrrrr.aaaaaaaa.rj.z\"\"a...aaaaarrrrrrr.....r",
+    "raa...arrrrrraaa.rrrrrrrrrz..rrrrrraaarrrrrrr.....r",
+    "r......aaa..aaaaarrrrrrrrrz..rrrrrraaaa.aa....aaaar",
     "r......aaa..aaaaarrrrrrrrrz.rrrrrrraaa..aa....aaTar",
-    "r..aaaaaaaaaa...aaaa..aaaaz...rj.aaaaa.aaa...a...ar",
-    "raaaaaaaaa..a...a.....aaaaz......aaaaa..aaaaaa..\"ar",
-    "raaaaaaa.a......a.....aaaaz.aa...aaaa.aaaaaaaa..\"ar",
-    "r...aa..a.......\"...a.aaaSzaaaa...aa...aa.a.......r",
+    "r..aaaaaaaaaa...aaaa..aaaaz...rj.aaaaa..aa.......ar",
+    "raaaaaaaaa......a.....aaaaz......aaaaaaaaaaaaa..\"ar",
+    "raaaaaaaaa......a.....aaaaz.aa...aaaaaaaaaaaaa..\"ar",
+    "r...aaaaaa......\"....aaaaSzaaaa...aa..aaaa........r",
     "ra..aaaaaa...aaaaaaaaaaaa.zaaaaa..aa..aa.......a\".r",
     "rrrrrrrrrrrrrrrrrrrrrrrrrrzrrrrrrrrrrrrrrrrrrrrrrrr"
    ],
@@ -97040,12 +97040,20 @@ const pickOne = a => a[Math.floor(Math.random() * a.length)];
 function fillLine(t, v) { return t.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m); }
 function shopTownName(sid) { const v = mkV(sid); return v ? ((MK().towns || {})[v.town] || {}).name || v.town : ''; }
 const ITEM_KIND = { reagent: 'Reagent', seed: 'Seed', consumable: 'Supplies', gear: 'Gear', furniture: 'Furniture', upgrade: 'House upgrade', material: 'Material', ward: 'Ward', metal: 'Metal', gem: 'Gem', tool: 'Tool', build: 'Building material (bulky, goes in a ship\'s hold)', scroll: 'Scroll', bag: 'Bag' };
+function gearFx(it) {      // v0.39.99: a piece of gear's special effects as short tags
+  const o = [], pc = v => Math.round(v * 100) + '%', cap = t => t[0].toUpperCase() + t.slice(1);
+  for (const [el, v] of Object.entries(it.elementPower || {})) o.push(`${el === 'all' ? 'All' : cap(el)} spells +${pc(v)}`);
+  if (typeof it.reagentSave === 'number') { if (it.reagentSave > 0) o.push(`Saves reagents ${pc(it.reagentSave)}`); } else for (const [r, v] of Object.entries(it.reagentSave || {})) o.push(`Saves ${item(r).name} ${pc(v)}`);
+  if (it.castPenalty) o.push(`Heavy (spells -${pc(it.castPenalty)})`); if (it.forage) o.push(`Foraging +${pc(it.forage)}`); if (it.fareDiscount) o.push(`Fares -${pc(it.fareDiscount)}`); if (it.sellBonus) o.push(`Selling +${pc(it.sellBonus)}`); if (it.baneAll) o.push(`Bane +${pc(it.baneAll)}`); if (it.yield) o.push(`Harvest +${it.yield}`);
+  if (it.pouch) o.push(`${it.pouch.slots} kinds, ${it.pouch.per} each`);
+  return o; }
 function gearCompare(id) {      // v0.39.98: what each of the party wears in this gear's slot, and what would change
   const it = item(id), ss = slotsFor(id), KS = ['atk', 'def', 'hp', 'move'], tot = x => KS.reduce((a, k) => a + ((x.stats || {})[k] || 0), 0); if (it.type !== 'gear' || !ss.length) return null;
   return ['player'].concat(partyIds()).map(w => { const eq = eqOf(w), nm = w === 'player' ? 'You' : D.helpers[w].name; if (ss.some(s => eq[s.id] === id)) return [nm, 'wearing one', '', 0];
     const free = ss.find(s => !eq[s.id] || !D.items[eq[s.id]]), old = free ? null : ss.map(s => D.items[eq[s.id]]).sort((a, b) => tot(a) - tot(b))[0];
     const ds = KS.map(k => [k, ((it.stats || {})[k] || 0) - ((old && old.stats || {})[k] || 0)]).filter(d => d[1]);
-    return [nm, old ? old.name : 'nothing', ds.length ? ds.map(([k, d]) => `${k.toUpperCase()} ${d > 0 ? '+' : ''}${d}`).join('  ') : 'same figures', ds.length && ds.every(d => d[1] > 0) ? 1 : ds.length && ds.every(d => d[1] < 0) ? -1 : 0]; }); }
+    const fn = gearFx(it), fo = old ? gearFx(old) : [], gain = old ? fn.filter(t => !fo.includes(t)) : [], lose = fo.filter(t => !fn.includes(t)), wn = t => t && (D.weapons || {})[t] ? D.weapons[t].name : '', note = [old && wn(it.wtype) && wn(old.wtype) && it.wtype !== old.wtype ? `${wn(it.wtype)} in place of ${wn(old.wtype)}` : '', gain.length ? 'gains ' + gain.join(', ') : '', lose.length ? 'loses ' + lose.join(', ') : ''].filter(Boolean).join(';  ');
+    return [nm, old ? old.name : 'nothing', ds.length ? ds.map(([k, d]) => `${k.toUpperCase()} ${d > 0 ? '+' : ''}${d}`).join('  ') : note ? '' : 'same figures', ds.length && ds.every(d => d[1] > 0) ? 1 : ds.length && ds.every(d => d[1] < 0) ? -1 : 0, note]; }); }
 function shopPage(id, o) { const it = item(id); return Object.assign({ pic: it.sprite, head: it.name, sub: ITEM_KIND[it.type] || '', body: itemDesc(id), cmp: gearCompare(id) }, o); }      // v0.39.94: an item's page in the shop book
 function shopKeeper(sid) { const k = Object.entries(D.npcs).find(([, n]) => n.shop === sid); return k ? k[1].name : 'the shopkeeper'; }
 function partEnemies(id) { return Object.keys(D.enemies).filter(e => !D.enemies[e].baseOf && !e.startsWith('champ_') && (D.enemies[e].loot || []).some(l => l.item === id)); }
@@ -99496,7 +99504,7 @@ function wdGround0(mp) {           // the whole map's ground at 32px per square,
 }
 // ---- v0.39.17: light and shadow in the world view (Settings > Light and shadow) ----
 function lightOn() { return SET.light !== false; }
-const LT_KEYS = [[0, 84, 94, 156], [4.5, 84, 94, 156], [5.4, 134, 144, 190], [6, 204, 200, 218], [6.8, 238, 228, 224], [7.5, 255, 238, 214], [10, 255, 250, 240], [13, 255, 255, 255], [16.5, 255, 242, 216], [18.5, 255, 184, 126], [19.3, 238, 138, 110], [19.8, 198, 126, 150], [21.5, 84, 94, 156], [24, 84, 94, 156]];      // v0.39.44: a cool dawn, a warm dusk
+const LT_KEYS = [[0, 84, 94, 156], [4.5, 84, 94, 156], [5.4, 134, 144, 190], [6, 204, 200, 218], [6.8, 238, 228, 224], [7.5, 255, 238, 214], [10, 255, 250, 240], [13, 255, 255, 255], [16.5, 255, 242, 216], [18.5, 255, 194, 144], [19.3, 238, 154, 126], [19.8, 198, 126, 150], [21.5, 84, 94, 156], [24, 84, 94, 156]];      // v0.39.44: a cool dawn, a warm dusk
 function hourLight(h) { for (let i = 1; i < LT_KEYS.length; i++) if (h <= LT_KEYS[i][0]) { const a = LT_KEYS[i - 1], b = LT_KEYS[i], t = (h - a[0]) / (b[0] - a[0]); return [1, 2, 3].map(k => Math.round(a[k] + (b[k] - a[k]) * t)); } return LT_KEYS[0].slice(1); }
 function sunAt(h) {      // where shadows fall: west in the morning, east in the evening, long when the sun is low
   const t = clamp((h - 5) / 15.5, 0, 1), up = Math.sin(t * Math.PI), day = h > 5.2 && h < 20.3;
@@ -99759,12 +99767,13 @@ function wdHourLight(h, mp, V, px, py) { wdHourLight0(h, mp, V, px, py); const m
     ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx); const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); gr.addColorStop(0, `rgba(232,238,248,${(0.2 * mk).toFixed(3)})`); gr.addColorStop(1, 'rgba(232,238,248,0)'); ctx.fillStyle = gr; ctx.fillRect(-rx, -rx, rx * 2, rx * 2); ctx.restore(); }
   ctx.restore(); }
 function wdHourLight0(h, mp, V, px, py) {      // the colour of the hour over the whole outdoor picture; at night, lamp light cut out of it
-  const a00 = hourLight(h), nt = nightK(a00), mf = 1 + (moonLit() - 0.5) * 0.26 * nt, a0 = a00.map(v => Math.min(255, Math.round(v * mf))), S = sunAt(h), ember = mp.region === 'ember', a = ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt) + Math.max(0, 0.45 * (a0[0] * (1 + 0.09 * nt) + 3 * nt + a0[2] * (0.93 - 0.09 * nt)) - a0[1] * (0.97 - 0.01 * nt)) * nt), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0;      // v0.39.26: the Ember Isles lean warm
+  const a00 = hourLight(h), nt = nightK(a00), mf = 1 + (moonLit() - 0.5) * 0.26 * nt, a0 = a00.map(v => Math.min(255, Math.round(v * mf))), S = sunAt(h), ember = mp.region === 'ember', a = ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt) + Math.max(0, 0.45 * (a0[0] * (1 + 0.09 * nt) + 3 * nt + a0[2] * (0.93 - 0.09 * nt)) - a0[1] * (0.97 - 0.01 * nt)) * Math.min(1, nt * 1.6)), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0;      // v0.39.26: the Ember Isles lean warm
   if (nt <= 0.01) { if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
   else { if (!LT_LM) { LT_LM = document.createElement('canvas'); LT_LM.width = VW / 2; LT_LM.height = VH / 2; }
     const g = LT_LM.getContext('2d'), sq = V.sq(py), fl = SET.still ? 1 : 1 + 0.018 * Math.sin(R.t * 7.3) + 0.012 * Math.sin(R.t * 12.1);
     g.setTransform(0.5, 0, 0, 0.5, 0, 0); g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${a})`; g.fillRect(0, 0, VW, VH); g.globalCompositeOperation = 'lighter';
-    const glow = (x, y, r, col, al) => { if (x < -r || y < -r || x > VW + r || y > VH + r) return; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al.toFixed(3)})`); gr.addColorStop(0.45, `rgba(${col},${(al * 0.45).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    const EMW = ember ? { '255,214,160': '255,226,208', '255,196,120': '255,216,186', '255,206,140': '255,222,196' } : null;      // v0.39.99: a paler warm on the Ember Isles' slate night
+    const glow = (x, y, r, col, al) => { if (x < -r || y < -r || x > VW + r || y > VH + r) return; if (EMW && EMW[col]) col = EMW[col]; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${col},${al.toFixed(3)})`); gr.addColorStop(0.45, `rgba(${col},${(al * 0.45).toFixed(3)})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
     if (R.scene !== 'title') { const [hx, hy] = V.pt(px, py - 0.2); glow(hx, hy, (mp.town ? 3.1 : 3.9) * sq * fl, '255,214,160', 0.75 * nt); }      // the hero's lantern; it reaches further in the wilds (v0.39.66)
     for (const b of wdHouses(mp)) { const kit = wdHouseArt(b, mp), L = kit && wdLitWall(kit); if (!L) continue; const [fx0, fy0] = V.pt(b.x0, b.y1 + 1, 0), [ex0, ey] = V.pt(b.x0, b.y1 + 1, b.wall), [ex1] = V.pt(b.x1 + 1, b.y1 + 1, b.wall);
       for (const [sx, sy] of L.spots) { const x = ex0 + (ex1 - ex0) * sx; glow(x, fy0 + sq * 0.25, sq * 1.7, '255,186,104', 0.6 * nt);
@@ -99772,7 +99781,7 @@ function wdHourLight0(h, mp, V, px, py) {      // the colour of the hour over th
     if (ember) { const E = wdEmberSpots(mp); for (const [x, y] of E.crys) { if (G.mined && G.mined[R.mapId + ':' + x + ',' + y]) continue; const [cx, cy] = V.pt(x + 0.5, y + 0.8); glow(cx, cy, sq * 1.4, '150,164,226', 0.3 * nt); }
       for (const [x, y] of E.vents) { const [cx, cy] = V.pt(x + 0.5, y + 0.55); glow(cx, cy, sq * 1.7, '255,120,56', 0.7 * nt * wdEmberPulse(x, y)); } }
     const ecr = ember ? new Set(wdEmberSpots(mp).crys.map(c => c[0] + ',' + c[1])) : null;
-    for (const d of mp.decor || []) if (d.glow && (!d.flag || G.flags[d.flag]) && !(ecr && ecr.has(d.x + ',' + d.y))) { const [x, y] = V.pt(d.x + 0.5, d.y + 0.9 - d.glow[0]); glow(x, y, sq * d.glow[1], d.glow[2] || '255,226,170', (d.glow[3] || 1) * nt); }      // v0.39.53: a decoration may shine
+    for (const d of mp.decor || []) if (d.glow && (!d.flag || G.flags[d.flag]) && !(ecr && ecr.has(d.x + ',' + d.y))) { const [x, y] = V.pt(d.x + 0.5, d.y + 0.9 - d.glow[0]); glow(x, y, sq * d.glow[1], d.glow[2] || '255,226,170', (d.glow[3] || 1) * nt * (ember ? 0.4 : 1)); }      // v0.39.53: a decoration may shine (v0.39.99: fainter on the Ember Isles, where it met the lamp light in coloured patches)
     if (WD_MOON) glow(WD_MOON[0], WD_MOON[1] + sq * 1.4, sq * 3.2, '150,170,230', 0.34 * nt * (0.35 + 0.65 * WD_MOON[2]));
     const lamps = wdLamps(mp); for (const [lx, ly] of lamps) { const [x, y] = V.pt(lx + 0.5, ly + 0.9), lf = SET.still ? 1 : 1 + 0.03 * Math.sin(R.t * 6.1 + lx * 1.7 + ly);
       glow(x + sq * 0.2, y - sq * 0.1, sq * 4.2 * lf, '255,196,120', nt); glow(x + sq * 0.2, y - sq * 0.1, sq * 2.2 * lf, '255,206,140', 0.8 * nt); glow(x + sq * 0.3, y - sq * 2.1, sq * 1.1, '255,226,170', nt); }
@@ -100254,7 +100263,7 @@ function dioCastShadows(casts, S, units) {      // each obstacle's own outline, 
   ctx.save(); ctx.globalAlpha = Math.min(0.46, S.alpha + 0.1); ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
 }
 function dioProp(ch, x, y) {      // a solid tile (tree, rock...) standing on its cell
-  const pn = !C.sea && R.map && R.map.combat && R.map.combat.prop, pc = pn && wdDecorArt(pn), pa = pc ? { c: pc, w: pc.width / 32, h: pc.height / 32 } : wdPropArt(ch, x + 100, y + 100);      // v0.39.51: a map may name what its obstacles are
+  const pn = !C.sea && R.map && R.map.combat && R.map.combat.prop, pc = pn && wdDecorArt(pn), pa = pc ? { c: pc, w: pc.width / 32, h: pc.height / 32 } : wdPropArt(ch, x + 100, y + 100) || (!C.sea && R.map && R.map.caveId ? (c => c ? { c, w: c.width / 32, h: c.height / 32 } : null)(wdDecorArt(((x * 7 + y * 13) % 3) ? 'sz_rock1' : 'sz_rock2')) : null);      // v0.39.51: a map may name what its obstacles are (v0.39.99: a cave wall on the board is a rock)
   if (pa) { const [cx, cy] = hexG(x, y), [fx, fy] = dioPt(cx, cy + 0.28), sq = CT * dioScale(cy + 0.28) * (BOARD_TOP ? 1 : 1.25), k = Math.min(1, (pa.tree ? 2.6 : 1.45) / pa.w), w = pa.w * sq * k, h = pa.h * sq * k;   // an obstacle never spreads far over hexes you can stand on
     if (DIO_COLLECT) { DIO_COLLECT.push({ img: pa.c, x: Math.round(fx - w / 2), y: Math.round(fy - h * 0.97), w: Math.round(w), h: Math.round(h), fx, fy }); return; }
     if (!DIO_SUN) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, Math.min(sq * 0.8, w * 0.3), sq * 0.14, 0, 0, 7); ctx.fill(); }
@@ -100693,7 +100702,7 @@ function dioBig(b) {
 }
 function dioHourLight() {      // v0.39.52: the colour of the hour over a battle
   if (!lightOn() || !G || !R.map || !(R.map.outdoor || C.sea)) return; const h = (G.time / 60) % 24, a0 = hourLight(h), nt = nightK(a0), S = sunAt(h), ember = R.map.region === 'ember' && !C.sea;
-  const a = (ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt) + Math.max(0, 0.45 * (a0[0] * (1 + 0.09 * nt) + 3 * nt + a0[2] * (0.93 - 0.09 * nt)) - a0[1] * (0.97 - 0.01 * nt)) * nt), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0).map(v => Math.round(v + (255 - v) * 0.3 * nt));
+  const a = (ember ? [Math.min(255, Math.round(a0[0] * (1 + 0.09 * nt) + 3 * nt)), Math.round(a0[1] * (0.97 - 0.01 * nt) + Math.max(0, 0.45 * (a0[0] * (1 + 0.09 * nt) + 3 * nt + a0[2] * (0.93 - 0.09 * nt)) - a0[1] * (0.97 - 0.01 * nt)) * Math.min(1, nt * 1.6)), Math.round(a0[2] * (0.93 - 0.09 * nt))] : a0).map(v => Math.round(v + (255 - v) * 0.3 * nt));
   if (nt <= 0.01) { if (a[0] < 254 || a[1] < 254 || a[2] < 254) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgb(${a})`; ctx.fillRect(0, 0, VW, VH); ctx.restore(); } }
   else { if (!LT_LM) { LT_LM = document.createElement('canvas'); LT_LM.width = VW / 2; LT_LM.height = VH / 2; }
     const g = LT_LM.getContext('2d'), fl = SET.still ? 1 : 1 + 0.018 * Math.sin(R.t * 7.3) + 0.012 * Math.sin(R.t * 12.1);
@@ -100837,7 +100846,7 @@ function renderCombat() {
   const ph2 = SET.mobile, ex = Math.max(ph2 ? 500 : 470, (bx || 0) + 6);
   if (C.phase === 'party' && cmp) { button(452, py + 10, 92, 32, 'End turn', () => script(confirmEndTurn), { hot: true, size: 15 }); button(548, py + 10, 58, 32, 'Flee', flee, { size: 15 }); }
   else if (C.phase === 'party') { button(ex, py + (ph2 ? 78 : 82), ph2 ? 118 : 92, ph2 ? 44 : 32, 'End turn', () => script(confirmEndTurn), { hot: true, size: ph2 ? 19 : 15 }); button(ex + (ph2 ? 122 : 96), py + (ph2 ? 78 : 82), ph2 ? 76 : 54, ph2 ? 44 : 32, 'Flee', flee, { size: ph2 ? 19 : 15 }); }
-  const lsz = ph2 ? 15 : 13, logs = C.log.slice(ph2 ? -3 : cmp ? -4 : -5); ctx.font = `${lsz}px ${FONT}`; logs.forEach((l, i) => { let t = l; while (t.length > 8 && ctx.measureText(t).width > VW - 660) t = t.slice(0, -2); text(t === l ? l : t + '...', 630, py + (ph2 ? 10 : cmp ? 11 : 12) + i * (ph2 ? 21 : cmp ? 19 : 20), { size: lsz, color: cmp && i < logs.length - 1 ? UI.dim : UI.text }); });
+  const lsz = ph2 ? 15 : 13, logs = C.log.slice(ph2 ? -3 : cmp ? -4 : -5); ctx.font = `${lsz}px ${FONT}`; logs.forEach((l, i) => { let t = l, z = lsz; ctx.font = `${z}px ${FONT}`; while (ph2 && z > 11 && ctx.measureText(t).width > VW - 660) { z--; ctx.font = `${z}px ${FONT}`; } while (t.length > 8 && ctx.measureText(t).width > VW - 660) t = t.slice(0, -2); text(t === l ? l : t + '...', 630, py + (ph2 ? 10 : cmp ? 11 : 12) + i * (ph2 ? 21 : cmp ? 19 : 20), { size: z, color: cmp && i < logs.length - 1 ? UI.dim : UI.text }); });
   if (cmp && logs.length <= 2) { const by = {}; for (const u of C.units) if (u.side === 'enemy' && !u.dead) by[u.name] = (by[u.name] || 0) + 1; let t = 'Still standing:  ' + Object.entries(by).map(([n, k]) => k > 1 ? `${k} x ${n}` : n).join(',  '); ctx.font = `12px ${FONT}`; while (t.length > 8 && ctx.measureText(t).width > VW - 660) t = t.slice(0, -2); if (Object.keys(by).length) text(t, 630, py + 11 + 3 * 19 + 1, { size: 12, color: UI.dim }); }      // v0.39.97
   if (C.phase === 'won' || C.phase === 'lost') {
     const won = C.phase === 'won'; panel(VW / 2 - 220, 150, 440, 236);
@@ -101156,11 +101165,11 @@ function renderBookMenu(m) {      // v0.39.76: an open book. The list on the lef
     if (cur.stats) { const sw = RW / cur.stats.length; cur.stats.forEach(([k, v], i) => { const sx = RX + i * sw, w = sw - (i < cur.stats.length - 1 ? 6 : 0); ctx.fillStyle = 'rgba(90,60,30,.1)'; rr(sx, yy, w, 42, 5); ctx.fill(); ctx.strokeStyle = 'rgba(90,60,30,.3)'; ctx.lineWidth = 1; ctx.stroke(); text(String(v), sx + w / 2, yy + 4, { size: 18, bold: true, align: 'center', color: '#4a2b14' }); text(k, sx + w / 2, yy + 26, { size: 11, align: 'center', color: DIM }); }); yy += 54; }
     const para = (str, o = {}) => { for (const l of wrap(str, RW - (o.in || 0), 14)) { if (yy > PY + PH - 60) return; text(l, RX + (o.in || 0), yy, Object.assign({ size: 14, color: INK }, o)); yy += 19; } };
     for (const ln of cur.lines || []) { const mk = /^\[(x| )\]\s*/.exec(ln); if (yy > PY + PH - 60) break; if (mk) { ctx.strokeStyle = '#5a3c1e'; ctx.lineWidth = 1.5; ctx.strokeRect(RX + 1.5, yy + 2.5, 12, 12); if (mk[1] === 'x') { ctx.strokeStyle = '#3d7a34'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(RX + 3, yy + 9); ctx.lineTo(RX + 7, yy + 13); ctx.lineTo(RX + 15, yy + 2); ctx.stroke(); } para(ln.slice(mk[0].length), { in: 22, color: mk[1] === 'x' ? DIM : INK }); yy += 3; } else para(ln); }
-    if (cur.lines && cur.lines.length) yy += 6; const body = cur.body != null ? cur.body : cur.lines ? '' : cur.desc; if (body) { para(body); yy += 8; }
+    if (cur.lines && cur.lines.length) yy += 6; if (cur.warn) { for (const l of wrap(cur.warn, RW, 14).slice(0, 2)) { text(l, RX, yy, { size: 14, bold: true, color: '#a8382e' }); yy += 19; } yy += 4; } const body = cur.body != null ? cur.body : cur.lines ? '' : cur.desc; if (body) { para(body); yy += 8; }
     if (cur.quote && yy < PY + PH - 130) { const q0 = yy; ctx.font = `italic 14px ${FONT}`; for (const l of wrap(cur.quote, RW - 18, 14).slice(0, 5)) { if (yy > PY + PH - 76) break; ctx.fillStyle = '#6a5436'; ctx.font = `italic 14px ${FONT}`; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.fillText(l, RX + 14, yy); yy += 19; } ctx.fillStyle = ACC; ctx.globalAlpha = 0.55; ctx.fillRect(RX + 2, q0 + 1, 3, yy - q0 - 4); ctx.globalAlpha = 1; yy += 8; }
     if (cur.cmp && cur.cmp.length && yy < PY + PH - 84) { text('Against what is worn', RX, yy, { size: 13, bold: true, color: ACC }); yy += 20;
-      for (const [who, worn, dl, sg] of cur.cmp) { if (yy > PY + PH - 62) break; ctx.font = `bold 13px ${FONT}`; const dw = dl ? ctx.measureText(dl).width + 10 : 0; ctx.font = `14px ${FONT}`; let lb = `${who}: ${worn}`; while (lb.length > 8 && ctx.measureText(lb).width > RW - dw) lb = lb.slice(0, -2); if (lb !== `${who}: ${worn}`) lb = lb.trimEnd() + '...';
-        text(lb, RX, yy, { size: 14, color: INK }); if (dl) text(dl, RX + RW, yy + 1, { size: 13, bold: true, align: 'right', color: sg > 0 ? '#3d7a34' : sg < 0 ? '#a8382e' : DIM }); ctx.fillStyle = 'rgba(90,60,30,.14)'; ctx.fillRect(RX, yy + 18, RW, 1); yy += 22; } yy += 6; }
+      for (const [who, worn, dl, sg, note] of cur.cmp) { if (yy > PY + PH - (note ? 78 : 62)) break; ctx.font = `bold 13px ${FONT}`; const dw = dl ? ctx.measureText(dl).width + 10 : 0; ctx.font = `14px ${FONT}`; let lb = `${who}: ${worn}`; while (lb.length > 8 && ctx.measureText(lb).width > RW - dw) lb = lb.slice(0, -2); if (lb !== `${who}: ${worn}`) lb = lb.trimEnd() + '...';
+        text(lb, RX, yy, { size: 14, color: INK }); if (dl) text(dl, RX + RW, yy + 1, { size: 13, bold: true, align: 'right', color: sg > 0 ? '#3d7a34' : sg < 0 ? '#a8382e' : DIM }); if (note) { ctx.font = `12px ${FONT}`; let nt2 = note; while (nt2.length > 8 && ctx.measureText(nt2).width > RW - 14) nt2 = nt2.slice(0, -2); text(nt2 === note ? note : nt2.trimEnd() + '...', RX + 12, yy + 17, { size: 12, color: DIM }); yy += 15; } ctx.fillStyle = 'rgba(90,60,30,.14)'; ctx.fillRect(RX, yy + 18, RW, 1); yy += 22; } yy += 6; }
     if (cur.cost && cur.cost.length) { text(cur.costHead || 'Reagents', RX, yy, { size: 13, bold: true, color: ACC }); yy += 20; for (const [id, need, have] of cur.cost) { if (yy > PY + PH - 56) break; drawSpr(item(id).sprite, RX, yy - 3, 24); text(`${item(id).name}`, RX + 30, yy + 1, { size: 14, color: INK }); text(`${have} / ${need}`, RX + RW, yy + 1, { size: 14, bold: true, align: 'right', color: have >= need ? '#3d7a34' : '#a8382e' }); yy += 25; } }
     if (cur.back) wrap(cur.back, RW, 13).slice(0, 2).forEach((l, i) => text(l, RX, PY + PH - 54 + i * 16, { size: 13, color: DIM })); }
   if (m.footer) { const ft = typeof m.footer === 'function' ? m.footer(m) : m.footer; ctx.font = `bold 12px ${FONT}`; const two = ft.split(/\s{4,}/), fl = ctx.measureText(ft).width <= RW ? [ft] : two.length === 2 ? two : wrap(ft.replace(/\s{3,}/g, '   '), RW - 12, 12).slice(0, 2); fl.forEach((l, i) => text(l, RX, PY + PH - 20 - (fl.length - 1 - i) * 15, { size: 12, color: DIM, bold: true })); }
@@ -101522,7 +101531,7 @@ async function brewMenu() {
     items: () => Object.entries(D.recipes || {}).map(([id, r]) => { const st = recipeState(r); const needs = Object.entries(needsOf(r)).map(([i, q]) => `${q} ${item(i).name} (have ${count(i)})`).join(', ');
       return { label: r.name + ((r.qty || 1) > 1 ? ` x${r.qty}` : ''), icon: item(r.makes).sprite, right: st.ok ? 'ready' : '', disabled: !st.ok, desc: `${needs}.  ${st.ok ? item(r.makes).desc : st.why}`, value: id,
         ...shopPage(r.makes, { head: r.name, sub: (ITEM_KIND[item(r.makes).type] || '') + (r.skill && D.skills[r.skill] ? `  -  ${D.skills[r.skill].name}` : ''), body: item(r.makes).desc || '', costHead: 'Needs', cost: Object.entries(needsOf(r)).map(([i, q]) => [i, q, count(i)]),
-          stats: [['Makes', r.qty || 1], ['You have', count(r.makes)], ['Can make now', st.ok ? Math.min(...Object.entries(needsOf(r)).map(([i, q]) => Math.floor(count(i) / q))) : 0]], back: st.ok ? '' : st.why }) }; }),
+          stats: [['Makes', r.qty || 1], ['You have', count(r.makes)], ['Can make now', st.ok ? Math.min(...Object.entries(needsOf(r)).map(([i, q]) => Math.floor(count(i) / q))) : 0]], warn: st.ok ? '' : st.why }) }; }),
     onSelect: it => { const n = keys.has('shift') ? 5 : 1; for (let i = 0; i < n; i++) { const r = D.recipes[it.value]; if (!recipeState(r).ok) break; craft(r); } return false; } });
 }
 async function alchemistTalk(npc) {
@@ -101992,7 +102001,7 @@ function genCave(id) {
     const SETS = { cave: ['sz_fern0', 'sz_fern1', 'sz_rock1'], mine: ['sz_lantern', 'sz_f_crate', 'sz_cart', 'sz_f_barrel', 'sz_lantern', 'sz_lantern', 'sz_h_crates'], root: ['sz_marsh0', 'sz_marsh1', 'sz_marsh2', 'sz_marsh3', 'sz_fern0', 'sz_fern1', 'sz_bush3'], sea: ['sz_barrels', 'sz_h_anchor', 'sz_h_net', 'sz_f_crate', 'sz_rock2'], lava: ['sz_crystal', 'sz_rock4', 'sz_rock5', 'sz_crystal'] }[KIT[0]], COMMON = ['sz_spire', 'sz_spire', 'sz_rock0', 'sz_rock1', 'sz_rock2', 'sz_rock3'];
     const okAt = (x, y) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (t[y + j][x + i] !== 'x') return false; return dist[y][x] >= 3 && Math.abs(x - far[0]) + Math.abs(y - far[1]) >= 3 && !enemies.some(e => Math.abs(e.x - x) < 2 && Math.abs(e.y - y) < 2) && !decor.some(d => Math.abs(d.x - x) < 3 && Math.abs(d.y - y) < 3); };
     const cand = best.filter(([x, y]) => x > 1 && y > 1 && x < W - 2 && y < H - 2).map(c => [r2(), c]).sort((a, b) => a[0] - b[0]).map(c => c[1]), want = 9 + Math.floor(lv / 2);
-    for (const [x, y] of cand) { if (decor.length >= want) break; if (!okAt(x, y)) continue; const sp = r2() < KIT[1] ? SETS[Math.floor(r2() * SETS.length)] : COMMON[Math.floor(r2() * COMMON.length)]; const d0 = { x, y, sprite: sp, solid: true, life: 1 }; if (sp === 'sz_lantern' && KIT[0] === 'mine') d0.glow = [0.45, 3.8, '255,196,120', 0.9, 0.5, -1.45]; decor.push(d0); } }
+    for (const [x, y] of cand) { if (decor.length >= want) break; if (!okAt(x, y)) continue; const sp = r2() < KIT[1] ? SETS[Math.floor(r2() * SETS.length)] : COMMON[Math.floor(r2() * COMMON.length)]; const d0 = { x, y, sprite: sp, solid: true, life: 1 }; if (sp === 'sz_lantern' && KIT[0] === 'mine') d0.glow = [0.45, 5.2, '255,172,88', 1, 0.95, -1.45]; decor.push(d0); } }
   { const r3 = rng(hashStr(key + ':wet')), kit = { deepdelve: 'mine', iron_delve: 'mine', rootways: 'root', sunken_grotto: 'sea', lava_tubes: 'lava' }[cid] || 'cave', open = (x, y) => t[y] && t[y][x] === 'x' && !decor.some(d => d.x === x && d.y === y);      // v0.39.77: pools and rails; their own seed, so nothing above changes
     const nP = { cave: 2, mine: 1, root: 3, sea: 5, lava: 3 }[kit] + (lv > 2 ? 1 : 0), sp = { root: 'wd_cv_bog', lava: 'wd_cv_lava' }[kit] || 'wd_cv_pool', gl = kit === 'lava' ? [0.3, 2.6, '255,120,50', 0.85, 0.7] : kit === 'sea' ? [0.3, 1.8, '90,210,220', 0.4] : null, pools = [];
     const room = (x, y) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (!open(x + i, y + j)) return false; return !decor.some(d => Math.abs(d.x - x) < 3 && Math.abs(d.y - y) < 3) && !enemies.some(e => Math.abs(e.x - x) < 2 && Math.abs(e.y - y) < 2); };
