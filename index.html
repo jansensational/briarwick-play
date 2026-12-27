@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.7</title>
+<title>Reagents of Briarwick v0.40.10</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.7",
+  "version": "0.40.10",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -21143,6 +21143,11 @@ window.GAME_DATA = {
    "solid": true,
    "interact": "planter",
    "brine": true
+  },
+  "I": {
+   "name": "Ship's gear",
+   "sprite": "t_dock",
+   "solid": true
   }
  },
  "items": {
@@ -98679,13 +98684,64 @@ function encounter(en, opts = {}) {
     en.stun = c === 'ignore' ? 6 : 3; stat(c === 'ignore' ? 'ignores' : 'flees');
   });
 }
+const DECK_SIZE = { skiff: [5, 3], cog: [7, 3], sloop: [5, 5], galleon: [7, 5] };      // v0.40.10: the fighting deck in hexes, across by fore-and-aft: a bigger vessel is a bigger deck
+function deckGear(type, a, b, c, d, flip) {      // what stands on a vessel's fighting deck, as [x, y, kind]: the mast (or three) on the centre line, and gear at the corners, clear of the boarding planks. flip: the ship is the one on the right
+  const m = (a + c) >> 1, L = flip ? c : a, R = flip ? a : c;
+  if (type === 'cog') return [[m, b, 'mast'], [L, d, 'barrel'], [L, b, 'crate']];
+  if (type === 'sloop') return [[m, 3, 'mast'], [R, d, 'barrel'], [L, b, 'crate']];
+  if (type === 'galleon') return [[m, b, 'mast'], [m, 4, 'mast'], [a, b, 'gunL'], [c, b, 'gunR'], [a, d, 'gunL'], [c, d, 'gunR']];
+  return [[m, b, 'mast']];
+}
+function seaDecks(ht, et) {      // the board for a sea battle: your deck by your vessel; boarding, the other ship's deck by its hull, a column of water with two planks between them
+  const H = DECK_SIZE[ht] || DECK_SIZE.skiff, rows = n => [4 - (n >> 1), 4 + (n >> 1)], base = (D.sea || {}).shipArena || {}, gear = [], at = {};
+  const put = (type, r, sail, foe, px) => { for (const [x, y, k] of deckGear(type, r[0], r[1], r[2], r[3], foe)) { if (px != null && Math.abs(x - px) === 1 && (y === 3 || y === 5)) continue;      // nothing stands at the foot of a boarding plank
+    gear.push([x, y]); at[(x + SO[0]) + ',' + (y + SO[1])] = { k, type, sail, foe: foe ? 1 : 0 }; } };
+  if (!et) { const a = 6 - (H[0] >> 1), [b, d] = rows(H[1]), deck = [a, b, a + H[0] - 1, d]; put(ht in DECK_SIZE ? ht : 'skiff', deck, 'hero', 0); return Object.assign({}, base, { deck, gear, gearAt: at }); }
+  const E0 = DECK_SIZE[et.type] || DECK_SIZE.sloop, E = [Math.min(E0[0], 12 - H[0]), E0[1]], x0 = (15 - (H[0] + 1 + E[0])) >> 1, px = x0 + H[0], [b, d] = rows(H[1]), [b2, d2] = rows(E[1]), deck = [x0, b, px - 1, d], deck2 = [px + 1, b2, px + E[0], d2];
+  put(ht in DECK_SIZE ? ht : 'skiff', deck, 'hero', 0, px); put(et.type in DECK_SIZE ? et.type : 'sloop', deck2, et.sail, 1, px);
+  return { deck, deck2, planks: [[px, 3], [px, 5]], plankX: px, monsterMinRange: 1, gear, gearAt: at };
+}
+function seaSpots(SA, board, shield) {      // where each side starts, best first, in board squares (before the centring offset)
+  const [a, b, c, d] = SA.deck, m = (a + c) >> 1, D2 = SA.deck2, a2 = D2 ? D2[0] : 0;
+  const PS = board ? [[c - 1, 4], [c - 2, 3], [c - 2, 5], [c - 1, 2], [c - 1, 6], [c - 2, 4], [c - 3, 3], [c - 3, 5], [c - 3, 4]] : [[m, 4], [m - 1, 3], [m - 1, 5], [m + 1, 3], [m + 1, 5], [m - 1, 4], [m + 1, 4], [m - 2, 4], [m + 2, 4]];
+  const ES = shield ? [[Math.min(13, c + 4), 4], [a - 1, b], [a - 1, d], [c + 1, b - 1], [c + 1, d + 1], [m, b - 1], [m, d + 1], [a - 1, 4]] : board ? [[a2 + 1, 4], [a2 + 1, 3], [a2 + 1, 5], [a2 + 2, 2], [a2 + 2, 6], [a2 + 3, 4], [a2 + 3, 3], [a2 + 2, 4], [a2 + 2, 3], [a2 + 2, 5], [a2 + 3, 5]] : [[c + 3, 4], [c + 3, 2], [c + 3, 6], [a - 3, 4], [c + 4, 3], [c + 4, 5], [a - 3, 2]];
+  return [PS, ES];
+}
+const DECK_ART = {};
+function deckGearArt(gr) {      // the picture of one thing standing on the deck, drawn once: a mast with its sail furled in the ship's colours, a barrel, a crate, a gun on its carriage
+  const key = gr.k + '|' + gr.type + '|' + gr.sail + '|' + gr.foe; if (DECK_ART[key]) return DECK_ART[key];
+  const mastWH = { skiff: [44, 84], cog: [78, 126], sloop: [64, 132], galleon: [84, 140] }[gr.type] || [44, 84], mast = gr.k === 'mast', W = mast ? mastWH[0] : gr.k === 'barrel' ? 20 : gr.k === 'crate' ? 24 : 34, H = mast ? mastWH[1] : gr.k === 'barrel' ? 26 : gr.k === 'crate' ? 24 : 24;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), O = '#2a1c16', S = WD_SAILCOL[gr.sail] || WD_SAILCOL.hero, rgb = v => `rgb(${v.map(Math.round)})`, cx = W >> 1;
+  const px = (col, x, y, w = 1, h = 1) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const line = (col, x0, y0, x1, y1) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) || 1; for (let i = 0; i <= n; i++) px(col, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n)); };
+  const rim = () => { const d = g.getImageData(0, 0, W, H), s = d.data, o = new Uint8Array(W * H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (s[(y * W + x) * 4 + 3] < 128 && ((x > 0 && s[(y * W + x - 1) * 4 + 3] > 127) || (x < W - 1 && s[(y * W + x + 1) * 4 + 3] > 127) || (y > 0 && s[((y - 1) * W + x) * 4 + 3] > 127) || (y < H - 1 && s[((y + 1) * W + x) * 4 + 3] > 127))) o[y * W + x] = 1; for (let i = 0; i < o.length; i++) if (o[i]) px(O, i % W, (i / W) | 0); };
+  const WD_ = ['#6e4628', '#8a5c36', '#b07a48'], furl = (x0, x1, y, th) => { for (let x = x0; x < x1; x++) { const e = Math.min(x - x0, x1 - 1 - x), t = Math.min(th, 2 + e); if (gr.sail === 'bones' && ltRnd(x >> 1, y, 163) < 0.2) continue; px(rgb(S[0]), x, y - t, 1, Math.ceil(t / 2)); px(rgb(S[1]), x, y - t + Math.ceil(t / 2), 1, t - Math.ceil(t / 2) - 1); px(rgb(S[2]), x, y - 1, 1, 1); if ((x - x0) % 8 === 4) px(gr.sail === 'corsair' ? rgb(S[3]) : '#4a3226', x, y - t, 1, t); } };
+  if (mast) { const r = { skiff: 2, cog: 4, sloop: 3, galleon: 4 }[gr.type] || 2, top = 3, foot = H - 3, sq = gr.type === 'cog' || gr.type === 'galleon';
+    if (gr.type !== 'skiff') for (const sd of [-1, 1]) { const y0 = sq ? 34 : 22, e1 = Math.round((cx - 3) * 0.62), e0 = Math.round((cx - 3) * 0.36); line('#4a3a30', cx + sd * r, y0, cx + sd * e1, foot - 2); line('#4a3a30', cx + sd * r, y0, cx + sd * e0, foot - 2); if (sq) for (let y = y0 + 14; y < foot - 6; y += 8) { const f = (y - y0) / (foot - 2 - y0), xa = Math.round(cx + sd * (r + (e0 - r) * f)), xb = Math.round(cx + sd * (r + (e1 - r) * f)); px('#5a4a3c', Math.min(xa, xb), y, Math.abs(xb - xa) + 1, 1); } }      // shrouds down to the deck, with ratlines on a square-rigger
+    else line('#4a3a30', cx + 1, 10, W - 4, foot - 2);
+    px(WD_[1], cx - r, top, r * 2, foot - top); px(WD_[2], cx - r, top, Math.max(1, r >> 1), foot - top); px(WD_[0], cx + r - Math.max(1, r >> 1), top, Math.max(1, r >> 1), foot - top);      // the mast
+    for (let y = top + 14; y < foot - 8; y += 22) px('#4a3226', cx - r, y, r * 2, 1);
+    px('#57504a', cx - r - 2, foot - 5, r * 2 + 4, 5); px('#7a726a', cx - r - 2, foot - 5, r * 2 + 4, 1); px(WD_[0], cx - r - 4, foot - 1, r * 2 + 8, 2);      // the iron collar and wedges at its foot
+    if (gr.type === 'sloop') { const by = foot - 30; px(WD_[1], cx, by, W - cx - 4, 3); px(WD_[2], cx, by, W - cx - 4, 1); furl(cx + r, W - 5, by, 7); line('#4a3a30', W - 6, by, cx + r, 26); px(WD_[1], cx - r - 3, by + 1, r * 2 + 6, 3); }      // the boom with the mainsail furled along it, its lift, the gooseneck
+    else { const yy = sq ? 30 : 20, half = cx - 3; px(WD_[1], cx - half, yy, half * 2, 3); px(WD_[2], cx - half, yy, half * 2, 1); furl(cx - half + 2, cx + half - 2, yy, sq ? 8 : 6); px(WD_[1], cx - r, yy - 9, r * 2, 9);      // the yard with its sail rolled and tied
+      if (sq) { px(WD_[0], cx - 9, yy - 16, 18, 4); px(WD_[2], cx - 9, yy - 16, 18, 1); px(WD_[1], cx - 7, yy - 12, 14, 2); line('#4a3a30', cx - half, yy, cx - r, top + 2); line('#4a3a30', cx + half - 1, yy, cx + r, top + 2); } } }      // the fighting top and the yard's lifts
+  else if (gr.k === 'barrel') { for (let y = 3; y < H - 2; y++) { const t = (y - 3) / (H - 6), w = Math.round(6 + 2.4 * Math.sin(Math.PI * Math.min(1, t * 1.05))); px(WD_[1], cx - w, y, w * 2, 1); px(WD_[2], cx - w, y, 3, 1); px(WD_[0], cx + w - 3, y, 3, 1); for (let x = cx - w + 4; x < cx + w - 3; x += 4) px('#6e4628', x, y, 1, 1); }
+    for (const y of [8, H - 8]) { px('#57504a', cx - 8, y, 16, 2); px('#7a726a', cx - 8, y, 5, 1); } px('#9d8358', cx - 5, 2, 10, 3); px('#b09a6a', cx - 4, 2, 8, 1); }
+  else if (gr.k === 'crate') { px('#b09a6a', 3, 2, W - 6, 6); px('#9d8358', 3, 6, W - 6, 2); px(WD_[1], 2, 8, W - 4, H - 10); for (let y = 12; y < H - 3; y += 5) px(WD_[0], 2, y, W - 4, 1); px(WD_[0], 2, 8, 2, H - 10); px(WD_[0], W - 4, 8, 2, H - 10); line(WD_[0], 4, 9, W - 5, H - 3); px('#4a3a30', cx - 1, 2, 2, 6); }
+  else { const fl = gr.k === 'gunR', X = x => fl ? W - 1 - x : x, bx = (col, x, y, w, h) => px(col, fl ? W - x - w : x, y, w, h);      // a gun on its carriage, muzzle outboard
+    bx('#3a3531', 2, 7, 20, 6); bx('#57504a', 2, 7, 20, 2); bx('#2f2a27', 1, 6, 3, 8); bx('#57504a', 18, 6, 2, 8); bx('#3a3531', 22, 8, 3, 5);
+    bx(WD_[1], 12, 12, 18, 6); bx(WD_[2], 12, 12, 18, 1); bx(WD_[0], 12, 17, 18, 1); bx(WD_[1], 18, 9, 10, 3);
+    for (const wx of [14, 25]) { bx('#40302a', wx, 17, 5, 5); bx('#6e4628', wx + 1, 18, 3, 3); } line('#b8a47a', X(30), 13, X(32), 20); }
+  rim(); if (gr.foe) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(24,16,20,.3)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+  return DECK_ART[key] = { c, w: W / 32, h: H / 32, tree: mast };
+}
 function startCombat(en, opts = {}) {
   toasts.length = 0;
-  const sea = !!opts.sea; const board = sea && !!(en.def && en.def.pirate); const SA = board ? { deck: [2, 2, 6, 6], deck2: [8, 2, 12, 6], planks: [[7, 3], [7, 5]], monsterMinRange: 1 } : ((D.sea || {}).shipArena || { deck: [4, 3, 8, 5], arbalests: [[8, 4]] });
+  const sea = !!opts.sea; const board = sea && !!(en.def && en.def.pirate); const SA = sea ? seaDecks((flagship() || {}).type, board ? (sl => ({ type: wdHull(en.def, sl), sail: sl }))(WD_SAILS[en.def.shipSprite] || 'pirate') : null) : {};
   const zone = sea ? { ground: 'B', terrain: {}, music: (D.sea || {}).combatMusic } : (R.map.combat || (R.map.outdoor ? { ground: '.', terrain: {} } : (R.map.cave || R.map.dark) ? { ground: 'x', terrain: { '*': 0.05, 'r': 0.04 } } : { ground: 'f', terrain: {} }));
   const grid = [];
   for (let y = 0; y < AH; y++) { grid.push([]); for (let x = 0; x < AW; x++) {
-    if (sea) { const [a, b, c, d] = SA.deck; const d2 = SA.deck2; const X = x - SO[0], Y = y - SO[1]; grid[y].push((X >= a && X <= c && Y >= b && Y <= d) || (SA.planks || []).some(([i, j]) => i === X && j === Y) ? 'B' : d2 && X >= d2[0] && X <= d2[2] && Y >= d2[1] && Y <= d2[3] ? 'P' : '~'); continue; }
+    if (sea) { const [a, b, c, d] = SA.deck; const d2 = SA.deck2; const X = x - SO[0], Y = y - SO[1]; grid[y].push(SA.gear.some(p => p[0] === X && p[1] === Y) ? 'I' : (X >= a && X <= c && Y >= b && Y <= d) || (SA.planks || []).some(([i, j]) => i === X && j === Y) ? 'B' : d2 && X >= d2[0] && X <= d2[2] && Y >= d2[1] && Y <= d2[3] ? 'P' : '~'); continue; }
     let ch = zone.ground || '.', r = Math.random(), acc = 0; const edge = x <= 2 || x >= AW - 3 ? 0.25 : 1;
     for (const [t, p] of Object.entries(zone.terrain || {})) { acc += p * edge; if (r < acc) { ch = t; break; } }
     grid[y].push(D.tiles[ch] ? ch : '.');
@@ -98724,13 +98780,15 @@ function startCombat(en, opts = {}) {
   let pi = 0, ei = 0;
   for (const u of units) {
     Object.assign(u, { buffs: [], slow: 0, moved: false, done: false, dead: false, cd: u.cd || 0 });
-    if (sea) { const PS = board ? [[5, 4], [4, 3], [4, 5], [5, 2], [5, 6]] : [[6, 4], [5, 3], [5, 5], [7, 3], [7, 5]], ES = def.shield ? [[12, 4], [3, 3], [3, 5], [9, 2], [9, 6], [6, 2], [6, 6], [3, 4]] : board ? [[9, 4], [9, 3], [9, 5], [10, 2], [10, 6], [11, 4], [11, 3]] : [[11, 4], [11, 2], [11, 6], [1, 4], [12, 3], [12, 5], [1, 2]];
-      if (u.side === 'party') { [u.x, u.y] = PS[pi % PS.length]; pi++; } else { [u.x, u.y] = ES[ei % ES.length]; ei++; } u.x += SO[0]; u.y += SO[1]; continue; }
+    if (sea) { const [PS, ES] = seaSpots(SA, board, def.shield), mine = u.side === 'party', want = mine ? 'B' : board ? 'P' : '~', [da, , dc] = SA.deck, ok = (x, y) => x >= 0 && y >= 0 && x < AW && y < AH && grid[y][x] === want && (!mine || (x - SO[0] >= da && x - SO[0] <= dc)) && !units.some(o => o !== u && o.x === x && o.y === y);
+      let sp = (mine ? PS : ES).map(([x, y]) => [x + SO[0], y + SO[1]]).find(([x, y]) => ok(x, y));
+      if (!sp) { const all = []; for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (ok(x, y)) all.push([x, y]); const [tx, ty] = (mine ? PS : ES)[0]; all.sort((p, q) => Math.abs(p[0] - tx - SO[0]) + Math.abs(p[1] - ty - SO[1]) - Math.abs(q[0] - tx - SO[0]) - Math.abs(q[1] - ty - SO[1])); sp = all[0] || [tx + SO[0], ty + SO[1]]; }
+      [u.x, u.y] = sp; continue; }
     if (u.side === 'party') { const PF = [[2, 0], [1, -2], [1, 2], [0, 0], [3, -3], [3, 3], [0, -2], [0, 2]], f = PF[pi % PF.length]; u.x = f[0]; u.y = clamp(mid + f[1], 0, AH - 1); pi++; }      // v0.39.46: spread out
     else { u.x = ei % 2 ? AW - 2 : AW - 3; u.y = spots[ei % spots.length]; ei++; }
     grid[u.y][u.x] = zone.ground || '.';
   }
-  const th = threat(def, cm); C = { payUp: Math.pow(1 / foePace(def), D.tunePay || 0), caveMult: cm, sea, board, music: def.music || zone.music || 'battle', grid, units, phase: 'party', sel: null, mode: 'move', action: null, targets: [], log: [`${def.name} attacks!  (Danger: ${th.label})`].concat(wy ? [shaken() && !weary() ? 'You are Shaken from your revival: -20% attack and defense.' : 'You are Weary: -20% attack and defense.'] : []), floats: [], timer: 0, queue: [], en, round: 1, result: null, shake: 0 };
+  const th = threat(def, cm); C = { payUp: Math.pow(1 / foePace(def), D.tunePay || 0), caveMult: cm, sea, board, sa: SA, music: def.music || zone.music || 'battle', grid, units, phase: 'party', sel: null, mode: 'move', action: null, targets: [], log: [`${def.name} attacks!  (Danger: ${th.label})`].concat(wy ? [shaken() && !weary() ? 'You are Shaken from your revival: -20% attack and defense.' : 'You are Weary: -20% attack and defense.'] : []), floats: [], timer: 0, queue: [], en, round: 1, result: null, shake: 0 };
   if (!tutOff('fight') && !G.flags.tut_fight) { C.tut = { i: 0, t: R.t, round0: 1, hit: false }; script(async () => { await tutCard('fight', 'board'); if (C && C.tut) C.tut.t = R.t; }); }
   if (sea && shipShield()) for (const u of C.units) if (u.side === 'party') u.buffs.push({ stat: 'def', amt: 3, turns: 3 });
   R.scene = 'combat'; R.moving = null; if (SEA) SEA.auto = null; stat('battles');
@@ -100579,10 +100637,10 @@ function dioBuild() {
       for (let j = 0; j * 64 < VH + 64; j++) for (let i = 0; i < 15; i++) { const x = C.wo[0] + i, y = C.wo[1] + j; if (CVG) { g2.drawImage(CVG.c, (i + 1 + CVG.M) * 32, (j + 1 + CVG.M) * 32, 32, 32, i * 64, DIO.FY % 64 - 64 + j * 64, 64, 64); continue; } if (!open(x, y)) continue;
         g2.drawImage(WG.c, (x + WG.M) * 32, (y + WG.M) * 32, 32, 32, i * 64, DIO.FY % 64 - 64 + j * 64, 64, 64); } }
     const path = (c, x, y, inset) => { c.beginPath(); hexPoly(x, y, inset).forEach(([a, b], i) => { const [sx, sy] = dioPt(a, b); i ? c.lineTo(sx, sy) : c.moveTo(sx, sy); }); c.closePath(); };
-    const plank = (x, y) => C.board && x - SO[0] === 7;
+    const plank = (x, y) => C.board && x - SO[0] === C.sa.plankX;
     if (C.sea) for (const [dk, pal] of [['B', 0], ['P', 1]]) {      // each ship: a hull drawn under its deck hexes, bow at the top and stern at the bottom (cosmetic, unreachable)
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let y = 0; y < AH; y++) for (let x = 0; x < AW; x++) if (C.grid[y][x] === dk && !plank(x, y)) for (const [a, b] of hexPoly(x, y)) { const [sx, sy] = dioPt(a, b); x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy); }
-      if (x1 > x0) shipHull(g2, x0, y0, x1, y1, pal); }
+      if (x1 > x0) { const ed = pal && C.en && C.en.def, es = ed && WD_SAILS[ed.shipSprite] || 'pirate'; shipDeck(g2, x0, y0, x1, y1, pal, pal ? wdHull(ed || {}, es) : (flagship() || {}).type, pal ? es : 'hero'); } }
     if (C.board) for (let y = 0; y < AH; y++) { const xs = []; for (let x = 0; x < AW; x++) if (C.grid[y][x] === 'B' && plank(x, y)) xs.push(x); if (!xs.length) continue;      // boarding planks across the gap
       const [ax, ay] = dioPt(...hexG(xs[0], y)), [bx] = dioPt(...hexG(xs[xs.length - 1], y)), X0 = Math.round((ax - 50) / 2) * 2, X1 = Math.round((bx + 50) / 2) * 2, Y0 = Math.round((ay - 20) / 2) * 2;
       g2.fillStyle = 'rgba(4,16,26,.35)'; g2.fillRect(X0 + 4, Y0 + 6, X1 - X0, 40); g2.fillStyle = '#2b1d18'; g2.fillRect(X0, Y0, X1 - X0, 40);
@@ -100708,6 +100766,54 @@ function shipHull(g, x0, y0, x1, y1, pirate) {     // a ship seen from straight 
     box(L + 12, B + 8, 7, 7, P.pl[0]); box(R - 19, B + 8, 7, 7, P.pl[0]); }
   g.save(); g.imageSmoothingEnabled = false; g.drawImage(out, 0, 0, VW, VH); g.restore();
 }
+function shipDeck(g, x0, y0, x1, y1, foe, type, kind) {      // v0.40.9: a vessel's deck seen from above for a sea battle, around the fighting deck x0..x1, y0..y1 (screen px), bow at the top. It is the vessel the chart shows: an open skiff, a cog with a castle at each end, a sloop with a cabin and a bowsprit, a galleon with a quarterdeck, three masts and guns; its sails are furled on their yards in its own colours. Drawn at half size and doubled
+  if (type !== 'cog' && type !== 'sloop' && type !== 'galleon') type = 'skiff';
+  const W = VW >> 1, H = VH >> 1, M = { skiff: 3, cog: 7, sloop: 4, galleon: 9 }[type], L = Math.round(x0 / 2) - M, R = Math.round(x1 / 2) + M, T = Math.round(y0 / 2), B = Math.round(y1 / 2), cx = (L + R) >> 1, Wd = (R - L) / 2;
+  const tip0 = (DIO.FY >> 1) + 2, end0 = (DIO.NY >> 1) + 1, tipY = type === 'skiff' ? Math.max(tip0, T - 44) : type === 'cog' ? Math.max(tip0, T - 58) : tip0, endY = type === 'skiff' ? Math.min(end0, B + 30) : type === 'cog' ? Math.min(end0, B + 52) : type === 'sloop' ? Math.min(end0, B + 48) : end0, bl = T - tipY, sl = endY - B;
+  const hwAt = y => { if (y < tipY || y > endY) return -1; if (y < T) { const t = (T - y) / bl; return Wd * (type === 'skiff' ? 1 - Math.pow(t, 1.7) : type === 'cog' ? 1 - Math.pow(t, 2.1) : type === 'sloop' ? 1 - Math.pow(t, 1.3) : Math.max(t < 0.78 ? Math.sqrt(1 - Math.pow(t / 0.78, 2.2)) : 0, t > 0.5 ? 0.17 * (1 - (t - 0.5) / 0.5) + 0.02 : 0)); }
+    if (y > B) { const t = (y - B) / sl; return Wd * (type === 'skiff' ? 1 - 0.3 * t * t : type === 'cog' ? 1 - 0.45 * Math.pow(t, 2.5) : type === 'sloop' ? 1 - 0.5 * Math.pow(t, 1.6) : 1 - 0.1 * t); } return Wd; };
+  const in0 = (x, y) => { const w = hwAt(y); return w > 0 && Math.abs(x + 0.5 - cx) <= w; }, dep = (x, y) => { if (!in0(x, y)) return -1; let m = 0; while (m < 6 && in0(x - m - 1, y) && in0(x + m + 1, y) && in0(x, y - m - 1) && in0(x, y + m + 1)) m++; return m; };
+  const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d'), O = '#2a1c16', S = WD_SAILCOL[kind] || WD_SAILCOL.hero, rgb = v => `rgb(${v.map(Math.round)})`;
+  const px = (c, x, y, w = 1, h = 1) => { o.fillStyle = c; o.fillRect(x, y, w, h); }, open = type === 'skiff', DK = open ? 4 : 5;
+  const PL = open ? ['#674533', '#725941', '#5d4030'] : ['#9d8358', '#a38a5e', '#947a50'], SEAM = open ? '#372a24' : '#7a633c';
+  const across = y => type === 'cog' && (y < T - 7 || y > B + 6) || type === 'galleon' && y > B + 9;      // a raised deck is planked across
+  o.fillStyle = 'rgba(4,16,26,.35)'; for (let y = tipY; y <= endY; y++) { const w = hwAt(y); if (w > 0) o.fillRect(Math.round(cx - w) + 2, y + 3, Math.round(w * 2), 1); }      // its shade on the water
+  for (let y = tipY; y <= endY; y++) for (let x = L - 1; x <= R + 1; x++) { const d = dep(x, y); if (d < 0) continue;
+    if (d < DK) { px(d === 0 || d === DK - 1 ? O : d === 1 ? '#a08150' : '#835531', x, y); continue; }
+    if (across(y)) { const n = (y / 6) | 0; px(y % 6 === 5 || (x + n * 37) % 31 === 0 ? SEAM : PL[(n * 7 + (n >> 1)) % 3], x, y); continue; }
+    const n = ((x - cx + 600) / 6) | 0; px((x - cx + 600) % 6 === 5 || (y + n * 37) % 29 === 0 ? SEAM : open && y % 14 === 3 ? '#3a281f' : PL[(n * 7 + (n >> 1)) % 3], x, y); }
+  const box = (x, y, w, h, c) => { px(O, x - 1, y - 1, w + 2, h + 2); px(c, x, y, w, h); };
+  const disc = (x, y, r, c, c2) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) { const q = i * i + j * j; if (q <= r * r + 1) px(q > (r - 1) * (r - 1) ? O : c2 && i + j < 0 && q > (r - 3) * (r - 3) ? c2 : c, x + i, y + j); } };
+  const mastAt = () => {};
+  const rail = (y, a, b, gap) => { px(O, a, y - 1, b - a, 4); px('#835531', a, y, b - a, 2); for (let x = a + 1; x < b - 1; x += 4) px('#a08150', x, y, 2, 1); if (gap) for (const [u, v] of gap) { px(PL[1], u, y - 1, v - u, 4); for (let k = 0; k < 4; k += 2) px(SEAM, u, y - 1 + k, v - u, 1); px(O, u - 1, y - 1, 1, 4); px(O, v, y - 1, 1, 4); } };      // a rail across the deck; a gap is a stair
+  const inW = y => Math.max(0, Math.floor(hwAt(y)) - DK);
+  const yards = [], yard = (y, half) => yards.push([y, Math.min(half, inW(y) + DK - 2)]);
+  const hatch = (x, y, w, h) => { box(x, y, w, h, '#5e4c2e'); for (let i = 1; i < w; i += 3) px('#2a211b', x + i, y, 1, h); for (let j = 2; j < h; j += 3) px('#2a211b', x, y + j, w, 1); };
+  const lampAt = (x, y) => { px(O, x - 1, y - 1, 5, 5); px('#d8ac58', x, y, 3, 3); px('#f0d48a', x, y, 1, 1); };
+  if (type === 'skiff') {
+    for (const y of [T - 9, B + 7]) { const w = inW(y) + 1; px(O, cx - w, y - 1, w * 2, 7); px('#8f7a4c', cx - w, y, w * 2, 5); px('#b09a6a', cx - w, y, w * 2, 1); px('#6f5d3a', cx - w, y + 4, w * 2, 1); }      // a thwart fore and aft of the fight
+    if (bl > 26) { mastAt(cx, T - 20, 3); yard(T - 24, Wd * 0.42); }
+    if (sl > 20) { px(O, cx - 1, B + 15, 3, sl - 17); px('#835531', cx, B + 15, 1, sl - 18); box(cx + Math.round(Wd * 0.45), B + 16, 6, 6, '#523c31'); px('#2a211b', cx + Math.round(Wd * 0.45) + 1, B + 17, 4, 4); disc(cx - Math.round(Wd * 0.5), B + 19, 4, '#b8a47a', '#d0bf96'); disc(cx - Math.round(Wd * 0.5), B + 19, 1, '#40302a'); }      // the tiller, a bailing bucket, a coil of rope
+  } else if (type === 'cog') {
+    rail(T - 8, cx - inW(T - 8), cx + inW(T - 8), [[cx - 6, cx + 6]]); rail(B + 6, cx - inW(B + 6), cx + inW(B + 6), [[cx - 6, cx + 6]]);      // the two castles, each up a short stair
+    if (bl > 30) { mastAt(cx, T - 19, 6); yard(T - 29, Wd * 0.82); } if (bl > 46) hatch(cx - 7, T - 46, 14, 9);
+    if (sl > 30) { hatch(cx - Math.round(Wd * 0.6), B + 14, 13, 10); px(O, cx - 1, B + 20, 3, sl - 24); px('#835531', cx, B + 20, 1, sl - 25); box(cx - 2, B + 17, 5, 4, '#523c31'); lampAt(cx + Math.round(Wd * 0.5), B + sl - 16); }      // a hatch, the tiller, the stern lamp
+  } else if (type === 'sloop') {
+    if (bl > 24) { px(O, cx - 2, tipY + 4, 4, T - 14 - tipY - 4); px('#8a5c36', cx - 1, tipY + 4, 2, T - 15 - tipY - 4); for (let y = tipY + 12; y < T - 22; y++) { px(O, cx - 4, y, 7, 1); px(rgb(S[0]), cx - 3, y, 3, 1); px(rgb(S[1]), cx, y, 2, 1); if ((y - tipY) % 7 === 0) px(O, cx - 3, y, 5, 1); } mastAt(cx, T - 14, 5); }      // the bowsprit with the jib furled along it
+    if (sl > 30) { const cw = Math.min(30, inW(B + 20) * 2 - 8), ch = Math.min(20, sl - 22); box(cx - (cw >> 1), B + 8, cw, ch, '#8a7146'); px('#9d8358', cx - (cw >> 1), B + 8, cw, 1); for (let x = cx - (cw >> 1) + 5; x < cx + (cw >> 1); x += 6) px('#7a633c', x, B + 9, 1, ch - 1); box(cx - 5, B + 12, 10, 7, '#8fb0c0'); px('#5e7f90', cx, B + 12, 1, 7); px('#5e7f90', cx - 5, B + 15, 10, 1);      // the cabin roof and its skylight
+      px(O, cx - 1, B + 10 + ch, 3, sl - ch - 14); px('#835531', cx, B + 10 + ch, 1, sl - ch - 15); yards.push([B + 5, Math.min(Wd * 0.3, 20), cx + Math.round(Wd * 0.45)]); }      // the tiller; the mainsail furled on its boom, swung out of the way
+  } else {
+    const q = B + 9; rail(q, cx - inW(q), cx + inW(q), [[cx - Math.round(Wd * 0.55) - 5, cx - Math.round(Wd * 0.55) + 5], [cx + Math.round(Wd * 0.55) - 5, cx + Math.round(Wd * 0.55) + 5]]);      // the quarterdeck, up a stair on each side
+    if (sl > 34) { mastAt(cx, q + 12, 5); yards.push([q + 12, Wd * 0.36]); disc(cx, q + 26, 4, '#835531', '#a08150'); px(O, cx - 4, q + 26, 9, 1); px(O, cx, q + 22, 1, 9); if (sl > 48) rail(endY - 10, cx - inW(endY - 10), cx + inW(endY - 10)); lampAt(cx - Math.round(Wd * 0.6), endY - 8 - (sl > 48 ? 8 : 0)); lampAt(cx + Math.round(Wd * 0.6) - 3, endY - 8 - (sl > 48 ? 8 : 0)); }      // the mizzen, the wheel, the poop rail and the stern lanterns
+    mastAt(cx, T - 11, 7); yard(T - 21, Wd * 0.84); if (bl > 44) { mastAt(cx, T - Math.round(bl * 0.6), 5); yard(T - Math.round(bl * 0.6) - 9, Wd * 0.6); rail(T - Math.round(bl * 0.42), cx - inW(T - Math.round(bl * 0.42)), cx + inW(T - Math.round(bl * 0.42)), [[cx - 6, cx + 6]]); }
+    for (let y = T + 8; y < B - 4; y += 26) for (const sd of [-1, 1]) { const x = sd < 0 ? L + 2 : R - 9; px(O, x, y - 1, 8, 5); px('#2f2a27', x + 1, y, 6, 3); px('#57504a', x + 1, y, 6, 1); px(O, sd < 0 ? x + 6 : x - 3, y - 2, 5, 7); px('#523c31', sd < 0 ? x + 7 : x - 2, y - 1, 3, 5); }      // guns run out along both sides
+    for (let y = tipY + 6; y < T - Math.round(bl * 0.8); y += 3) px(O, cx - 1, y, 3, 1); }
+  if (foe) { o.globalCompositeOperation = 'source-atop'; o.fillStyle = 'rgba(24,16,20,.4)'; o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'source-over'; }      // the other crew's ship is weathered dark
+  yards.length = 0; for (const [y, half, xc] of yards) { const c = xc == null ? cx : xc, a = Math.round(c - half), b = Math.round(c + half), torn = kind === 'bones';      // each yard with its sail rolled and tied in the ship's colours
+    px(O, a - 1, y - 3, b - a + 2, 8); px('#8a5c36', a, y + 2, b - a, 2); px('#b07a48', a, y + 2, b - a, 1);
+    for (let x = a + 2; x < b - 2; x++) { if (torn && ltRnd(x >> 1, y, 154) < 0.18) { px('#8a5c36', x, y - 2, 1, 4); continue; } px(rgb(S[0]), x, y - 2, 1, 2); px(rgb(S[1]), x, y, 1, 1); px(rgb(S[2]), x, y + 1, 1, 1); if ((x - a) % 9 === 4) px(kind === 'corsair' ? rgb(S[3]) : O, x, y - 2, 1, 4); } }
+  g.save(); g.imageSmoothingEnabled = false; g.drawImage(out, 0, 0, VW, VH); g.restore();
+}
 let DIO_COLLECT = null, DIO_SUN = null;      // v0.39.22: while collecting, obstacles hand over their picture for a shadow instead of drawing
 function dioOval() { return !DIO_SUN || DIO_SHPASS; }
 function dioFootPad(u, gy) {      // a beast's picture has empty rows under its feet: how far above its hex's foot point the feet really are
@@ -100731,7 +100837,7 @@ function dioCastShadows(casts, S, units) {      // each obstacle's own outline, 
   ctx.save(); ctx.globalAlpha = Math.min(0.46, S.alpha + 0.1); ctx.drawImage(LT_SH, 0, 0, VW, VH); ctx.restore();
 }
 function dioProp(ch, x, y) {      // a solid tile (tree, rock...) standing on its cell
-  const pn = !C.sea && R.map && R.map.combat && R.map.combat.prop, pc = pn && wdDecorArt(pn), pa = pc ? { c: pc, w: pc.width / 32, h: pc.height / 32 } : wdPropArt(ch, x + 100, y + 100) || (!C.sea && R.map && R.map.caveId ? (c => c ? { c, w: c.width / 32, h: c.height / 32 } : null)(wdDecorArt(((x * 7 + y * 13) % 3) ? 'sz_rock1' : 'sz_rock2')) : null);      // v0.39.51: a map may name what its obstacles are (v0.39.99: a cave wall on the board is a rock)
+  const pn = !C.sea && R.map && R.map.combat && R.map.combat.prop, pc = pn && wdDecorArt(pn), gr = C.sea && C.sa && C.sa.gearAt && C.sa.gearAt[x + ',' + y], pa = gr ? deckGearArt(gr) : pc ? { c: pc, w: pc.width / 32, h: pc.height / 32 } : wdPropArt(ch, x + 100, y + 100) || (!C.sea && R.map && R.map.caveId ? (c => c ? { c, w: c.width / 32, h: c.height / 32 } : null)(wdDecorArt(((x * 7 + y * 13) % 3) ? 'sz_rock1' : 'sz_rock2')) : null);      // v0.39.51: a map may name what its obstacles are (v0.39.99: a cave wall on the board is a rock)
   if (pa) { const [cx, cy] = hexG(x, y), [fx, fy] = dioPt(cx, cy + 0.28), sq = CT * dioScale(cy + 0.28) * (BOARD_TOP ? 1 : 1.25), k = Math.min(1, (pa.tree ? 2.6 : 1.45) / pa.w), w = pa.w * sq * k, h = pa.h * sq * k;   // an obstacle never spreads far over hexes you can stand on
     if (DIO_COLLECT) { DIO_COLLECT.push({ img: pa.c, x: Math.round(fx - w / 2), y: Math.round(fy - h * 0.97), w: Math.round(w), h: Math.round(h), fx, fy }); return; }
     if (!DIO_SUN) { ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(fx, fy, Math.min(sq * 0.8, w * 0.3), sq * 0.14, 0, 0, 7); ctx.fill(); }
@@ -102332,6 +102438,118 @@ function wdSkiff(kind, dir) {      // v0.39.78: the kit's rowboat with a mast an
   r(O, mx - 9, 1, 9, 5); r(rgb(S[3]), mx - 8, 2, 7, 3); r(O, mx - 9, 3, 2, 1);      // a pennant streaming aft
   r(O, mx + 3, 41, 4, 1); r(O, mx + 4, 42, 4, 5); r('#d8ac58', mx + 5, 43, 2, 3); r('#f0d48a', mx + 5, 43, 1, 1);      // a lamp on an arm below the sail; lit at night (seaLamps)
   return (WD_SKIFF[key] = c); }
+const WD_SHIP = {}, WD_SAILCOL = { hero: [[232, 220, 192], [202, 186, 154], [164, 148, 122], [168, 58, 48]], pirate: [[78, 74, 84], [56, 52, 62], [38, 35, 44], [200, 192, 176]], corsair: [[150, 60, 52], [118, 44, 42], [86, 32, 34], [214, 178, 92]], murk: [[114, 134, 98], [88, 108, 80], [62, 82, 64], [58, 74, 52]], bones: [[188, 188, 178], [150, 152, 146], [112, 114, 112], [90, 90, 96]] };
+function wdShip(type, kind, dir) {      // v0.40.8: a vessel drawn as what it is named for. skiff: a small open boat with thwarts and one patched sail. cog: tubby, one mast, one square sail, a castle at each end. sloop: low and sharp, one mast, a gaff mainsail and a jib. galleon: three masts, a tall stern. Bow to the right; `left` is its mirror
+  if (type !== 'cog' && type !== 'sloop' && type !== 'galleon') type = 'skiff';
+  dir = dir === 'left' || dir === 'up' || dir === 'down' ? dir : 'right'; const key = type + kind + dir; if (WD_SHIP[key]) return WD_SHIP[key];
+  const [W, H] = { skiff: [62, 64], cog: [74, 88], sloop: [84, 90], galleon: [100, 118] }[type], c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  if (dir === 'left') { const o = wdShip(type, kind, 'right'); g.translate(W, 0); g.scale(-1, 1); g.drawImage(o, 0, 0); c.lamp = [W - 1 - o.lamp[0], o.lamp[1]]; return (WD_SHIP[key] = c); }
+  const O = '#2a1c16', S = WD_SAILCOL[kind] || WD_SAILCOL.hero, rgb = v => `rgb(${v.map(Math.round)})`, torn = kind === 'bones', end = dir !== 'right', cx = W >> 1;
+  const part = fn => { const m = new Map(); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = fn(x, y); if (v) m.set(y * W + x, v); }      // one piece of the ship: fills where fn gives a colour, then rims the shape in dark brown
+    g.fillStyle = O; for (const k of m.keys()) { const x = k % W, y = (k - x) / W; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + i, ny = y + j; if (nx >= 0 && ny >= 0 && nx < W && ny < H && !m.has(ny * W + nx)) g.fillRect(nx, ny, 1, 1); } }
+    for (const [k, v] of m) { g.fillStyle = v; g.fillRect(k % W, (k / W) | 0, 1, 1); } };
+  const r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const line = (col, ax, ay, bx, by) => { const n = Math.max(Math.abs(bx - ax), Math.abs(by - ay)) || 1; g.fillStyle = col; for (let i = 0; i <= n; i++) g.fillRect(Math.round(ax + (bx - ax) * i / n), Math.round(ay + (by - ay) * i / n), 1, 1); };
+  const inPoly = (x, y, p) => { let on = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) on = !on; return on; };
+  const spar = (ax, ay, bx, by, th = 2) => part((x, y) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))), d = Math.hypot(x - ax - dx * t, y - ay - dy * t); return d < th / 2 + 0.01 ? (Math.abs(dx) > Math.abs(dy) ? (y - ay - dy * t < 0 ? '#b07a48' : '#8a5c36') : (x - ax - dx * t < 0 ? '#9a6a40' : '#6e4628')) : null; });
+  const mast = (mx, top, base, w = 2) => part((x, y) => x >= mx && x < mx + w && y >= top && y <= base ? (x === mx ? '#9a6a40' : '#6e4628') : null);
+  const stay = (ax, ay, bx, by) => line('rgba(42,28,22,.7)', ax, ay, bx, by);
+  const wood = (x, row, s) => { const n = ltRnd(Math.floor(x / 5), row, s); return n < 0.2 ? '#725941' : n < 0.36 ? '#523c31' : '#674533'; };
+  const emblem = (v, sx, sy, t) => { if (kind === 'corsair' && t > 0.38 && t < 0.5) return S[3]; if (kind === 'pirate' && ((sy >= 0 && sy <= 3 && sx >= -2 && sx <= 2 && !(sy === 1 && (sx === -1 || sx === 1))) || (sy >= 4 && sy <= 5 && sx >= -1 && sx <= 1))) return S[3]; return v; };
+  const hole = (x, y, t) => torn && t > 0.12 && ltNoise(x / 4.5, y / 4.5, 152) > 0.8;
+  // a square sail seen three-quarter on (heading east): the yard slants away, the near edge is long and low, the far edge short and high
+  const sail3 = (mx, yTop, wS, hS, mark) => { const xl0 = mx - 0.45 * wS, xr0 = mx + 0.55 * wS, yd = x => yTop + 1 - (x - mx) * 0.222, q = (x, y) => { const u0 = Math.max(0, Math.min(1, (x - xl0) / wS)), top = Math.round(yd(x)) + 2, bot = yTop + hS - (x - xl0) * 0.32 * hS / 31 + 2 * Math.sin(Math.PI * u0) - (torn ? Math.floor(ltRnd(x >> 1, 0, 153) * 5) : 0); if (y < top || y > bot) return null;
+      const t = (y - top) / (bot - top), xl = xl0 + Math.sin(Math.PI * t), xr = xr0 + 2.5 * Math.sin(Math.PI * t) * wS / 22; if (x < xl || x > xr || hole(x, y, t)) return null; const u = (x - xl) / (xr - xl); return [u, t, [0.27, 0.5, 0.74].some(s => Math.abs(u - s) < 0.6 / (xr - xl)), Math.round((u - 0.45) * (xr - xl)), Math.round((t - 0.34) * (bot - top))]; };
+    part((x, y) => { const p = q(x, y); if (!p) return null; const [u, t, seam, sx, sy] = p; let v = S[0]; if (seam || t > 0.76 || u > 0.6) v = S[1]; if (u > 0.85 || (t > 0.88 && u > 0.25)) v = S[2]; if (u > 0.06 && u < 0.24 && t < 0.72 && !seam) v = S[0].map(k => Math.min(255, k * 1.06)); if (mark) v = emblem(v, sx, sy, t); return rgb(v); });
+    part((x, y) => { const yy = Math.round(yd(x)); return x >= xl0 - 3 && x <= xr0 + 4 && (y === yy || y === yy + 1) ? (y === yy ? '#b07a48' : '#8a5c36') : null; }); };
+  // a square sail seen flat-on (heading north or south)
+  const sailF = (mx, y0, half, hS, mark) => { const foot = x => { const u = (x - mx) / (half + 2); return y0 + hS - Math.round(3 * (1 - u * u)) - (torn ? Math.floor(ltRnd(x >> 1, 0, 153) * 5) : 0); }, ins = (x, y) => { if (y < y0) return false; const t = (y - y0) / hS, hw = half + Math.round(2.4 * Math.sin(Math.PI * Math.min(1, t)) * half / 14); return Math.abs(x - mx) <= hw && y <= foot(x) && !hole(x, y, t); };
+    part((x, y) => { if (!ins(x, y)) return null; const t = (y - y0) / hS, u = (x - mx) / (half + 2); let v = S[0]; if ((x - mx + 70) % 7 === 3 || t > 0.72 || u > 0.55) v = S[1]; if (u > 0.82 || (t > 0.86 && u > 0.1)) v = S[2]; if (y === y0 + 1 && u < 0.5) v = S[0].map(k => Math.min(255, k * 1.06)); if (mark) v = emblem(v, x - mx, Math.round((t - 0.34) * hS), t); return rgb(v); });
+    part((x, y) => x >= mx - half - 3 && x <= mx + half + 3 && (y === y0 - 2 || y === y0 - 1) ? (y === y0 - 2 ? '#b07a48' : '#8a5c36') : null); };
+  // a fore-and-aft sail (gaff mainsail, jib, lateen): a flat shape between its corners; `lit` is the corner the light falls nearest
+  const sailP = (pts, sd, mark) => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    part((x, y) => { if (!inPoly(x + 0.5, y + 0.5, pts)) return null; const t = (y - y0) / (y1 - y0 || 1), u = (x - x0) / (x1 - x0 || 1); if (hole(x, y, t)) return null; const k = sd > 0 ? u : 1 - u; let v = S[0]; if (Math.round(x * sd + y * 0.35 + 300) % 7 === 0 || t > 0.8 || k > 0.62) v = S[1]; if (k > 0.86 || (t > 0.9 && k > 0.3)) v = S[2]; if (mark) v = emblem(v, Math.round(x - (x0 + x1) / 2), Math.round((t - 0.45) * (y1 - y0)), t); return rgb(v); }); };
+  const pennant = (mx, y) => { r(O, mx - 9, y - 1, 9, 5); r(rgb(S[3]), mx - 8, y, 7, 3); r(O, mx - 9, y + 1, 2, 1); };
+  const lamp = (x, y) => { r(O, x - 1, y - 1, 4, 5); r('#d8ac58', x, y, 2, 3); r('#f0d48a', x, y, 1, 1); c.lamp = [x + 1, y + 1]; };
+  const T = { skiff: { xs: 11, xb: 51, yW: 58, hb: 5, yD: 46, ts: 0.6, ub: 0.45, sh: u => 1.5 * (2 * u - 1) ** 2, lift: () => 0, bow: [10, 1.5], stern: [4, 1.2], bp: 1.6, bw: 9, Lp: 24, F: 5, eL: () => 0 },
+    cog: { xs: 7, xb: 66, yW: 82, hb: 7, yD: 62, ts: 0.8, ub: 0.62, sh: u => 3 * (2 * u - 1) ** 2, lift: u => u < 0.26 ? 8 : u > 0.82 ? 6 : 0, bow: [11, 1.15], stern: [4, 1], bp: 2.4, bw: 15, Lp: 30, F: 9, eL: (ax, ly) => ly < 8 ? 8 : ly > 25 ? 6 : 0 },
+    sloop: { xs: 10, xb: 64, yW: 84, hb: 5, yD: 70, ts: 0.55, ub: 0.42, sh: u => 2 * (2 * u - 1) ** 2 + (u > 0.6 ? 6 * (u - 0.6) ** 2 * 4 : 0), lift: () => 0, bow: [17, 1.9], stern: [9, 1.4], bp: 1.5, bw: 11, Lp: 36, F: 6, eL: (ax, ly) => ly >= 8 && ly <= 17 && ax <= 6 ? 3 : 0 },
+    galleon: { xs: 8, xb: 84, yW: 111, hb: 9, yD: 84, ts: 0.7, ub: 0.66, sh: u => 3 * (2 * u - 1) ** 2, lift: u => u < 0.17 ? 16 : u < 0.36 ? 9 : u > 0.8 ? 7 : 0, bow: [13, 1.4], stern: [8, 1.6], bp: 2, bw: 20, Lp: 40, F: 12, eL: (ax, ly) => ly < 7 ? 16 : ly < 14 ? 9 : ly > 31 ? 7 : 0 } }[type];
+  if (!end) {      // ---- heading east: the near side of the hull, the deck seen from above, the rig three-quarter on ----
+    const { xs, xb, yW, hb, yD, ts, ub } = T, U = x => (x - xs) / (xb - xs), plan = u => u < 0 || u > 1 ? -1 : u > ub ? Math.max(0, 1 - Math.pow((u - ub) / (1 - ub), T.bp)) : Math.min(1, ts + (1 - ts) * u / 0.2);
+    const yc = x => yD - T.sh(U(x)) - T.lift(U(x)), yN = x => Math.round(yc(x) + hb * plan(U(x))), yF = x => Math.round(yc(x) - hb * plan(U(x)));
+    const bot = x => { const [bl, be] = T.bow, [sl, se] = T.stern; let b = yW; if (x > xb - bl) b = Math.min(b, yW - Math.pow((x - (xb - bl)) / bl, be) * (yW - yN(xb) - 2)); if (x < xs + sl) b = Math.min(b, yW - Math.pow((xs + sl - x) / sl, se) * (yW - yN(xs) - (type === 'cog' ? 9 : 5))); return Math.round(b); };      // the stem and the stern rake up from the water
+    const step = x => x > xs && x <= xb && T.lift(U(x)) !== T.lift(U(x - 1));
+    part((x, y) => { if (x < xs || x > xb) return null; const n = yN(x), f = yF(x), b = bot(x); if (y < f || y > Math.max(b, n)) return null;
+      if (y <= n) {      // the deck and its rails
+        if (type === 'skiff') { if (y === f) return '#835531'; if (y === n) return '#b08d58'; const u = U(x), th = [0.3, 0.62].some(q => Math.abs(u - q) < 0.045); if (th && y > f + 1) return y === f + 2 ? '#b09a6a' : '#8f7a4c';      // two thwarts across an open boat
+          return y - f <= 3 ? (y - f === 3 ? '#372a24' : wood(x, 0, 176)) : (x + 2) % 6 === 0 ? '#2a211b' : '#40302a'; }
+        if (y === f) return '#835531'; if (y === n) return '#b08d58'; if (y - f === 1 && n - f > 4) return '#373327'; if (y === n - 1 && n - f > 3) return '#835531';
+        return (y - f) % 3 === 0 ? '#7a633c' : ltRnd(x >> 2, y, 174) < 0.14 ? '#86703f' : '#9d8358'; }
+      const k = y - n; if (k === 1) return '#835531'; if (y === b) return '#3a281f'; if (type === 'galleon' && k >= 3 && k <= 5 && T.lift(U(x))) return k === 4 ? '#a8853f' : '#7a3b32'; if (type === 'galleon' && (k === 3 || k === 4)) return '#7a6238';      // an ochre strake under the rail
+      const w = Math.round((yW - yD - hb) * 0.5); if (k === w || k === w + 1) return '#472e21';      // the wale
+      if (k % 4 === 0 || (x + ((k / 4) | 0) * 7) % 13 === 0) return '#372a24'; return wood(x + ((k / 4) | 0) * 3, (k / 4) | 0, 171); });
+    for (let x = xs + 1; x <= xb; x++) if (step(x)) { const hi = T.lift(U(x)) > T.lift(U(x - 1)) ? x : x - 1, lo = hi === x ? x - 1 : x; r(O, hi === x ? x : x - 1, yF(hi), 1, yN(lo) - yF(hi)); r('#5b3928', lo, yN(hi) + 1 > yF(lo) ? yF(lo) : yF(lo), 1, 0); }      // where a castle begins: its end wall, seen edge-on
+    for (let x = xs; x <= xb; x++) if (bot(x) >= yW) r('rgba(16,30,52,.34)', x, yW + 1, 1, 2);      // its shade on the water
+    if (type === 'skiff') { mast(29, 16, yc(29) + 1); stay(30, 18, xb - 2, yc(xb - 2)); stay(29, 18, xs + 2, yc(xs + 2)); sail3(30, 19, 17, 21, true); r(rgb(S[2]), 27, 30, 4, 4); r(rgb(S[1]), 28, 31, 2, 2); pennant(29, 12); lamp(xs + 3, yN(xs + 3) - 8); r(O, xs + 4, yN(xs + 4) - 4, 1, 3); }
+    else if (type === 'cog') {
+      for (let x = xs + 1; x <= xb - 1; x++) if (T.lift(U(x)) && x % 3 !== 0) { const n = yN(x); r(O, x, n - 5, 1, 1); r('#a08150', x, n - 4, 1, 1); r('#835531', x, n - 3, 1, 3); }      // the timber rail round each castle, with gaps to shoot through
+      part((x, y) => x >= xs + 1 && x <= xs + 3 && y >= yN(xs) + 9 && y <= yW && y > bot(x) ? '#523c31' : null);      // the stern rudder
+      r('#1a1914', 34, yc(34) - 2, 9, 5); r('#5e4c2e', 35, yc(35) - 1, 7, 3);      // the hatch
+      mast(37, 9, yc(37)); part((x, y) => x >= 34 && x <= 42 && y >= 9 && y <= 12 ? (y === 9 ? '#a08150' : '#835531') : null);      // the fighting top
+      stay(38, 13, xb - 1, yc(xb - 1) - 1); stay(38, 13, xs + 2, yc(xs + 2) - 6); sail3(38, 17, 30, 38, true); pennant(37, 4); lamp(xs + 4, yN(xs + 4) - 11); r(O, xs + 5, yN(xs + 5) - 7, 1, 4);
+    } else if (type === 'sloop') {
+      part((x, y) => { const a = xs + 13, b = xs + 25, top = yc(x) - 5; return x >= a && x <= b && y >= top && y <= yc(x) + 1 ? (y <= top + 2 ? (y === top ? '#9d8358' : '#8a7146') : (x === a + 4 || x === a + 9) && y === top + 4 ? '#8fb0c0' : '#523c31') : null; });      // the cabin, with two portholes
+      spar(xb - 4, yc(xb - 4) - 1, 79, yc(xb) - 6);      // the bowsprit
+      mast(41, 5, yc(41)); stay(42, 7, 79, yc(xb) - 6); stay(41, 7, xs + 1, yc(xs + 1) - 1);
+      const dk = yc(41), tack = [40, dk - 6], clew = [12, dk - 4], throat = [40, 19], peak = [24, 9];
+      sailP([throat, peak, clew, tack], -1, true); spar(41, 19, peak[0] - 1, peak[1] - 1); spar(42, dk - 5, clew[0] - 2, clew[1] + 1);      // the gaff mainsail between its gaff and boom
+      sailP([[43, 10], [78, yc(xb) - 7], [46, dk - 7]], 1, false);      // the jib
+      pennant(41, 2); lamp(xs + 2, yN(xs + 2) - 9); r(O, xs + 3, yN(xs + 3) - 5, 1, 4);
+    } else {
+      for (let x = xs + 22; x <= xb - 16; x += 8) { const n = yN(x); r('#835531', x - 1, n + 8, 5, 1); r('#1a1914', x, n + 9, 3, 3); }      // gun ports
+      for (const x of [xs + 5, xs + 12]) { const n = yN(x); r('#1a1914', x - 1, n + 7, 5, 5); r('#d8ac58', x, n + 8, 3, 3); r('#8a6a34', x + 1, n + 8, 1, 3); }      // the cabin windows
+      for (let x = xs + 1; x <= xs + 12; x++) if (x % 2) { const n = yN(x); r('#835531', x, n - 3, 1, 3); r('#a08150', x, n - 4, 1, 1); }      // the poop rail
+      part((x, y) => inPoly(x + 0.5, y + 0.5, [[xb - 3, yN(xb - 3) + 2], [xb + 9, yc(xb) + 1], [xb + 9, yc(xb) + 4], [xb - 3, yN(xb - 3) + 8]]) ? (y <= yc(xb) + 2 ? '#835531' : '#523c31') : null);      // the beakhead
+      spar(xb - 6, yc(xb - 6) - 2, 97, yc(xb) - 13, 2.4);      // the bowsprit
+      const mz = 21, mn = 47, fr = 71; mast(mz, 34, yc(mz)); mast(mn, 5, yc(mn), 3); mast(fr, 15, yc(fr));
+      stay(mn + 1, 8, fr + 1, 18); stay(fr + 1, 18, 96, yc(xb) - 13); stay(mn, 8, mz + 1, 36); for (const d of [-7, -4, 4, 7]) stay(mn + 1, 34, mn + 1 + d, yc(mn) - 1);
+      sailP([[mz - 11, 38], [mz + 9, 62], [mz - 12, 64]], -1, false); spar(mz - 12, 36, mz + 10, 63);      // the lateen mizzen on its long yard
+      sail3(mn + 1, 37, 30, 33, true); sail3(mn + 1, 10, 22, 23, false); sail3(fr, 42, 24, 27, false); sail3(fr, 19, 17, 19, false);
+      pennant(mn, 1); pennant(fr, 11); lamp(xs, yN(xs) - 12); r(O, xs + 1, yN(xs + 1) - 8, 1, 5); }
+  } else {      // ---- heading north or south: the deck end-on, the near end's face below it, the rig flat-on ----
+    const { bw, Lp, F } = T, down = dir === 'down', Y0 = H - 4 - F - Lp, rl = ly => down ? ly : Lp - ly;      // rl: how far from the stern
+    const hw = ly => { const s = rl(ly); if (s < 0 || s > Lp) return -1; const full = type === 'sloop' ? 0.4 : 0.55; return s < 3 ? Math.round(bw * (type === 'sloop' ? 0.6 : 0.8)) + (s * bw * 0.07 | 0) : s <= Lp * full ? bw : Math.round(bw * Math.pow(Math.max(0, 1 - ((s - Lp * full) / (Lp * (1 - full))) ** 2), type === 'sloop' ? 0.7 : 0.5)); };
+    const ins = (x, ly) => { const w = hw(ly); return w > 0 && x >= cx - w && x < cx + w; }, LF = (x, ly) => T.eL(Math.abs(x - cx + 0.5) | 0, rl(ly));
+    const at = (x, Y) => { for (let ly = Lp; ly >= 0; ly--) { if (!ins(x, ly)) continue; const yd = Y0 + ly - LF(x, ly), wb = ins(x, ly + 1) ? Y0 + ly + 1 - LF(x, ly + 1) - 1 : Y0 + ly + F; if (Y === yd) return ['d', ly]; if (Y > yd && Y <= wb) return [ins(x, ly + 1) ? 'b' : 'f', ly, Y - yd, wb - yd]; } return null; };
+    part((x, Y) => { const p = at(x, Y); if (!p) return null; const [k, ly, d, n] = p;
+      if (k === 'd') { const rim = !ins(x - 1, ly) || !ins(x + 1, ly), far = !ins(x, ly - 1), L = LF(x, ly); if (rim) return '#a08150'; if (far) return '#835531';
+        if (type === 'skiff') { const s = rl(ly); if (!ins(x - 2, ly) || !ins(x + 2, ly) || !ins(x, ly + 1)) return '#835531'; if (s === 7 || s === 8 || s === 15 || s === 16) return s === 7 || s === 15 ? '#b09a6a' : '#8f7a4c'; return !ins(x, ly - 3) ? wood(x, 0, 176) : (x - cx + 100) % 5 === 2 ? '#2a211b' : '#40302a'; } if (!ins(x, ly - 2) || LF(x, ly - 1) > L) return '#373327'; if (!ins(x - 2, ly) || !ins(x + 2, ly)) return '#835531'; if (LF(x - 1, ly) !== L || LF(x + 1, ly) !== L) return '#4a3a26';
+        return (x - cx + 100) % 4 === 2 ? '#5e4c2e' : ltRnd(x, ly >> 2, 175) < 0.14 ? '#655436' : '#7d663c'; }
+      if (k === 'b') return d === 1 ? '#4a3a26' : Math.abs(x - cx + 0.5) < 2 && n - d < 5 ? '#1a1914' : d % 3 === 0 ? '#372a24' : '#5b3928';      // the face of a raised deck, with its door
+      if (!ins(x - 1, ly) && !at(x - 1, Y) || !ins(x + 1, ly) && !at(x + 1, Y)) return '#3a281f'; if (d === 1) return '#835531'; if (d === n) return '#3a281f';
+      if (type === 'galleon' && !down) { if (d === 3 || d === 4) return '#8f7440'; const wx = Math.abs(x - cx + 0.5) | 0; if (d >= 7 && d <= 11 && wx < 15) return wx % 5 === 4 || d === 7 || d === 11 ? '#1a1914' : d === 9 ? '#8a6a34' : '#d8ac58'; if (d === 15 || d === 16) return '#472e21'; }      // the stern gallery's windows
+      if (type === 'cog' && !down && Math.abs(x - cx + 0.5) < 1.5 && d > 2) return '#3a281f';      // the rudder post
+      return d % 4 === 0 ? '#372a24' : wood(x + ((d / 4) | 0) * 3, (d / 4) | 0, 173); });
+    for (let x = cx - bw; x < cx + bw; x++) { let b = -1; for (let ly = Lp; ly >= 0 && b < 0; ly--) if (ins(x, ly)) b = Y0 + ly + F; if (b > 0) r('rgba(16,30,52,.34)', x, b + 1, 1, 2); }
+    const dkY = s => Y0 + (down ? s : Lp - s) - T.eL(0, s);      // the deck's height on screen, s squares from the stern
+    if (type === 'skiff') { const b = dkY(12) + 1; if (!down) { sailF(cx, 22, 9, 18, true); mast(cx - 1, 16, b); } else { mast(cx - 1, 16, b); sailF(cx, 22, 9, 18, true); } r(rgb(S[2]), cx - 5, 29, 4, 4); r(rgb(S[1]), cx - 4, 30, 2, 2); pennant(cx - 1, 12); lamp(cx + bw - 3, Y0 + Lp - (down ? 10 : 4) - 6); }
+    else if (type === 'cog') { const b = dkY(15); if (!down) { sailF(cx, 16, 15, 30, true); mast(cx - 1, 8, b); r('rgba(42,28,22,.25)', cx + 1, 18, 1, 26); } else { mast(cx - 1, 8, b); sailF(cx, 16, 15, 30, true); }
+      part((x, y) => x >= cx - 5 && x <= cx + 4 && y >= 8 && y <= 11 ? (y === 8 ? '#a08150' : '#835531') : null); pennant(cx - 1, 3); lamp(cx + bw - 4, Y0 + Lp - (down ? 14 : 6) - 8); }
+    else if (type === 'sloop') { const b = dkY(16), sd = down ? 1 : -1, bowY = down ? Y0 + Lp - 1 : Y0 + 1, top = 6;
+      if (down) mast(cx - 1, top, b); const boom = [cx + sd * 19, b - 3];
+      if (!down) sailP([[cx + 1, top + 6], [cx + 12, bowY + 9], [cx + 1, bowY]], 1, false);      // from astern the jib shows beyond the mainsail
+      sailP([[cx, top + 9], [cx + sd * 9, top + 3], boom, [cx, b - 5]], sd, true); spar(cx, top + 9, cx + sd * 10, top + 2); spar(cx, b - 4, boom[0] + sd, boom[1] + 1);      // the boom swung out
+      if (down) sailP([[cx - 1, top + 4], [cx - 13, b - 2], [cx - 1, bowY - 3]], -1, false); else mast(cx - 1, top, b);
+      pennant(cx - 1, 1); lamp(cx - (down ? 9 : 8), Y0 + Lp - (down ? 16 : 5) - 7); }
+    else { const order = down ? ['mz', 'mn', 'fr'] : ['fr', 'mn', 'mz'], draw = { mz: () => { const b = dkY(6); mast(cx - 1, b - 30, b); sailP([[cx - 9, b - 28], [cx + 8, b - 8], [cx - 10, b - 5]], -1, false); spar(cx - 10, b - 30, cx + 9, b - 7); },
+        mn: () => { const b = dkY(20), t = b - 76; mast(cx - 1, t, b, 3); sailF(cx, t + 34, 18, 30, true); sailF(cx, t + 7, 13, 21, false); pennant(cx, t - 3); },
+        fr: () => { const b = dkY(31), t = b - 62; mast(cx - 1, t, b); sailF(cx, t + 28, 15, 24, false); sailF(cx, t + 6, 10, 17, false); } };
+      for (const k of order) draw[k](); lamp(down ? cx + bw - 5 : cx - 1, down ? Y0 + Lp - 20 - 8 : dkY(0) - 10); } }
+  if (!c.lamp) c.lamp = [cx, H - 40];
+  return (WD_SHIP[key] = c); }
+function wdHull(def, sail) { return /captain/.test(foeId(def)) ? 'galleon' : sail === 'bones' ? 'cog' : sail === 'murk' ? 'skiff' : 'sloop'; }      // v0.40.8: which vessel an enemy crew sails
+const wdLampAt = c => c.lamp ? [(c.lamp[0] + 0.5 - c.width / 2) / 32, (c.height - c.lamp[1] - 0.5) / 32] : [];
 function seaLook(S_) {      // v0.39.78: what the world's drawing needs to show a voyage: which squares are charted, the vessels, the fog over the rest
   const m = seaMap(), mw = m.tiles[0].length, mh = m.tiles.length, seen = (x, y) => seenAt(Math.max(0, Math.min(mw - 1, x)), Math.max(0, Math.min(mh - 1, y))), bobAt = n => SET.still ? 0 : Math.sin(R.t * 3 + n) * 0.03;
   const L = { view: WDIO[SET.worldDio] ? SET.worldDio : viewMode(), seen, pt: null, draw(o) { const { add, pt, sqAt, up, P } = o; L.pt = pt;
@@ -102342,9 +102560,9 @@ function seaLook(S_) {      // v0.39.78: what the world's drawing needs to show 
           for (const sd of [-1, 1]) { const [fx, fy] = pt(sx - dx * d + dy * sd * sp, sy - dy * d + (dx ? sd * sp * 0.55 : 0)); ctx.fillStyle = `rgba(226,240,244,${a.toFixed(3)})`; ctx.fillRect(Math.round(fx) - u, Math.round(fy), dx ? u * 3 : u, dx ? u : u * 3); }
           if (i % 2 === 0 && i < 5) { const [fx, fy] = pt(sx - dx * (d + 0.08), sy - dy * (d + 0.08)); ctx.fillStyle = `rgba(206,228,236,${(a * 0.55).toFixed(3)})`; ctx.fillRect(Math.round(fx) - u, Math.round(fy), dx ? u * 3 : u, dx ? u : u * 3); } } }); };
     if (S_.moving) R.seaWk = R.t; wake(o.px, o.py, S_.dir, S_.moving ? 1 : 1 - (R.t - (R.seaWk == null ? -9 : R.seaWk)) / 0.5, 0);
-    const me = wdSkiff('hero', S_.dir); if (me) { up(me, o.px, o.py + 0.6 + bobAt(0), me.width / 32, me.height / 32); L.lamps.push([o.px, o.py + 0.6 + bobAt(0), S_.dir, 1]); }
-    for (const mo of S_.monsters) { if (!seenAt(mo.x, mo.y) || Math.abs(mo.x - S_.x) + Math.abs(mo.y - S_.y) > revealRadius() + 2) continue; const k = 1 - mo.anim, mx = mo.x - mo.dx * k + 0.5, my = mo.y - mo.dy * k + 0.5, sail = WD_SAILS[mo.def.shipSprite], fc = mo.face || mo.dir, c = sail && wdSkiff(sail, fc);
-      if (c) { wake(mx, my, fc, k > 0 ? 1 : 0, mo.idx || 1); up(c, mx, my + 0.6 + bobAt(mo.idx), c.width / 32, c.height / 32); L.lamps.push([mx, my + 0.6 + bobAt(mo.idx), fc, 0.7]); if (mo.stun > 0) add(my + 0.61, () => { const [fx, fy] = pt(mx, my + 0.6), sq = sqAt(my), u = Math.max(2, Math.round(sq / 16)); ctx.fillStyle = '#ffe27a'; for (let i = 0; i < 3; i++) { const a = R.t * 4 + i * 2.1; ctx.fillRect(Math.round(fx + Math.cos(a) * sq * 0.4), Math.round(fy - sq * 2.5 + Math.sin(a) * sq * 0.12), u, u); } }); }
+    const me = wdShip((flagship() || {}).type, 'hero', S_.dir); if (me) { up(me, o.px, o.py + 0.6 + bobAt(0), me.width / 32, me.height / 32); L.lamps.push([o.px, o.py + 0.6 + bobAt(0), S_.dir, 1, ...wdLampAt(me)]); }
+    for (const mo of S_.monsters) { if (!seenAt(mo.x, mo.y) || Math.abs(mo.x - S_.x) + Math.abs(mo.y - S_.y) > revealRadius() + 2) continue; const k = 1 - mo.anim, mx = mo.x - mo.dx * k + 0.5, my = mo.y - mo.dy * k + 0.5, sail = WD_SAILS[mo.def.shipSprite], fc = mo.face || mo.dir, c = sail && wdShip(wdHull(mo.def, sail), sail, fc);
+      if (c) { wake(mx, my, fc, k > 0 ? 1 : 0, mo.idx || 1); up(c, mx, my + 0.6 + bobAt(mo.idx), c.width / 32, c.height / 32); L.lamps.push([mx, my + 0.6 + bobAt(mo.idx), fc, 0.7, ...wdLampAt(c)]); if (mo.stun > 0) add(my + 0.61, () => { const [fx, fy] = pt(mx, my + 0.6), sq = sqAt(my), u = Math.max(2, Math.round(sq / 16)); ctx.fillStyle = '#ffe27a'; for (let i = 0; i < 3; i++) { const a = R.t * 4 + i * 2.1; ctx.fillRect(Math.round(fx + Math.cos(a) * sq * 0.4), Math.round(fy - sq * 2.5 + Math.sin(a) * sq * 0.12), u, u); } }); }
       else add(my + 0.35, () => { const [fx, fy] = pt(mx, my + 0.35), sq = sqAt(my); if (!beastWorld(mo.def.sprite, fx, fy, sq * P.FIG / 48, mo.dir, k > 0, mo)) drawActor(mo.def.sprite, fx - sq * 0.6, fy - sq * 1.15, mo.dir, R.t * 3 + mo.idx, false, mo.stun > 0 ? 0.5 : 1, null, sq * 1.2); }); }
     const am = lightOn() && G ? hourLight((G.time / 60) % 24) : [255, 255, 255], FOG = [108, 130, 152].map((v, i) => Math.round(Math.min(255, v * Math.pow(Math.max(0.2, am[i] / 255), -0.45 * (1 - LT_NT)) * (1 - 0.42 * LT_NT)))).join(','), tm = SET.still ? 0 : R.t;      // v0.39.82: set against the hour's light, so the bank is not brown at dusk nor pale at night      // v0.39.81: uncharted water lies under mist; it takes the hour's light like everything else
     for (let y = o.yA - 1; y < o.yB + 3; y++) for (let x = o.xA - 2; x < o.xB + 2; x++) { if (seen(x, y)) continue;
@@ -102363,7 +102581,7 @@ function renderSea() {
   if (S_.moving) { const t = S_.moving.t; px = (S_.moving.fx + (S_.moving.tx - S_.moving.fx) * t) * TILE; py = (S_.moving.fy + (S_.moving.ty - S_.moving.fy) * t) * TILE; }
   const look = SET.worldDio !== 'off' && t32() && sz() ? seaLook(S_) : null;      // v0.39.78: the voyage in the world's own drawing; the old flat tiles only when that is switched off
   if (look && renderWorldDio(m, px, py, look)) { if (look.pt) { const ves = (look.lamps || []).map(([vx, vy]) => { const [fx, fy] = look.pt(vx, vy), sq = look.sqAt(vy); return [fx - sq, fy - sq * 2.45, fx + sq, fy]; });
-      if (LT_NT > 0.2) for (const [vx, vy, dir, k] of look.lamps || []) { const [fx, fy] = look.pt(vx, vy), sq = look.sqAt(vy), lx = Math.round(fx + (dir === 'left' ? -0.156 : 0.156) * sq), ly = Math.round(fy - 1.047 * sq), u = Math.max(2, Math.round(sq / 16)), a = Math.min(1, (LT_NT - 0.2) / 0.3) * k, fl = SET.still ? 1 : 0.9 + 0.1 * Math.sin(R.t * 9 + vx * 3);      // v0.39.81: the mast lamp
+      if (LT_NT > 0.2) for (const [vx, vy, dir, k, ox, oy] of look.lamps || []) { const [fx, fy] = look.pt(vx, vy), sq = look.sqAt(vy), lx = Math.round(fx + (ox == null ? (dir === 'left' ? -0.156 : 0.156) : ox) * sq), ly = Math.round(fy - (oy == null ? 1.047 : oy) * sq), u = Math.max(2, Math.round(sq / 16)), a = Math.min(1, (LT_NT - 0.2) / 0.3) * k, fl = SET.still ? 1 : 0.9 + 0.1 * Math.sin(R.t * 9 + vx * 3);      // v0.39.81: the mast lamp
         ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, sq * 1.1 * fl); gr.addColorStop(0, `rgba(255,206,130,${(0.5 * a).toFixed(3)})`); gr.addColorStop(0.35, `rgba(255,186,110,${(0.2 * a).toFixed(3)})`); gr.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = gr; ctx.fillRect(lx - sq * 1.2, ly - sq * 1.2, sq * 2.4, sq * 2.4); ctx.restore();
         ctx.fillStyle = `rgba(255,241,196,${a.toFixed(3)})`; ctx.fillRect(lx - u, ly - u, u * 2, u * 3); }
       for (const p of D.sea.ports || []) if (G.ports[p.id] && seenAt(p.x, p.y)) { const nm = p.name + (p.soon ? ' (?)' : ''), [lx, y0] = look.pt(p.x + 0.5, p.y), hw = nm.length * 4.6 + 6, hit = ly => ves.some(v => lx + hw > v[0] && lx - hw < v[2] && ly + 4 > v[1] && ly - 14 < v[3]);      // v0.39.81: above the port; if a vessel is there, higher, or below
@@ -102563,7 +102781,7 @@ function routes() { const out = []; for (const sv of (SV().list || [])) if ((G.k
 function fleetLimit() { return routes().length + 1; }
 function shipAtHome(sh) { return !sh.away && !(R.scene === 'sea' && sh === flagship()); }
 function unloadHold(sh) { let n = 0; for (const [id, k] of Object.entries(sh.hold || {})) { if (k > 0) { const t = toYard(id, k); n += t; sh.hold[id] -= t; if (!sh.hold[id]) delete sh.hold[id]; } } const left = Object.values(sh.hold || {}).reduce((a, b) => a + b, 0); if (left) setTimeout(() => toast(`The storehouse is full for some goods: ${left} wait in ${sh.name}'s hold.`, UI.red), 400); return n; }
-function adjacentDeck(e) { return hexNb(e.x, e.y).some(([nx, ny]) => { const c = (C.grid[ny] || [])[nx]; return c === 'B' || c === 'A' || c === 'P'; }); }
+function adjacentDeck(e) { return hexNb(e.x, e.y).some(([nx, ny]) => { const c = (C.grid[ny] || [])[nx]; return c === 'B' || c === 'A' || c === 'P' || c === 'I'; }); }
 function ramHull(e) {
   const dmg = Math.max(1, Math.round(e.atk * 0.6) - ptVal('sailing', 'man')); const s = ship(); s.hull = Math.max(0, s.hull - dmg);
   C.floats.push({ x: AX + e.x * CT + CT / 2, y: AY + e.y * CT, s: `-${dmg} hull`, col: '#ffb040', t: 0 }); C.shake = 0.2; AU.sfx('hit');
