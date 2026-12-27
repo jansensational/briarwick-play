@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.3</title>
+<title>Reagents of Briarwick v0.40.4</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.3",
+  "version": "0.40.4",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -95378,7 +95378,8 @@ window.GAME_DATA = {
   "s:Unfamiliar Seas|shark": 0.898,
   "s:Verdant Waters|murkfin": 0.801,
   "s:Verdant Waters|shark": 0.58
- }
+ },
+ "tunePay": 1.15
 };
 
 </script>
@@ -98680,7 +98681,7 @@ function startCombat(en, opts = {}) {
     else { u.x = ei % 2 ? AW - 2 : AW - 3; u.y = spots[ei % spots.length]; ei++; }
     grid[u.y][u.x] = zone.ground || '.';
   }
-  const th = threat(def, cm); C = { caveMult: cm, sea, board, music: def.music || zone.music || 'battle', grid, units, phase: 'party', sel: null, mode: 'move', action: null, targets: [], log: [`${def.name} attacks!  (Danger: ${th.label})`].concat(wy ? [shaken() && !weary() ? 'You are Shaken from your revival: -20% attack and defense.' : 'You are Weary: -20% attack and defense.'] : []), floats: [], timer: 0, queue: [], en, round: 1, result: null, shake: 0 };
+  const th = threat(def, cm); C = { payUp: Math.pow(1 / foePace(def), D.tunePay || 0), caveMult: cm, sea, board, music: def.music || zone.music || 'battle', grid, units, phase: 'party', sel: null, mode: 'move', action: null, targets: [], log: [`${def.name} attacks!  (Danger: ${th.label})`].concat(wy ? [shaken() && !weary() ? 'You are Shaken from your revival: -20% attack and defense.' : 'You are Weary: -20% attack and defense.'] : []), floats: [], timer: 0, queue: [], en, round: 1, result: null, shake: 0 };
   if (!tutOff('fight') && !G.flags.tut_fight) { C.tut = { i: 0, t: R.t, round0: 1, hit: false }; script(async () => { await tutCard('fight', 'board'); if (C && C.tut) C.tut.t = R.t; }); }
   if (sea && shipShield()) for (const u of C.units) if (u.side === 'party') u.buffs.push({ stat: 'def', amt: 3, turns: 3 });
   R.scene = 'combat'; R.moving = null; if (SEA) SEA.auto = null; stat('battles');
@@ -98981,9 +98982,9 @@ function victory() {
   for (const k of killed) {
     const kdef = D.enemies[k.enemyId] || {}, qid = kdef.champion ? kdef.baseOf : k.enemyId; if (kdef.champion) (G.champDead = G.champDead || {})[R.mapId] = G.day; if (kdef.wanderer) (G.wanderNext = G.wanderNext || {})[R.mapId] = G.day + 7; if (isRegionBoss(qid)) (G.bossDown = G.bossDown || {})[qid] = G.day;
     G.kills[qid] = (G.kills[qid] || 0) + 1; if ((G.research || {})[qid]) addSkillXp('wardcraft', 2); notePartKill(qid);
-    const d = D.enemies[k.enemyId]; const sc = scaled(d); xp += Math.max(1, Math.round((d.xp || 0) * sc.xpM * (C.caveMult || 1) * (d.music === 'boss' || C.sea ? 1 : staleXp(zoneTier().level)))); { const st = d.music === 'boss' || C.sea || !(D.combat || {}).staleLoot ? 1 : Math.max((D.combat || {}).staleLootFloor || 0.1, staleXp(zoneTier().level)); k._stale = st; gold += Math.round(rnd((d.gold || [0, 0])[0], (d.gold || [0, 0])[1]) * sc.goldM * st); }
+    const d = D.enemies[k.enemyId]; const sc = scaled(d); xp += Math.max(1, Math.round((d.xp || 0) * sc.xpM * (C.caveMult || 1) * (d.music === 'boss' || C.sea ? 1 : staleXp(zoneTier().level)))); { const st = d.music === 'boss' || C.sea || !(D.combat || {}).staleLoot ? 1 : Math.max((D.combat || {}).staleLootFloor || 0.1, staleXp(zoneTier().level)); k._stale = st; gold += Math.round(rnd((d.gold || [0, 0])[0], (d.gold || [0, 0])[1]) * sc.goldM * st * (C.payUp || 1)); }
     addDread((DL().perKill || 0) + (d.music === 'boss' ? (DL().perBoss || 0) : 0)); if (d.final) C.finalWin = true;
-    for (const l of d.loot || []) if (Math.random() < l.chance * (k._stale == null || questNeedsItem(l.item) ? 1 : k._stale)) loot[l.item] = (loot[l.item] || 0) + (l.qty || 1);
+    for (const l of d.loot || []) { const ch = l.chance * (k._stale == null || questNeedsItem(l.item) ? 1 : k._stale) * (C.payUp || 1), nn = Math.floor(ch) + (Math.random() < ch - Math.floor(ch) ? 1 : 0); if (nn) loot[l.item] = (loot[l.item] || 0) + (l.qty || 1) * nn; }      // v0.40.4: a slowed fight rolls its loot that much more often
     for (const q of D.quests) if (G.quests[q.id] === 'active') q.objectives.forEach((o, i) => { if (o.type === 'defeat' && o.enemy === qid) { G.qprog[q.id] = G.qprog[q.id] || {}; G.qprog[q.id][i] = (G.qprog[q.id][i] || 0) + 1; } });
   }
   gold = Math.round(gold * (1 + perk('goldBonus'))); if (Math.random() < perk('pearlFind')) loot.seapearl = (loot.seapearl || 0) + 1;
