@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.5</title>
+<title>Reagents of Briarwick v0.40.6</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.5",
+  "version": "0.40.6",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -98233,37 +98233,37 @@ function renderBag() {
   const who = BAG.who, me = who === 'player', Z = bagZones(who); if (BAG.z >= Z.length) { BAG.z = Z.length - 1; BAG.i = 0; }
   if (BAG.rc) { const p = xfPt(BAG.rc); BAG.rc = null; const q = (BAG._cells || []).find(r => p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h); if (q && menus.length <= BAG.depth) { BAG.z = q.z; BAG.i = q.i; const z = Z[q.z]; if (z && z.cells[q.i]) bagAct(); } }
   let curK = '';
-  ctx.fillStyle = 'rgba(20,12,6,.62)'; ctx.fillRect(0, 0, VW, VH); BAG._b0 = buttons.length; panel(20, 8, 920, 580); titleBand(20, 8, 920, 'Items');
-  BAG._who = []; { let x = 112; for (const w of bagWho()) { const on = w === who, tw = 132; ctx.fillStyle = on ? UI.sel : UI.white; rr(x, 20, tw, 26, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
-    text(bagName(w), x + 9, 25, { bold: true, size: 14 }); text('Lv ' + (w === 'player' ? heroLvl() : hLvl(w)), x + tw - 8, 27, { size: 11, color: UI.dim, align: 'right' }); BAG._who.push({ x, y: 20, w: tw, h: 26, who: w }); x += tw + 6; } }
-  if (bagWho().length < 5) text(SET.mobile ? 'Tap a name' : 'Q / E: previous / next', 924, 27, { align: 'right', size: 12, color: '#ecd9ae' });
-  const box = (bx, by, bw, bh, title, sub) => { ctx.fillStyle = vgrad(by, by + bh, [[0, '#ead7a6'], [0.2, '#e6d19c'], [1, '#dcc48a']]); rr(bx, by, bw, bh, 7); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#a8803e'; ctx.stroke(); ctx.fillStyle = 'rgba(90,55,20,.10)'; rr(bx + 1, by + 1, bw - 2, 5, 4); ctx.fill(); if (title) text(title, bx + 10, by + 8, { bold: true, size: 14 }); if (sub) text(sub, bx + bw - 10, by + 11, { align: 'right', size: 11, color: UI.dim }); };
+  ctx.fillStyle = 'rgba(20,12,6,.62)'; ctx.fillRect(0, 0, VW, VH); BAG._b0 = buttons.length; const ACC = '#9a5b2a', INK = '#2a1c12', DIM = '#7a6848', HEAD = '#4a2b14'; bookSpread(20, 8, 920, 580, 'Items', ACC, 868);      // v0.40.6: the book look
+  BAG._who = []; { let x = 126; for (const w of bagWho()) { const on = w === who, tw = 106; if (x < 488 && x + tw > 472) x = 494; ctx.fillStyle = on ? ACC : 'rgba(90,60,30,.13)'; rr(x, 30, tw, 24, 4); ctx.fill(); if (!on) { ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(90,60,30,.35)'; ctx.stroke(); }
+    text(bookClip(bagName(w), tw - 46, `${on ? 'bold ' : ''}13px ${FONT}`), x + 8, 35, { bold: on, size: 13, color: on ? '#f9f1da' : INK }); text('Lv ' + (w === 'player' ? heroLvl() : hLvl(w)), x + tw - 7, 37, { size: 11, color: on ? '#f1dfb6' : DIM, align: 'right' }); BAG._who.push({ x, y: 30, w: tw, h: 24, who: w }); x += tw + 6; } }
+  if (bagWho().length < 5) text(SET.mobile ? 'Tap a name' : 'Q / E: previous / next', 856, 36, { align: 'right', size: 12, color: DIM });
+  const box = (bx, by, bw, bh, title, sub) => { ctx.fillStyle = 'rgba(90,60,30,.07)'; rr(bx, by, bw, bh, 6); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(90,60,30,.38)'; ctx.stroke(); if (title) text(title, bx + 10, by + 8, { bold: true, size: 14, color: HEAD }); if (sub) text(sub, bx + bw - 10, by + 11, { align: 'right', size: 11, color: DIM }); };
   const cells = BAG._cells = [];
-  const cell = (zi, i, cx, cy, s, c, per) => { const on = BAG.z === zi && BAG.i === i, H = BAG.hold, hd = H && (H.pouch ? curK === 'pouch' && c && c.id === H.pouch : H.who === who && H.k === curK && H.i === i); ctx.fillStyle = hd ? '#cfe3f7' : on ? UI.sel : UI.white; rr(cx, cy, s, s, 5); ctx.fill(); ctx.lineWidth = on || hd ? 2.5 : 1.5; ctx.strokeStyle = hd ? UI.blue : on ? '#a8650a' : '#8a6a3a'; ctx.stroke();
-    if (c) { const pad = Math.max(3, Math.round(s * 0.14)); if (item(c.id).sprite) drawSpr(item(c.id).sprite, cx + pad, cy + pad - 2, s - pad * 2); if (c.n > 1 || per > 1) text(String(c.n), cx + s - 3, cy + s - 13, { align: 'right', bold: true, size: 11, color: per > 1 && c.n >= per ? UI.red : UI.text }); }
+  const cell = (zi, i, cx, cy, s, c, per) => { const on = BAG.z === zi && BAG.i === i, H = BAG.hold, hd = H && (H.pouch ? curK === 'pouch' && c && c.id === H.pouch : H.who === who && H.k === curK && H.i === i); ctx.fillStyle = hd ? '#cfe3f7' : on ? '#f3d58a' : '#fbf5e2'; rr(cx, cy, s, s, 5); ctx.fill(); ctx.lineWidth = on || hd ? 2.5 : 1; ctx.strokeStyle = hd ? UI.blue : on ? '#a8650a' : '#8a6a3a'; ctx.stroke();
+    if (c) { const pad = Math.max(3, Math.round(s * 0.14)); if (item(c.id).sprite) drawSpr(item(c.id).sprite, cx + pad, cy + pad - 2, s - pad * 2); if (c.n > 1 || per > 1) text(String(c.n), cx + s - 3, cy + s - 13, { align: 'right', bold: true, size: 11, color: per > 1 && c.n >= per ? UI.red : INK }); }
     cells.push({ z: zi, i, x: cx, y: cy, w: s, h: s }); };
   const grid = (zi, z, gx, gy, s, cols) => { curK = z.k; for (let i = 0; i < z.slots; i++) cell(zi, i, gx + (i % cols) * (s + 4), gy + Math.floor(i / cols) * (s + 4), s, z.cells[i], z.k === 'pouch' ? z.per : stackOf((z.cells[i] || {}).id || '', z.per)); return Math.ceil(z.slots / cols) * (s + 4); };
-  // left: gear
-  box(36, 68, 252, 508, 'Gear'); { const eq = eqOf(who); let y = 96; for (const sl of D.equipSlots || []) { const id = eq[sl.id]; ctx.fillStyle = UI.white; rr(48, y, 30, 30, 5); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#8a6a3a'; ctx.stroke(); if (id && item(id).sprite) drawSpr(item(id).sprite, 51, y + 3, 24);
-      text(sl.name, 86, y, { size: 12, color: UI.dim }); text(id ? item(id).name : 'empty', 86, y + 14, { size: 13, bold: !!id, color: id ? UI.text : UI.dim }); y += 36; }
-    const u = me ? null : helperUnit(who); y += 6; text(me ? `Health ${G.hp} / ${maxHp()}` : `Health ${u.maxHp}`, 48, y, { size: 13 }); text(`Attack ${me ? playerAtk() : u.atk}    Defence ${me ? playerDef() : u.def}`, 48, y + 18, { size: 13 }); if (me) text(`Spell power x${spellMult().toFixed(2)}`, 48, y + 36, { size: 13 });
-    const [us, tot] = slotsUsed(who); text(`Carrying: ${us} of ${tot} slots`, 48, y + 58, { size: 12, color: us > tot ? UI.red : UI.dim });
-    button(48, 534, 150, 30, SET.mobile ? 'Change gear' : 'Change gear (C)', () => bagKey('c')); }
-  // middle: the pouch, then bag slots, the thing under the cursor, and messages
-  box(298, 68, 300, 250, me ? 'Reagent pouch' : 'Carrying for the party', me ? 'spells use only what is here' : '');
-  if (me) { const zi = 0, z = Z[0], sp = pouchSpec(); let y = 96; if (!sp) text('No pouch worn. Wear one from Gear.', 310, y, { size: 13, color: UI.red }); else { y += grid(zi, z, 310, y, 40, 6); const p = eqOf('player').pouch; text(`${item(p).name}: ${sp.slots > 90 ? 'any number of kinds' : sp.slots + ' kinds'}, ${sp.per > 900 ? 'no limit' : sp.per} of each`, 310, y, { size: 12, color: UI.dim }); y += 18; }
-    text('Casts left', 310, y, { bold: true, size: 13 }); y += 18; const sps = (G.spells || []).map(s => D.spells[s]).filter(s => s && Object.keys(s.reagents || {}).length); let lack = null;
-    sps.slice(0, 10).forEach((s, i) => { const n = castsLeft(s), cx = 310 + (i % 2) * 146, cy = y + Math.floor(i / 2) * 17; text(s.name.length > 13 ? s.name.slice(0, 12) + '.' : s.name, cx, cy, { size: 12 }); text('x' + n, cx + 128, cy, { size: 12, bold: true, align: 'right', color: n >= 3 ? UI.green : UI.red }); if (!n && !lack) lack = s; });
-    y += Math.ceil(Math.min(10, sps.length) / 2) * 17 + 4; if (lack) { const miss = Object.entries(lack.reagents).find(([id, n]) => pouchCount(id) < n)[0]; text(`${lack.name}: no ${item(miss).name} in the pouch`, 310, Math.min(y, 298), { size: 12, color: UI.red }); }
-  } else { let y = 100; for (const l of wrap(`${bagName(who)} casts without reagents. What ${bagName(who)} carries counts for quests, and anything you cannot hold goes into these bags.`, 276, 13)) { text(l, 310, y, { size: 13 }); y += 18; } }
-  box(298, 326, 300, 250, 'Bag slots'); { let y = 352; const mine = bagsOf(who); BAG._bags = []; for (let i = 0; i < Math.max(BG().bagSlots || 3, mine.length); i++) { const b = mine[i]; BAG._bags.push({ x: 304, y: y - 2, w: 288, h: 19, i }); text(String(i + 1), 310, y, { size: 13, color: UI.dim }); text(b ? item(b).name : 'empty: buy a bag at the Home Center', 330, y, { size: 13, color: b ? UI.text : UI.dim }); if (b) text(`${item(b).bag.slots} slots`, 586, y, { size: 12, align: 'right', color: UI.dim }); y += 20; }
-    y += 6; const z = Z[BAG.z], c = z && z.cells[BAG.i]; if (c) { text(`${item(c.id).name} x${z.k === 'pouch' ? c.n : invOf(who)[c.id] || c.n}`, 310, y, { bold: true, size: 14 }); y += 20; for (const l of wrap(itemDesc(c.id), 276, 12).slice(0, 4)) { text(l, 310, y, { size: 12, color: UI.dim }); y += 15; } } else { text('Empty slot', 310, y, { size: 13, color: UI.dim }); y += 20; }
-    if (BAG.msg) { const ls = wrap(BAG.msg, 262, 13).slice(0, 3), h = ls.length * 17 + 12, by = Math.min(Math.max(y + 6, 480), 566 - h); const bad = /No room|cannot|does not|Only |full|first|Nothing|Nobody|taken|stayed|would not|Empty the/i.test(BAG.msg); ctx.fillStyle = UI.white; ctx.fillRect(310, by, 276, h); ctx.lineWidth = 2; ctx.strokeStyle = bad ? UI.red : UI.border; ctx.strokeRect(310, by, 276, h); ls.forEach((l, i) => text(l, 318, by + 6 + i * 17, { size: 13, color: i || !bad ? UI.text : UI.red, bold: !i && bad })); }
-    else for (const [i, l] of wrap((SET.mobile ? 'Tap a bag above to hand it to someone.' : 'Click a bag above (or B) to hand it to someone.') + ' Build materials (timber, stone, sailcloth) stay in ship holds and the storehouse.', 276, 12).entries()) text(l, 310, 528 + i * 14, { size: 12, color: UI.dim }); }
-  // right: pockets, cases and bags
-  { const R0 = me ? 1 : 0, zs = Z.slice(R0), cols = 6, rows = zs.reduce((a, z) => a + Math.ceil(z.slots / cols), 0), s = Math.max(22, Math.min(44, Math.floor((500 - zs.length * 24) / Math.max(1, rows)) - 4)); let y = 68;
-    box(608, 68, 316, 508, '');
-    zs.forEach((z, k) => { text(z.name, 620, y + 8, { bold: true, size: 13, color: z.k === 'over' ? UI.red : UI.text }); text(z.k === 'over' ? 'send, use or drop these' : `${z.slots} slots, ${z.per} per slot`, 912, y + 9, { align: 'right', size: 12, color: UI.dim }); y += 26; y += grid(R0 + k, z, 620 + Math.max(0, Math.floor((292 - cols * (s + 4)) / 2)), y, s, cols) - 2; }); }
+  // left page: gear, then the bag slots with the thing under the cursor and messages
+  box(46, 68, 206, 498, 'Gear'); { const eq = eqOf(who); let y = 96; for (const sl of D.equipSlots || []) { const id = eq[sl.id]; ctx.fillStyle = '#fbf5e2'; rr(56, y, 30, 30, 5); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#8a6a3a'; ctx.stroke(); if (id && item(id).sprite) drawSpr(item(id).sprite, 59, y + 3, 24);
+      text(sl.name, 94, y, { size: 12, color: DIM }); text(id ? bookClip(item(id).name, 150, `bold 13px ${FONT}`) : 'empty', 94, y + 14, { size: 13, bold: !!id, color: id ? INK : DIM }); y += 36; }
+    const u = me ? null : helperUnit(who); y += 6; text(me ? `Health ${G.hp} / ${maxHp()}` : `Health ${u.maxHp}`, 56, y, { size: 13, color: INK }); text(`Attack ${me ? playerAtk() : u.atk}    Defence ${me ? playerDef() : u.def}`, 56, y + 18, { size: 13, color: INK }); if (me) text(`Spell power x${spellMult().toFixed(2)}`, 56, y + 36, { size: 13, color: INK });
+    const [us, tot] = slotsUsed(who); text(`Carrying: ${us} of ${tot} slots`, 56, y + 58, { size: 12, color: us > tot ? UI.red : DIM });
+    button(56, 526, 150, 30, SET.mobile ? 'Change gear' : 'Change gear (C)', () => bagKey('c')); }
+  box(260, 68, 208, 498, 'Bag slots'); { let y = 96; const mine = bagsOf(who); BAG._bags = []; let gap = false; for (let i = 0; i < Math.max(BG().bagSlots || 3, mine.length); i++) { const b = mine[i]; if (!b) gap = true; BAG._bags.push({ x: 264, y: y - 2, w: 200, h: 19, i }); text(String(i + 1), 270, y, { size: 13, color: DIM }); text(b ? bookClip(item(b).name, 118, `13px ${FONT}`) : 'empty', 288, y, { size: 13, color: b ? INK : DIM }); if (b) text(`${item(b).bag.slots} slots`, 458, y, { size: 12, align: 'right', color: DIM }); y += 20; }
+    y += 4; ctx.fillStyle = 'rgba(90,60,30,.3)'; ctx.fillRect(270, y, 188, 1); y += 10; const z = Z[BAG.z], c = z && z.cells[BAG.i]; if (c) { if (item(c.id).sprite) { ctx.fillStyle = 'rgba(90,60,30,.1)'; rr(270, y, 44, 44, 5); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(90,60,30,.45)'; ctx.stroke(); drawSpr(item(c.id).sprite, 276, y + 6, 32); }
+        const nm = wrap(item(c.id).name, 136, 14).slice(0, 2); nm.forEach((l, i) => text(l, 322, y + 2 + i * 17, { bold: true, size: 14, color: HEAD })); text('x' + (z.k === 'pouch' ? c.n : invOf(who)[c.id] || c.n), 322, y + 4 + nm.length * 17, { size: 12, color: DIM }); y += 54; for (const l of wrap(itemDesc(c.id), 188, 12).slice(0, 7)) { text(l, 270, y, { size: 12, color: INK }); y += 15; } } else { text('Empty slot', 270, y, { size: 13, color: DIM }); y += 20; }
+    if (BAG.msg) { const ls = wrap(BAG.msg, 172, 13).slice(0, 5), h = ls.length * 17 + 12, by = Math.min(Math.max(y + 6, 430), 558 - h); const bad = /No room|cannot|does not|Only |full|first|Nothing|Nobody|taken|stayed|would not|Empty the/i.test(BAG.msg); ctx.fillStyle = '#fbf5e2'; rr(270, by, 188, h, 4); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = bad ? UI.red : '#8a6a3a'; ctx.stroke(); ls.forEach((l, i) => text(l, 278, by + 6 + i * 17, { size: 13, color: i || !bad ? INK : UI.red, bold: !i && bad })); }
+    else { const ls = wrap((SET.mobile ? 'Tap a bag above to hand it to someone.' : 'Click a bag above (or B) to hand it to someone.') + (gap ? ' Buy bags at the Home Center.' : '') + ' Build materials (timber, stone, sailcloth) stay in ship holds and the storehouse.', 188, 12), y0 = Math.max(y + 8, 558 - ls.length * 14); ls.forEach((l, i) => { if (y0 + i * 14 < 556) text(l, 270, y0 + i * 14, { size: 12, color: DIM }); }); } }
+  // right page: the pouch and what it will cast, then pockets, cases and bags
+  box(494, 68, 420, 180, me ? 'Reagent pouch' : 'Carrying for the party', me ? 'spells use only what is here' : '');
+  if (me) { const zi = 0, z = Z[0], sp = pouchSpec(); let y = 96; if (!sp) { text('No pouch worn.', 506, y, { size: 13, color: UI.red }); text('Wear one from Gear.', 506, y + 18, { size: 13, color: UI.red }); y += 40; } else { y += grid(zi, z, 506, y, 32, 7) + 2; const p = eqOf('player').pouch; text(bookClip(`${item(p).name}: ${sp.slots > 90 ? 'any number of kinds' : sp.slots + ' kinds'}, ${sp.per > 900 ? 'no limit' : sp.per} of each`, 252, `12px ${FONT}`), 506, y, { size: 12, color: DIM }); y += 18; }
+    text('Casts left', 772, 96, { bold: true, size: 13, color: HEAD }); const sps = (G.spells || []).map(s => D.spells[s]).filter(s => s && Object.keys(s.reagents || {}).length); let lack = null;
+    sps.slice(0, 8).forEach((s, i) => { const n = castsLeft(s), cy = 115 + i * 15; text(bookClip(s.name, 100, `12px ${FONT}`), 772, cy, { size: 12, color: INK }); text('x' + n, 902, cy, { size: 12, bold: true, align: 'right', color: n >= 3 ? UI.green : UI.red }); }); sps.forEach(s => { if (!castsLeft(s) && !lack) lack = s; });
+    if (lack) { const miss = Object.entries(lack.reagents).find(([id, n]) => pouchCount(id) < n)[0]; wrap(`${lack.name}: no ${item(miss).name} in the pouch`, 252, 12).slice(0, 2).forEach((l, i) => { if (y + i * 14 < 236) text(l, 506, y + i * 14, { size: 12, color: UI.red }); }); }
+  } else { let y = 98; for (const l of wrap(`${bagName(who)} casts without reagents. What ${bagName(who)} carries counts for quests, and anything you cannot hold goes into these bags.`, 396, 13)) { text(l, 506, y, { size: 13, color: INK }); y += 18; } }
+  { const R0 = me ? 1 : 0, zs = Z.slice(R0), cols = 9, rows = zs.reduce((a, z) => a + Math.ceil(z.slots / cols), 0), s = Math.max(20, Math.min(40, Math.floor((300 - zs.length * 24) / Math.max(1, rows)) - 4)); let y = 256;
+    box(494, 256, 420, 310, '');
+    zs.forEach((z, k) => { text(z.name, 506, y + 8, { bold: true, size: 13, color: z.k === 'over' ? UI.red : HEAD }); text(z.k === 'over' ? 'send, use or drop these' : `${z.slots} slots, ${z.per} per slot`, 902, y + 9, { align: 'right', size: 12, color: DIM }); y += 26; y += grid(R0 + k, z, 506, y, s, cols) - 2; }); }
   ctx.fillStyle = '#17100a'; ctx.fillRect(0, VH - 34, VW, 34);
   if (SET.mobile) { text('Tap: pick up, then tap where it goes', 24, VH - 25, { size: 13, color: '#fff4c8' }); text('Hold an item: use, send, split, pouch, drop', 290, VH - 25, { size: 13, bold: true, color: '#f2c862' });      // v0.39.12
     if (who === 'player') button(646, VH - 31, 120, 28, 'Fill pouch', () => bagKey('f')); button(776, VH - 31, 160, 28, BAG.hold ? 'Put it back' : 'Close', () => bagKey('escape')); }
@@ -101554,6 +101554,17 @@ function renderDialog() {
 const MENU_ICON = { 'Resume': 'i_travel_boots', 'Save game': 'i_ledger', 'Load last save': 'i_scroll_return', 'Save files': 'i2_travel_sack', 'Settings': 'i_glyphstone', 'Export save file': 'i_scroll_blank', 'Import save file': 'i_scroll_charm', 'Controls': 'i_leather_gloves', 'Check for updates': 'i_phoenix', 'Open the game wiki': 'i_scroll_enhancement', 'Join the Discord': 'i_lucky_coin', 'Quit to title': 'i_tricorne',
   'Talent trees': 'i_starstone', 'Weapon specialty': 'i_steel_sword', 'Herbalism': 'i_jadeleaf', 'Negotiating': 'i_lucky_coin', 'Sailing': 'i_boat', 'Alchemy': 'i_potion', 'Wardcraft': 'i_ward_wolf', 'Tactics': 'i_pike', 'Commerce': 'i_ledger', 'Navigation': 'i_sea_boots', 'Scribing': 'i_scroll_blank' };
 function menuIcon(it) { if (it.icon) return it.icon; const k = MENU_ICON[String(it.label || '').replace(/\s*\(.*$/, '').replace(/\s+\*.*$/, '').trim()]; return k && D.icons && D.icons.at[k] != null ? k : null; }      // v0.39.76
+function bookSpread(x, y, W, H, title, ACC, ribX) {      // v0.40.6: the open book of renderBookMenu, for the screens that draw themselves (Items, Equipment)
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(x + 4, y + 8, W, H, 12); ctx.fill(); ctx.fillStyle = vgrad(y, y + H, [[0, '#6b4222'], [1, '#3f2412']]); rr(x, y, W, H, 12); ctx.fill(); ctx.strokeStyle = '#2a1c16'; ctx.lineWidth = 2; ctx.stroke(); ctx.strokeStyle = 'rgba(232,190,104,.55)'; ctx.lineWidth = 1; rr(x + 5, y + 5, W - 10, H - 10, 9); ctx.stroke();
+  const PX = x + 14, PY = y + 12, PW = W - 28, PH = H - 26, HW = PW / 2;
+  ctx.fillStyle = '#cdb88a'; ctx.fillRect(PX + 3, PY + PH, PW - 6, 4); ctx.fillStyle = '#e0cfa2'; ctx.fillRect(PX + 1, PY + PH - 1, PW - 2, 3);
+  ctx.fillStyle = vgrad(PY, PY + PH, [[0, '#f9f1da'], [1, '#eddcb2']]); rr(PX, PY, PW, PH, 4); ctx.fill();
+  { const g = ctx.createLinearGradient(PX + HW - 26, 0, PX + HW + 26, 0); g.addColorStop(0, 'rgba(90,60,30,0)'); g.addColorStop(0.5, 'rgba(90,60,30,.3)'); g.addColorStop(1, 'rgba(90,60,30,0)'); ctx.fillStyle = g; ctx.fillRect(PX + HW - 26, PY, 52, PH); ctx.fillStyle = 'rgba(60,36,16,.45)'; ctx.fillRect(PX + HW - 0.5, PY, 1, PH); }
+  if (ribX != null) { ctx.fillStyle = ACC; ctx.beginPath(); ctx.moveTo(ribX, y + 2); ctx.lineTo(ribX + 16, y + 2); ctx.lineTo(ribX + 16, y + 58); ctx.lineTo(ribX + 8, y + 49); ctx.lineTo(ribX, y + 58); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(ribX + 1, y + 2, 3, 49); }
+  text(title, PX + 22, PY + 11, { bold: true, size: 22, color: '#4a2b14' }); ctx.fillStyle = ACC; ctx.fillRect(PX + 22, PY + 40, HW - 52, 2); ctx.fillStyle = 'rgba(90,60,30,.3)'; ctx.fillRect(PX + 22, PY + 43, HW - 52, 1);
+  return { PX, PY, PW, PH, HW };
+}
+function bookClip(str, w, font) { ctx.font = font; if (ctx.measureText(str).width <= w) return str; let t = str; while (t.length > 4 && ctx.measureText(t + '...').width > w) t = t.slice(0, -1); return t.trimEnd() + '...'; }
 function renderBookMenu(m) {      // v0.39.76: an open book. The list on the left page, the chosen entry written out on the right
   const items = menuItems(m), maxRows = m.tabs ? 10 : 11, rowH = 30; if (m.index >= items.length) m.index = items.length - 1; if (m.index < m.scroll) m.scroll = m.index; if (m.index >= m.scroll + maxRows) m.scroll = m.index - maxRows + 1;
   const W = 860, H = 470, x = (VW - W) / 2; let y = Math.max(MASTER ? (SET.mobile ? 28 : MB + 8) : 10, (VH - H) / 2 - 10); if (y + H > VH - (MASTER ? 34 : 6)) y = Math.max(MASTER ? 28 : 6, VH - (MASTER ? 34 : 6) - H);
@@ -101763,15 +101774,14 @@ function dollClick(c) {
 }
 function renderDoll() {
   const who = DOLL.who, st = dollStats(who), eq = eqOf(who);
-  panel(40, 20, 880, 584);
-  titleBand(40, 20, 880, 'Equipment');
+  const ACC = '#4f6272', INK = '#2a1c12', DIM = '#7a6848'; bookSpread(40, 20, 880, 584, 'Equipment', ACC, 822);      // v0.40.6: the book look
   // character tabs
-  DOLL._tabs = []; let tx = 220;
-  for (const w of dollWho()) { const nm = w === 'player' ? 'You' : D.helpers[w].name; ctx.font = `bold 15px ${FONT}`; const tw = ctx.measureText(nm).width + 24;
-    ctx.fillStyle = w === who ? UI.sel : UI.white; rr(tx, 34, tw, 28, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke();
-    text(nm, tx + tw / 2, 40, { bold: true, size: 15, align: 'center' }); DOLL._tabs.push({ x: tx, y: 34, w: tw, h: 28, who: w }); tx += tw + 8; }
-  text('< >  switch', tx + 6, 41, { size: 13, color: '#ecd9ae' });
-  DOLL._close = { x: 852, y: 32, w: 44, h: 30 }; ctx.fillStyle = UI.white; rr(852, 32, 44, 30, 6); ctx.fill(); ctx.stroke(); text('X', 874, 38, { bold: true, align: 'center' });
+  DOLL._tabs = []; let tx = 206;
+  for (const w of dollWho()) { const nm = w === 'player' ? 'You' : D.helpers[w].name; ctx.font = `bold 14px ${FONT}`; const tw = ctx.measureText(nm).width + 22;
+    if (tx < 488 && tx + tw > 472) tx = 494; const on = w === who; ctx.fillStyle = on ? ACC : 'rgba(90,60,30,.13)'; rr(tx, 42, tw, 25, 4); ctx.fill(); if (!on) { ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(90,60,30,.35)'; ctx.stroke(); }
+    text(nm, tx + tw / 2, 47, { bold: on, size: 14, align: 'center', color: on ? '#f9f1da' : INK }); DOLL._tabs.push({ x: tx, y: 42, w: tw, h: 25, who: w }); tx += tw + 8; }
+  if (tx < 720) text('< >  switch', tx + 6, 48, { size: 12, color: DIM });
+  DOLL._close = { x: 852, y: 40, w: 40, h: 28 }; ctx.fillStyle = '#fbf5e2'; rr(852, 40, 40, 28, 5); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#8a6a3a'; ctx.stroke(); text('X', 872, 46, { bold: true, size: 15, align: 'center', color: '#4a2b14' });
   // portrait: slowly turns and walks
   { const bk = pxpBackArt(who === 'player' ? 'tavern' : ['green', 'study', 'sea', 'stone'][wdHash(who.length, who.charCodeAt(0)) % 4]); ctx.save(); rr(180, 104, 200, 316, 10); ctx.clip(); const sm = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = false; ctx.drawImage(bk, 180, 104, 200, 316); ctx.imageSmoothingEnabled = sm;      // v0.39.43: a lit backdrop and a floor, like the portraits
     ctx.fillStyle = vgrad(300, 420, [[0, 'rgba(40,26,14,0)'], [0.25, 'rgba(40,26,14,.42)'], [1, 'rgba(28,18,10,.62)']]); ctx.fillRect(180, 300, 200, 120); ctx.fillStyle = 'rgba(255,236,190,.16)'; ctx.fillRect(180, 329, 200, 1); ctx.restore();
@@ -101782,13 +101792,13 @@ function renderDoll() {
   // slots
   (D.equipSlots || []).forEach((s, i) => {
     const r = slotRect(s, i), on = i === DOLL.slot, id = eq[s.id];
-    ctx.fillStyle = on ? UI.sel : UI.white; rr(r.x, r.y, r.w, r.h, 8); ctx.fill(); ctx.lineWidth = on ? 4 : 2; ctx.strokeStyle = UI.border; ctx.stroke();
+    ctx.fillStyle = on ? '#f3d58a' : '#fbf5e2'; rr(r.x, r.y, r.w, r.h, 7); ctx.fill(); ctx.lineWidth = on ? 3 : 1.5; ctx.strokeStyle = on ? '#a8650a' : '#8a6a3a'; ctx.stroke();
     if (id && D.items[id]) drawSpr(item(id).sprite, r.x + 8, r.y + 8, 48); else { ctx.globalAlpha = 0.25; text('+', r.x + 32, r.y + 18, { bold: true, size: 26, align: 'center' }); ctx.globalAlpha = 1; }
-    text(s.name, r.x + 32, r.y + r.h + 2, { size: 12, align: 'center', color: on ? UI.text : UI.dim, bold: on });
+    text(s.name, r.x + 32, r.y + r.h + 2, { size: 12, align: 'center', color: on ? '#4a2b14' : DIM, bold: on });
   });
   // stats
   const sx = 520; let y = 92;
-  text(st.name, sx, y, { bold: true, size: 18 });
+  text(st.name, sx, y, { bold: true, size: 19, color: '#4a2b14' });
   if (who === 'player') { text(`Level ${playerLvl()}`, sx + 120, y + 2, { bold: true, size: 15, color: UI.blue }); if (totalUnspent()) text(`${totalUnspent()} skill point${totalUnspent() === 1 ? '' : 's'} to spend (K)`, sx + 196, y + 3, { size: 12, color: UI.green, bold: true }); }
   else if (G.helpers[who]) text(`Level ${hLvl(who)}`, sx + 120, y + 2, { bold: true, size: 15, color: UI.blue });
   y += 30;
@@ -101811,12 +101821,12 @@ function renderDoll() {
   } else { y += 8; text('Companions use attack, defense, HP and move from gear.', sx, y, { size: 13, color: UI.dim }); }
   // selected slot details
   const s = (D.equipSlots || [])[DOLL.slot]; const cur = s && eq[s.id] && D.items[eq[s.id]];
-  ctx.fillStyle = UI.bg2; ctx.fillRect(sx, 404, 370, 2);
+  ctx.fillStyle = 'rgba(90,60,30,.3)'; ctx.fillRect(sx, 404, 370, 1);
   if (s) {
-    text(`${s.name}: ${cur ? cur.name : '(empty)'}`, sx, 414, { bold: true });
+    text(`${s.name}: ${cur ? cur.name : '(empty)'}`, sx, 414, { bold: true, color: '#4a2b14' });
     wrap(cur ? `${cur.desc || ''} ${gearSummary(cur) !== 'special' ? '[' + gearSummary(cur) + ']' : ''}` : (SET.mobile ? 'Tap the slot to equip something.' : 'Press Enter (or click the slot) to equip something.'), 370, 14).slice(0, 4).forEach((l, i) => text(l, sx, 440 + i * 18, { size: 14 }));
   }
-  text(SET.mobile ? 'Tap a slot to change it     Tap a name for another character     B: close' : 'Up/Down: slot   Enter: change   Backspace: remove   Left/Right: character   Esc: close', VW / 2, 576, { size: 13, align: 'center', color: UI.dim });
+  text(SET.mobile ? 'Tap a slot to change it' : 'Up/Down: slot   Enter: change   Backspace: remove', 267, 572, { size: 12, align: 'center', color: DIM }); text(SET.mobile ? 'Tap a name for another character     B: close' : 'Left/Right: character   Esc: close', 693, 572, { size: 12, align: 'center', color: DIM });      // v0.40.6: one line a page, clear of the gutter
 }
 
 // --- perks
