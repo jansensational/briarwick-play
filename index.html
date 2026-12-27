@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.4</title>
+<title>Reagents of Briarwick v0.40.5</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.4",
+  "version": "0.40.5",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -48937,7 +48937,9 @@ window.GAME_DATA = {
     "level": 12,
     "mult": 1.6,
     "levelPerDepth": 0.75
-   }
+   },
+   "oreDepth": 6,
+   "oreYield": 1.5
   },
   "sunken_grotto": {
    "name": "The Sunken Grotto",
@@ -48972,7 +48974,9 @@ window.GAME_DATA = {
     "mult": 1.75,
     "levelPerDepth": 0.75
    },
-   "boss": "corsair_captain"
+   "boss": "corsair_captain",
+   "oreDepth": 8,
+   "oreYield": 1.5
   },
   "iron_delve": {
    "name": "The Iron Delve",
@@ -49006,7 +49010,9 @@ window.GAME_DATA = {
     "level": 23,
     "mult": 1.75,
     "levelPerDepth": 0.75
-   }
+   },
+   "oreDepth": 10,
+   "oreYield": 5
   },
   "lava_tubes": {
    "name": "The Lava Tubes",
@@ -49036,7 +49042,9 @@ window.GAME_DATA = {
     "level": 28,
     "mult": 1.75,
     "levelPerDepth": 0.75
-   }
+   },
+   "oreDepth": 12,
+   "oreYield": 2.5
   }
  },
  "caveRules": {
@@ -102059,7 +102067,7 @@ function champDef(base) {
 }
 // caves: once warded the Miners' Guild works them and sells the goods in town
 function caveWarded(cid) { return !!(G.caveWarded || {})[cid]; }
-function guildPool(cid) { const cv = (D.caves || {})[cid] || {}; const lv = (cv.depth || 1) + (cv.offset || 0); return Object.keys(D.items).filter(id => ['metal', 'gem'].includes(D.items[id].type) && (D.items[id].minDepth || 1) <= lv); }
+function guildPool(cid) { const cv = (D.caves || {})[cid] || {}; const lv = (cv.depth || 1) + (cv.oreDepth == null ? cv.offset || 0 : cv.oreDepth); return Object.keys(D.items).filter(id => ['metal', 'gem'].includes(D.items[id].type) && (D.items[id].minDepth || 1) <= lv); }
 function guildTick() { G.guild = G.guild || {}; for (const cid of Object.keys(G.caveWarded || {})) { const st = G.guild[cid] = G.guild[cid] || {}; const pool = guildPool(cid); for (let i = 0; i < (WR().guildDaily || 3) && pool.length; i++) { const it = pool[Math.floor(Math.random() * pool.length)]; st[it] = Math.min(WR().guildCap || 12, (st[it] || 0) + 1 + Math.floor(Math.random() * 2)); } } }
 function guildFor(shop) { const out = {}; for (const [cid, cv] of Object.entries(D.caves || {})) if (cv.guildShop === shop && caveWarded(cid)) for (const [it, n] of Object.entries((G.guild || {})[cid] || {})) if (n > 0) out[it] = { cid, n }; return out; }
 
@@ -102467,14 +102475,14 @@ async function mine(tx, ty, kind) {
   if (caveWarded(R.map.caveId)) return say('', ['A Miners\' Guild seal is stamped on the rock: these seams belong to the Guild now. Their ore is sold in town.']);
   if (R.enemies.length) return say('', ['Too dangerous to dig while monsters prowl this level. Clear it first!']);
   const key = R.mapId + ':' + tx + ',' + ty; G.mined = G.mined || {}; if (G.mined[key]) return say('', ['Already picked clean.']);
-  G.mined[key] = 1; const cv = (D.caves || {})[R.map.caveId] || {}; const lv = R.map.level + (cv.offset || 0);
+  G.mined[key] = 1; const cv = (D.caves || {})[R.map.caveId] || {}; const lv = R.map.level + (cv.oreDepth == null ? cv.offset || 0 : cv.oreDepth);      // v0.40.5: oreDepth, the rock's own depth
   const pool = Object.entries(D.items).filter(([, it]) => it.type === (kind === 'ore' ? 'metal' : 'gem') && (it.minDepth || 1) <= lv);
   if (!pool.length) return;
   const wts = pool.map(([, it]) => 1 / (1 + Math.max(0, (it.minDepth || 1) - 1) * 0.35) + Math.max(0, lv - (it.minDepth || 1)) * 0.05);
   let roll = Math.random() * wts.reduce((a, b) => a + b, 0), idx = 0; while (roll > wts[idx] && idx < wts.length - 1) { roll -= wts[idx]; idx++; }
-  const id = pool[idx][0]; const n = 1 + (Math.random() < 0.3 ? 1 : 0) + (Math.random() < 0.05 * skillLvl('herbalism') ? 1 : 0);
-  { const fit = roomAll(id, n); if (fit <= 0) { delete G.mined[key]; return say('', [noRoom(id, n)]); } add(id, Math.min(n, fit), true); }
-  AU.sfx('pickup'); toast(`+${n} ${item(id).name}`, UI.green); G.time += 15;
+  const id = pool[idx][0]; const n0 = (1 + (Math.random() < 0.3 ? 1 : 0) + (Math.random() < 0.05 * skillLvl('herbalism') ? 1 : 0)) * (cv.oreYield || 1), n = Math.floor(n0) + (Math.random() < n0 - Math.floor(n0) ? 1 : 0);      // v0.40.5: oreYield, a rich seam
+  const fit = roomAll(id, n), got = Math.min(n, fit); if (fit <= 0) { delete G.mined[key]; return say('', [noRoom(id, n)]); } add(id, got, true);
+  AU.sfx('pickup'); toast(`+${got} ${item(id).name}` + (got < n ? ` (no room for ${n - got} more)` : ''), UI.green); G.time += 15;
 }
 // ---- the fleet: G.fleet = [{ uid, type, name, hull, upg: {sails, plate, shield}, hold: {}, navigator, captain, route, orders, away }]
 function SHP() { return D.ships || { types: {}, upgrades: {} }; }
