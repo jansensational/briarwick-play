@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.11</title>
+<title>Reagents of Briarwick v0.40.12</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.11",
+  "version": "0.40.12",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -101871,6 +101871,40 @@ function wdLife(mp, V, px, py, add, sqAt, xA, xB, yA, yB) {      // v0.39.61: sm
     else if ((ch === '~' || ch === 'W') && r < 0.035 && !wx) { const per = 5 + r * 200, ph = ((t + r * 900) % per) / 1.6; if (ph > 1 && !SET.still) continue; const k = SET.still ? 0.5 : ph;
       add(y + 0.5, () => { const [fx, fy] = V.pt(x + 0.5, y + 0.5), sq = sqAt(y); ctx.strokeStyle = `rgba(220,236,250,${(0.5 * (1 - k)).toFixed(3)})`; ctx.lineWidth = Math.max(1, sq / 24); ctx.beginPath(); ctx.ellipse(fx, fy, sq * (0.12 + 0.36 * k), sq * (0.05 + 0.15 * k), 0, 0, 7); ctx.stroke(); }); } }
 }
+// v0.40.12: gulls drawn to the standard of the plaza birds. Seen from above and a little behind, flying to the right:
+// long bent wings (grey above, white trailing edge, black tips with a white spot), white body and tail, yellow bill.
+// wdGullArt(f) is one of WD_GULL_N wing positions, from the bottom of the beat (0) to the top; made once each.
+const WD_GULL_N = 9, WD_GULL_C = {}, WD_GULL_W = 23, WD_GULL_H = 43;
+function wdGullArt(f, shadow) { const key = f + (shadow ? 's' : ''); if (WD_GULL_C[key]) return WD_GULL_C[key];
+  const W = WD_GULL_W, H = WD_GULL_H, cy = 22, ph = (-34 + 84 * f / (WD_GULL_N - 1)) * Math.PI / 180, co = Math.cos(ph), si = Math.sin(ph), L = 18, px = [];
+  for (let i = 0; i < W * H; i++) px.push(null); const put = (x, y, c) => { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < W && y < H) px[y * W + x] = c; };
+  const wing = near => { for (let k = 0; k <= 90; k++) { const s = k / 90, bx = 12 + (s < 0.38 ? 2 * (s / 0.38) : 2 - 6.4 * Math.pow((s - 0.38) / 0.62, 1.15)), dy = (near ? 1 : -1) * s * L * co - si * s * L * 0.55, chord = s > 0.88 ? 1.6 : 4.8 - 2.6 * s, under = near ? ph > 0.42 : ph < -0.3;
+      for (let c = 0; c <= chord * 4; c++) { const q = c / (chord * 4), x = bx + 1 - q * chord;      // q: 0 at the leading edge, 1 at the trailing edge
+        put(x, cy + dy, s > 0.8 ? (s > 0.9 && q < 0.5 ? '#f4f4ee' : '#2e3038') : under ? (q > 0.7 ? '#c9ced6' : '#eceee8') : q > 0.82 ? '#f4f4ee' : q < 0.3 ? '#aab2be' : (near ? '#8f98a6' : '#99a2b0')); } } };
+  wing(false);
+  for (const [x, y, c] of [[4, 16, '#dfe2e2'], [5, 16, '#f4f4ee'], [4, 17, '#f4f4ee'], [5, 17, '#f4f4ee'], [3, 17, '#dfe2e2'], [4, 18, '#dfe2e2'], [5, 18, '#f4f4ee'], [6, 16, '#f4f4ee'], [6, 17, '#f4f4ee'], [6, 18, '#e4e6e4'],      // the tail, a short fan
+    [7, 16, '#f4f4ee'], [8, 16, '#f4f4ee'], [7, 17, '#f4f4ee'], [7, 18, '#dfe2e2'], [8, 18, '#dfe2e2'], [8, 17, '#aab2be'], [9, 17, '#99a2b0'], [10, 17, '#99a2b0'], [11, 17, '#aab2be'], [12, 17, '#aab2be'], [13, 17, '#c9ced6'],      // the body: a grey back between the wings
+    [9, 16, '#aab2be'], [10, 16, '#aab2be'], [11, 16, '#aab2be'], [12, 16, '#c9ced6'], [13, 16, '#f4f4ee'], [9, 18, '#dfe2e2'], [10, 18, '#c9ced6'], [11, 18, '#c9ced6'], [12, 18, '#dfe2e2'], [13, 18, '#e4e6e4'],
+    [14, 16, '#f4f4ee'], [15, 16, '#f4f4ee'], [14, 17, '#f4f4ee'], [15, 17, '#f4f4ee'], [16, 17, '#f4f4ee'], [14, 18, '#e4e6e4'], [15, 18, '#e4e6e4'], [16, 16, '#f4f4ee'], [16, 18, '#dfe2e2'], [17, 17, '#f4f4ee'], [17, 16, '#f4f4ee'],      // neck and head
+    [16, 16, '#141018'], [18, 17, '#e8b040'], [19, 17, '#e8b040'], [20, 17, '#c8642c'], [18, 16, '#f4f4ee']]) put(x, y + cy - 17, c);
+  wing(true);
+  const c = document.createElement('canvas'); c.width = W + 2; c.height = H + 2; const g = c.getContext('2d');
+  if (shadow) { g.fillStyle = '#080a1e'; px.forEach((v, i) => { if (v) g.fillRect(i % W + 1, (i / W | 0) + 1, 1, 1); }); return (WD_GULL_C[key] = c); }
+  g.fillStyle = 'rgba(42,28,22,.6)'; px.forEach((v, i) => { if (v) g.fillRect(i % W, i / W | 0, 3, 3); });      // the dark-brown rim, as on the other birds
+  px.forEach((v, i) => { if (v) { g.clearRect(i % W + 1, (i / W | 0) + 1, 1, 1); g.fillStyle = v; g.fillRect(i % W + 1, (i / W | 0) + 1, 1, 1); } });
+  return (WD_GULL_C[key] = c); }
+let WD_GULL_T = null;
+function wdGullLit(f, lit) {      // the gull in the hour's light: they fly above the lit ground, so they take the colour of the hour themselves
+  const im = wdGullArt(f); if (!lit || (lit[0] > 248 && lit[1] > 240 && lit[2] > 225)) return im; const c = WD_GULL_T || (WD_GULL_T = document.createElement('canvas')); c.width = im.width; c.height = im.height; const g = c.getContext('2d');
+  g.drawImage(im, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = `rgb(${lit[0]},${lit[1]},${lit[2]})`; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'destination-in'; g.drawImage(im, 0, 0); g.globalCompositeOperation = 'source-over'; return c; }
+function wdGulls(t, px, py, sq) {      // four gulls cross the harbour sky, each on its own line: a few wing-beats, then a long glide
+  const wrap = (v, m) => ((v % m) + m) % m, u = Math.max(1, Math.round(sq / 32)), lit = lightOn() && G ? hourLight((G.time / 60) % 24).map(v => Math.round(v * 0.72 + 255 * 0.28)) : null;      // white feathers keep some of their own brightness ctx.save(); ctx.imageSmoothingEnabled = false;
+  for (let i = 0; i < 4; i++) { const dir = i % 2 ? -1 : 1, sp = 34 + i * 7, X = Math.round(wrap(dir * t * sp + i * 420 - px * sq, VW + 300) - 150), Y = Math.round(wrap(70 + i * 150 - py * sq, VH + 240) - 120 + Math.sin(t * 0.5 + i * 2) * 26);
+    const per = 4.6 + i * 0.7, c = (t + i * 1.9) % per, beat = c < 1.5 ? Math.sin(c / 0.5 * 2 * Math.PI) : 0, hold = 0.5 + 0.06 * Math.sin(t * 0.8 + i),      // three beats, then wings held just above level
+      f = SET.still ? 4 : Math.max(0, Math.min(WD_GULL_N - 1, Math.round((c < 1.5 ? 0.45 + 0.5 * beat : hold) * (WD_GULL_N - 1)))), high = 2.2 + 0.5 * (i % 3);
+    ctx.globalAlpha = 0.13; ctx.drawImage(wdGullArt(f, true), X - 9 * u + Math.round(dir * 0), Y + Math.round(high * sq), (WD_GULL_W + 2) * u * 0.8, (WD_GULL_H + 2) * u * 0.5);      // its shadow on the ground far below, squashed
+    ctx.globalAlpha = 1; ctx.save(); ctx.translate(X, Y); if (dir < 0) ctx.scale(-1, 1); ctx.drawImage(wdGullLit(f, lit), -12 * u, -23 * u, (WD_GULL_W + 2) * u, (WD_GULL_H + 2) * u); ctx.restore(); }
+  ctx.restore(); }
 function wdSky(mp, V, px, py) {      // v0.39.61: over the hour's light: weather, fireflies, gulls, falling leaves and petals
   if (!G || R.scene === 'title') return; const t = SET.still ? 0.4 : R.t, wx = wdWeather(mp), s = wdSeason(mp), sq = V.sq(py), mi = monthIndex() % cal().months.length, grass = mp.ground === 't_grass' && mp.region !== 'ember';
   const wrap = (v, m) => ((v % m) + m) % m; ctx.save();
@@ -101889,10 +101923,7 @@ function wdSky(mp, V, px, py) {      // v0.39.61: over the hour's light: weather
   if (mp.canopy && LT_NT > 0.6 && !wx) for (let i = 0; i < 8; i++) { const X = wrap(ltRnd(i, 11, 93) * VW * 2.2 - px * sq, VW * 2.2) - VW * 0.6, Y = wrap(ltRnd(i, 12, 94) * VH * 2.2 - py * sq, VH * 2.2) - VH * 0.6, c = SET.still ? 0.5 : (t * 0.21 + ltRnd(i, 13, 95)) % 1;      // v0.39.66: eyes in the dark wood, never close
     if (c > 0.34 || Math.hypot(X - VW / 2, Y - VH / 2) < 230 || X < 0 || Y < 60 || X > VW || Y > VH - 60) continue; const a = Math.min(1, c / 0.05, (0.34 - c) / 0.05), bl = c > 0.16 && c < 0.185 ? 0 : 1; if (!bl) continue;
     { const ex = Math.round(X), ey = Math.round(Y); for (const [r, al] of [[7, 0.07], [4, 0.1]]) { ctx.fillStyle = `rgba(255,214,90,${(al * a).toFixed(3)})`; ctx.beginPath(); ctx.arc(ex + 1.5, ey + 1, r, 0, 7); ctx.arc(ex + 8.5, ey + 1, r, 0, 7); ctx.fill(); } } ctx.fillStyle = `rgba(255,226,120,${(0.9 * a).toFixed(3)})`; ctx.fillRect(Math.round(X), Math.round(Y), 3, 2); ctx.fillRect(Math.round(X) + 7, Math.round(Y), 3, 2); }
-  if (LT_NT < 0.2 && !wx && mp.dock) for (let i = 0; i < 3; i++) { const X = wrap(t * (30 + i * 9) + i * 420 - px * sq, VW + 240) - 120, Y = wrap(80 + i * 110 - py * sq, VH + 200) - 100 + Math.sin(t * 0.6 + i * 2) * 22, fl = SET.still ? 1 : Math.floor(t * 3 + i) % 3, u = 2;      // gulls gliding over
-    ctx.fillStyle = 'rgba(8,10,30,.12)'; ctx.beginPath(); ctx.ellipse(X + 26, Y + 150, 12, 4, 0, 0, 7); ctx.fill(); const wy = [-2, 0, 1][fl];
-    for (let j = 0; j < 6; j++) { const dy = Math.round([-0.9, -0.4, 0.5][fl] * j) * u; ctx.fillStyle = j > 3 ? '#4a4e58' : j > 2 ? '#c2c6cc' : '#f4f4ee'; ctx.fillRect(X - (3 + j * 2) * u, Y + dy, 2 * u, 2 * u); ctx.fillRect(X + (1 + j * 2) * u, Y + dy, 2 * u, 2 * u); }
-    ctx.fillStyle = '#2a1c16'; ctx.fillRect(X - 2 * u, Y - u, 5 * u, 4 * u); ctx.fillStyle = '#f4f4ee'; ctx.fillRect(X - u, Y, 3 * u, 2 * u); ctx.fillStyle = '#e0a040'; ctx.fillRect(X + 2 * u, Y, 2 * u, u); }
+  if (LT_NT < 0.2 && !wx && mp.dock) wdGulls(t, px, py, sq);      // gulls over the harbour
   if (grass && !wx && (s === 1 || mi === 1) && LT_NT < 0.6) { const C = s === 1 ? ['#c8782a', '#a8502a', '#d8a030'] : ['#f2c4d4', '#f6e0e8', '#e8a8c0'];      // leaves in Harvest, petals in Bloom
     for (let i = 0; i < (s === 1 ? 16 : 9); i++) { const X = wrap(ltRnd(i, 1, 55) * VW + t * 16 + Math.sin(t * 1.3 + i) * 22 - px * sq * 0.5, VW), Y = wrap(ltRnd(i, 2, 56) * VH + t * (24 + (i % 5) * 5) - py * sq * 0.5, VH); ctx.fillStyle = C[i % 3]; ctx.fillRect(Math.round(X), Math.round(Y), Math.floor(t * 4 + i) % 2 ? 4 : 3, Math.floor(t * 4 + i) % 2 ? 2 : 3); } }
   if (wx && wx.kind === 'rain') { const k = wx.k; ctx.fillStyle = `rgba(52,62,88,${(0.24 * k).toFixed(3)})`; ctx.fillRect(0, 0, VW, VH); ctx.strokeStyle = 'rgba(200,216,240,.42)'; ctx.lineWidth = 1.5; ctx.beginPath();
