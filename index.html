@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.15</title>
+<title>Reagents of Briarwick v0.40.16</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.15",
+  "version": "0.40.16",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -27169,7 +27169,7 @@ window.GAME_DATA = {
     "T.qqqqqqqqq.z....T...........T...z......z...,,..z..........,......,,zzzzzzz.....T",
     "T.qqqqqqqqq.z.........T.....TT...z......z....,..z..................,,...........T",
     "T...........z.,............TTT...zzzzzzzzzzzzzzzzzzzzzzzz..........,,...........T",
-    "T...........z.............T..T....qqqqOqqqqqqqqqqqqqqqqqz.dS..,.............,,..T",
+    "T...........z.............T..T....qqqqOqqqqqqqqqqqqqqqqqzdddS.,.............,,..T",
     "T.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzqqqqqqqqqqqqqqqqqqqqqqz............,..........T",
     "T.................................qqqqqqqqqqqqqqqqqqqqqqz............,..........T",
     "TKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBBBKKKKKKKKKKKKKKKKKKKKKT",
@@ -27367,7 +27367,7 @@ window.GAME_DATA = {
      "text": "West district. | North-west: the training hall. | North: the warehouse. | South-west: the market square, for merchants from every land you have been to."
     },
     {
-     "x": 59,
+     "x": 60,
      "y": 22,
      "small": true,
      "text": "Quay yard: timber, stone, cloth and cargo. | Ships unloading here leave what fits; the rest waits in the hold. | The warehouse in the west district holds far more."
@@ -27869,27 +27869,10 @@ window.GAME_DATA = {
    "decor": [
     {
      "x": 1,
-     "y": 1,
-     "sprite": "sz_f_plant",
-     "solid": true
-    },
-    {
-     "x": 9,
-     "y": 1,
-     "sprite": "sz_f_plant",
-     "solid": true
-    },
-    {
-     "x": 1,
      "y": 9,
-     "sprite": "sz_f_barrel",
-     "solid": true
-    },
-    {
-     "x": 10,
-     "y": 9,
-     "sprite": "sz_f_plant",
-     "solid": true
+     "sprite": "sz_f_chest",
+     "solid": true,
+     "chest": "gh"
     }
    ]
   },
@@ -98672,6 +98655,7 @@ function interact() {
   const ch = tileAt(tx, ty); if (ch == null) return;
   const npc = npcAt(tx, ty) || (tileDef(ch).name === 'Counter' ? npcAt(tx + dx, ty + dy) : null); // talk across counters
   if (npc) { npc.dir = FACE[R.dir]; npc.turn = 6; return script(() => talk(npc)); }
+  { const dc = decorAt(tx, ty); if (dc && dc.chest === 'gh') return script(ghChestMenu); }      // v0.40.16: the greenhouse chest
   const fu = furnAt(tx, ty);
   if (fu) { if (fu.k === 'chest' || fu.k === 'jars') return script(storehouseMenu); if (fu.k === 'alembic') return script(brewMenu); if (fu.k === 'desk' && D.scribing) return script(scribeMenu); const fi = Object.values(D.items).find(i => i.furn === fu.k); return script(() => say(fi ? fi.name : '', [fi ? fi.desc : ''])); }
   const td = tileDef(ch);
@@ -99365,7 +99349,7 @@ function planSeed(prev, k) {
   if (prev && !fit(prev)) prev = null;
   if (plan === 'same' && prev && count(prev) > 0) return prev;
   if (!have.length) return null;
-  return have.sort((a, b) => count(item(a).grows) - count(item(b).grows))[0];
+  return have.sort((a, b) => count(item(a).grows) + ghChestCount(item(a).grows) - count(item(b).grows) - ghChestCount(item(b).grows))[0];
 }
 function planLabel(p) { return p === 'same' ? 'Replant the same crop' : p === 'lowest' ? 'Grow what I have least of' : `Only ${item(item(p).grows).name}`; }
 async function assignRole(id) {
@@ -99487,7 +99471,7 @@ async function newDay(reason, atSea) {
     let herb = 1; const got = {}, prev = {};
     if (gardeners.length) { // 1) harvest everything ripe
       herb = Math.max(...gardeners.map(w => (w.h.skills || {}).herbalism || 1)) + perk('helperHerb');
-      for (const k of plots) { const p = G.planters[k]; if (!p || p.growth < p.days) continue; const rid = item(p.seed).grows; const n = harvestYield(p.seed, herb); if (BG() && homeRoom(rid, n) < n) { if (!report.some(l => /chests are full/.test(l))) report.push(`${gardeners[0].h.name} (garden): your chests are full, so ripe beds were left unpicked. Buy a chest at the Home Center.`); continue; } got[rid] = (got[rid] || 0) + n; add(rid, n, true, HOME); prev[k] = p.seed; G.planters[k] = null; }
+      for (const k of plots) { const p = G.planters[k]; if (!p || p.growth < p.days) continue; const rid = item(p.seed).grows; const n = harvestYield(p.seed, herb); if (!ghChestOn() && BG() && homeRoom(rid, n) < n) { if (!report.some(l => /chests are full/.test(l))) report.push(`${gardeners[0].h.name} (garden): your chests are full, so ripe beds were left unpicked. Buy a chest at the Home Center.`); continue; } got[rid] = (got[rid] || 0) + n; if (ghChestOn()) ghChestPut(rid, n); else add(rid, n, true, HOME); prev[k] = p.seed; G.planters[k] = null; }
     }
     // 2) the shopkeeper sells by your rules and restocks seeds
     let restocked = false;
@@ -99511,7 +99495,7 @@ async function newDay(reason, atSea) {
         G.planters[k] = { seed: sd, growth: 0, days: item(sd).days || 2 }; const gr = item(sd).grows || sd; planted[gr] = (planted[gr] || 0) + 1; }
       const names = gardeners.map(w => w.h.name).join(' & ');
       rec.garden = { who: names, harvested: got, planted, empty, boosted };
-      report.push(`${names} (garden): ${Object.keys(got).length ? `harvested ${listCounts(got)}` : 'nothing was ripe'}${Object.keys(planted).length ? `; planted ${listCounts(planted)}` : ''}${empty ? `; ${empty} bed${empty > 1 ? 's' : ''} left empty (out of seeds)` : ''}${boosted ? '; some plants grew extra fast' : ''}.`);
+      report.push(`${names} (garden): ${Object.keys(got).length ? `harvested ${listCounts(got)}${ghChestOn() ? ' (in the greenhouse chest)' : ''}` : 'nothing was ripe'}${Object.keys(planted).length ? `; planted ${listCounts(planted)}` : ''}${empty ? `; ${empty} bed${empty > 1 ? 's' : ''} left empty (out of seeds)` : ''}${boosted ? '; some plants grew extra fast' : ''}.`);
     }
     if (wages) report.push(`Wages paid: ${wages}g.`);
     scribeNight(report); wlogNight(rec, report);
@@ -99599,6 +99583,16 @@ async function yardMenu() { G.yard = G.yard || {}; const Y = G.yard;
     else if (c === 'in') await openMenu({ book: 'store', title: () => SET.mobile ? 'Storehouse: put away' : 'Put away', empty: 'Nothing to put away.', width: 600, minRows: 8, footer: () => `Up to ${yardCap()} of each kind`, items: () => Object.keys(G.inv).filter(id => count(id) > 0 && yardGoods(id)).sort().map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${count(id)}`, desc: `${itemDesc(id)}  (${yardRoom(id, 9999)} more fit)`, value: id, ...shopPage(id, { stats: [['You carry', count(id)], ['Stored', (G.yard || {})[id] || 0], ['More fit', yardRoom(id, 9999)]] }) })),
       onSelect: it => { const n = Math.min(count(it.value), yardRoom(it.value, 9999)); if (n <= 0) { toast('The storehouse is full for that.', UI.red); return false; } take(it.value, n); toYard(it.value, n); AU.sfx('menu'); toast(`Stored ${n} ${item(it.value).name}.`); return false; } });
     else return; } }
+// v0.40.16: the greenhouse chest. A worker's harvest waits here until you take it.
+function ghChestOn() { return G.gh >= 0 && (D.maps.greenhouse.decor || []).some(d => d.chest === 'gh'); }
+function ghChestCount(id) { return (G.ghStore || {})[id] || 0; }
+function ghChestPut(id, n) { G.ghStore = G.ghStore || {}; G.ghStore[id] = (G.ghStore[id] || 0) + n; G.seen = G.seen || {}; G.seen[id] = true; if (item(id).type === 'reagent' && !G.discovered[id]) discover(id, true); }
+function ghChestTake(id) { const have = ghChestCount(id); if (!have) return 0; const got = add(id, have, true, { silent: true }); G.ghStore[id] -= got; if (!G.ghStore[id]) delete G.ghStore[id]; return got; }
+async function ghChestMenu() { G.ghStore = G.ghStore || {};
+  await openMenu({ book: 'store', title: 'Greenhouse chest', empty: 'The chest is empty.', emptyDesc: 'What your greenhouse worker harvests is put in here each morning.', width: 600, minRows: 8, footer: () => pocketLine() + '      Enter: take as many as fit',
+    items: () => { const ids = Object.keys(G.ghStore).filter(id => G.ghStore[id] > 0).sort(); return (ids.length > 1 ? [{ label: 'Take everything', value: '*', right: `${ids.reduce((a, id) => a + G.ghStore[id], 0)} items`, desc: 'Take all that you and your party can carry.' }] : []).concat(ids.map(id => ({ label: item(id).name, icon: item(id).sprite, right: `x${G.ghStore[id]}`, desc: itemDesc(id), value: id, ...shopPage(id, { stats: [['In the chest', G.ghStore[id]], ['You carry', count(id)]] }) }))); },
+    onSelect: it => { const ids = it.value === '*' ? Object.keys(G.ghStore) : [it.value]; let got = 0, left = 0; for (const id of ids) { got += ghChestTake(id); left += ghChestCount(id); }
+      if (got) { AU.sfx('pickup'); toast(ids.length === 1 ? `Took ${got} ${item(ids[0]).name}.` : `Took ${got} items.`); } if (left) toast(`No room to carry ${left} more. They stay in the chest.`, UI.red); return false; } }); }
 async function storehouseMenu() {
   G.store = G.store || {};
   for (;;) {
@@ -100847,14 +100841,34 @@ function waterTile(terr, x, y, f) {      // the moving 32px water tile for a cel
   if (f == null) f = SET.still ? 0 : Math.floor(R.t * an[1]) % an[0];
   return szCan((terr === 'deep' ? 'd' : 'w') + ((((x * 7 + y * 13) ^ (x * y)) & 3)) + '_' + f);
 }
+function wdBoxArt(name) {      // v0.40.16: a chest and a ledger stand, drawn once in the kit's colours
+  const c = document.createElement('canvas'), chest = name === 'chest'; c.width = chest ? 30 : 28; c.height = chest ? 28 : 38; const g = c.getContext('2d'), r = (col, x, y, w, h) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const O = '#2a1c16', WL = '#a8733e', WM = '#8c5e30', WD = '#6c4624', P1 = '#5a4736', P2 = '#4e3926', P3 = '#3f2b20', H1 = '#9f8d77', H2 = '#75644e', GD = '#d8b048', GS = '#9a7428';
+  if (chest) {
+    r(O, 2, 1, 26, 1); r(O, 1, 2, 28, 1); r(O, 0, 3, 30, 24); r(O, 1, 27, 28, 1);      // outline: an arched lid over a square box
+    r(WL, 2, 2, 26, 1); r(WL, 1, 3, 28, 2); r(WM, 1, 5, 28, 4); r(WD, 1, 9, 28, 3);      // the lid, lit from above
+    r(WD, 1, 6, 28, 1); r(P3, 1, 12, 28, 1);      // a plank seam, and the lid's lip
+    r(P1, 1, 13, 28, 6); r(P2, 1, 19, 28, 7); r(P3, 1, 19, 28, 1); r(P3, 1, 25, 28, 2);      // the front: two planks and a dark foot
+    for (const x of [5, 22]) { r(O, x - 1, 2, 5, 25); r(H1, x, 2, 3, 3); r(H2, x, 5, 3, 21); r(H1, x, 13, 3, 1); r(H1, x, 5, 1, 7); r(O, x + 1, 16, 1, 1); r(O, x + 1, 22, 1, 1); }      // two iron bands with rivets
+    r(O, 12, 10, 6, 8); r(GD, 13, 11, 4, 6); r(GS, 13, 16, 4, 1); r(GS, 16, 11, 1, 6); r(O, 14, 13, 2, 2); r(O, 14, 15, 1, 1); }      // the lock plate and keyhole
+  else {
+    r(O, 8, 20, 12, 14); r(P1, 9, 20, 10, 13); r(P2, 9, 20, 2, 13); r(P3, 17, 20, 2, 13); r(P3, 12, 23, 4, 8); r(P2, 13, 24, 2, 6);      // the post, with a sunk panel
+    r(O, 3, 32, 22, 6); r(WD, 4, 33, 20, 4); r(WM, 4, 33, 20, 1); r(P3, 4, 36, 20, 1);      // the foot
+    r(O, 0, 3, 28, 18); r(WM, 1, 4, 26, 13); r(WL, 1, 4, 26, 1); r(WD, 1, 17, 26, 3); r(P3, 1, 19, 26, 1);      // the sloped top and its lip
+    r(O, 3, 5, 22, 12); r('#efe6c8', 4, 6, 9, 10); r('#e2d6b2', 15, 6, 9, 10); r('#c9bd98', 13, 6, 2, 10); r('#fbf6e4', 4, 6, 9, 1);      // the open book
+    for (let y = 8; y < 15; y += 2) { r('#8a7a5c', 5, y, 7 - (y === 14 ? 3 : 0), 1); r('#8a7a5c', 16, y, y === 12 ? 4 : 7, 1); }      // lines of writing
+    r('#a8402a', 20, 6, 2, 12); r('#7a2a1e', 20, 17, 2, 1);      // a ribbon marks the page
+    r(O, 22, 0, 6, 6); r('#2e3440', 23, 1, 4, 4); r('#5a6474', 23, 1, 4, 1);      // the inkpot
+    r(O, 19, 0, 3, 1); r('#f4f4ee', 20, 0, 1, 1); r('#f4f4ee', 21, 1, 1, 1); r('#f4f4ee', 22, 2, 1, 1); r('#dfe2e2', 23, 3, 1, 1); }      // a quill in it
+  return c; }
 function szCan(n) {               // one atlas piece as its own canvas
-  if (SZC[n]) return SZC[n]; const A = sz(), r = A && A.s[n]; if (!r) return null;
+  if (SZC[n]) return SZC[n]; if (n === 'f_chest' || n === 'f_ledger') return (SZC[n] = wdBoxArt(n.slice(2))); const A = sz(), r = A && A.s[n]; if (!r) return null;
   const c = document.createElement('canvas'); c.width = r[2]; c.height = r[3]; c.getContext('2d').drawImage(dioImg(A.img), r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); return (SZC[n] = c);
 }
 function wdHash(x, y) { return ((x * 73856093) ^ (y * 19349663)) >>> 0; }
 function wdBiome() { return /mistfen/.test(R.mapId) ? 'marsh' : /quarry/.test(R.mapId) ? 'quarry' : 'forest'; }
-const WD_FURN = { b: 'f_bed', t: 'f_table', k: 'f_shelf', Z: 'f_chest', L: 'f_chest' };
-const WD_PIECE = { S: 'notice', O: 'fountain', U: 'lantern', Q: 'pillar', C: 'cave_hole', E: 'ladder', v: 'stairs', '*': 'crystal', j: 'ore', o: 'rock4', M: 'f_cabinet', b: 'f_bed', t: 'f_table', k: 'f_shelf', Z: 'f_chest', L: 'f_chest' };
+const WD_FURN = { b: 'f_bed', t: 'f_table', k: 'f_shelf', Z: 'f_chest', L: 'f_ledger' };
+const WD_PIECE = { S: 'notice', O: 'fountain', U: 'lantern', Q: 'pillar', C: 'cave_hole', E: 'ladder', v: 'stairs', '*': 'crystal', j: 'ore', o: 'rock4', M: 'f_cabinet', b: 'f_bed', t: 'f_table', k: 'f_shelf', Z: 'f_chest', L: 'f_ledger' };
 const WD_TREES = ['tree0', 'tree1', 'tree2', 'tree3', 'oak', 'oaksm', 'birch', 'tree0', 'tree2'], WD_UNDER = ['fern0', 'fern1', 'bush0', 'bush1', 'bush3', 'bush4'];
 function wdExitGap(mp, x, y) {    // a cave exit that is a gap in a wall line: walls on both sides and nothing to walk on beyond it
   const r = mp.tiles[y], dn = mp.tiles[y + 1], up = mp.tiles[y - 1], W = c => !c || WD_WALL.has(c);
@@ -100926,6 +100940,7 @@ function wdPropArt(ch, x, y) {     // the Szadi / 32px piece standing on a tile,
       g.drawImage(f, 32, 0, 32, f.height, 0, 0, 32, f.height); g.fillStyle = '#3a2214'; if (!lf) g.fillRect(0, 0, 1, f.height); if (!rt) g.fillRect(31, 0, 1, f.height); g.fillStyle = 'rgba(255,220,170,.35)'; if (!lf) g.fillRect(1, 1, 1, f.height - 2); WD_FCUT[k] = c; }
     return { c: WD_FCUT[k], w: 1, h: f.height / 32, back: 1 }; }
   else if (ch === 'd' && R.map.bays && R.map.bays[x + ',' + y]) { const c = wdBayArt(R.map.bays[x + ',' + y], wdBayLevel(R.map, x, y), (h >>> 4) % 2); return { c, w: c.width / 32, h: c.height / 32 }; }
+  else if (ch === 'd' && R.map.outdoor && szCan('h_crates')) { const row = R.map.tiles[y], mid = (row[x - 1] === 'd') === (row[x + 1] === 'd'); if (!mid) { if (!WD_FCUT.none) { WD_FCUT.none = document.createElement('canvas'); WD_FCUT.none.width = WD_FCUT.none.height = 1; } return { c: WD_FCUT.none, w: 1 / 32, h: 1 / 32 }; } const c = szCan('h_crates'); return { c, w: c.width / 32, h: c.height / 32 }; }      // v0.40.16: the quay yard is a stack of crates; the squares beside the middle one carry nothing of their own
   else if (ch === 'k' && R.map.stock && R.map.stock !== 'inn' && szCan('f_cabinet')) { const c = wdShelfArt(R.map.stock, (h >>> 4) % 4); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 'M' && szCan('f_cabinet')) { const c = wdAlembicArt(); return { c, w: c.width / 32, h: c.height / 32 }; }
   else if (ch === 't' && R.map.stock === 'inn' && szCan('f_table')) { const c = wdSetTable((h >>> 4) % 6); return { c, w: c.width / 32, h: c.height / 32, back: 1 }; }
@@ -101979,7 +101994,7 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
   if (!sea) for (const hb of wdHarbor(mp)) { const c = szCan(hb.n); if (c) up(c, hb.at[0], hb.at[1], c.width / 32, c.height / 32); }
   for (const d of Object.values(decoAt)) { const ch = (mp.tiles[d.y] || '')[d.x]; if (d.hide || (mp.outdoor && WD_HOUSE.has(ch))) continue; let da = d.sprite === 'sz_lantern' && sz() ? szFrame('lantern') : d.sprite === 'sz_hearth' && sz() ? szFrame('hearth') : wdDecorArt(d.sprite), dsc = d.scale || 1; if (SEAS && da && /^sz_(bush|fern|oak)|treehouse/.test(d.sprite)) da = wdSeasonCan(da, SEAS); if (da && d.flat) { add(d.y + 0.02, () => { const [fx, fy] = pt(d.x + 0.5, d.y + 0.95), sq = sqAt(d.y + 0.95), W = da.width / 32 * sq, H = da.height / 32 * sq; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(da, rdev(fx - W / 2), rdev(fy - H), rdev(W), rdev(H)); ctx.restore(); }); continue; }      // v0.39.77: lies on the floor, under anyone's feet
     if (da && d.life && mp.outdoor && d.sprite === 'sz_well' && LT && LT.day && dsc === 1) casts.push({ round: 1, plain: 1, mx: d.x + 0.41, my: d.y + 0.57, rx: 0.62, ry: 0.23, rim: 0.42 }); else if (da && d.life && mp.outdoor) { shadowAt(d.x + 0.5, d.y + 0.85, Math.min(0.5, da.width / 32 * 0.3)); castLow = WD_LYING[d.sprite] || null; } if (da) up(da, d.x + 0.5 + (d.dx || 0), d.y + 0.95, da.width / 32 * dsc, da.height / 32 * dsc, d.see); else up(sprite(d.sprite), d.x + 0.5, d.y + 0.92, 1, 1); }
-  if (!sea) for (const f of placedFurniture()) { const fc = sz() && szFrame({ bed: 'f_bed', desk: 'f_table', hearth: 'hearth', alembic: 'f_cabinet', chest: 'f_crate', jars: 'f_shelf' }[f.k]); if (fc) up(fc, f.x + 0.5, f.y + 0.95, fc.width / 32, fc.height / 32); else up(sprite(f.sprite), f.x + 0.5, f.y + 0.92, 1, 1); }
+  if (!sea) for (const f of placedFurniture()) { const fc = sz() && szFrame({ bed: 'f_bed', desk: 'f_table', hearth: 'hearth', alembic: 'f_cabinet', chest: 'f_chest', jars: 'f_shelf' }[f.k]); if (fc) up(fc, f.x + 0.5, f.y + 0.95, fc.width / 32, fc.height / 32); else up(sprite(f.sprite), f.x + 0.5, f.y + 0.92, 1, 1); }
   if (R.bursts) { R.bursts = R.bursts.filter(b => R.t - b.t < 0.8 && R.t >= b.t); for (const b of R.bursts) add(b.y + 0.09, () => { const age = (R.t - b.t) / 0.8, e = 1 - (1 - age) * (1 - age), [fx, fy] = pt(b.x, b.y), sq = sqAt(b.y), u = Math.max(2, Math.round(sq / 14)), C = CROP_BITS[b.id] || ['#fff6c4', '#c8d0a0']; ctx.save(); ctx.globalAlpha = 1 - age * age;      // v0.39.41: bits of the plant fly up and fall
       for (let n = 0; n < 14; n++) { const a = -Math.PI / 2 + (ltRnd(n, 3, 91) - 0.5) * 2.6, d = 0.35 + 0.5 * ltRnd(n, 7, 92); ctx.fillStyle = C[n % 2]; ctx.fillRect(Math.round(fx + Math.cos(a) * d * sq * e * 1.3 - u / 2), Math.round(fy - sq * 0.45 + Math.sin(a) * d * sq * e * 1.5 + sq * 0.7 * age * age), n % 3 ? u : u - 1, n % 3 ? u : u - 1); } ctx.restore(); }); }
   (sea ? [] : R.planters).forEach(p => { if (p.brine ? p.i >= ghTroughs() : p.gh && p.i >= ghPlanters()) return; const q = G.planters[p.key]; if (!q) return; const st = cropStage(q), ca = cropArt(item(q.seed).grows, st); if (!ca) return;      // v0.39.37: each crop as its own plant, standing in its bed
