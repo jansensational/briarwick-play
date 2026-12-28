@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.12</title>
+<title>Reagents of Briarwick v0.40.13</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.12",
+  "version": "0.40.13",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -101678,13 +101678,16 @@ function wdBakeGround(mp, c, M) {      // painted once into a map's ground: patc
   g.restore();
 }
 let LT_SH = null;
+const WD_LYING = { sz_h_anchor: [0.74, 0.3], sz_h_net: [0.8, 0.3] };      // v0.40.13: things lying on the ground: [how far down the picture its body rests, how much of a standing shadow it throws]
 const SH_BASE = new WeakMap();
 function shBase(img) {      // where a picture really stands: its lowest painted row (bot, 0..1 of its height) and the span of its foot (x0..x1 of its width). Found once per picture
   let b = SH_BASE.get(img); if (b) return b; b = { bot: 1, x0: 0.35, x1: 0.65 };
   try { const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height, k = Math.min(1, 160 / Math.max(w, h)), cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, cw, ch); const d = g.getImageData(0, 0, cw, ch).data, solid = (x, y) => d[(y * cw + x) * 4 + 3] > 110;
     let low = -1; for (let y = ch - 1; y >= 0 && low < 0; y--) { let n = 0; for (let x = 0; x < cw; x++) if (solid(x, y)) n++; if (n >= Math.max(1, cw * 0.02)) low = y; }
-    if (low >= 0) { let x0 = cw, x1 = -1; for (let y = Math.max(0, low - Math.max(1, Math.round(ch * 0.05))); y <= low; y++) for (let x = 0; x < cw; x++) if (solid(x, y)) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+    if (low >= 0) { const row = y => { let n = 0, a = cw, b = -1; for (let x = 0; x < cw; x++) if (solid(x, y)) { n++; if (x < a) a = x; if (x > b) b = x; } return [n, (a + b + 1) / 2]; }; let wide = 0, sx = 0, sn = 0; for (let y = 0; y <= low; y++) { const [n, c] = row(y); if (n > wide) wide = n; sx += c * n; sn += n; }
+      const mid = sn ? sx / sn : cw / 2, floor = low; while (low > floor - ch * 0.2 && low > 0) { const [n, c] = row(low); if (n >= wide * 0.25 || Math.abs(c - mid) < cw * 0.12) break; low--; }      // v0.40.13: a thin tip off to one side is not what it stands on
+      let x0 = cw, x1 = -1; for (let y = Math.max(0, low - Math.max(1, Math.round(ch * 0.05))); y <= low; y++) for (let x = 0; x < cw; x++) if (solid(x, y)) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
       b = { bot: (low + 1) / ch, x0: x0 / cw, x1: (x1 + 1) / cw }; } } catch (err) {}
   SH_BASE.set(img, b); return b; }
 function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one layer, laid on the ground at one strength
@@ -101695,10 +101698,15 @@ function wdCastShadows(casts, S, pt, sqAt) {      // every cast shadow on one la
   for (const o of casts) {
     if (o.round) { const [fx, fy] = pt(o.mx, o.my), sq = sqAt(o.my), at = hh => [fx + sx * hh * sq, fy + sy * hh * sq]; g.setTransform(CS, 0, 0, CS, 0, 0);      // (a point hh squares up throws its shadow at at(hh))
       for (let i = 0; i <= 6; i++) { const [ex, ey] = at(o.rim * i / 6); g.beginPath(); g.ellipse(ex, ey, o.rx * sq, o.ry * sq, 0, 0, 7); g.fill(); }      // the basin wall, ground to rim
+      if (o.plain) { const P2 = (dx, hh) => [fx + (dx + sx * hh) * sq, fy + sy * hh * sq], seg = (a, b, wd) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * wd * sq, ny = dx / l * wd * sq; g.beginPath(); g.moveTo(a[0] + nx, a[1] + ny); g.lineTo(b[0] + nx, b[1] + ny); g.lineTo(b[0] - nx, b[1] - ny); g.lineTo(a[0] - nx, a[1] - ny); g.fill(); };      // v0.40.13: a well's frame: (dx squares from its middle, hh squares up) lands at P2
+        seg(P2(-0.44, 0.3), P2(-0.44, 1.36), 0.05); seg(P2(0.44, 0.3), P2(0.44, 1.36), 0.05);      // the two posts
+        seg(P2(-0.5, 1.3), P2(0.62, 1.3), 0.045); seg(P2(-0.16, 1.3), P2(0.16, 1.3), 0.085);      // the beam, and the roller with its coil of rope
+        seg(P2(0.62, 1.3), P2(0.86, 1.3), 0.036); seg(P2(0.86, 1.33), P2(0.86, 1.04), 0.036); seg(P2(0.86, 1.04), P2(1.02, 1.04), 0.036);      // the crank and its handle
+        seg(P2(0, 1.3), P2(0, 0.3), 0.026); continue; }      // the rope, down into the well
       const [tx, ty] = at(o.top), [bx, by] = at(o.bowl), nx = -(ty - fy), ny = tx - fx, nl = Math.hypot(nx, ny) || 1, wd = 0.1 * sq; g.beginPath(); g.moveTo(fx + nx / nl * wd, fy + ny / nl * wd); g.lineTo(tx + nx / nl * wd * 0.5, ty + ny / nl * wd * 0.5); g.lineTo(tx - nx / nl * wd * 0.5, ty - ny / nl * wd * 0.5); g.lineTo(fx - nx / nl * wd, fy - ny / nl * wd); g.fill();      // the spout
       g.beginPath(); g.ellipse(bx, by, o.rx * 0.34 * sq, o.ry * 0.34 * sq, 0, 0, 7); g.fill(); continue; }      // its upper bowl
     if (o.img || o.fig) { const [fx, fy] = pt(o.mx, o.my), sq = sqAt(o.my); if (fx < -400 || fx > VW + 400 || fy < -400 || fy > VH + 400) continue; lay(fx, fy);
-      if (o.img) { const B = shBase(o.img), off = (1 - B.bot) * o.h * sq, W = o.w * sq; lay(fx, fy - off); g.drawImage(o.img, -W / 2, -o.h * sq + off, W, o.h * sq);
+      if (o.img) { const B = shBase(o.img), off = (1 - (o.low ? o.low[0] : B.bot)) * o.h * sq, W = o.w * sq; lay(fx, fy - off); if (o.low) { g.setTransform(CS, 0, -sx * o.low[1] * CS, -sy * o.low[1] * CS, fx * CS, (fy - off) * CS); g.drawImage(o.img, -W / 2, -o.h * sq + off, W, o.h * sq); continue; } g.drawImage(o.img, -W / 2, -o.h * sq + off, W, o.h * sq);
         g.setTransform(CS, 0, 0, CS, 0, 0); const rx = Math.max(sq * 0.1, (B.x1 - B.x0) * W * 0.55); g.beginPath(); g.ellipse(fx + ((B.x0 + B.x1) / 2 - 0.5) * W, fy - off, rx, Math.min(rx * 0.34, sq * 0.16), 0, 0, 7); g.fill(); } else { const k = sq * o.k; g.drawImage(o.fig, o.f * 64, o.row * 64, 64, 64, -32 * k, -62 * k, 64 * k, 64 * k); } }
     else if (Array.isArray(o)) { const [fx, fy] = pt(o[0], o[1]), rx = sqAt(o[1]) * o[2], L = rx * (1.1 + 2.3 * S.len); g.setTransform(CS, 0, 0, CS, 0, 0);
       g.beginPath(); g.ellipse(fx + Math.cos(ang) * L * 0.5, fy + Math.sin(ang) * L * 0.5, L * 0.5 + rx * 0.5, rx * 0.5, ang, 0, 7); g.fill(); }
@@ -102094,9 +102102,9 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
     ctx.save(); ctx.globalAlpha = (cover ? 0.45 : 1) * (P.ortho ? 1 : Math.min(1, (fy - P.FY + 1) / 14)); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, fx - wSq * sq / 2, fy - hSq * sq, wSq * sq, hSq * sq); ctx.restore(); });
   const LT = lightOn() && mp.outdoor && G ? sunAt((G.time / 60) % 24) : null, casts = []; LT_NT = LT ? nightK(hourLight((G.time / 60) % 24)) : 0;      // v0.39.17: outdoors, shadows follow the sun
   const CND = lightOn() && !mp.outdoor ? wdRoomSources(mp).candles : null;      // v0.39.19: tables and counters that carry a candle
-  let castNext = false;      // v0.39.18: by day the next standing picture casts its own outline as its shadow
+  let castNext = false, castLow = null;      // v0.39.18: by day the next standing picture casts its own outline as its shadow
   const WS = P.ortho && lightOn() && mp.outdoor && gd.wet.length ? (gd.ws || (gd.ws = new Set(gd.wet.map(c => c.x + ',' + c.y)))) : null, refl = []; if (WS) add(-1e6, () => wdReflect(pt, sqAt, WS, refl, xA, xB, yA, yB)); else WD_MOON = null;      // v0.39.77
-  const up = (img, mx, my, wSq, hSq, seeThrough) => { if (WS && hSq > 0.5 && (WS.has(Math.floor(mx) + ',' + (Math.floor(my) + 1)) || WS.has(Math.floor(mx) + ',' + Math.floor(my)))) refl.push([img, mx, my, wSq, hSq]); if (castNext) { castNext = false; casts.push({ img, mx, my, w: wSq, h: hSq }); } up0(img, mx, my, wSq, hSq, seeThrough); };
+  const up = (img, mx, my, wSq, hSq, seeThrough) => { if (WS && hSq > 0.5 && (WS.has(Math.floor(mx) + ',' + (Math.floor(my) + 1)) || WS.has(Math.floor(mx) + ',' + Math.floor(my)))) refl.push([img, mx, my, wSq, hSq]); if (castNext) { castNext = false; casts.push({ img, mx, my, w: wSq, h: hSq, low: castLow }); } castLow = null; up0(img, mx, my, wSq, hSq, seeThrough); };
   const shadowAt = (mx, my, r, fig) => { if (LT && LT.day && !fig) { castNext = true; return; } add(my - 0.01, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (!P.ortho && fy < P.FY + 8) return; ctx.fillStyle = LT ? 'rgba(8,10,30,.32)' : 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(fx, fy, sq * r * (LT ? 0.85 : 1), sq * r * (LT ? 0.29 : 0.32), 0, 0, 7); ctx.fill(); }); };
   for (const b of wdHouses(mp)) if (b.x1 >= xA && b.x0 <= xB && b.y1 >= yA && b.y0 <= yB) { if (LT && LT.day) casts.push(b); add(b.y1 + 1, () => wdDrawHouse(V, b, px)); if (mp.town) add(b.y1 + 1.0005, () => wdChimney(V, b, sqAt)); }
   wdBirds(mp, V, px, py, add, sqAt); wdLife(mp, V, px, py, add, sqAt, xA, xB, yA, yB); wdEmberCracks(mp, V, add, sqAt, xA, xB, yA, yB);
@@ -102124,7 +102132,7 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
     const dr = szCan('door'); add(y + 0.02, () => { const [fx, fy] = pt(x + 0.5, y + 0.02), sq = sqAt(y); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.fillStyle = '#1a1210'; ctx.fillRect(fx - sq * 0.56, fy - sq * 1.62, sq * 1.12, sq * 1.62); ctx.drawImage(dr, fx - sq / 2, fy - sq * 1.53, sq, sq * 1.53); ctx.restore(); }); }
   if (!sea) for (const hb of wdHarbor(mp)) { const c = szCan(hb.n); if (c) up(c, hb.at[0], hb.at[1], c.width / 32, c.height / 32); }
   for (const d of Object.values(decoAt)) { const ch = (mp.tiles[d.y] || '')[d.x]; if (d.hide || (mp.outdoor && WD_HOUSE.has(ch))) continue; let da = d.sprite === 'sz_lantern' && sz() ? szFrame('lantern') : d.sprite === 'sz_hearth' && sz() ? szFrame('hearth') : wdDecorArt(d.sprite), dsc = d.scale || 1; if (SEAS && da && /^sz_(bush|fern|oak)|treehouse/.test(d.sprite)) da = wdSeasonCan(da, SEAS); if (da && d.flat) { add(d.y + 0.02, () => { const [fx, fy] = pt(d.x + 0.5, d.y + 0.95), sq = sqAt(d.y + 0.95), W = da.width / 32 * sq, H = da.height / 32 * sq; ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(da, rdev(fx - W / 2), rdev(fy - H), rdev(W), rdev(H)); ctx.restore(); }); continue; }      // v0.39.77: lies on the floor, under anyone's feet
-    if (da && d.life && mp.outdoor) shadowAt(d.x + 0.5, d.y + 0.85, Math.min(0.5, da.width / 32 * 0.3)); if (da) up(da, d.x + 0.5 + (d.dx || 0), d.y + 0.95, da.width / 32 * dsc, da.height / 32 * dsc, d.see); else up(sprite(d.sprite), d.x + 0.5, d.y + 0.92, 1, 1); }
+    if (da && d.life && mp.outdoor && d.sprite === 'sz_well' && LT && LT.day && dsc === 1) casts.push({ round: 1, plain: 1, mx: d.x + 0.41, my: d.y + 0.57, rx: 0.62, ry: 0.23, rim: 0.42 }); else if (da && d.life && mp.outdoor) { shadowAt(d.x + 0.5, d.y + 0.85, Math.min(0.5, da.width / 32 * 0.3)); castLow = WD_LYING[d.sprite] || null; } if (da) up(da, d.x + 0.5 + (d.dx || 0), d.y + 0.95, da.width / 32 * dsc, da.height / 32 * dsc, d.see); else up(sprite(d.sprite), d.x + 0.5, d.y + 0.92, 1, 1); }
   if (!sea) for (const f of placedFurniture()) { const fc = sz() && szFrame({ bed: 'f_bed', desk: 'f_table', hearth: 'hearth', alembic: 'f_cabinet', chest: 'f_crate', jars: 'f_shelf' }[f.k]); if (fc) up(fc, f.x + 0.5, f.y + 0.95, fc.width / 32, fc.height / 32); else up(sprite(f.sprite), f.x + 0.5, f.y + 0.92, 1, 1); }
   if (R.bursts) { R.bursts = R.bursts.filter(b => R.t - b.t < 0.8 && R.t >= b.t); for (const b of R.bursts) add(b.y + 0.09, () => { const age = (R.t - b.t) / 0.8, e = 1 - (1 - age) * (1 - age), [fx, fy] = pt(b.x, b.y), sq = sqAt(b.y), u = Math.max(2, Math.round(sq / 14)), C = CROP_BITS[b.id] || ['#fff6c4', '#c8d0a0']; ctx.save(); ctx.globalAlpha = 1 - age * age;      // v0.39.41: bits of the plant fly up and fall
       for (let n = 0; n < 14; n++) { const a = -Math.PI / 2 + (ltRnd(n, 3, 91) - 0.5) * 2.6, d = 0.35 + 0.5 * ltRnd(n, 7, 92); ctx.fillStyle = C[n % 2]; ctx.fillRect(Math.round(fx + Math.cos(a) * d * sq * e * 1.3 - u / 2), Math.round(fy - sq * 0.45 + Math.sin(a) * d * sq * e * 1.5 + sq * 0.7 * age * age), n % 3 ? u : u - 1, n % 3 ? u : u - 1); } ctx.restore(); }); }
