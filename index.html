@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.14</title>
+<title>Reagents of Briarwick v0.40.15</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.14",
+  "version": "0.40.15",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -98745,6 +98745,7 @@ function objLabel(o) {
   if (o.type === 'did') return o.text || '?';
   return '?';
 }
+function questTurnIn(q) { return G.quests[q.id] === 'active' && questDone(q) && !questImpossible(q) ? 1 : 0; }      // v0.40.15: finished, waiting to be handed in
 function questDone(q) { return q.objectives.every((o, i) => objProgress(q, i) >= objGoal(o, q)); }
 function questLines(q) { return q.objectives.map((o, i) => `${objProgress(q, i) >= objGoal(o, q) ? '[x]' : '[ ]'} ${objLabel(o)} (${objProgress(q, i)}/${objGoal(o, q)})`); }
 function grantReward(r) {
@@ -99894,7 +99895,7 @@ async function helperActions(id) {
 const QGROUP = { main: 'Story', ability: 'Ability', economic: 'Trade', companion: 'Companion' };
 async function questMenu() {
   await openMenu({ book: 'journal', title: 'Quests', empty: 'No quests yet.', emptyDesc: 'Work you take on is written here, with what is left to do. Talk to people in town to find some.', width: 680, closeKey: 'j',
-    items: () => storyWardRows().concat(requestRows()).concat(D.quests.filter(q => G.quests[q.id]).sort((a, b) => (G.quests[a.id] === 'done') - (G.quests[b.id] === 'done')).map(q => ({ label: (QGROUP[q.group] ? QGROUP[q.group] + ': ' : '') + q.name, right: G.quests[q.id] === 'done' ? 'done' : questImpossible(q) ? 'impossible' : 'active', disabled: G.quests[q.id] === 'done' || questImpossible(q), head: q.name, sub: (QGROUP[q.group] || 'Quest') + '  -  from ' + (q.companion ? (D.helpers[q.companion] || { name: '?' }).name : (D.npcs[q.giver] || { name: '?' }).name), pic: q.companion ? (D.helpers[q.companion] || {}).sprite : walkerOf(q.giver) || (D.lpcChars || {})[q.giver] ? q.giver : (D.npcs[q.giver] || {}).sprite, lines: G.quests[q.id] === 'done' ? ['[x] Completed.'] : questLines(q), quote: (() => { const t = ((q.intro || []).slice(-1)[0] || '').replace(/[{][a-z]+[}]/g, m => m === '{hero}' ? heroName() : '').trim(); return t ? '“' + (t.length > 230 ? t.slice(0, 228).replace(/[ ]+[^ ]*$/, '') + '...' : t) + '”' : ''; })(), body: G.quests[q.id] !== 'done' && questImpossible(q) ? 'IMPOSSIBLE: a great ward has bound out the monsters this needs, and you do not hold enough of their parts.' : '', back: G.quests[q.id] === 'done' ? '' : `Return to ${q.companion ? (D.helpers[q.companion] || { name: '?' }).name + ' (Companions > Crew > Talk)' : (D.npcs[q.giver] || { name: '?' }).name}.`, desc: G.quests[q.id] === 'done' ? 'Completed.' : (questImpossible(q) ? 'IMPOSSIBLE: a great ward has bound out the monsters this needs, and you do not hold enough of their parts.   ' : '') + questLines(q).join('   ') + `   (Return to ${q.companion ? (D.helpers[q.companion] || { name: '?' }).name + ' (Companions > Crew > Talk)' : (D.npcs[q.giver] || { name: '?' }).name})` }))),
+    items: () => storyWardRows().concat(requestRows()).concat(D.quests.filter(q => G.quests[q.id]).sort((a, b) => (G.quests[a.id] === 'done') - (G.quests[b.id] === 'done') || questTurnIn(b) - questTurnIn(a)).map(q => ({ mark: questTurnIn(q), label: (QGROUP[q.group] ? QGROUP[q.group] + ': ' : '') + q.name, right: G.quests[q.id] === 'done' ? 'done' : questImpossible(q) ? 'impossible' : questTurnIn(q) ? 'turn in' : 'active', disabled: G.quests[q.id] === 'done' || questImpossible(q), head: q.name, sub: (QGROUP[q.group] || 'Quest') + '  -  from ' + (q.companion ? (D.helpers[q.companion] || { name: '?' }).name : (D.npcs[q.giver] || { name: '?' }).name), pic: q.companion ? (D.helpers[q.companion] || {}).sprite : walkerOf(q.giver) || (D.lpcChars || {})[q.giver] ? q.giver : (D.npcs[q.giver] || {}).sprite, lines: G.quests[q.id] === 'done' ? ['[x] Completed.'] : questLines(q), quote: (() => { const t = ((q.intro || []).slice(-1)[0] || '').replace(/[{][a-z]+[}]/g, m => m === '{hero}' ? heroName() : '').trim(); return t ? '“' + (t.length > 230 ? t.slice(0, 228).replace(/[ ]+[^ ]*$/, '') + '...' : t) + '”' : ''; })(), body: G.quests[q.id] !== 'done' && questImpossible(q) ? 'IMPOSSIBLE: a great ward has bound out the monsters this needs, and you do not hold enough of their parts.' : '', back: G.quests[q.id] === 'done' ? '' : `${questTurnIn(q) ? 'Ready to hand in. ' : ''}Return to ${q.companion ? (D.helpers[q.companion] || { name: '?' }).name + ' (Companions > Crew > Talk)' : (D.npcs[q.giver] || { name: '?' }).name}.`, desc: G.quests[q.id] === 'done' ? 'Completed.' : (questImpossible(q) ? 'IMPOSSIBLE: a great ward has bound out the monsters this needs, and you do not hold enough of their parts.   ' : '') + questLines(q).join('   ') + `   (Return to ${q.companion ? (D.helpers[q.companion] || { name: '?' }).name + ' (Companions > Crew > Talk)' : (D.npcs[q.giver] || { name: '?' }).name})` }))),
     onSelect: () => false });
 }
 // ================= MASTER MENU (top-right button or any screen key) =================
@@ -101780,11 +101781,11 @@ function wdSky(mp, V, px, py) {      // v0.39.61: over the hour's light: weather
   if (grass && !wx && (s === 1 || mi === 1) && LT_NT < 0.6) { const C = s === 1 ? ['#c8782a', '#a8502a', '#d8a030'] : ['#f2c4d4', '#f6e0e8', '#e8a8c0'];      // leaves in Harvest, petals in Bloom
     for (let i = 0; i < (s === 1 ? 16 : 9); i++) { const X = wrap(ltRnd(i, 1, 55) * VW + t * 16 + Math.sin(t * 1.3 + i) * 22 - px * sq * 0.5, VW), Y = wrap(ltRnd(i, 2, 56) * VH + t * (24 + (i % 5) * 5) - py * sq * 0.5, VH); ctx.fillStyle = C[i % 3]; ctx.fillRect(Math.round(X), Math.round(Y), Math.floor(t * 4 + i) % 2 ? 4 : 3, Math.floor(t * 4 + i) % 2 ? 2 : 3); } }
   if (wx && wx.kind === 'rain') { const k = wx.k; ctx.fillStyle = `rgba(52,62,88,${(0.24 * k).toFixed(3)})`; ctx.fillRect(0, 0, VW, VH); ctx.strokeStyle = 'rgba(200,216,240,.42)'; ctx.lineWidth = 1.5; ctx.beginPath();
-    for (let i = 0; i < 130 * k; i++) { const ph = (ltRnd(i, 2, 62) + t * (1.7 + ltRnd(i, 3, 63) * 0.6)) % 1, X = ltRnd(i, 1, 61) * (VW + 140) - ph * 100, Y = ph * (VH + 40) - 20; ctx.moveTo(X, Y); ctx.lineTo(X - 6, Y + 18); } ctx.stroke();
-    ctx.strokeStyle = 'rgba(214,228,246,.4)'; ctx.lineWidth = 1; for (let i = 0; i < 34 * k; i++) { const n = Math.floor(t * 2.6 + ltRnd(i, 4, 64) * 7), ph = (t * 2.6 + ltRnd(i, 4, 64) * 7) % 1, X = ltRnd(i, n, 65) * VW, Y = 70 + ltRnd(i, n, 66) * (VH - 90); ctx.beginPath(); ctx.ellipse(X, Y, 2 + ph * 7, 1 + ph * 2.4, 0, 0, 7); ctx.globalAlpha = 1 - ph; ctx.stroke(); } ctx.globalAlpha = 1; }
+    for (let i = 0; i < 130 * k; i++) { const ph = (ltRnd(i, 2, 62) + t * (1.7 + ltRnd(i, 3, 63) * 0.6)) % 1, Yw = wrap(ph * (VH + 40) - py * sq, VH + 40), X = wrap(ltRnd(i, 1, 61) * (VW + 140) - px * sq - Yw / (VH + 40) * 100, VW + 140) - 20, Y = Yw - 20; ctx.moveTo(X, Y); ctx.lineTo(X - 6, Y + 18); } ctx.stroke();
+    ctx.strokeStyle = 'rgba(214,228,246,.4)'; ctx.lineWidth = 1; for (let i = 0; i < 34 * k; i++) { const n = Math.floor(t * 2.6 + ltRnd(i, 4, 64) * 7), ph = (t * 2.6 + ltRnd(i, 4, 64) * 7) % 1, X = wrap(ltRnd(i, n, 65) * (VW + 40) - px * sq, VW + 40) - 20, Y = wrap(ltRnd(i, n, 66) * (VH + 40) - py * sq, VH + 40) - 20; ctx.beginPath(); ctx.ellipse(X, Y, 2 + ph * 7, 1 + ph * 2.4, 0, 0, 7); ctx.globalAlpha = 1 - ph; ctx.stroke(); } ctx.globalAlpha = 1; }
   else if (wx && wx.kind === 'snow') { const k = wx.k; ctx.fillStyle = `rgba(226,232,246,${(0.1 * k).toFixed(3)})`; ctx.fillRect(0, 0, VW, VH);
-    for (let i = 0; i < 110 * k; i++) { const X = wrap(ltRnd(i, 1, 67) * VW + Math.sin(t * 0.8 + i) * 18 + t * 9, VW), Y = wrap(ltRnd(i, 2, 68) * VH + t * (24 + (i % 4) * 9), VH), z = 2 + (i % 3); ctx.fillStyle = `rgba(250,252,255,${0.55 + 0.1 * (i % 4)})`; ctx.fillRect(Math.round(X), Math.round(Y), z, z); } }
-  else if (wx && wx.kind === 'ash') { for (let i = 0; i < 46; i++) { const X = wrap(ltRnd(i, 1, 69) * VW + Math.sin(t * 0.5 + i) * 26 - t * 5, VW), Y = wrap(ltRnd(i, 2, 70) * VH + t * (9 + (i % 4) * 4), VH); ctx.fillStyle = i % 7 ? `rgba(168,160,158,${0.34 + 0.06 * (i % 4)})` : 'rgba(255,150,80,.6)'; ctx.fillRect(Math.round(X), Math.round(Y), 2 + (i % 2), 2); } }
+    for (let i = 0; i < 110 * k; i++) { const X = wrap(ltRnd(i, 1, 67) * VW + Math.sin(t * 0.8 + i) * 18 + t * 9 - px * sq, VW), Y = wrap(ltRnd(i, 2, 68) * VH + t * (24 + (i % 4) * 9) - py * sq, VH), z = 2 + (i % 3); ctx.fillStyle = `rgba(250,252,255,${0.55 + 0.1 * (i % 4)})`; ctx.fillRect(Math.round(X), Math.round(Y), z, z); } }
+  else if (wx && wx.kind === 'ash') { for (let i = 0; i < 46; i++) { const X = wrap(ltRnd(i, 1, 69) * VW + Math.sin(t * 0.5 + i) * 26 - t * 5 - px * sq, VW), Y = wrap(ltRnd(i, 2, 70) * VH + t * (9 + (i % 4) * 4) - py * sq, VH); ctx.fillStyle = i % 7 ? `rgba(168,160,158,${0.34 + 0.06 * (i % 4)})` : 'rgba(255,150,80,.6)'; ctx.fillRect(Math.round(X), Math.round(Y), 2 + (i % 2), 2); } }
   ctx.restore(); }
 function wdHourLight(h, mp, V, px, py) { wdHourLight0(h, mp, V, px, py); const mk = mp.region === 'ember' ? 0 : clamp(1 - Math.abs(h - 6.1) / 1.4, 0, 1); if (mk <= 0.01) return;      // v0.39.44: morning mist, thin and drifting
   ctx.save(); ctx.fillStyle = `rgba(222,230,244,${(0.07 * mk).toFixed(3)})`; ctx.fillRect(0, 0, VW, VH); const t = SET.still ? 0 : R.t;
@@ -102001,12 +102002,12 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
   const wade = (mx, my) => { if (!FLW || FLK === 'lava' || !FLW.has(Math.floor(mx) + ',' + Math.floor(my))) return; add(my + 0.002, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); ctx.save(); ctx.lineWidth = Math.max(1, Math.round(sq / 22));      // v0.39.87: ripples round wading feet
       for (let k = 0; k < 2; k++) { const ph = SET.still ? 0.35 + k * 0.4 : (R.t * 0.7 + k * 0.5 + ltRnd(Math.floor(mx), Math.floor(my), 323)) % 1; ctx.strokeStyle = FLK === 'bog' ? `rgba(170,184,110,${(0.6 * (1 - ph)).toFixed(3)})` : `rgba(206,240,240,${(0.65 * (1 - ph)).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(fx, fy - sq * 0.02, sq * (0.16 + 0.24 * ph), sq * (0.06 + 0.09 * ph), 0, 0, Math.PI * 2); ctx.stroke(); }
       ctx.restore(); }); };
-  const figure = (key, sprId, mx, my, dir, moving, stride, foe) => { shadowAt(mx, my, 0.3, true); wade(mx, my);
+  const figure = (key, sprId, mx, my, dir, moving, stride, foe, who) => { shadowAt(mx, my, 0.3, true); wade(mx, my);
     if (LT && LT.day) { let Lc = key && (D.lpcChars || {})[key]; if (Lc && Lc.same) Lc = D.lpcChars[Lc.same]; const imc = Lc && dioImg(Lc.img);
       casts.push(imc ? { fig: imc, row: { up: 0, left: 1, down: 2, right: 3 }[dir] ?? 2, f: moving ? 1 + (Math.floor(stride / Math.PI * 4) % 8 + 8) % 8 : 0, mx, my, k: P.FIG / 48 } : [mx, my, 0.3]); }
     add(my, () => { const [fx, fy] = pt(mx, my), sq = sqAt(my); if (fy < P.FY - 4) return;
     ctx.save(); ctx.globalAlpha = P.ortho ? 1 : Math.min(1, (fy - P.FY + 1) / 14);
-    let L = key && (D.lpcChars || {})[key]; if (L && L.same) L = D.lpcChars[L.same]; const im = L && dioImg(L.img);
+    let L = key && (D.lpcChars || {})[key]; if (L && L.same) L = D.lpcChars[L.same]; const im = L && ((who && gearSheet(key, who, 'walk')) || dioImg(L.img));      // v0.40.15: worn gear shows in the world too
     if (im) { const k = sq * P.FIG / 48, row = { up: 0, left: 1, down: 2, right: 3 }[dir] ?? 2, f = moving ? 1 + (Math.floor(stride / Math.PI * 4) % 8 + 8) % 8 : 0;
       ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(im, f * 64, row * 64, 64, 64, fx - 32 * k, fy - 62 * k, 64 * k, 64 * k); ctx.restore(); }
     else if (beastWorld(sprId, fx, fy, sq * P.FIG / 48, dir, moving, foe)) { }
@@ -102015,7 +102016,7 @@ function renderWorldDio(mp, ppx, ppy, sea) {      // v0.39.78: `sea` = the voyag
     ctx.restore(); }); };
   if (!sea) for (const n of R.npcs) { const k = n.anim != null ? 1 - n.anim : 0; figure(n.id, n.def.sprite, n.x - (n.dx || 0) * k + 0.5, n.y - (n.dy || 0) * k + 0.85, n.dir, k > 0, R.t * 10); }
   if (!sea) for (const e of R.enemies) { const k = 1 - e.anim; figure((D.lpcChars || {})[e.def.sprite] ? e.def.sprite : null, e.def.sprite, e.x - e.dx * k + 0.5, e.y - e.dy * k + 0.85, e.dir || 'left', e.anim < 1, R.t * 10, e); }
-  if (sea) sea.draw({ add, pt, sqAt, up, P, xA, xB, yA, yB, px, py }); else if (R.scene !== 'title') figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0);
+  if (sea) sea.draw({ add, pt, sqAt, up, P, xA, xB, yA, yB, px, py }); else if (R.scene !== 'title') figure(heroBase(), heroBase(), px, py + 0.35, R.dir, !!R.moving || (R.t - (R.walkEnd || -9)) < 0.12, R.stride || 0, null, 'player');
   if (!mp.outdoor && !mp.cave) wdRoomShade(mp, V);
   if (casts.length) wdCastShadows(casts, LT, pt, sqAt);
   stand.sort((a, b) => a.y - b.y).forEach(o => o.draw());
@@ -103246,7 +103247,8 @@ function renderBookMenu(m) {      // v0.39.76: an open book. The list on the lef
     const ic = ICN ? menuIcon(it) : null, ix = ic ? 30 : 0; if (ic) { ctx.save(); if (it.disabled) ctx.globalAlpha = 0.45; if (walkerOf(ic)) { ctx.beginPath(); ctx.rect(row.x + 4, ry + 1, 30, rowH - 4); ctx.clip(); if (!drawWalkerBox(ic, row.x + 1, ry + 9, 'down', 0, false, 1, 36)) drawSpr(ic, row.x + 8, ry + 2, 24); } else drawSpr(ic, row.x + 8, ry + 2, 24); ctx.restore(); }      // v0.39.88
     if (it.bar != null) { const bx = row.x + 10 + ix, bw = row.w - 20 - ix; ctx.fillStyle = 'rgba(90,60,30,.2)'; ctx.fillRect(bx, ry + rowH - 4, bw, 3); ctx.fillStyle = ACC; ctx.fillRect(bx, ry + rowH - 4, Math.round(bw * Math.max(0, Math.min(1, it.bar))), 3); }
     let rt = it.right || ''; ctx.font = `13px ${FONT}`; const rw = rt ? ctx.measureText(rt).width + 10 : 0; let lb = it.label; ctx.font = `${on ? 'bold ' : ''}15px ${FONT}`; while (lb.length > 6 && ctx.measureText(lb).width > LW - rw - 8 - ix) lb = lb.slice(0, -2); if (lb !== it.label) lb = lb.trimEnd() + '...';
-    text(lb, row.x + 10 + ix, ry + (it.bar != null ? 4 : 6), { size: 15, bold: on, color: it.disabled ? DIM : INK }); if (rt) text(rt, row.x + row.w - 8, ry + 8, { size: 13, align: 'right', color: /^(done|ready)$/.test(rt) ? '#3d7a34' : /impossible|need/.test(rt) ? '#a8382e' : DIM }); }
+    text(lb, row.x + 10 + ix + (it.mark ? 8 : 0), ry + (it.bar != null ? 4 : 6), { size: 15, bold: on, color: it.disabled ? DIM : INK }); if (it.mark) { ctx.fillStyle = '#c8861a'; ctx.beginPath(); ctx.moveTo(row.x + 4, ry + rowH / 2 - 1); ctx.lineTo(row.x + 8, ry + rowH / 2 - 5); ctx.lineTo(row.x + 12, ry + rowH / 2 - 1); ctx.lineTo(row.x + 8, ry + rowH / 2 + 3); ctx.closePath(); ctx.fill(); }
+    if (rt) text(rt, row.x + row.w - 8, ry + 8, { size: 13, align: 'right', bold: rt === 'turn in', color: rt === 'turn in' ? '#a8660c' : /^(done|ready)$/.test(rt) ? '#3d7a34' : /impossible|need/.test(rt) ? '#a8382e' : DIM }); }
   if (items.length > maxRows) text(`${m.scroll + 1}-${m.scroll + vis} of ${items.length}`, PX + HW - 26, PY + PH - 24, { size: 12, align: 'right', color: DIM });
   const cur = items[m.index], RX = PX + HW + 26, RW = HW - 52; let yy = PY + 22;
   if (cur) { let hx = RX; if (cur.pic) { ctx.fillStyle = 'rgba(90,60,30,.12)'; rr(RX, yy, 60, 60, 6); ctx.fill(); ctx.strokeStyle = 'rgba(90,60,30,.5)'; ctx.lineWidth = 1.5; ctx.stroke();
