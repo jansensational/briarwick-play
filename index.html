@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Briarwick">
 <link rel="manifest" href="manifest.json">
-<title>Reagents of Briarwick v0.40.17</title>
+<title>Reagents of Briarwick v0.40.18</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1a1420; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
   /* phone view only (Mobile Play on; the game adds the class): pin the page to the visible screen so it can never scroll or sit lower than what is shown */
@@ -32,7 +32,7 @@
 window.GAME_DATA = {
  "meta": {
   "title": "Reagents of Briarwick",
-  "version": "0.40.17",
+  "version": "0.40.18",
   "tileSize": 16,
   "scale": 4,
   "dayStart": 6,
@@ -25996,7 +25996,10 @@ window.GAME_DATA = {
    "askLines": [
     "{stern}A knight trains to his lord's need. I have no lord now, {hero}. I have you. Name the need.",
     "My old drill-master chose for me. I find I would rather you did."
-   ]
+   ],
+   "startGear": {
+    "off": "copper_shield"
+   }
   },
   "sylas": {
    "name": "Sylas",
@@ -72899,7 +72902,8 @@ window.GAME_DATA = {
    ],
    "notReady": "Not yet. {why}",
    "again": "Is there another who would learn?"
-  }
+  },
+  "treeRev": 1
  },
  "trees": {
   "guardian": {
@@ -72924,13 +72928,14 @@ window.GAME_DATA = {
      "c": 1,
      "max": 1,
      "name": "Shield Bash",
-     "desc": "A blow that stuns one foe for a round.",
+     "desc": "A blow with your shield that stuns one foe for a round. Needs a shield in the off hand.",
      "act": {
       "kind": "strike",
       "mult": 0.8,
       "stun": 1,
       "cd": 3,
-      "name": "Shield Bash"
+      "name": "Shield Bash",
+      "shield": true
      }
     },
     {
@@ -99702,7 +99707,7 @@ const KB_DEF = [
   ['inventory', 'Items', 'i', 'Menu screens'], ['gear', 'Equipment', 'p', 'Menu screens'], ['spells', 'Spellbook', 'm', 'Menu screens'], ['skills', 'Skills & perks', 'k', 'Menu screens'],
   ['companions', 'Companions', 'h', 'Menu screens'], ['quests', 'Quests', 'j', 'Menu screens'], ['fleet', 'Fleet', 'o', 'Menu screens'],
   ['spell', 'Cast a spell', '1', 'Battle'], ['ability', 'Use ability', '2', 'Battle'], ['item', 'Use an item', '3', 'Battle'], ['defend', 'Defend', '4', 'Battle'], ['taunt', 'Taunt', '5', 'Battle'],
-  ['next', 'Next party member', 'tab', 'Battle'], ['flee', 'Flee', 'f', 'Battle'], ['undo', 'Undo a move (Easy)', 'z', 'Battle'],
+  ['next', 'Next party member', 'tab', 'Battle'], ['flee', 'Flee', 'f', 'Battle'], ['undo', 'Undo a move', 'z', 'Battle'],
   ['navigator', 'Navigator autopilot', 'g', 'Sailing'], ['course', 'Change course', 'c', 'Sailing']];
 const KB_RESERVED = ['escape', 'enter', ' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'backspace', 'shift', 'control', 'alt', 'meta', 'capslock', 'delete', 'contextmenu', 'os'];
 const KB_CTX = { general: ['Move & interact', 'Menu screens'], combat: ['Move & interact', 'Battle'], sea: ['Move & interact', 'Menu screens', 'Sailing'] };
@@ -99756,13 +99761,16 @@ function unspent(sk) { return ptOpts(sk).length ? Math.max(0, skillLvl(sk) - spe
 function totalUnspent() { return Object.keys(SP().options || {}).reduce((a, sk) => a + unspent(sk), 0); }
 function isMagicFoe(id) { return !!id && (SP().magicFoes || []).some(x => String(id).includes(x)); }
 function optLine(sk, o) { const v = ptVal(sk, o.id); return o.pct ? `${Math.round(v * 100)}%` : `+${v}`; }
-async function pointsMenu(sk) {
-  if (!ptOpts(sk).length) return;
-  await openMenu({ title: () => `${D.skills[sk].name}  -  ${unspent(sk)} point${unspent(sk) === 1 ? '' : 's'} to spend`, width: 600,
-    footer: 'Points are permanent. Perks at levels 5, 10, 15 and 20 work as before.',
-    items: () => ptOpts(sk).map(o => ({ label: o.label, right: `now ${optLine(sk, o)}  (${pts(sk)[o.id] || 0} pt${(pts(sk)[o.id] || 0) === 1 ? '' : 's'})`, disabled: !unspent(sk), desc: o.desc || '', value: o.id }))
-      .concat([{ label: unspent(sk) ? 'Save the rest for later' : 'Done', value: '__done', desc: 'Spend remaining points any time from Skills (K).' }]),
-    onSelect: it => { if (it.value === '__done') return true; if (!unspent(sk)) return false; pts(sk)[it.value] = (pts(sk)[it.value] || 0) + 1; AU.sfx('select'); if (it.value === 'hp') G.hp = Math.min(maxHp(), G.hp + ptOpts(sk).find(o => o.id === 'hp').amt); invalidateComp && invalidateComp(); return unspent(sk) ? false : true; } });
+async function pointsMenu(sk) {      // v0.40.18: points are picked first and spent only by Apply
+  if (!ptOpts(sk).length) return; const plan = {}, np = () => Object.values(plan).reduce((a, b) => a + b, 0), left = () => unspent(sk) - np(), ps = n => `${n} point${n === 1 ? '' : 's'}`;
+  await openMenu({ title: () => `${D.skills[sk].name}  -  ${ps(left())} to spend${np() ? `, ${np()} picked` : ''}`, width: 620,
+    footer: 'One point per skill level. Picked points are spent only by Apply; after that they are permanent.',
+    items: () => ptOpts(sk).map(o => ({ label: o.label, right: `now ${optLine(sk, o)}  (${ps(pts(sk)[o.id] || 0).replace('point', 'pt')})` + (plan[o.id] ? `   +${plan[o.id]} picked` : ''), disabled: left() <= 0, desc: o.desc || '', value: o.id }))
+      .concat([{ label: np() ? `Apply ${ps(np())}` : 'Apply', value: '__apply', disabled: !np(), desc: 'Spend the picked points. This cannot be undone.' }, { label: 'Take back the picked points', value: '__clear', disabled: !np(), desc: 'Nothing has been spent yet.' },
+        { label: np() ? 'Leave without spending' : unspent(sk) ? 'Save the rest for later' : 'Done', value: '__done', desc: 'Spend remaining points any time from Skills (K).' }]),
+    onSelect: it => { if (it.value === '__done') return true; if (it.value === '__clear') { for (const k in plan) delete plan[k]; AU.sfx('menu'); return false; }
+      if (it.value === '__apply') { if (!np()) return false; for (const [k, n] of Object.entries(plan)) { pts(sk)[k] = (pts(sk)[k] || 0) + n; if (k === 'hp') G.hp = Math.min(maxHp(), G.hp + n * ptOpts(sk).find(o => o.id === 'hp').amt); delete plan[k]; } AU.sfx('levelup'); invalidateComp && invalidateComp(); return unspent(sk) ? false : true; }
+      if (left() <= 0) return false; plan[it.value] = (plan[it.value] || 0) + 1; AU.sfx('select'); return false; } });
 }
 // ================= WORKERS (v0.29): companions who are not travelling with you are somewhere, and you manage them by talking to them =================
 function restDays() { return (D.sea || {}).restDays == null ? 2 : D.sea.restDays; }
@@ -99899,12 +99907,18 @@ function asWho(who, fn) { const o = TWHO; TWHO = who || 'player'; try { return f
 function treeOf(who) { if (!G) return {}; if (who === 'player') return G.tree || (G.tree = {}); const st = G.helpers[who]; return st ? (st.tree || (st.tree = {})) : {}; }
 function lvlOf(who) { return who === 'player' ? heroLvl() : hLvl(who); }
 function treeKeys(who) { return who === 'player' ? Object.keys(D.trees || {}) : ((D.helpers[who] || {}).trees || []).filter(k => D.trees[k]); }
-function respecCost(who) { return (HERO().respecPerTier || 1000) * Math.ceil(lvlOf(who) / (HERO().perRegion || 5)); }      // 1,000g for each tier the character has reached
+function treeRevCheck() {      // v0.40.18: a save from before the trees last changed may start over free, once for each character
+  const rev = HERO().treeRev || 0; if (!G || !D.trees || (G.treeRev || 0) >= rev) return; G.treeRev = rev;
+  const who = ['player'].concat(Object.keys(G.helpers || {}).filter(id => D.helpers[id] && (D.helpers[id].trees || []).length)).filter(w => Object.values(treeOf(w)).some(r => r > 0));
+  G.treeFree = [...new Set((G.treeFree || []).concat(who))]; if (G.treeFree.length) (G.flags = G.flags || {}).treeNote = true; }
+function treeFree(who) { return !!(G && (G.treeFree || []).includes(who)); }
+function respecCost(who) { if (treeFree(who)) return 0; return (HERO().respecPerTier || 1000) * Math.ceil(lvlOf(who) / (HERO().perRegion || 5)); }      // 1,000g for each tier the character has reached
 function tRank(id) { return treeOf(TWHO)[id] || 0; }
 // ---- companions: the same level, cap and trees as the hero. Their first ten points follow D.helpers[id].build; after that they ask.
 function hOwnLvl(id) { const xp = (G.helpers[id] || {}).xp || 0, cap = levelCap(); let l = 1, need = 0; while (l < cap) { need += heroStep(l); if (xp >= need) l++; else break; } return l; }
 function hGrow(key, l) { const v = (CMP().growth || {})[key] || [0], per = HERO().perRegion || 5; let n = 0; for (let i = 2; i <= l; i++) n += v[Math.min(v.length - 1, Math.floor((i - 1) / per))]; return n; }
 function hSpellMult(id) { const H = HERO(), v = H.spellPerLevel == null ? 0.07 : H.spellPerLevel, per = H.perRegion || 5, L = hLvl(id); let n = H.spellBase == null ? 0.85 : H.spellBase; for (let l = 2; l <= L; l++) n += Array.isArray(v) ? v[Math.min(v.length - 1, Math.floor((l - 1) / per))] : v; return n; }
+function startGear(id) { const sg = (D.helpers[id] || {}).startGear, st = G.helpers[id]; if (!sg || !st || st.sg) return; st.sg = 1; const e = eqOf(id); for (const [slot, it] of Object.entries(sg)) if (!e[slot] && D.items[it]) e[slot] = it; if (typeof invalidateComp === 'function') invalidateComp(); }      // v0.40.18: gear a companion arrives with
 function hShield(id) { const it = D.items[eqOf(id).off]; return !!it && !!((it.stats || {}).def); }
 function hSync(id) {      // spend the pre-decided points a companion has earned so far
   const st = G.helpers[id], h = D.helpers[id]; if (!st || !h || !h.build || st.freeBuild) return; const t = st.tree || (st.tree = {});
@@ -99941,6 +99955,7 @@ async function helperAsk(id) {
       .concat([{ label: left > 1 ? `You know your craft best. Choose for yourself (${left} points).` : 'You know your craft best. Choose for yourself.', value: '__auto' }, { label: 'Let me think about it.', value: '__later', desc: `${h.name} will ask again tomorrow. You can also open their talents from the Companions screen.` }]), { width: 620 });
     if (!c || c === '__later') { await say(h.name, [sub(one(A.later))], h.sprite); return; }
     if (c === '__auto') { helperAutoAll(id); await say(h.name, [sub(one(A.autoDone))], h.sprite); return; }
+    { const n = treeNode(c), ok = await choose(`${h.name} learns ${n.name}?`, [{ label: `Yes, learn ${n.name}`, value: 'y', desc: `${n.desc}  Changing it later means starting over (${respecCost(id)}g).` }, { label: 'Choose again', value: 'n', desc: 'Nothing is learned yet.' }], { width: 560 }); if (ok !== 'y') { round--; continue; } }
     helperLearn(id, c); AU.sfx('discover'); await say(h.name, [sub(one(A.thanks)).replace('{talent}', treeNode(c).name)], h.sprite);
   }
 }
@@ -99973,6 +99988,7 @@ async function lessonOffer(npc) {     // a ruler teaches one tier's signature ta
       .concat([{ label: 'That is all for today', value: -1 }]), { width: 640 });
     if (c == null || c < 0) break; const e = rows[c];
     if (e.why) { await say(npc.def.name, [`"${(T.notReady || 'Not yet. {why}').replace('{why}', e.why)}"`], npc.def.sprite); continue; }
+    { const ok = await choose(`${e.w === 'player' ? 'Learn' : nameOf(e.w) + ' learns'} ${e.n.name}?`, [{ label: `Yes, learn ${e.n.name}`, value: 'y', desc: `${e.n.desc}  It uses one talent point. Changing it later means starting over (${respecCost(e.w)}g).` }, { label: 'Not now', value: 'n', desc: 'Nothing is learned yet.' }], { width: 560 }); if (ok !== 'y') continue; }
     TEACH = npc.id; try { asWho(e.w, () => treeLearn(e.n.id)); } finally { TEACH = null; }
     await say(npc.def.name, [`"${pick(T.taught || ['It is yours now.'])}"`, `${nameOf(e.w)} learned ${e.n.name}.`], npc.def.sprite);
   }
@@ -100002,24 +100018,38 @@ function syncTreeSpells() { const all = Object.values(treeNodeMap()).filter(n =>
 function treeChanged() { if (TWHO !== 'player') { const st = G.helpers[TWHO]; if (st) st.tv = (st.tv || 0) + 1; if (typeof invalidateComp === 'function') invalidateComp(); return; } G.treeV = (G.treeV || 0) + 1; syncTreeSpells(); if (typeof invalidateComp === 'function') invalidateComp(); G.hp = Math.min(maxHp(), G.hp); }
 function treeLearn(id) {
   const n = treeNode(id), why = nodeBlocked(n); if (why) { AU.sfx('menu'); return; } const cost = openCost(n), t = D.trees[n.tree];
-  const who = TWHO, go = () => asWho(who, () => { if (cost) G.gold -= cost; treeOf(who)[id] = tRank(id) + 1; if (who !== 'player') G.helpers[who].freeBuild = G.helpers[who].freeBuild || lvlOf(who) <= ((D.helpers[who] || {}).build || []).length; treeChanged(); AU.sfx('discover'); });
-  if (cost) choose(`Open the ${t.name} tree for ${cost}g? A hero keeps two trees.`, [{ label: `Open ${t.name}`, value: 'y' }, { label: 'Not now', value: 'n' }], { width: 460 }).then(v => { if (v === 'y' && G.gold >= cost) go(); }); else go();
+  const who = TWHO, go = () => asWho(who, () => { if (TREE && !TREE.base) TREE.base = { who, tree: Object.assign({}, treeOf(who)), gold: G.gold, fb: who === 'player' ? null : G.helpers[who].freeBuild }; if (cost) G.gold -= cost; treeOf(who)[id] = tRank(id) + 1; if (who !== 'player') G.helpers[who].freeBuild = G.helpers[who].freeBuild || lvlOf(who) <= ((D.helpers[who] || {}).build || []).length; treeChanged(); AU.sfx(TREE ? 'select' : 'discover'); });
+  if (cost) choose(`Open the ${t.name} tree?`, [{ label: `Open ${t.name} (${cost}g)`, value: 'y', desc: `It costs ${cost}g. A hero keeps ${HERO().maxTrees || 2} trees.` }, { label: 'Not now', value: 'n', desc: 'Nothing is spent.' }], { width: 460 }).then(v => { if (v === 'y' && G.gold >= cost) go(); }); else go();
 }
+function treePicked() { if (!TREE || !TREE.base) return 0; const cur = treeOf(TREE.base.who), b = TREE.base.tree; return Object.keys(cur).reduce((a, k) => a + Math.max(0, (cur[k] || 0) - (b[k] || 0)), 0); }      // v0.40.18: points picked on the tree screen and not yet applied
+function treePickedAt(id) { return TREE && TREE.base && TREE.base.who === TWHO ? Math.max(0, tRank(id) - (TREE.base.tree[id] || 0)) : 0; }
+function treeApply() { if (!TREE || !treePicked()) return; const n = treePicked(); TREE.base = null; AU.sfx('levelup'); toast(`${n} talent point${n === 1 ? '' : 's'} applied.`, UI.green); }
+function treeTakeBack(quiet) { if (!TREE || !TREE.base) return; const b = TREE.base; TREE.base = null; asWho(b.who, () => { if (b.who === 'player') G.tree = b.tree; else { G.helpers[b.who].tree = b.tree; G.helpers[b.who].freeBuild = b.fb; } G.gold = b.gold; treeChanged(); }); if (!quiet) AU.sfx('menu'); }
+function treeRules() { const H = HERO(), per = H.perRegion || 5, who = TREE.who, cost = (H.treeCost || [])[1] || 0;
+  return [`One talent point comes with every level. Your level is capped at ${per} for each land you have reached (${H.maxLevel || 30} at most).`,
+    who === 'player' ? `A hero keeps ${H.maxTrees || 2} trees. The first is free to open${cost ? `; the second costs ${cost}g` : ''}.` : `${D.helpers[who].name} keeps to ${(D.helpers[who].trees || []).map(k => D.trees[k].name).join(' and ')}.`,
+    `Each tier opens at its own level (${[0, 1, 2, 3, 4, 5].map(rowLevel).join(', ')}) and needs ${H.rowPts || 4} points spent in the tiers above it, in the same tree.`,
+    'Some talents need the one above them fully learned. Some are a choice: taking one closes the other.',
+    'Signature talents are taught in person by a ruler, once you have done their first task.',
+    'A picked point (blue) is not learned yet. Apply learns it; Take back returns it, free.',
+    `After Apply, the only way to change is Start over: every point comes back, for ${H.respecPerTier || 1000}g for each tier reached (${treeFree(who) ? 'free once now, because the trees have changed' : respecCost(who) + 'g now'}).`]; }
 function treeReset() {
-  const who = TWHO, cost = respecCost(who), nm = who === 'player' ? 'your' : D.helpers[who].name + "'s"; if (!treeSpent()) return; if (G.gold < cost) { toast(`Starting over costs ${cost}g (1,000g for each tier reached).`, UI.red); return; }
-  choose(`Unlearn all of ${nm} talents for ${cost}g? Every point comes back to spend again.`, [{ label: 'Start over', value: 'y' }, { label: 'Keep them', value: 'n' }], { width: 540 }).then(v => { if (v !== 'y' || G.gold < cost) return; G.gold -= cost;
+  const who = TWHO, cost = respecCost(who), nm = who === 'player' ? 'your' : D.helpers[who].name + "'s"; if (!treeSpent() || treePicked()) return; const free = treeFree(who); if (G.gold < cost) { toast(`Starting over costs ${cost}g (1,000g for each tier reached).`, UI.red); return; }
+  choose(`Unlearn all of ${nm} talents?`, [{ label: free ? 'Start over (free)' : `Start over (${cost}g)`, value: 'y', desc: `Every point comes back to spend again. ${free ? 'Free this once, because the talent trees have changed.' : `It costs ${cost}g.`}` }, { label: 'Keep them', value: 'n', desc: 'Nothing changes.' }], { width: 520 }).then(v => { if (v !== 'y' || G.gold < cost) return; G.gold -= cost; if (free) G.treeFree = G.treeFree.filter(w => w !== who);
     asWho(who, () => { if (who === 'player') G.tree = {}; else { G.helpers[who].tree = {}; G.helpers[who].freeBuild = true; G.helpers[who].askDay = G.day; } treeChanged(); }); AU.sfx('select'); });
 }
 function schoolSave(sp) { if (!sp) return 0; const k = sp.kind; return k === 'damage' ? perk('dmgSave') : k === 'heal' || k === 'revive' ? perk('healSave') : k === 'buff' ? perk('buffSave') : k === 'debuff' || k === 'terrain' ? perk('curseSave') : 0; }
 function rf(x) { return Math.floor(x) + (Math.random() < x % 1 ? 1 : 0); }      // 1.5 -> 1 or 2
 // ---- the talent tree screen
 let TREE = null;
-function talentTree(who = 'player') { return new Promise(res => { if (!D.trees || !treeKeys(who).length) return res(); if (who !== 'player') hSync(who); const k = asWho(who, treesHeld)[0] || treeKeys(who)[0]; TREE = { who, tk: k, sel: D.trees[k].nodes[1].id, res, depth: menus.length }; AU.sfx('select'); }); }
+function talentTree(who = 'player') { return new Promise(res => { if (!D.trees || !treeKeys(who).length) return res(); if (who !== 'player') hSync(who); const k = asWho(who, treesHeld)[0] || treeKeys(who)[0]; TREE = { who, tk: k, sel: D.trees[k].nodes[1].id, res, depth: menus.length, rules: !G.flags.treeRules }; G.flags.treeRules = true; AU.sfx('select'); }); }
 function treeWhoList() { return ['player'].concat(Object.keys(G.helpers || {}).filter(id => D.helpers[id] && (D.helpers[id].trees || []).length && !G.helpers[id].guest)); }
-function treeSetWho(who) { if (who === TREE.who) return; if (who !== 'player') hSync(who); TREE.who = who; const k = asWho(who, treesHeld)[0] || treeKeys(who)[0]; TREE.tk = k; TREE.sel = D.trees[k].nodes[1].id; AU.sfx('menu'); }
+function treeSetWho(who) { if (who === TREE.who) return; if (treePicked()) { toast('Apply or take back the picked points first.', UI.red); AU.sfx('menu'); return; } TREE.base = null; if (who !== 'player') hSync(who); TREE.who = who; const k = asWho(who, treesHeld)[0] || treeKeys(who)[0]; TREE.tk = k; TREE.sel = D.trees[k].nodes[1].id; AU.sfx('menu'); }
 const ICONP = {};
 function treeIcon(n, x, y, s, col) { const d = (D.treeIcons || {})[n.id]; if (!d || typeof Path2D === 'undefined') return false; const p = ICONP[n.id] || (ICONP[n.id] = new Path2D(d)); ctx.save(); ctx.translate(x, y); ctx.scale(s / 512, s / 512); ctx.fillStyle = col; ctx.fill(p); ctx.restore(); return true; }
-function closeTree() { const t = TREE; TREE = null; AU.sfx('menu'); if (t) t.res(); }
+function closeTree() { const n = TREE ? treePicked() : 0;      // v0.40.18: picked points are never lost or learned by accident
+  if (n) { choose(`${n} picked point${n === 1 ? ' is' : 's are'} not applied yet`, [{ label: `Apply ${n === 1 ? 'it' : 'them'} and close`, value: 'a', desc: 'The picked talents are learned.' }, { label: `Take ${n === 1 ? 'it' : 'them'} back and close`, value: 't', desc: 'Nothing is learned; the points stay free to spend.' }, { label: 'Keep choosing', value: 'k', desc: 'Back to the talent tree.' }], { width: 460 }).then(v => { if (!TREE || !v || v === 'k') return; if (v === 'a') treeApply(); else treeTakeBack(true); closeTree(); }); return; }
+  const t = TREE; if (t && t.base) treeTakeBack(true); TREE = null; AU.sfx('menu'); if (t) t.res(); }
 const TREE_X = [292, 378, 464], TREE_Y0 = 134, TREE_DY = 74, TREE_N = 56;
 function treeRect(n) { return { x: TREE_X[n.c], y: TREE_Y0 + n.r * TREE_DY, w: TREE_N, h: TREE_N }; }
 function treeMono(n) {      // two letters per talent, unique inside its tree (icons will replace these)
@@ -100029,7 +100059,9 @@ function treeMono(n) {      // two letters per talent, unique inside its tree (i
 function treeSwitch(d, row) { const ks = treeKeys(TREE.who), i = (ks.indexOf(TREE.tk) + d + ks.length) % ks.length; TREE.tk = ks[i]; const ns = D.trees[TREE.tk].nodes; const pick = row == null ? ns[1] : ns.filter(n => n.r === row).sort((a, b) => d > 0 ? a.c - b.c : b.c - a.c)[0] || ns[1]; TREE.sel = pick.id; AU.sfx('menu'); }
 function treeKey(k) { return asWho(TREE.who, () => treeKey_(k)); }
 function treeKey_(k) {
+  if (TREE.rules) { TREE.rules = false; AU.sfx('menu'); return; }
   if (['escape', 'backspace', 'q', 'k'].includes(k)) return closeTree();
+  if (k === 'r') { TREE.rules = true; AU.sfx('menu'); return; } if (k === 'p') return treeApply(); if (k === 'z') return treeTakeBack();
   if (k === ',' || k === '.') { const l = treeWhoList(), i = l.indexOf(TREE.who); return treeSetWho(l[(i + (k === ',' ? -1 : 1) + l.length) % l.length]); }
   if (k === '[' || k === ']') return treeSwitch(k === '[' ? -1 : 1);
   if (k === 'enter' || k === ' ' || k === 'e') return treeLearn(TREE.sel);
@@ -100040,6 +100072,7 @@ function treeKey_(k) {
 function treeClick(c) { return asWho(TREE.who, () => treeClick_(c)); }
 function treeClick_(c) {
   const hit = r => c.x >= r.x && c.x <= r.x + r.w && c.y >= r.y && c.y <= r.y + r.h;
+  if (TREE.rules) { TREE.rules = false; AU.sfx('menu'); return; }
   const b = buttons.slice(TREE._b0 || 0).reverse().find(hit); if (b) { if (!b.disabled) b.fn(); return; }
   for (const w of TREE._who || []) if (hit(w)) { treeSetWho(w.who); return; }
   for (const t of TREE._tabs || []) if (hit(t)) { if (t.k !== TREE.tk) { TREE.tk = t.k; TREE.sel = D.trees[t.k].nodes[1].id; AU.sfx('menu'); } return; }
@@ -100055,7 +100088,7 @@ function renderTree_() {
     TREE._who.push({ x, y: 34, w: tw, h: 26, who: w }); x += tw + 6; } }
   TREE._tabs = []; keys.forEach((k, i) => { const x = 60 + i * 120, on = k === tk, p = treePts(k); ctx.fillStyle = on ? UI.sel : p ? '#f7e3a6' : UI.white; rr(x, 68, 114, 28, 6); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.border; ctx.stroke(); text(D.trees[k].name + (p ? `  ${p}` : ''), x + 57, 74, { bold: on || p > 0, size: 14, align: 'center' }); TREE._tabs.push({ x, y: 68, w: 114, h: 28, k }); });
   text(t.blurb || '', 64, 104, { size: 13, color: UI.dim });
-  text(`Level ${L}${L >= cap && cap < (HERO().maxLevel || 30) ? ' (cap for now)' : ''}   -   ${free} point${free === 1 ? '' : 's'} to spend   -   ${G.gold}g`, 896, 103, { size: 14, bold: true, align: 'right', color: free ? UI.green : UI.text });
+  text(`${treePicked() ? '' : `Level ${L}${L >= cap && cap < (HERO().maxLevel || 30) ? ' (cap for now)' : ''}   -   `}${free} point${free === 1 ? '' : 's'} to spend${treePicked() ? `   -   ${treePicked()} picked, not applied` : ''}   -   ${G.gold}g`, 896, 103, { size: 14, bold: true, align: 'right', color: treePicked() ? UI.blue : free ? UI.green : UI.text });
   for (let r = 0; r < 6; r++) { const y = TREE_Y0 + r * TREE_DY, open = L >= rowLevel(r) && treePts(tk, r) >= rowNeed(r);
     if (r) { ctx.strokeStyle = 'rgba(90,53,25,.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(60, y - 9); ctx.lineTo(540, y - 9); ctx.stroke(); }
     text((HERO().tierNames || [])[r] || `Tier ${r + 1}`, 64, y + 8, { bold: true, size: 14, color: open ? UI.text : UI.dim });
@@ -100064,9 +100097,9 @@ function renderTree_() {
   for (const n of t.nodes) { const q = treeRect(n), rk = tRank(n.id), st = rk ? 'has' : nodeBlocked(n) ? 'lock' : 'ready', on = TREE.sel === n.id;
     const shape = pad => { const x = q.x - pad, y = q.y - pad, w = q.w + pad * 2; ctx.beginPath(); if (n.act) ctx.arc(x + w / 2, y + w / 2, w / 2, 0, 7); else if (ctx.roundRect) ctx.roundRect(x, y, w, w, n.spell ? [12, 12, w / 2, w / 2] : 7); else ctx.rect(x, y, w, w); };
     if (on) { shape(5); ctx.fillStyle = UI.blue; ctx.fill(); }
-    shape(0); ctx.fillStyle = st === 'lock' ? '#8d8068' : '#3a2a1c'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = st === 'has' ? '#e0a52a' : st === 'ready' ? '#4fae4a' : '#a8946c'; ctx.stroke();
+    shape(0); ctx.fillStyle = st === 'lock' ? '#8d8068' : '#3a2a1c'; ctx.fill(); const pk = treePickedAt(n.id); ctx.lineWidth = pk ? 4 : 3; ctx.strokeStyle = pk ? UI.blue : st === 'has' ? '#e0a52a' : st === 'ready' ? '#4fae4a' : '#a8946c'; ctx.stroke();
     if (!treeIcon(n, q.x + 7, q.y + 7, TREE_N - 14, st === 'has' ? '#ffd978' : st === 'ready' ? '#fff8e6' : '#5f5546')) text(treeMono(n), q.x + TREE_N / 2, q.y + 17, { align: 'center', bold: true, size: 18, color: st === 'lock' ? '#5f5546' : '#fff8e6' });
-    ctx.fillStyle = st === 'has' ? '#c8901a' : st === 'ready' ? UI.green : '#a8946c'; rr(q.x + TREE_N - 22, q.y + TREE_N - 12, 32, 18, 4); ctx.fill(); text(`${rk}/${n.max}`, q.x + TREE_N - 6, q.y + TREE_N - 10, { align: 'center', bold: true, size: 12, color: '#fff' }); }
+    ctx.fillStyle = pk ? UI.blue : st === 'has' ? '#c8901a' : st === 'ready' ? UI.green : '#a8946c'; rr(q.x + TREE_N - 22, q.y + TREE_N - 12, 32, 18, 4); ctx.fill(); text(`${rk}/${n.max}`, q.x + TREE_N - 6, q.y + TREE_N - 10, { align: 'center', bold: true, size: 12, color: '#fff' }); }
   const n = treeNode(TREE.sel), why = nodeBlocked(n), rk = tRank(n.id), cost = openCost(n); ctx.fillStyle = UI.white; rr(556, 120, 340, 462, 10); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = UI.bg2; ctx.stroke();
   text(`${t.name}  -  ${n.act ? 'battle move' : n.spell ? 'spell' : 'passive'}  -  rank ${rk} of ${n.max}`, 574, 134, { size: 12, color: UI.dim });
   ctx.fillStyle = '#3a2a1c'; rr(574, 152, 44, 44, 7); ctx.fill(); treeIcon(n, 579, 157, 34, '#ffd978');
@@ -100074,11 +100107,19 @@ function renderTree_() {
   for (const l of wrap(n.desc, 304, 14)) { text(l, 574, y, { size: 14 }); y += 19; }
   if (n.spell && D.spells[n.spell]) { y += 6; for (const l of wrap(`${spellInfo(D.spells[n.spell])}  Cost: ${reagentStr(D.spells[n.spell])}.`, 304, 13)) { text(l, 574, y, { size: 13, color: UI.dim }); y += 17; } }
   if (n.act && n.act.cd) { y += 6; text(`Ready again after ${n.act.cd} round${n.act.cd === 1 ? '' : 's'}.`, 574, y, { size: 13, color: UI.dim }); y += 17; }
-  y += 10; for (const l of wrap(why || (cost ? `Opening the ${t.name} tree costs ${cost}g.` : 'You can learn this now.'), 304, 13)) { text(l, 574, y, { size: 13, bold: true, color: why ? (rk >= n.max ? UI.dim : UI.red) : UI.green }); y += 17; }
-  for (const [i, l] of wrap(SET.mobile ? 'Tap a talent to read it; tap it again to learn it.' : 'Arrows choose, Enter learns. [ and ] change tree; comma and full stop change who.', 304, 12).entries()) text(l, 574, 462 + i * 15, { size: 12, color: UI.dim });
-  button(572, 496, 150, 34, cost ? `Open (${cost}g)` : 'Learn', () => treeLearn(n.id), { disabled: !!why, hot: !why });
-  button(732, 496, 148, 34, `Start over (${respecCost(TREE.who)}g)`, treeReset, { disabled: !treeSpent() });
-  button(572, 538, 308, 32, SET.mobile ? 'Close' : 'Close (Esc)', closeTree);
+  if (treePickedAt(n.id)) { y += 8; text(`${treePickedAt(n.id)} picked here, not applied yet.`, 574, y, { size: 13, bold: true, color: UI.blue }); y += 9; }
+  y += 10; for (const l of wrap((treePickedAt(n.id) && rk >= n.max ? 'Nothing more to pick here.' : why) || (cost ? `Opening the ${t.name} tree costs ${cost}g.` : 'You can learn this now.'), 304, 13)) { text(l, 574, y, { size: 13, bold: true, color: why ? (rk >= n.max ? UI.dim : UI.red) : UI.green }); y += 17; }
+  { const np = treePicked();      // v0.40.18: Learn only picks; Apply learns
+    for (const [i, l] of wrap(np ? `Picked points are not learned until you press Apply. After that, changing them ${treeFree(TREE.who) ? 'means Start over (free once now)' : `costs ${respecCost(TREE.who)}g (Start over)`}.` : SET.mobile ? 'Tap a talent to read it; tap it again to pick it. Apply learns what you picked.' : 'Arrows choose, Enter picks, P applies, Z takes back, R shows the rules. [ ] change tree; comma and full stop change who.', 304, 12).entries()) text(l, 574, 410 + i * 15, { size: 12, bold: !!np, color: np ? UI.blue : UI.dim });
+    button(572, 460, 150, 32, cost ? `Open (${cost}g)` : 'Pick', () => treeLearn(n.id), { disabled: !!why, hot: !why && !np });
+    button(732, 460, 148, 32, treeFree(TREE.who) ? 'Start over (free)' : `Start over (${respecCost(TREE.who)}g)`, treeReset, { disabled: !treeSpent() || !!np });
+    button(572, 498, 150, 34, np ? `Apply ${np} point${np === 1 ? '' : 's'}` : 'Apply', treeApply, { disabled: !np, hot: !!np });
+    button(732, 498, 148, 34, 'Take back', () => treeTakeBack(), { disabled: !np });
+    button(572, 540, 200, 30, SET.mobile ? 'Close' : 'Close (Esc)', closeTree);
+    button(780, 540, 100, 30, SET.mobile ? 'Rules' : 'Rules (R)', () => { TREE.rules = true; AU.sfx('menu'); });
+    if (TREE.rules) { ctx.fillStyle = 'rgba(20,12,6,.55)'; ctx.fillRect(40, 20, 880, 584); panel(150, 70, 660, 470); text('How talents work', 480, 88, { bold: true, size: 20, align: 'center', color: UI.border }); let ry = 128;
+      for (const [i, r] of treeRules().entries()) { text(`${i + 1}.`, 176, ry, { bold: true, size: 14, color: UI.border }); for (const l of wrap(r, 580, 14)) { text(l, 202, ry, { size: 14, bold: i >= 5 }); ry += 19; } ry += 9; }
+      text(SET.mobile ? 'Tap to close' : 'Press any key to close. The Rules button brings this back.', 480, 512, { size: 12, align: 'center', color: UI.dim }); } }
 }
 // ---- talents in battle
 function talentDmg(a, b, dmg) {      // every talent that scales a blow, in one place
@@ -100129,7 +100170,7 @@ function doRevive(u, sp, scroll) {
 }
 // ---- the hero's battle moves (talents with n.act)
 function heroActs() { return unitActs({ isPlayer: true, side: 'party' }); }
-function actWhy(u, n) { const a = n.act; if (((u.cds || {})[n.id] || 0) > 0) return `ready in ${u.cds[n.id]}`; if (a.once && (u.used || {})[n.id]) return 'used'; if (a.bow && wpnType(u.who) !== 'bow') return 'needs a bow'; if (a.still && (u.steps || 0) > 0) return 'before moving only'; return ''; }
+function actWhy(u, n) { const a = n.act; if (((u.cds || {})[n.id] || 0) > 0) return `ready in ${u.cds[n.id]}`; if (a.once && (u.used || {})[n.id]) return 'used'; if (a.bow && wpnType(u.who) !== 'bow') return 'needs a bow'; if (a.shield && !(u.isPlayer ? hasShield() : hShield(u.helperId))) return 'needs a shield'; if (a.still && (u.steps || 0) > 0) return 'before moving only'; return ''; }
 function lungeSpot(u, e, reach) { let best = null; const m = bfs(u, reach); const tiles = [[u.x + ',' + u.y, 0]].concat([...m]); for (const [k, st] of tiles) { const [x, y] = k.split(',').map(Number); if (man({ x, y }, e) > 1) continue; const o = cUnitAt(x, y); if (o && o !== u) continue; if (!best || st < best.st) best = { x, y, st }; } return best; }
 function actTargets(u, a) {
   const foes = alive('enemy').filter(e => !shielded(e));
@@ -100598,7 +100639,7 @@ async function rebuildHero() {
 }
 function freshState() {      // a new game's state, before any map is loaded (v0.39.9: shared with the start screen's town)
   const s = D.start;
-  G = { v: 1, map: s.map, x: s.x, y: s.y, day: 1, time: D.meta.dayStart * 60, gold: s.gold, inv: Object.assign({}, s.items), discovered: {}, spells: [], skills: {}, xp: 0, hp: 1,
+  G = { v: 1, treeRev: HERO().treeRev || 0, map: s.map, x: s.x, y: s.y, day: 1, time: D.meta.dayStart * 60, gold: s.gold, inv: Object.assign({}, s.items), discovered: {}, spells: [], skills: {}, xp: 0, hp: 1,
         quests: {}, qprog: {}, helpers: {}, curveV: D.meta.curveVersion || 1, enchanted: {}, planters: {}, gh: D.greenhouse.startLevel == null ? 0 : D.greenhouse.startLevel, garden: { plan: 'same' }, stall: { items: {}, restock: 0 }, reports: [], forage: {}, defeated: {}, visited: {}, boat: false, flags: {}, equip: { player: Object.assign({}, s.equip || {}) }, perks: {}, home: { furn: {}, up: {} }, kills: {}, research: {}, wards: {}, ports: {}, dread: 0, morph: {}, visions: [], seen: {}, shopUnlocks: {}, charts: {}, caves: {} };
   SEA = null; G.house = { stage: 1, roof: 'R', wall: 'H' }; applyHouse();
   G.hp = maxHp();
@@ -100614,7 +100655,7 @@ function lastSaveStr() { const a = G && G.savedAt; if (!a) return 'the start of 
 function saveGame(quiet) { try { G.savedAt = { day: G.day, time: G.time }; G.bwW = D.maps.briarwick.tiles[0].length; localStorage.setItem(SAVE_KEY, JSON.stringify(G)); if (!quiet) toast('Game saved.'); } catch (e) { toast('Could not save: ' + e.message, UI.red); } }
 function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch (e) { return false; } }
 function loadGame() {
-  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!s) return false; G = s; migrateHero(); heroRefresh();
+  try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!s) return false; G = s; migrateHero(); treeRevCheck(); for (const id of Object.keys(G.helpers || {})) startGear(id); heroRefresh();
   if (G.dread > dreadCap()) G.dread = dreadCap();      // v0.28.3: older saves come down to the story's ceiling for the Hollow King's attention
   if (!G.sv2 && G.rebuildPool == null) { G.rebuildPool = 1 + Object.keys(D.skills).reduce((a, k) => a + ((D.skills[k].requires && levelFromXp(G.skills[(D.skills[k].requires || {}).skill] || 0) < D.skills[k].requires.level) ? 0 : Math.max(0, levelFromXp(G.skills[k] || 0) - 1)), 0); }
   if (!G.sv2 && (G.curveV || 1) < (D.meta.curveVersion || 1) && D.skillCurve) { const oc = D.skillCurve, L = levelFromXp(G.xp, oc), a = xpForLevel(L, oc), b = xpForLevel(L + 1, oc), f = b > a ? Math.min(1, (G.xp - a) / (b - a)) : 0; G.xp = Math.round(xpForLevel(L, D.xpCurve) + f * (xpForLevel(L + 1, D.xpCurve) - xpForLevel(L, D.xpCurve))); }
@@ -100804,6 +100845,7 @@ function updateWorld(dt) {
     script(async () => { AU.sfx('discover'); await fadeTo(() => {}); await say('', M[sk] || (sk === 'magery' ? ['The last pattern settles into place. There is no spell-shape left that your hands do not know.', 'You have mastered Magery.'] : ['Your blade moves before the thought does. There is no stance, guard or strike left to drill.', 'You have mastered the Martial arts.']));
       await say(A.name || 'Old Aldwin', M.aldwin || ["'So. You have climbed as high as practice alone can take you.'", "'Do not mistake the top of the stair for the top of the tower. There are talents no drill will teach: strikes that fall twice, wards that turn a killing blow, spells older than this kingdom.'", "'They are kept by those who earned them, in lands you have not yet walked. Go and find them.'"], A.sprite);
       toast(`${D.skills[sk].name} mastered. New talents are learned from quests in the far lands.`, UI.blue); }); return; }
+  if (G.flags.treeNote && D.trees) { delete G.flags.treeNote; const n = (G.treeFree || []).length; if (n) { script(async () => { const c = await choose('The talent trees have changed', [{ label: 'Open Talents', value: 'o', desc: `${n > 1 ? 'You and your companions may each' : 'You may'} start over once, free. Start over returns every point to spend again, and it stays free until you use it.` }, { label: 'Later', value: 'l', desc: 'Find it any time under Skills (K), Talents: the Start over button says "free" until you use it.' }], { width: 560 }); if (c === 'o') await talentTree(); }); return; } }
   { const hid = helperAsking(); if (hid) { script(() => helperAsk(hid)); return; } }
   if (R.pointQ && R.pointQ.length && !C) { const sk = R.pointQ.shift(); if (unspent(sk)) { script(async () => { const c = await choose(`${D.skills[sk].name} rose to ${skillLvl(sk)}!  You have ${unspent(sk)} point${unspent(sk) === 1 ? '' : 's'} to spend.`, [{ label: 'Spend now', value: 'now' }, { label: 'Later', value: 'later', desc: 'Your points wait for you in Skills (K).' }], { width: 520 }); if (c === 'now') await pointsMenu(sk); }); return; } }
   if (!G.flags.dreadKnown && (playerLvl() >= (DL().revealLevel || 5) || dread() >= (DL().revealAt || 0.12))) { script(revealDarkLord); return; }
@@ -101516,7 +101558,7 @@ async function helperTalk(npc) {
   if (hiredCount() >= helperBeds()) { await say(h.name, ['I\'d love to work for you - but where would I sleep?', `Every companion needs their own bed at your cottage. Gideon's Home Center sells them. (Beds: ${helperBeds()}, helpers: ${Object.keys(G.helpers).length}.)`], h.sprite); return; }
   if (!free) { const c = await choose(`Hire ${h.name} for ${h.cost}g?`, [{ label: 'Hire', value: 'y', disabled: G.gold < h.cost }, { label: 'Not now', value: 'n' }], { width: 380 });
     if (c !== 'y') return; G.gold -= h.cost; if (rq && G.quests[rq.id] === 'active') { delete G.quests[rq.id]; delete G.qprog[rq.id]; } }      // hired for coin: the favour is dropped, not left dangling
-  G.helpers[id] = { role: 'idle', xp: 0 }; G.flags['joined_' + id] = true;
+  G.helpers[id] = { role: 'idle', xp: 0 }; G.flags['joined_' + id] = true; startGear(id);
   R.npcs = R.npcs.filter(n => n !== npc);
   if (free && h.joinLines) await say('', [`${h.name} has joined you. Press H any time to change what your companions do.`]); else await say(h.name, ['Pleased to work with you!', '(Press H any time to change what your companions do.)'], h.sprite);
   await assignRole(id);
@@ -102709,8 +102751,8 @@ function mvBeside(x, y) { return alive('enemy').some(e => hexDist({ x, y }, e) <
 function mvNote(s, cells) {      // before a walk: remember where the turn's walk began; cells = every hex the walk enters
   if (!s.mv0 || s.mv0.sig !== mvSig(s)) { s.mv0 = { x: s.x, y: s.y, steps: s.steps || 0, sig: mvSig(s) }; s.mvNear = false; }
   if (cells.some(([x, y]) => mvBeside(x, y))) s.mvNear = true; }
-function canUndoMove(s) { return !!(s && diffMode() === 'easy' && C.phase === 'party' && C.mode === 'move' && s.mv0 && !s.done && !s.mvNear && (s.x !== s.mv0.x || s.y !== s.mv0.y) && s.mv0.sig === mvSig(s) && !cUnitAt(s.mv0.x, s.mv0.y)); }
-function undoMove() { const s = C.sel; if (!canUndoMove(s)) { if (s && diffMode() === 'easy' && s.mvNear && s.mv0) toast('No undo: that walk went beside a monster.'); return; }
+function canUndoMove(s) { return !!(s && C.phase === 'party' && C.mode === 'move' && s.mv0 && !s.done && (s.x !== s.mv0.x || s.y !== s.mv0.y) && s.mv0.sig === mvSig(s) && !cUnitAt(s.mv0.x, s.mv0.y)); }
+function undoMove() { const s = C.sel; if (!canUndoMove(s)) return;
   s.x = s.mv0.x; s.y = s.mv0.y; s.steps = s.mv0.steps; s.moved = false; s.mv0 = null; AU.sfx('menu'); clog(`${s.name} steps back.`); }
 function stepUnit(d) {
   const s = C.sel; if (!s) return; const [dx, dy] = DIRS[d]; const nx = s.x + dx, ny = s.y + dy; const o = cUnitAt(nx, ny);
@@ -105172,7 +105214,7 @@ function renderCombat() {
     button(bx, by, bw(66), BH, lab('Item', 'item'), startItem, { size: BS }); bx += bw(66) + 4;
     button(bx, by, bw(84), BH, lab('Defend', 'defend'), waitUnit, { size: BS }); bx += bw(84) + 4;
     if (canTaunt(s)) { button(bx, by, bw(84), BH, lab('Taunt', 'taunt') + (s.tcd > 0 ? ` ${s.tcd}` : ''), doTaunt, { disabled: s.tcd > 0, size: BS }); bx += bw(84) + 4; }
-    if (canUndoMove(s)) { button(bx, by, bw(78), BH, lab('Undo', 'undo'), undoMove, { size: BS }); bx += bw(78) + 4; }
+    button(bx, by, bw(78), BH, lab('Undo', 'undo'), undoMove, { size: BS, disabled: !canUndoMove(s) }); bx += bw(78) + 4;      // v0.40.18: always there, on every difficulty
   }
   const ph2 = SET.mobile, ex = Math.max(ph2 ? 500 : 470, (bx || 0) + 6);
   if (C.phase === 'party' && cmp) { button(452, py + 10, 92, 32, 'End turn', () => script(confirmEndTurn), { hot: true, size: 15 }); button(548, py + 10, 58, 32, 'Flee', flee, { size: 15 }); }
@@ -105752,6 +105794,7 @@ async function perksMenu(sk) {
       const m = it.value; if ((G.perks[sk] || {})[m.level]) return false;
       script(async () => {
         const c = await choose(`Level ${m.level} ${D.skills[sk].name} - pick one`, m.options.map(o => ({ label: o.name, desc: o.desc, value: o.id })), { width: 560 }); if (!c) return;
+        { const o = m.options.find(o => o.id === c), ok = await choose(`Take ${o.name}?`, [{ label: `Yes, take ${o.name}`, value: 'y', desc: `${o.desc}  It stays until Old Aldwin unlearns all your perks (${D.perkRespecCost || 50}g for each perk).` }, { label: 'Go back', value: 'n', desc: 'Nothing is chosen yet.' }], { width: 560 }); if (ok !== 'y') return; }
         (G.perks[sk] = G.perks[sk] || {})[m.level] = c; AU.sfx('levelup'); toast(`Perk gained: ${m.options.find(o => o.id === c).name}`, UI.green);
         G.hp = Math.min(G.hp, maxHp());
       });
